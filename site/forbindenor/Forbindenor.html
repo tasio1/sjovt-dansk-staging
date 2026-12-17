@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="da" data-explainer="inversion-derfor,konjunktioner">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forbindeord på dansk – øvelser med svar | Sjovt Dansk</title>
+<meta name="description" content="Forbindeord på dansk: vælg det rigtige ord i sætningerne, og lær, hvordan teksten hænger sammen. Gratis øvelser med svar på B1-niveau – spil nu." />
+<meta property="og:title" content="Forbindeord på dansk – øvelser med svar | Sjovt Dansk" />
+<meta property="og:description" content="Forbindeord på dansk: vælg det rigtige ord i sætningerne, og lær, hvordan teksten hænger sammen. Gratis øvelser med svar på B1-niveau – spil nu." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sjovtdansk.dk/forbindenor/Forbindenor.html" />
+<meta property="og:locale" content="da_DK" />
+<link rel="canonical" href="https://sjovtdansk.dk/forbindenor/Forbindenor.html" />
+<link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../shared/icons/favicon-36.png" type="image/png" sizes="36x36" />
+<link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png" />
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sjovt Dansk: lær dansk ved at spille. Pølle-maskotten i pixelstil." />
+<meta name="twitter:card" content="summary_large_image" />
+<script src="../shared/dansk-speech.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Forbindeord",
+  "description": "Forbindeord på dansk: vælg det rigtige ord i sætningerne, og lær, hvordan teksten hænger sammen. Gratis øvelser med svar på B1-niveau – spil nu.",
+  "url": "https://sjovtdansk.dk/forbindenor/Forbindenor.html",
+  "author": {
+    "@type": "Organization",
+    "name": "Sjovt Dansk"
+  },
+  "teaches": [
+    "Dansk ordforråd",
+    "Ord netværk",
+    "Puslespil"
+  ],
+  "educationalLevel": [
+    "B1"
+  ],
+  "inLanguage": "da",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+    "Spil",
+    "Øvelse"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Hjem",
+      "item": "https://sjovtdansk.dk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Forbindeord",
+      "item": "https://sjovtdansk.dk/forbindenor/Forbindenor.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hvad er forskellen på et konjunktion og et forbindeord her?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Konjunktioner binder to sætninger sammen, mens forbindeord i dette spil ofte binder hele afsnit eller tankerækker sammen på tværs af flere sætninger."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvorfor er det svært at vælge det rigtige forbindeord?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fordi flere ord kan give mening rent grammatisk, men kun ét passer til den logiske sammenhæng i teksten, for eksempel om noget er en modsætning eller en konsekvens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvilket niveau er Forbindeord til?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spillet passer til B1-niveau, når du allerede kan bygge sætninger og vil skrive mere sammenhængende tekst."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Får jeg forklaringer til mine svar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja, øvelserne har svar, så du kan se, hvorfor et forbindeord passer bedre end et andet."
+      }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#02060d; --bg2:#04101c; --grid:#0a3a4a;
+  --cyan:#37e2ff; --cyan-dim:#0e7a93; --orange:#ff8a1e; --orange-hot:#ff7a18;
+  --text:#cdf3ff; --muted:#5d8aa0; --good:#37e2ff; --bad:#ff8a1e;
+  --panel:rgba(6,22,34,.78);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:'Share Tech Mono',monospace;color:var(--text);
+  background:var(--bg);min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-start;padding:18px 12px 60px;
+  overflow-x:hidden;
+}
+.grid-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.grid-bg::before{
+  content:"";position:absolute;left:-50%;right:-50%;top:42%;bottom:-60%;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:46px 46px;
+  transform:perspective(340px) rotateX(64deg);
+  transform-origin:50% 0;
+  animation:flow 1.7s linear infinite;
+  opacity:.55;
+}
+@keyframes flow{to{background-position:0 46px}}
+.grid-bg::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 38%,transparent 30%,var(--bg) 78%);
+}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.18) 2px 4px);
+  mix-blend-mode:multiply;opacity:.5}
+.wrap{position:relative;z-index:2;width:min(640px,96vw)}
+h1{font-family:'Orbitron',sans-serif;font-weight:900;letter-spacing:.18em;
+  text-align:center;margin:.2em 0 0;font-size:clamp(1.5rem,6vw,2.5rem);
+  color:#eafdff;text-shadow:0 0 8px var(--cyan),0 0 24px var(--cyan-dim);}
+h1 .o{color:var(--orange);text-shadow:0 0 10px var(--orange-hot)}
+.sub{text-align:center;color:var(--muted);letter-spacing:.32em;font-size:.7rem;
+  margin:.35em 0 1.1em;text-transform:uppercase}
+.hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--cyan-dim);background:var(--panel);border-radius:4px;
+  padding:7px 12px;font-size:.74rem;letter-spacing:.12em;min-width:78px;text-align:center;
+  box-shadow:inset 0 0 14px rgba(55,226,255,.08)}
+.chip b{display:block;font-family:'Orbitron';font-size:1.15rem;color:#eafdff;margin-top:2px}
+.chip.score b{color:var(--cyan)} .chip.streak b{color:var(--orange)}
+.chip.lives b{color:var(--bad)}
+.chip.best b{color:#eafdff}
+.panel{background:var(--panel);border:1px solid var(--cyan-dim);border-radius:8px;
+  padding:20px 18px;box-shadow:0 0 0 1px rgba(55,226,255,.08),0 8px 40px rgba(0,0,0,.6),
+  inset 0 0 30px rgba(55,226,255,.05);backdrop-filter:blur(2px)}
+.cat{display:flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.2em;
+  color:var(--orange);text-transform:uppercase;margin-bottom:14px;flex-wrap:wrap}
+.cat::before{content:"";width:8px;height:8px;background:var(--orange);
+  box-shadow:0 0 8px var(--orange-hot);transform:rotate(45deg)}
+.cat .en{color:var(--muted);letter-spacing:.1em}
+.sentence{font-size:clamp(1.05rem,3.6vw,1.35rem);line-height:1.7;margin:6px 0 4px;
+  color:#eafdff}
+.sentence-row{display:flex;align-items:flex-start;gap:10px;margin:6px 0 4px}
+.sentence-row .sentence{margin:0;flex:1}
+@keyframes pulse{50%{opacity:.35}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+@media(max-width:430px){.opts{grid-template-columns:1fr}}
+.opt{cursor:pointer;border:1px solid var(--cyan-dim);background:rgba(8,28,42,.7);
+  color:var(--text);font-family:'Share Tech Mono';font-size:.95rem;letter-spacing:.04em;
+  padding:13px 12px;border-radius:5px;text-align:left;position:relative;
+  transition:transform .08s,box-shadow .15s,border-color .15s,background .15s}
+.opt::before{content:"\203A";color:var(--cyan-dim);margin-right:8px}
+.opt:hover:not(:disabled){transform:translateX(3px);border-color:var(--cyan);
+  box-shadow:0 0 14px rgba(55,226,255,.25);background:rgba(12,40,58,.9)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--good);color:var(--good);
+  box-shadow:0 0 18px rgba(55,226,255,.4);background:rgba(10,34,46,.8)}
+.opt.correct::before{content:"\2713"}
+.opt.wrong{border-color:var(--bad);color:var(--bad);
+  box-shadow:0 0 18px rgba(255,138,30,.35);background:rgba(46,28,8,.8);animation:shake .3s}
+.opt.wrong::before{content:"\2717"}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.reveal{margin-top:18px;border-top:1px dashed var(--cyan-dim);padding-top:14px;
+  display:none;animation:fade .35s ease}
+.reveal.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.reveal .lbl{font-size:.62rem;letter-spacing:.24em;color:var(--orange);text-transform:uppercase}
+.reveal .tr{color:#dff6ff;font-size:1rem;margin:3px 0 12px;font-style:italic}
+.reveal .note{color:var(--muted);font-size:.86rem;line-height:1.55}
+.reveal .note b{color:var(--cyan)}
+.btn{margin-top:16px;width:100%;cursor:pointer;border:none;border-radius:5px;
+  font-family:'Orbitron';font-weight:700;letter-spacing:.18em;font-size:.92rem;
+  padding:14px;color:#02131a;background:var(--cyan);
+  text-transform:uppercase;box-shadow:0 0 18px rgba(55,226,255,.4);
+  transition:transform .1s,box-shadow .15s;display:none}
+.btn.show{display:block}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 26px rgba(55,226,255,.6)}
+.btn:active{transform:translateY(0)}
+.bar{height:5px;background:rgba(55,226,255,.12);border-radius:3px;overflow:hidden;margin:16px 0 2px}
+.bar>i{display:block;height:100%;width:0;background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);transition:width .4s}
+.count{text-align:center;color:var(--muted);font-size:.66rem;letter-spacing:.2em;margin-top:6px}
+.end{text-align:center;display:none}
+.end.show{display:block}
+.end h2{font-family:'Orbitron';font-weight:900;letter-spacing:.1em;color:#eafdff;
+  text-shadow:0 0 14px var(--cyan);font-size:1.8rem;margin:.2em 0}
+.end .big{font-family:'Orbitron';font-size:3rem;color:var(--orange);
+  text-shadow:0 0 18px var(--orange-hot);margin:.1em 0}
+.end p{color:var(--muted);letter-spacing:.08em;line-height:1.6}
+.foot{text-align:center;color:var(--muted);font-size:.6rem;letter-spacing:.22em;
+  margin-top:22px;text-transform:uppercase;opacity:.7}
+.toast{position:fixed;left:50%;top:26%;transform:translateX(-50%);z-index:50;
+  background:var(--panel);border:1px solid var(--cyan);color:var(--cyan);
+  font-family:'Orbitron',sans-serif;font-weight:800;letter-spacing:.12em;font-size:1.05rem;
+  padding:14px 24px;border-radius:6px;box-shadow:0 0 28px rgba(55,226,255,.55);
+  opacity:0;pointer-events:none;white-space:nowrap}
+.toast.show{animation:toast 1.7s ease forwards}
+@keyframes toast{
+  0%{opacity:0;transform:translate(-50%,12px) scale(.9)}
+  14%{opacity:1;transform:translate(-50%,0) scale(1.04)}
+  22%{transform:translate(-50%,0) scale(1)}
+  78%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-16px)}}
+.dsg-home{position:fixed;top:14px;right:14px;z-index:999999;display:inline-flex;align-items:center;gap:6px;background:rgba(20,20,30,.62);color:#fff;text-decoration:none;font:700 .85rem 'Segoe UI',system-ui,sans-serif;padding:9px 16px;border-radius:999px;backdrop-filter:blur(4px);box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s ease,background .15s ease}
+.dsg-home:hover{transform:translateY(-2px);background:rgba(20,20,30,.8)}
+.weak-btn{cursor:pointer;border:1px solid var(--orange);background:rgba(46,18,4,.7);color:var(--orange);
+  font-family:'Share Tech Mono';font-size:.74rem;letter-spacing:.1em;padding:7px 12px;
+  border-radius:4px;display:none;transition:transform .1s,box-shadow .15s,border-color .15s;
+  box-shadow:inset 0 0 14px rgba(255,138,30,.1)}
+.weak-btn:hover{border-color:var(--orange-hot);box-shadow:0 0 14px rgba(255,138,30,.35);transform:translateY(-1px)}
+.weak-banner{display:none;background:rgba(46,18,4,.8);border:1px solid var(--orange);border-radius:6px;
+  padding:10px 14px;margin-bottom:12px;text-align:center;color:var(--orange);font-size:.78rem;
+  letter-spacing:.12em;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.weak-banner.show{display:flex}
+.weak-banner b{color:var(--orange-hot);font-family:'Orbitron';font-size:.85rem;letter-spacing:.15em}
+.back-btn{cursor:pointer;border:1px solid var(--cyan-dim);background:var(--panel);color:var(--cyan);
+  font-family:'Share Tech Mono';font-size:.72rem;letter-spacing:.1em;padding:5px 10px;border-radius:4px;
+  transition:border-color .15s,box-shadow .15s}
+.back-btn:hover{border-color:var(--cyan);box-shadow:0 0 10px rgba(55,226,255,.3)}
+.tools{text-align:center;margin-top:16px}
+.reset-btn{cursor:pointer;border:1px solid var(--cyan-dim);background:var(--panel);color:var(--muted);
+  font-family:'Share Tech Mono';font-size:.78rem;letter-spacing:.1em;padding:10px 16px;min-height:44px;min-width:44px;border-radius:4px}
+.reset-btn:hover{border-color:var(--orange);color:var(--orange)}
+</style>
+<link rel="stylesheet" href="../shared/sjovt.css">
+<script src="../shared/sjovt.js"></script>
+<link rel="stylesheet" href="../shared/themes/forbindeord.css">
+<link rel="stylesheet" href="../shared/tts-button.css">
+<link rel="stylesheet" href="../shared/sd-extras.css">
+<link rel="stylesheet" href="../shared/explainer/modal.css">
+<script src="../shared/explainer/modal.js"></script>
+</head>
+<body>
+<nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="wrap">
+  <div class="hero"><span data-sd-sprite="net" data-scale="5" class="sd-bob" aria-hidden="true"></span>
+    <div><h1>FORBIND<span class="o">EORD</span></h1>
+  <div class="sub">Danske forbindeord</div></div></div>
+  <div class="hud">
+    <div class="chip score">Point<b id="score">0</b></div>
+    <div class="chip streak">Serie<b id="streak">0</b></div>
+    <div class="chip lives">Energi<b id="lives">6</b></div>
+    <div class="chip best">Rekord<b id="best">0</b></div>
+    <button class="weak-btn" id="weakBtn" type="button">Svage forbindeord</button>
+  </div>
+  <div class="weak-banner" id="weakBanner">
+    <b>SVAGE ORD</b>
+    <span id="weakCount"></span>
+    <button class="back-btn" id="backBtn" type="button">← Tilbage til normalt spil</button>
+  </div>
+  <div class="panel" id="game">
+    <div class="cat"><span id="cat" class="sd-badge sd-badge--panel">&mdash;</span></div>
+    <div class="sentence-row">
+      <p class="sentence" id="sentence"></p>
+      <div id="speakerSlot"></div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="reveal" id="reveal">
+      <div class="lbl">Overs&aelig;ttelse</div>
+      <div class="tr" id="tr"></div>
+      <div class="note" id="note"></div>
+    </div>
+    <button class="btn" id="next">N&aelig;ste &raquo;</button>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="panel end" id="end">
+    <div class="end-sprites" aria-hidden="true"><span data-sd-sprite="pokal" data-scale="6"></span><span data-sd-sprite="net" data-scale="6" class="sd-hop"></span><span data-sd-sprite="stjerne" data-scale="6"></span></div>
+    <h2>RESULTAT</h2>
+    <div class="big" id="finalScore">0</div>
+    <p id="endMsg"></p>
+    <button class="btn show" id="again" style="display:block">Spil igen</button>
+  </div>
+  <div class="tools"><button class="reset-btn" id="resetBtn" type="button">Nulstil fremskridt</button></div>
+  <div class="foot">359 sekvenser &middot; husk inversion</div>
+</div>
+<script>
+/* ============================================================
+   DATA  -  [category, answer, danish(with {} blank), english, clarification]
+   Danish letters are written aa/oe/ae and converted to aa/oe/ae below.
+   ============================================================ */
+const DATA = [];
+function s(cat, ans, da, en, note, lvl){ DATA.push([cat, ans, da, en, note, lvl]); }
+// ---- TID ----
+s("Tid","foerst","{} stod jeg op, og bagefter lavede jeg kaffe.","First I got up, and afterwards I made coffee.","»Først« markerer det første led i en rækkefølge. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","foerst","{} skal vi laese teksten igennem en gang.","First we'll read the text through once.","»Først« markerer det første led i en rækkefølge. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","foerst","Vi taler om planen, men {} skal alle have spist.","We'll talk about the plan, but first everyone must have eaten.","»Først« markerer det første led i en rækkefølge. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","foerst","{} laerer man reglerne, og saa oever man dem.","First you learn the rules, and then you practise them.","»Først« markerer det første led i en rækkefølge. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","bagefter","Vi saa filmen, og {} gik vi en tur.","We watched the film, and afterwards we went for a walk.","»Bagefter« peger på noget, der sker senere end det nævnte. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","bagefter","Spis din mad nu; du kan lege {}.","Eat your food now; you can play afterwards.","»Bagefter« peger på noget, der sker senere end det nævnte. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","bagefter","Moedet var langt, og {} var alle traette.","The meeting was long, and afterwards everyone was tired.","»Bagefter« peger på noget, der sker senere end det nævnte. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","bagefter","Vi laeste op, og {} talte vi om historien.","We read aloud, and afterwards we talked about the story.","»Bagefter« peger på noget, der sker senere end det nævnte. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","derefter","Hun laeste op, og {} stillede vi spoergsmaal.","She read aloud, and then we asked questions.","»Derefter« er næste led i en rækkefølge. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","derefter","Bland melet i, og roer dejen {} godt sammen.","Add the flour, and then stir the dough well.","»Derefter« er næste led i en rækkefølge. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","derefter","Foerst kom forretten, og {} kom hovedretten.","First came the starter, and then came the main course.","»Derefter« er næste led i en rækkefølge. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","derefter","Tag et dybt vejr, og svar {} roligt.","Take a deep breath, and then answer calmly.","»Derefter« er næste led i en rækkefølge. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","derpaa","Han pakkede tasken, og {} forlod han huset.","He packed his bag, and thereupon he left the house.","»Derpå« betyder »umiddelbart efter« og lyder lidt formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","derpaa","Vi underskrev kontrakten, og {} fik vi noeglerne.","We signed the contract, and after that we got the keys.","»Derpå« betyder »umiddelbart efter« og lyder lidt formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","derpaa","Lyset blinkede, og {} gik stroemmen.","The light flickered, and thereupon the power went out.","»Derpå« betyder »umiddelbart efter« og lyder lidt formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","derpaa","Hun taendte lyset, og {} satte hun sig ned.","She turned on the light, and thereupon she sat down.","»Derpå« betyder »umiddelbart efter« og lyder lidt formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","dernaest","Foerst praesenterer jeg tallene; {} forklarer jeg dem.","First I present the figures; next I explain them.","»Dernæst« angiver næste punkt i en række. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","dernaest","Vi besoegte museet, og {} tog vi til parken.","We visited the museum, and next we went to the park.","»Dernæst« angiver næste punkt i en række. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","dernaest","Skaer groentsagerne, og {} koger du dem.","Cut the vegetables, and next you boil them.","»Dernæst« angiver næste punkt i en række. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","dernaest","Vi maaler braettet, og {} saver vi det.","We measure the board, and next we saw it.","»Dernæst« angiver næste punkt i en række. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","saa","Jeg vaagnede, og {} tog jeg et bad.","I woke up, and then I took a shower.","»Så« bruges i hverdagssproget om det, der sker efterfølgende (og om følgen af noget). Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Tid","saa","Vi spiste, og {} saa vi fjernsyn.","We ate, and then we watched television.","»Så« bruges i hverdagssproget om det, der sker efterfølgende (og om følgen af noget). Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Tid","saa","Laes spoergsmaalet, og {} svarer du.","Read the question, and then you answer.","»Så« bruges i hverdagssproget om det, der sker efterfølgende (og om følgen af noget). Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Tid","saa","Tael til tre, og {} springer vi.","Count to three, and then we jump.","»Så« bruges i hverdagssproget om det, der sker efterfølgende (og om følgen af noget). Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Tid","kort efter","Toget koerte, og {} begyndte det at regne.","The train left, and shortly after it began to rain.","»Kort efter« markerer et lille tidsrum efter en hændelse. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","kort efter","Hun ringede, og {} stod hun ved doeren.","She called, and shortly after she was at the door.","»Kort efter« markerer et lille tidsrum efter en hændelse. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","kort efter","Doeren smaekkede, og {} hoerte vi skridt.","The door slammed, and shortly after we heard footsteps.","»Kort efter« markerer et lille tidsrum efter en hændelse. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","senere","Vi ses i morgen, og vi taler {} om detaljerne.","See you tomorrow, and we'll talk later about the details.","»Senere« peger på et ubestemt tidspunkt, der ligger længere fremme.","A2");
+s("Tid","senere","Han startede stille, men {} blev han chef.","He started quietly, but later he became the boss.","»Senere« peger på et ubestemt tidspunkt, der ligger længere fremme.","A2");
+s("Tid","senere","Gem dokumentet, saa kan du aabne det {}.","Save the document so you can open it later.","»Senere« peger på et ubestemt tidspunkt, der ligger længere fremme.","A2");
+s("Tid","senere","Vi maa tales ved {} paa ugen.","We'll talk later in the week.","»Senere« peger på et ubestemt tidspunkt, der ligger længere fremme.","A2");
+s("Tid","til sidst","Vi proevede laenge, og {} lykkedes det.","We tried for a long time, and in the end it worked.","»Til sidst« afslutter en række af hændelser. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","til sidst","Foerst var hun nervoes, men {} slappede hun af.","At first she was nervous, but in the end she relaxed.","»Til sidst« afslutter en række af hændelser. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","til sidst","Vi ryddede op, og {} laaste vi doeren.","We tidied up, and finally we locked the door.","»Til sidst« afslutter en række af hændelser. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","til sidst","Han tvivlede laenge, men {} sagde han ja.","He doubted for a long time, but in the end he said yes.","»Til sidst« afslutter en række af hændelser. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tid","foer","Jeg kendte hende ikke {}, men nu er vi venner.","I didn't know her before, but now we are friends.","»Før« peger på et tidligere tidspunkt.","A2");
+s("Tid","foer","Vask haender {} du spiser.","Wash your hands before you eat.","»Før« peger på et tidligere tidspunkt.","A2");
+s("Tid","foer","Han har boet her {}, saa han kender byen.","He has lived here before, so he knows the city.","»Før« peger på et tidligere tidspunkt.","A2");
+s("Tid","foer","Tjek spejlet {} du skifter vognbane.","Check the mirror before you change lanes.","»Før« peger på et tidligere tidspunkt.","A2");
+s("Tid","tidligere","{} tog vi toget, men nu cykler vi.","Earlier we took the train, but now we cycle.","»Tidligere« peger tilbage på et tidligere tidspunkt. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","tidligere","Som naevnt {} er sagen kompliceret.","As mentioned earlier, the matter is complicated.","»Tidligere« peger tilbage på et tidligere tidspunkt. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","tidligere","Hun arbejdede {} som laerer.","She previously worked as a teacher.","»Tidligere« peger tilbage på et tidligere tidspunkt. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","tidligere","Butikken aabnede {} end normalt i dag.","The shop opened earlier than usual today.","»Tidligere« peger tilbage på et tidligere tidspunkt. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tid","nu","Foer var jeg i tvivl, men {} er jeg sikker.","Before I was unsure, but now I am certain.","»Nu« markerer det aktuelle tidspunkt, ofte i modsætning til før. Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Tid","nu","Vi har ventet laenge; {} er det vores tur.","We've waited a long time; now it's our turn.","»Nu« markerer det aktuelle tidspunkt, ofte i modsætning til før. Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Tid","nu","{} forstaar jeg, hvad du mener.","Now I understand what you mean.","»Nu« markerer det aktuelle tidspunkt, ofte i modsætning til før. Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Tid","nu","Foer boede de i byen; {} bor de paa landet.","Before they lived in the city; now they live in the countryside.","»Nu« markerer det aktuelle tidspunkt, ofte i modsætning til før. Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Tid","i dag","I gaar regnede det, men {} skinner solen.","Yesterday it rained, but today the sun is shining.","»I dag« henviser til den nuværende dag. Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Tid","i dag","{} er det fredag, og vi holder fri.","Today it's Friday, and we have the day off.","»I dag« henviser til den nuværende dag. Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Tid","i dag","Vi var i skole i gaar, men {} bliver vi hjemme.","We were at school yesterday, but today we stay home.","»I dag« henviser til den nuværende dag. Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+// ---- RAEKKEFOELGE ----
+s("Raekkefoelge","for det foerste","{} er det for dyrt, og for det andet er det grimt.","Firstly it's too expensive, and secondly it's ugly.","»For det første« åbner en nummereret række af argumenter. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","for det foerste","Jeg siger nej. {} har jeg ikke tid.","I'm saying no. Firstly, I don't have time.","»For det første« åbner en nummereret række af argumenter. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","for det foerste","{} skal vi spare penge, og dernaest skal vi planlaegge.","Firstly we must save money, and next we must plan.","»For det første« åbner en nummereret række af argumenter. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","for det foerste","{} er kvaliteten god, og for det andet er prisen lav.","Firstly the quality is good, and secondly the price is low.","»For det første« åbner en nummereret række af argumenter. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","for det andet","For det foerste er den hurtig, og {} er den billig.","Firstly it's fast, and secondly it's cheap.","»For det andet« er det næste punkt i rækken af argumenter. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","for det andet","Jeg blev hjemme. For det foerste var jeg syg, og {} havde jeg ingen energi.","I stayed home. Firstly I was ill, and secondly I had no energy.","»For det andet« er det næste punkt i rækken af argumenter. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","for det andet","For det foerste sparer vi penge, og {} boer vi taenke paa miljoeet.","Firstly we save money, and secondly we should think about the environment.","»For det andet« er det næste punkt i rækken af argumenter. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","for det andet","For det foerste er pladsen lille, og {} er den dyr.","Firstly the space is small, and secondly it's expensive.","»For det andet« er det næste punkt i rækken af argumenter. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","endelig","Vi pakkede, vi tjekkede ind, og {} lettede flyet.","We packed, we checked in, and finally the plane took off.","»Endelig« markerer det sidste led i en række. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","endelig","Foerst tre forretter, saa hovedretten, og {} desserten.","First three starters, then the main, and finally dessert.","»Endelig« markerer det sidste led i en række. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","endelig","{} vil jeg takke alle for hjaelpen.","Finally, I'd like to thank everyone for their help.","»Endelig« markerer det sidste led i en række. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","endelig","Vi skrev, vi ringede, og {} fik vi svar.","We wrote, we called, and finally we got an answer.","»Endelig« markerer det sidste led i en række. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","dels","Han kom for sent {} paa grund af trafikken, dels fordi han sov over sig.","He was late partly because of traffic, partly because he overslept.","»Dels … dels …« deler en forklaring op i to dele.","B1");
+s("Raekkefoelge","dels","Pengene gaar {} til mad, dels til husleje.","The money goes partly to food, partly to rent.","»Dels … dels …« deler en forklaring op i to dele.","B1");
+s("Raekkefoelge","dels","Vi rejser {} for at slappe af, dels for at se familie.","We travel partly to relax, partly to see family.","»Dels … dels …« deler en forklaring op i to dele.","B1");
+s("Raekkefoelge","dels","Beslutningen var svaer {} af oekonomiske, dels af personlige grunde.","The decision was hard partly for financial, partly for personal reasons.","»Dels … dels …« deler en forklaring op i to dele.","B1");
+s("Raekkefoelge","foerst og fremmest","{} handler det om sikkerhed, ikke om penge.","First and foremost it's about safety, not money.","»Først og fremmest« fremhæver det vigtigste punkt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","foerst og fremmest","Vi mangler tid, men {} mangler vi folk.","We lack time, but above all we lack people.","»Først og fremmest« fremhæver det vigtigste punkt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","foerst og fremmest","{} skal du huske at traekke vejret roligt.","First and foremost, remember to breathe calmly.","»Først og fremmest« fremhæver det vigtigste punkt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","foerst og fremmest","{} er det et spoergsmaal om tillid.","First and foremost it's a question of trust.","»Først og fremmest« fremhæver det vigtigste punkt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","samtidig","Hun lavede mad og {} hjalp hun boernene med lektier.","She cooked and at the same time helped the kids with homework.","»Samtidig« viser, at to ting sker på én gang. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","samtidig","Han talte i telefon, og {} skrev han en mail.","He was on the phone, and at the same time wrote an email.","»Samtidig« viser, at to ting sker på én gang. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Raekkefoelge","samtidig","Vi sparede penge, og {} fik vi det bedre produkt.","We saved money, and at the same time got the better product.","»Samtidig« viser, at to ting sker på én gang. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+// ---- TILFOEJELSE ----
+s("Tilfoejelse","ogsaa","Hun spiller klaver, og hun synger {}.","She plays the piano, and she sings too.","»Også« tilføjer endnu et led.","A2");
+s("Tilfoejelse","ogsaa","Vi koebte broed, og vi tog {} lidt ost med.","We bought bread, and we took some cheese too.","»Også« tilføjer endnu et led.","A2");
+s("Tilfoejelse","ogsaa","Han er dygtig, og han er {} flink.","He is skilled, and he is also kind.","»Også« tilføjer endnu et led.","A2");
+s("Tilfoejelse","ogsaa","Vi inviterede naboerne, og vennerne kom {}.","We invited the neighbours, and the friends came too.","»Også« tilføjer endnu et led.","A2");
+s("Tilfoejelse","heller ikke","Jeg kan ikke svoemme, og jeg kan {} dykke.","I can't swim, and I can't dive either.","»Heller ikke« tilføjer endnu en benægtelse. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tilfoejelse","heller ikke","Han kom ikke, og han ringede {}.","He didn't come, and he didn't call either.","»Heller ikke« tilføjer endnu en benægtelse. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tilfoejelse","heller ikke","Vi har ikke tid, og vi har {} raad.","We don't have time, and we can't afford it either.","»Heller ikke« tilføjer endnu en benægtelse. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tilfoejelse","heller ikke","Hun spiste ikke, og hun drak {}.","She didn't eat, and she didn't drink either.","»Heller ikke« tilføjer endnu en benægtelse. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Tilfoejelse","desuden","Lejligheden er stor, og {} er den billig.","The flat is large, and besides it's cheap.","»Desuden« tilføjer et ekstra, understøttende punkt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tilfoejelse","desuden","Maden var god, og {} var betjeningen venlig.","The food was good, and besides the service was friendly.","»Desuden« tilføjer et ekstra, understøttende punkt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tilfoejelse","desuden","Han er erfaren, og {} taler han tre sprog.","He's experienced, and besides he speaks three languages.","»Desuden« tilføjer et ekstra, understøttende punkt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tilfoejelse","desuden","Cyklen er hurtig, og {} er den miljoevenlig.","The bike is fast, and besides it's eco-friendly.","»Desuden« tilføjer et ekstra, understøttende punkt. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Tilfoejelse","derudover","Kurset er gratis, og {} faar du et bevis.","The course is free, and on top of that you get a certificate.","»Derudover« tilføjer noget ud over det, der allerede er nævnt. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","derudover","Vi tilbyder mad, og {} soerger vi for musik.","We provide food, and in addition we arrange music.","»Derudover« tilføjer noget ud over det, der allerede er nævnt. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","derudover","Hun maler, og {} laver hun keramik.","She paints, and in addition she makes ceramics.","»Derudover« tilføjer noget ud over det, der allerede er nævnt. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","derudover","Vi laver mad, og {} bager vi kage.","We cook, and in addition we bake a cake.","»Derudover« tilføjer noget ud over det, der allerede er nævnt. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","endvidere","Rapporten er faerdig, og {} er den korrekturlaest.","The report is done, and furthermore it's been proofread.","»Endvidere« tilføjer et punkt og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Tilfoejelse","endvidere","Reglerne gaelder for alle, og {} haandhaeves de strengt.","The rules apply to all, and furthermore they're strictly enforced.","»Endvidere« tilføjer et punkt og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Tilfoejelse","endvidere","Produktet er testet, og {} er det godkendt.","The product is tested, and furthermore it's approved.","»Endvidere« tilføjer et punkt og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Tilfoejelse","endvidere","Ansoegningen er modtaget, og {} er den behandlet.","The application is received, and furthermore it's been processed.","»Endvidere« tilføjer et punkt og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Tilfoejelse","ydermere","Planen er dyr, og {} er den urealistisk.","The plan is expensive, and what's more it's unrealistic.","»Ydermere« er en formel og lidt stærkere tilføjelse. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Tilfoejelse","ydermere","Han kom for sent, og {} havde han glemt mappen.","He was late, and moreover he'd forgotten the folder.","»Ydermere« er en formel og lidt stærkere tilføjelse. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Tilfoejelse","ydermere","Bygningen er gammel, og {} traenger den til renovering.","The building is old, and moreover it needs renovation.","»Ydermere« er en formel og lidt stærkere tilføjelse. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Tilfoejelse","ydermere","Forslaget er dyrt, og {} mangler der opbakning.","The proposal is expensive, and moreover it lacks support.","»Ydermere« er en formel og lidt stærkere tilføjelse. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Tilfoejelse","yderligere","Vi har solgt alt, og {} har vi faaet nye ordrer.","We've sold everything, and additionally we've got new orders.","»Yderligere« markerer, at der kommer noget mere.","B2");
+s("Tilfoejelse","yderligere","Der kommer {} oplysninger i naeste uge.","Further information will come next week.","»Yderligere« markerer, at der kommer noget mere.","B2");
+s("Tilfoejelse","yderligere","Bilen skal {} undersoeges af en mekaniker.","The car needs to be further examined by a mechanic.","»Yderligere« markerer, at der kommer noget mere.","B2");
+s("Tilfoejelse","ligeledes","Far hjaelper til, og mor goer {}.","Dad helps out, and mum does likewise.","»Ligeledes« tilføjer et tilsvarende tilfælde.","B2");
+s("Tilfoejelse","ligeledes","De ansatte fik fri, og cheferne {}.","The staff got time off, and the bosses likewise.","»Ligeledes« tilføjer et tilsvarende tilfælde.","B2");
+s("Tilfoejelse","ligeledes","Vi takker vaerterne og {} musikerne.","We thank the hosts and likewise the musicians.","»Ligeledes« tilføjer et tilsvarende tilfælde.","B2");
+s("Tilfoejelse","ligeledes","Laereren roste eleverne, og rektoren {}.","The teacher praised the pupils, and the principal likewise.","»Ligeledes« tilføjer et tilsvarende tilfælde.","B2");
+s("Tilfoejelse","tilmed","Han huskede gaven, og {} havde han pakket den fint ind.","He remembered the gift, and what's more he'd wrapped it nicely.","»Tilmed« tilføjer en forstærkende, ofte overraskende detalje. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","tilmed","Hun bestod proeven, og {} fik hun topkarakter.","She passed the test, and even got top marks.","»Tilmed« tilføjer en forstærkende, ofte overraskende detalje. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","tilmed","Vejret var fint, og {} var stranden tom.","The weather was nice, and on top of that the beach was empty.","»Tilmed« tilføjer en forstærkende, ofte overraskende detalje. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","tilmed","Han loeste opgaven, og {} hjalp han de andre.","He solved the task, and what's more he helped the others.","»Tilmed« tilføjer en forstærkende, ofte overraskende detalje. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","endda","Han loeb hele vejen, {} i regnen.","He ran the whole way, even in the rain.","»Endda« understreger et ekstremt eller stærkere tilfælde.","B2");
+s("Tilfoejelse","endda","Hun svarede roligt, {} med et smil.","She answered calmly, even with a smile.","»Endda« understreger et ekstremt eller stærkere tilfælde.","B2");
+s("Tilfoejelse","endda","Moedet varede laenge, {} laengere end sidst.","The meeting lasted long, even longer than last time.","»Endda« understreger et ekstremt eller stærkere tilfælde.","B2");
+s("Tilfoejelse","endda","Hun arbejdede hele weekenden, {} om soendagen.","She worked all weekend, even on Sunday.","»Endda« understreger et ekstremt eller stærkere tilfælde.","B2");
+s("Tilfoejelse","oven i koebet","Han tabte spillet, og {} grinede han ad det.","He lost the game, and on top of that he laughed about it.","»Oven i købet« lægger endnu et punkt oveni og forstærker. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","oven i koebet","Maden var billig, og {} smagte den fantastisk.","The food was cheap, and on top of that it tasted amazing.","»Oven i købet« lægger endnu et punkt oveni og forstærker. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","oven i koebet","Hun kom for sent og var {} uforberedt.","She was late and on top of that unprepared.","»Oven i købet« lægger endnu et punkt oveni og forstærker. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Tilfoejelse","oven i koebet","Turen var gratis, og {} fik vi frokost.","The trip was free, and on top of that we got lunch.","»Oven i købet« lægger endnu et punkt oveni og forstærker. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+// ---- FORKLARING ----
+s("Forklaring","fordi","Jeg blev hjemme, {} jeg var syg.","I stayed home because I was ill.","»Fordi« angiver den direkte årsag og indleder en bisætning.","A2");
+s("Forklaring","fordi","Hun smilede, {} hun var glad.","She smiled because she was happy.","»Fordi« angiver den direkte årsag og indleder en bisætning.","A2");
+s("Forklaring","fordi","Vi tog jakker paa, {} det var koldt.","We put on jackets because it was cold.","»Fordi« angiver den direkte årsag og indleder en bisætning.","A2");
+s("Forklaring","fordi","Vi tog paraply med, {} der var meldt regn.","We brought an umbrella because rain was forecast.","»Fordi« angiver den direkte årsag og indleder en bisætning.","A2");
+s("Forklaring","da","Vi gik indenfor, {} det begyndte at regne.","We went inside, as it started to rain.","»Da« angiver en kendt årsag (»eftersom«) og indleder en bisætning.","B1");
+s("Forklaring","da","Han fik ferie, {} han havde arbejdet haardt.","He got a holiday, as he had worked hard.","»Da« angiver en kendt årsag (»eftersom«) og indleder en bisætning.","B1");
+s("Forklaring","da","{} bussen var forsinket, kom vi for sent.","As the bus was late, we arrived late.","»Da« angiver en kendt årsag (»eftersom«) og indleder en bisætning.","B1");
+s("Forklaring","da","{} det blev moerkt, taendte vi lyset.","As it got dark, we turned on the lights.","»Da« angiver en kendt årsag (»eftersom«) og indleder en bisætning.","B1");
+s("Forklaring","eftersom","Vi aflyste turen, {} vejret var daarligt.","We cancelled the trip, since the weather was bad.","»Eftersom« indleder en begrundelse i en bisætning.","C1");
+s("Forklaring","eftersom","{} alle var enige, vedtog vi planen.","Since everyone agreed, we adopted the plan.","»Eftersom« indleder en begrundelse i en bisætning.","C1");
+s("Forklaring","eftersom","Han fik jobbet, {} han var bedst kvalificeret.","He got the job, since he was best qualified.","»Eftersom« indleder en begrundelse i en bisætning.","C1");
+s("Forklaring","eftersom","{} han var syg, blev moedet udskudt.","Since he was ill, the meeting was postponed.","»Eftersom« indleder en begrundelse i en bisætning.","C1");
+s("Forklaring","idet","Hun roedmede, {} hun forstod fejlen.","She blushed, as she realised the mistake.","»Idet« angiver en grund eller en samtidig omstændighed og er lidt formelt.","C1");
+s("Forklaring","idet","Projektet lykkedes, {} alle bidrog.","The project succeeded, in that everyone contributed.","»Idet« angiver en grund eller en samtidig omstændighed og er lidt formelt.","C1");
+s("Forklaring","idet","Han vandt, {} de andre lavede fejl.","He won, in that the others made mistakes.","»Idet« angiver en grund eller en samtidig omstændighed og er lidt formelt.","C1");
+s("Forklaring","for","Tag en paraply med, {} det kommer til at regne.","Take an umbrella, for it's going to rain.","»For« angiver en grund og binder to hovedsætninger sammen uden omvendt ordstilling.","A1");
+s("Forklaring","for","Vi maa skynde os, {} toget koerer snart.","We must hurry, for the train leaves soon.","»For« angiver en grund og binder to hovedsætninger sammen uden omvendt ordstilling.","A1");
+s("Forklaring","for","Han var glad, {} han havde bestaaet.","He was happy, for he had passed.","»For« angiver en grund og binder to hovedsætninger sammen uden omvendt ordstilling.","A1");
+s("Forklaring","for","Luk vinduet, {} det traekker.","Close the window, for there's a draught.","»For« angiver en grund og binder to hovedsætninger sammen uden omvendt ordstilling.","A1");
+s("Forklaring","nemlig","Hun kom ikke; hun var {} blevet syg.","She didn't come; she had, you see, fallen ill.","»Nemlig« uddyber årsagen og står inde i sætningen.","B2");
+s("Forklaring","nemlig","Vi maatte vente. Bussen var {} forsinket.","We had to wait. The bus was, namely, delayed.","»Nemlig« uddyber årsagen og står inde i sætningen.","B2");
+s("Forklaring","nemlig","Planen virkede ikke; den var {} for dyr.","The plan didn't work; it was, you see, too expensive.","»Nemlig« uddyber årsagen og står inde i sætningen.","B2");
+s("Forklaring","nemlig","Vi vandt; vi havde {} oevet i ugevis.","We won; we had, you see, practised for weeks.","»Nemlig« uddyber årsagen og står inde i sætningen.","B2");
+s("Forklaring","pga.","Kampen blev aflyst {} det daarlige vejr.","The match was cancelled because of the bad weather.","»Pga.« (på grund af) angiver årsagen med et navneled.","B2");
+s("Forklaring","pga.","Vejen var lukket {} et uheld.","The road was closed because of an accident.","»Pga.« (på grund af) angiver årsagen med et navneled.","B2");
+s("Forklaring","pga.","Han var traet {} den lange rejse.","He was tired because of the long journey.","»Pga.« (på grund af) angiver årsagen med et navneled.","B2");
+s("Forklaring","pga.","Flyet blev forsinket {} taagen.","The plane was delayed because of the fog.","»Pga.« (på grund af) angiver årsagen med et navneled.","B2");
+// ---- KONSEKVENS ----
+s("Konsekvens","saa","Det regnede, {} vi blev hjemme.","It was raining, so we stayed home.","»Så« angiver her følgen af det foregående og binder to hovedsætninger sammen uden omvendt ordstilling.","A1");
+s("Konsekvens","saa","Han traenede haardt, {} han vandt.","He trained hard, so he won.","»Så« angiver her følgen af det foregående og binder to hovedsætninger sammen uden omvendt ordstilling.","A1");
+s("Konsekvens","saa","Vi var sultne, {} vi lavede mad.","We were hungry, so we cooked.","»Så« angiver her følgen af det foregående og binder to hovedsætninger sammen uden omvendt ordstilling.","A1");
+s("Konsekvens","saa","Vejen var glat, {} koerte vi langsomt.","The road was slippery, so we drove slowly.","»Så« bruges i hverdagssproget om det, der sker efterfølgende (og om følgen af noget). Står ordet først i sætningen, kommer verbet før grundleddet.","A1");
+s("Konsekvens","derfor","Toget var aflyst, og {} koerte vi i bil.","The train was cancelled, so therefore we drove.","»Derfor« angiver følgen af det forrige. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Konsekvens","derfor","Hun var dygtig, og {} fik hun jobbet.","She was skilled, and therefore she got the job.","»Derfor« angiver følgen af det forrige. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Konsekvens","derfor","Det var farligt, og {} stoppede vi.","It was dangerous, and therefore we stopped.","»Derfor« angiver følgen af det forrige. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Konsekvens","derfor","Han broed reglerne, og {} blev han diskvalificeret.","He broke the rules, and therefore he was disqualified.","»Derfor« angiver følgen af det forrige. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Konsekvens","dermed","Han scorede, og {} vandt holdet.","He scored, and thereby the team won.","»Dermed« angiver, at noget følger som resultat. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Konsekvens","dermed","Vi underskrev, og {} var aftalen gyldig.","We signed, and thereby the agreement was valid.","»Dermed« angiver, at noget følger som resultat. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Konsekvens","dermed","Hun sagde op, og {} sluttede et kapitel.","She resigned, and thereby a chapter ended.","»Dermed« angiver, at noget følger som resultat. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Konsekvens","dermed","Maalet faldt, og {} var kampen afgjort.","The goal was scored, and thereby the match was decided.","»Dermed« angiver, at noget følger som resultat. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Konsekvens","saaledes","Reglerne blev aendret, og {} blev alt nemmere.","The rules were changed, and thus everything got easier.","»Således« bruges formelt om en følge eller en måde. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","saaledes","Han forberedte sig, og {} klarede han proeven.","He prepared, and thus he passed the test.","»Således« bruges formelt om en følge eller en måde. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","saaledes","Vi sparede op, og {} kunne vi rejse.","We saved up, and thus we could travel.","»Således« bruges formelt om en følge eller en måde. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","saaledes","Vi delte opgaverne, og {} blev arbejdet let.","We shared the tasks, and thus the work became easy.","»Således« bruges formelt om en følge eller en måde. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","foelgelig","Efterspoergslen steg, og {} steg priserne.","Demand rose, and consequently prices rose.","»Følgelig« angiver en logisk konsekvens og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","foelgelig","Beviset manglede, og {} blev sagen droppet.","The evidence was missing, and consequently the case was dropped.","»Følgelig« angiver en logisk konsekvens og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","foelgelig","Maskinen gik i staa, og {} stoppede produktionen.","The machine stalled, and consequently production stopped.","»Følgelig« angiver en logisk konsekvens og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","foelgelig","Renterne steg, og {} faldt boligpriserne.","Interest rates rose, and consequently house prices fell.","»Følgelig« angiver en logisk konsekvens og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","af den grund","Han loej for os, og {} stoler vi ikke paa ham.","He lied to us, and for that reason we don't trust him.","»Af den grund« henviser tilbage til årsagen. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","af den grund","Vejret var farligt, og {} aflyste vi turen.","The weather was dangerous, and for that reason we cancelled.","»Af den grund« henviser tilbage til årsagen. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","af den grund","Hun var bedst, og {} valgte vi hende.","She was the best, and for that reason we chose her.","»Af den grund« henviser tilbage til årsagen. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Konsekvens","af den grund","Han moedte aldrig op, og {} mistede han jobbet.","He never showed up, and for that reason he lost the job.","»Af den grund« henviser tilbage til årsagen. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+// ---- SAMMENLIGNING ----
+s("Sammenligning","baade","Han taler {} engelsk og tysk.","He speaks both English and German.","»Både … og …« forbinder to ligeværdige led.","A2");
+s("Sammenligning","baade","Vi var {} traette og sultne efter turen.","We were both tired and hungry after the trip.","»Både … og …« forbinder to ligeværdige led.","A2");
+s("Sammenligning","baade","Filmen var {} sjov og spaendende.","The film was both funny and exciting.","»Både … og …« forbinder to ligeværdige led.","A2");
+s("Sammenligning","baade","Hun er {} klog og venlig.","She is both clever and kind.","»Både … og …« forbinder to ligeværdige led.","A2");
+s("Sammenligning","begge","De fik {} en praemie for indsatsen.","They both got a prize for the effort.","»Begge« henviser til to personer eller ting.","B1");
+s("Sammenligning","begge","{} forslag er gode, saa det er svaert at vaelge.","Both proposals are good, so it's hard to choose.","»Begge« henviser til to personer eller ting.","B1");
+s("Sammenligning","begge","Vi var {} enige om beslutningen.","We both agreed on the decision.","»Begge« henviser til to personer eller ting.","B1");
+s("Sammenligning","begge","{} hold spillede godt i kampen.","Both teams played well in the match.","»Begge« henviser til to personer eller ting.","B1");
+s("Sammenligning","alle","{} elever bestod den svaere proeve.","All students passed the difficult test.","»Alle« henviser til hele gruppen.","A2");
+s("Sammenligning","alle","Maden var god, og {} var maette.","The food was good, and everyone was full.","»Alle« henviser til hele gruppen.","A2");
+s("Sammenligning","alle","{} i familien kan lide at rejse.","Everyone in the family likes to travel.","»Alle« henviser til hele gruppen.","A2");
+s("Sammenligning","hverken","Han kunne {} hoere eller se noget.","He could neither hear nor see anything.","»Hverken … eller …« benægter begge led.","B1");
+s("Sammenligning","hverken","Vi havde {} tid eller penge til rejsen.","We had neither time nor money for the trip.","»Hverken … eller …« benægter begge led.","B1");
+s("Sammenligning","hverken","Hun var {} sur eller glad, bare ligeglad.","She was neither angry nor happy, just indifferent.","»Hverken … eller …« benægter begge led.","B1");
+s("Sammenligning","hverken","Han ville {} spise eller sove.","He wanted neither to eat nor to sleep.","»Hverken … eller …« benægter begge led.","B1");
+s("Sammenligning","ingen af dem","Jeg spurgte begge drenge, men {} vidste svaret.","I asked both boys, but neither of them knew the answer.","»Ingen af dem« benægter, at nogen af de nævnte gælder.","B1");
+s("Sammenligning","ingen af dem","Vi proevede to cafeer, men {} var aabne.","We tried two cafes, but neither was open.","»Ingen af dem« benægter, at nogen af de nævnte gælder.","B1");
+s("Sammenligning","ingen af dem","Der var to forslag, men {} duede.","There were two proposals, but neither was any good.","»Ingen af dem« benægter, at nogen af de nævnte gælder.","B1");
+s("Sammenligning","ingen af dem","Vi kontaktede to firmaer, men {} svarede.","We contacted two companies, but neither replied.","»Ingen af dem« benægter, at nogen af de nævnte gælder.","B1");
+s("Sammenligning","til sammenligning","Danmark er lille; {} er Rusland enormt.","Denmark is small; by comparison Russia is enormous.","»Til sammenligning« indleder en sammenligning. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Sammenligning","til sammenligning","Vores by har 50.000; {} har hovedstaden millioner.","Our town has 50,000; by comparison the capital has millions.","»Til sammenligning« indleder en sammenligning. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Sammenligning","til sammenligning","Han loeber 5 km; {} loeber hun maraton.","He runs 5 km; by comparison she runs marathons.","»Til sammenligning« indleder en sammenligning. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Sammenligning","til sammenligning","En myre er lillebitte; {} er en elefant kaempe.","An ant is tiny; by comparison an elephant is huge.","»Til sammenligning« indleder en sammenligning. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Sammenligning","ligesom","Hun maler smukt, {} hendes mor gjorde.","She paints beautifully, just like her mother did.","»Ligesom« indleder en sammenligning.","B1");
+s("Sammenligning","ligesom","{} sidste aar tager vi til stranden i juli.","Just like last year, we go to the beach in July.","»Ligesom« indleder en sammenligning.","B1");
+s("Sammenligning","ligesom","Han arbejder haardt, {} de andre paa holdet.","He works hard, just like the others on the team.","»Ligesom« indleder en sammenligning.","B1");
+s("Sammenligning","ligesom","Han synger smukt, {} sin far.","He sings beautifully, just like his father.","»Ligesom« indleder en sammenligning.","B1");
+// ---- MODSAETNING ----
+s("Modsaetning","men","Jeg ville gerne med, {} jeg havde ikke tid.","I'd have liked to come, but I didn't have time.","»Men« binder to hovedsætninger sammen uden omvendt ordstilling og angiver modsætning.","A1");
+s("Modsaetning","men","Huset er gammelt, {} det er charmerende.","The house is old, but it's charming.","»Men« binder to hovedsætninger sammen uden omvendt ordstilling og angiver modsætning.","A1");
+s("Modsaetning","men","Hun proevede haardt, {} det lykkedes ikke.","She tried hard, but it didn't work.","»Men« binder to hovedsætninger sammen uden omvendt ordstilling og angiver modsætning.","A1");
+s("Modsaetning","men","Vi ledte overalt, {} vi fandt ikke noeglerne.","We looked everywhere, but we didn't find the keys.","»Men« binder to hovedsætninger sammen uden omvendt ordstilling og angiver modsætning.","A1");
+s("Modsaetning","imidlertid","Planen loed god; {} var den for dyr.","The plan sounded good; however, it was too expensive.","»Imidlertid« angiver en modsætning eller overgang og er lidt formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Modsaetning","imidlertid","Han lovede at komme; {} dukkede han aldrig op.","He promised to come; however, he never showed up.","»Imidlertid« angiver en modsætning eller overgang og er lidt formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Modsaetning","imidlertid","Tallene steg; {} faldt overskuddet.","The figures rose; however, the profit fell.","»Imidlertid« angiver en modsætning eller overgang og er lidt formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Modsaetning","imidlertid","Aftalen var klar; {} sprang han fra.","The deal was set; however, he backed out.","»Imidlertid« angiver en modsætning eller overgang og er lidt formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Modsaetning","dog","Det var svaert; vi klarede det {}.","It was hard; we managed it though.","»Dog« angiver en modsætning eller et forbehold. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Modsaetning","dog","Hun er ung; {} er hun meget moden.","She is young; however, she is very mature.","»Dog« angiver en modsætning eller et forbehold. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Modsaetning","dog","Maden var dyr; den var {} god.","The food was expensive; it was good though.","»Dog« angiver en modsætning eller et forbehold. Står ordet først i sætningen, kommer verbet før grundleddet.","A2");
+s("Modsaetning","paa den ene side","{} vil jeg gerne rejse, paa den anden side er det dyrt.","On the one hand I'd like to travel, on the other hand it's expensive.","»På den ene side … på den anden side …« stiller to synspunkter op mod hinanden. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","paa den ene side","{} er byen livlig, paa den anden side er den larmende.","On the one hand the city is lively, on the other it's noisy.","»På den ene side … på den anden side …« stiller to synspunkter op mod hinanden. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","paa den ene side","{} sparer vi tid, paa den anden side koster det mere.","On the one hand we save time, on the other it costs more.","»På den ene side … på den anden side …« stiller to synspunkter op mod hinanden. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","paa den ene side","{} er bilen praktisk, paa den anden side forurener den.","On the one hand the car is practical, on the other it pollutes.","»På den ene side … på den anden side …« stiller to synspunkter op mod hinanden. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","paa den anden side","Det er risikabelt; {} kan det give stort udbytte.","It's risky; on the other hand it could give a big return.","»På den anden side« er modstykket til »på den ene side«. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","paa den anden side","Jobbet er haardt; {} er loennen god.","The job is hard; on the other hand the pay is good.","»På den anden side« er modstykket til »på den ene side«. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","paa den anden side","Hun er streng; {} er hun retfaerdig.","She is strict; on the other hand she is fair.","»På den anden side« er modstykket til »på den ene side«. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","paa den anden side","Ferien var dyr; {} var den uforglemmelig.","The holiday was expensive; on the other hand it was unforgettable.","»På den anden side« er modstykket til »på den ene side«. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","mens","Jeg kan lide te, {} min bror foretraekker kaffe.","I like tea, while my brother prefers coffee.","»Mens« indleder en bisætning, der kan angive samtidighed eller modsætning.","A2");
+s("Modsaetning","mens","Nogle sparede op, {} andre brugte loes.","Some saved up, while others spent freely.","»Mens« indleder en bisætning, der kan angive samtidighed eller modsætning.","A2");
+s("Modsaetning","mens","Han er udadvendt, {} hun er stille.","He is outgoing, while she is quiet.","»Mens« indleder en bisætning, der kan angive samtidighed eller modsætning.","A2");
+s("Modsaetning","mens","Jeg foretraekker sommer, {} hun elsker vinter.","I prefer summer, while she loves winter.","»Mens« indleder en bisætning, der kan angive samtidighed eller modsætning.","A2");
+s("Modsaetning","hvorimod","Katte er selvstaendige, {} hunde soeger selskab.","Cats are independent, whereas dogs seek company.","»Hvorimod« indleder en modsætning i en bisætning.","C1");
+s("Modsaetning","hvorimod","Han bruger penge, {} hun sparer dem.","He spends money, whereas she saves it.","»Hvorimod« indleder en modsætning i en bisætning.","C1");
+s("Modsaetning","hvorimod","Sommeren er travl, {} vinteren er stille.","Summer is busy, whereas winter is quiet.","»Hvorimod« indleder en modsætning i en bisætning.","C1");
+s("Modsaetning","hvorimod","Byen er hektisk, {} landet er fredeligt.","The city is hectic, whereas the countryside is peaceful.","»Hvorimod« indleder en modsætning i en bisætning.","C1");
+s("Modsaetning","omvendt","Nogle bliver glade af regn; for mig er det {}.","Some are cheered by rain; for me it's the opposite.","»Omvendt« viser den modsatte situation. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","omvendt","Han troede, jeg var sur, men {} var jeg lettet.","He thought I was angry, but conversely I was relieved.","»Omvendt« viser den modsatte situation. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","omvendt","Normalt hjaelper hun mig; i dag var det {}.","Usually she helps me; today it was the other way round.","»Omvendt« viser den modsatte situation. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","omvendt","Man tror, store hunde er farlige; ofte er det {}.","People think big dogs are dangerous; often it's the opposite.","»Omvendt« viser den modsatte situation. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","i modsaetning til","{} sin bror er hun meget rolig.","Unlike her brother, she is very calm.","»I modsætning til« stiller to ting op mod hinanden.","B2");
+s("Modsaetning","i modsaetning til","{} sidste aar blev festen aflyst i aar.","In contrast to last year, the party was cancelled this year.","»I modsætning til« stiller to ting op mod hinanden.","B2");
+s("Modsaetning","i modsaetning til","{} de andre gav han aldrig op.","Unlike the others, he never gave up.","»I modsætning til« stiller to ting op mod hinanden.","B2");
+s("Modsaetning","i modsaetning til","{} de fleste kan han lide kulde.","Unlike most people, he likes the cold.","»I modsætning til« stiller to ting op mod hinanden.","B2");
+s("Modsaetning","alligevel","Det regnede, men vi tog {} paa stranden.","It was raining, but we went to the beach anyway.","»Alligevel« angiver, at noget sker trods en forhindring. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Modsaetning","alligevel","Han var traet; {} blev han oppe og laeste.","He was tired; nevertheless he stayed up reading.","»Alligevel« angiver, at noget sker trods en forhindring. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Modsaetning","alligevel","Vi havde tabt, men vi var {} stolte.","We had lost, but we were proud anyway.","»Alligevel« angiver, at noget sker trods en forhindring. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Modsaetning","alligevel","Forretningen gik skidt, men de gav {} ikke op.","Business went badly, but they didn't give up anyway.","»Alligevel« angiver, at noget sker trods en forhindring. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Modsaetning","ikke desto mindre","Opgaven var svaer; {} blev den loest.","The task was hard; nonetheless it was solved.","»Ikke desto mindre« betyder »trods det« og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Modsaetning","ikke desto mindre","Beviserne var faa; {} blev han doemt.","The evidence was scarce; nonetheless he was convicted.","»Ikke desto mindre« betyder »trods det« og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Modsaetning","ikke desto mindre","Det var dyrt; {} koebte vi det.","It was expensive; nonetheless we bought it.","»Ikke desto mindre« betyder »trods det« og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Modsaetning","ikke desto mindre","Holdet var lille; {} vandt de turneringen.","The team was small; nonetheless they won the tournament.","»Ikke desto mindre« betyder »trods det« og er formelt. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Modsaetning","selvom","{} det var koldt, gik vi en lang tur.","Even though it was cold, we took a long walk.","»Selvom« indleder en indrømmelse i en bisætning.","A2");
+s("Modsaetning","selvom","Hun smilede, {} hun var skuffet.","She smiled, even though she was disappointed.","»Selvom« indleder en indrømmelse i en bisætning.","A2");
+s("Modsaetning","selvom","{} han oevede meget, tabte han.","Even though he practised a lot, he lost.","»Selvom« indleder en indrømmelse i en bisætning.","A2");
+s("Modsaetning","selvom","{} hun var traet, blev hun ved.","Even though she was tired, she kept going.","»Selvom« indleder en indrømmelse i en bisætning.","A2");
+s("Modsaetning","derimod","Min soester elsker sport; jeg {} hader det.","My sister loves sport; I, on the contrary, hate it.","»Derimod« stiller noget op som en modsætning. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","derimod","Te beroliger mig; kaffe goer mig {} urolig.","Tea calms me; coffee, by contrast, makes me restless.","»Derimod« stiller noget op som en modsætning. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","derimod","Hun kom til tiden; han {} kom for sent.","She arrived on time; he, by contrast, came late.","»Derimod« stiller noget op som en modsætning. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","derimod","Han kan lide larm; jeg {} soeger ro.","He likes noise; I, by contrast, seek quiet.","»Derimod« stiller noget op som en modsætning. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","til gengaeld","Jobbet er haardt, men {} er loennen hoej.","The job is hard, but in return the pay is high.","»Til gengæld« opvejer en ulempe med en fordel. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","til gengaeld","Lejligheden er lille; {} ligger den centralt.","The flat is small; on the other hand it's centrally located.","»Til gengæld« opvejer en ulempe med en fordel. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","til gengaeld","Han taler lidt; {} lytter han godt.","He speaks little; in return he listens well.","»Til gengæld« opvejer en ulempe med en fordel. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Modsaetning","til gengaeld","Vinteren er moerk; {} er sommeren lys og lang.","The winter is dark; in return the summer is bright and long.","»Til gengæld« opvejer en ulempe med en fordel. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+// ---- EKSEMPEL ----
+s("Eksempel","eksempelvis","Mange frugter er sunde, {} aebler og baer.","Many fruits are healthy, for example apples and berries.","»Eksempelvis« indleder et eksempel. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Eksempel","eksempelvis","Du kan spare paa flere maader, {} ved at cykle.","You can save in several ways, for example by cycling.","»Eksempelvis« indleder et eksempel. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Eksempel","eksempelvis","Vaelg en aktivitet, {} svoemning eller loeb.","Choose an activity, for example swimming or running.","»Eksempelvis« indleder et eksempel. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Eksempel","eksempelvis","Mange dyr er truede, {} isbjoernen.","Many animals are endangered, for example the polar bear.","»Eksempelvis« indleder et eksempel. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Eksempel","fx","Tag noget varmt paa, {} en hue.","Put on something warm, e.g. a hat.","»Fx« er en forkortelse for »for eksempel«.","B1");
+s("Eksempel","fx","Vi kan moedes en hverdag, {} paa onsdag.","We can meet on a weekday, e.g. on Wednesday.","»Fx« er en forkortelse for »for eksempel«.","B1");
+s("Eksempel","fx","Brug en sund olie, {} olivenolie.","Use a healthy oil, e.g. olive oil.","»Fx« er en forkortelse for »for eksempel«.","B1");
+s("Eksempel","fx","Spis noget groent, {} broccoli.","Eat something green, e.g. broccoli.","»Fx« er en forkortelse for »for eksempel«.","B1");
+s("Eksempel","bl.a.","Festen boed paa mange ting, {} musik og dans.","The party offered many things, among other things music and dancing.","»Bl.a.« (blandt andet) nævner nogle få af flere ting.","B2");
+s("Eksempel","bl.a.","Hun har boet flere steder, {} i Paris.","She has lived in several places, among others in Paris.","»Bl.a.« (blandt andet) nævner nogle få af flere ting.","B2");
+s("Eksempel","bl.a.","Moedet handlede {} om budgettet.","The meeting was about, among other things, the budget.","»Bl.a.« (blandt andet) nævner nogle få af flere ting.","B2");
+s("Eksempel","bl.a.","Hun taler flere sprog, {} spansk og italiensk.","She speaks several languages, among others Spanish and Italian.","»Bl.a.« (blandt andet) nævner nogle få af flere ting.","B2");
+s("Eksempel","som","Store byer {} Koebenhavn er dyre at bo i.","Big cities like Copenhagen are expensive to live in.","»Som« indleder et eksempel eller en sammenligning.","B1");
+s("Eksempel","som","Sportsgrene {} fodbold kraever et hold.","Sports such as football require a team.","»Som« indleder et eksempel eller en sammenligning.","B1");
+s("Eksempel","som","Dyr {} loever lever i flok.","Animals such as lions live in groups.","»Som« indleder et eksempel eller en sammenligning.","B1");
+s("Eksempel","som","Frugter {} appelsiner indeholder C-vitamin.","Fruits such as oranges contain vitamin C.","»Som« indleder et eksempel eller en sammenligning.","B1");
+s("Eksempel","isaer","Jeg kan lide frugt, {} jordbaer.","I like fruit, especially strawberries.","»Især« fremhæver et tilfælde.","B1");
+s("Eksempel","isaer","Det er koldt om vinteren, {} om natten.","It's cold in winter, especially at night.","»Især« fremhæver et tilfælde.","B1");
+s("Eksempel","isaer","Han er god til sprog, {} fransk.","He's good at languages, especially French.","»Især« fremhæver et tilfælde.","B1");
+s("Eksempel","isaer","Vejret er ustabilt, {} om efteraaret.","The weather is unstable, especially in autumn.","»Især« fremhæver et tilfælde.","B1");
+s("Eksempel","specielt","Filmen var god, {} slutningen.","The film was good, particularly the ending.","»Specielt« fremhæver et tilfælde.","B2");
+s("Eksempel","specielt","Vi nyder ferier, {} ved havet.","We enjoy holidays, particularly by the sea.","»Specielt« fremhæver et tilfælde.","B2");
+s("Eksempel","specielt","Byen er smuk, {} om foraaret.","The city is beautiful, particularly in spring.","»Specielt« fremhæver et tilfælde.","B2");
+// ---- UDDYBNING ----
+s("Uddybning","dvs.","Han er pensionist, {} han arbejder ikke laengere.","He's a pensioner, i.e. he no longer works.","»Dvs.« (det vil sige) indleder en uddybning.","B2");
+s("Uddybning","dvs.","Moedet er flyttet, {} vi ses foerst paa mandag.","The meeting is moved, i.e. we won't meet until Monday.","»Dvs.« (det vil sige) indleder en uddybning.","B2");
+s("Uddybning","dvs.","Butikken har lukket, {} vi maa handle et andet sted.","The shop has closed, i.e. we must shop elsewhere.","»Dvs.« (det vil sige) indleder en uddybning.","B2");
+s("Uddybning","dvs.","Han er selvstaendig, {} han har sit eget firma.","He's self-employed, i.e. he has his own company.","»Dvs.« (det vil sige) indleder en uddybning.","B2");
+s("Uddybning","det betyder","Kursen er faldet, og {}, at vi taber penge.","The rate has dropped, and it means we lose money.","»Det betyder« indleder en forklaring eller konsekvens.","B2");
+s("Uddybning","det betyder","Han sagde ja, og {}, at projektet gaar videre.","He said yes, and it means the project continues.","»Det betyder« indleder en forklaring eller konsekvens.","B2");
+s("Uddybning","det betyder","Vejen er lukket, og {}, at vi maa koere udenom.","The road is closed, and it means we must drive around.","»Det betyder« indleder en forklaring eller konsekvens.","B2");
+s("Uddybning","det betyder","Budgettet er skaaret ned, og {}, at vi maa prioritere.","The budget is cut, and it means we have to prioritise.","»Det betyder« indleder en forklaring eller konsekvens.","B2");
+s("Uddybning","m.a.o.","Han svarede ikke, {} han var ikke interesseret.","He didn't reply, in other words he wasn't interested.","»M.a.o.« (med andre ord) omformulerer det foregående.","B2");
+s("Uddybning","m.a.o.","Tallene falder, {} vi maa spare.","The figures are falling, in other words we must cut back.","»M.a.o.« (med andre ord) omformulerer det foregående.","B2");
+s("Uddybning","m.a.o.","Hun blev forfremmet, {} hun klarede sig godt.","She was promoted, in other words she did well.","»M.a.o.« (med andre ord) omformulerer det foregående.","B2");
+s("Uddybning","m.a.o.","Hun naaede alle maal, {} hun gjorde det godt.","She met all the goals, in other words she did well.","»M.a.o.« (med andre ord) omformulerer det foregående.","B2");
+s("Uddybning","altsaa","Vi mangler folk og penge; {} kan vi ikke fortsaette.","We lack people and money; so we can't continue.","»Altså« opsummerer eller drager en konklusion.","B1");
+s("Uddybning","altsaa","Han kom aldrig; han havde {} glemt det.","He never came; so he had forgotten it.","»Altså« opsummerer eller drager en konklusion.","B1");
+s("Uddybning","altsaa","Doeren var laast; vi maatte {} vente udenfor.","The door was locked; so we had to wait outside.","»Altså« opsummerer eller drager en konklusion.","B1");
+s("Uddybning","altsaa","Toget var aflyst; vi maatte {} finde en anden vej.","The train was cancelled; so we had to find another way.","»Altså« opsummerer eller drager en konklusion.","B1");
+s("Uddybning","faktisk","Han virkede sur, men han var {} bare traet.","He seemed angry, but he was actually just tired.","»Faktisk« bekræfter eller korrigerer noget.","B1");
+s("Uddybning","faktisk","Proeven saa svaer ud, men den var {} nem.","The test looked hard, but it was actually easy.","»Faktisk« bekræfter eller korrigerer noget.","B1");
+s("Uddybning","faktisk","Vi troede, det var dyrt, men det var {} gratis.","We thought it was expensive, but it was actually free.","»Faktisk« bekræfter eller korrigerer noget.","B1");
+// ---- HOLDNING ----
+s("Holdning","selvfoelgelig","{} hjaelper jeg dig med flytningen.","Of course I'll help you with the move.","»Selvfølgelig« udtrykker, at noget er indlysende.","A2");
+s("Holdning","selvfoelgelig","Du maa {} laane min bil.","Of course you may borrow my car.","»Selvfølgelig« udtrykker, at noget er indlysende.","A2");
+s("Holdning","selvfoelgelig","{} var hun ked af det efter tabet.","Of course she was sad after the loss.","»Selvfølgelig« udtrykker, at noget er indlysende.","A2");
+s("Holdning","selvfoelgelig","{} kommer jeg til din fest.","Of course I'll come to your party.","»Selvfølgelig« udtrykker, at noget er indlysende.","A2");
+s("Holdning","naturligvis","{} betaler vi for skaden.","Naturally we'll pay for the damage.","»Naturligvis« udtrykker, at noget er en selvfølge.","A2");
+s("Holdning","naturligvis","Han kom {} for sent igen.","Naturally he was late again.","»Naturligvis« udtrykker, at noget er en selvfølge.","A2");
+s("Holdning","naturligvis","Du er {} velkommen til festen.","You're naturally welcome at the party.","»Naturligvis« udtrykker, at noget er en selvfølge.","A2");
+s("Holdning","naturligvis","Hun fik {} ret til sidst.","Naturally she turned out to be right in the end.","»Naturligvis« udtrykker, at noget er en selvfølge.","A2");
+s("Holdning","heldigvis","{} kom hjaelpen hurtigt frem.","Fortunately help arrived quickly.","»Heldigvis« udtrykker lettelse over noget.","A2");
+s("Holdning","heldigvis","Bilen broed sammen, men {} var vi taet paa.","The car broke down, but fortunately we were close by.","»Heldigvis« udtrykker lettelse over noget.","A2");
+s("Holdning","heldigvis","{} var der ingen, der kom til skade.","Fortunately no one was hurt.","»Heldigvis« udtrykker lettelse over noget.","A2");
+s("Holdning","heldigvis","Vi for vild, men {} havde vi et kort.","We got lost, but fortunately we had a map.","»Heldigvis« udtrykker lettelse over noget.","A2");
+s("Holdning","uheldigvis","{} mistede vi det sidste tog.","Unfortunately we missed the last train.","»Uheldigvis« udtrykker beklagelse over noget.","A2");
+s("Holdning","uheldigvis","Planen var god, men {} regnede det.","The plan was good, but unfortunately it rained.","»Uheldigvis« udtrykker beklagelse over noget.","A2");
+s("Holdning","uheldigvis","{} var butikken allerede lukket.","Unfortunately the shop was already closed.","»Uheldigvis« udtrykker beklagelse over noget.","A2");
+s("Holdning","uheldigvis","{} gik computeren ned midt i arbejdet.","Unfortunately the computer crashed in the middle of the work.","»Uheldigvis« udtrykker beklagelse over noget.","A2");
+s("Holdning","desvaerre","{} kan jeg ikke naa moedet i dag.","Unfortunately I can't make the meeting today.","»Desværre« udtrykker beklagelse.","A2");
+s("Holdning","desvaerre","Vi proevede, men {} lykkedes det ikke.","We tried, but unfortunately it didn't work.","»Desværre« udtrykker beklagelse.","A2");
+s("Holdning","desvaerre","Billetterne er {} udsolgt.","The tickets are unfortunately sold out.","»Desværre« udtrykker beklagelse.","A2");
+s("Holdning","desvaerre","{} maa jeg melde afbud i aften.","Unfortunately I have to cancel tonight.","»Desværre« udtrykker beklagelse.","A2");
+s("Holdning","forhaabentlig","{} bliver vejret bedre i morgen.","Hopefully the weather will be better tomorrow.","»Forhåbentlig« udtrykker et håb.","A2");
+s("Holdning","forhaabentlig","Vi har oevet meget, saa {} gaar det godt.","We've practised a lot, so hopefully it'll go well.","»Forhåbentlig« udtrykker et håb.","A2");
+s("Holdning","forhaabentlig","{} husker han at ringe.","Hopefully he remembers to call.","»Forhåbentlig« udtrykker et håb.","A2");
+s("Holdning","forhaabentlig","{} naar vi toget, hvis vi skynder os.","Hopefully we'll catch the train if we hurry.","»Forhåbentlig« udtrykker et håb.","A2");
+s("Holdning","maaske","{} kommer jeg til festen, jeg ved det ikke endnu.","Maybe I'll come to the party, I don't know yet.","»Måske« udtrykker usikkerhed.","A2");
+s("Holdning","maaske","Det er skyet; {} regner det senere.","It's cloudy; maybe it'll rain later.","»Måske« udtrykker usikkerhed.","A2");
+s("Holdning","maaske","{} har du ret i det.","Maybe you're right about that.","»Måske« udtrykker usikkerhed.","A2");
+s("Holdning","maaske","{} ringer hun senere i dag.","Maybe she'll call later today.","»Måske« udtrykker usikkerhed.","A2");
+s("Holdning","muligvis","Moedet bliver {} udskudt til naeste uge.","The meeting will possibly be postponed to next week.","»Muligvis« udtrykker, at noget er muligt.","B1");
+s("Holdning","muligvis","Han er {} allerede taget hjem.","He has possibly already gone home.","»Muligvis« udtrykker, at noget er muligt.","B1");
+s("Holdning","muligvis","Vi naar det {}, hvis vi skynder os.","We'll possibly make it if we hurry.","»Muligvis« udtrykker, at noget er muligt.","B1");
+s("Holdning","muligvis","Vi er {} noedt til at udskyde turen.","We possibly have to postpone the trip.","»Muligvis« udtrykker, at noget er muligt.","B1");
+s("Holdning","formodentlig","Toget er {} forsinket paa grund af sneen.","The train is presumably delayed because of the snow.","»Formodentlig« udtrykker en antagelse.","B2");
+s("Holdning","formodentlig","Hun er {} hjemme nu.","She's presumably home now.","»Formodentlig« udtrykker en antagelse.","B2");
+s("Holdning","formodentlig","Det bliver {} dyrere naeste aar.","It'll presumably be more expensive next year.","»Formodentlig« udtrykker en antagelse.","B2");
+s("Holdning","formodentlig","Butikken er {} lukket paa denne tid.","The shop is presumably closed at this hour.","»Formodentlig« udtrykker en antagelse.","B2");
+s("Holdning","formentlig","Pakken kommer {} i morgen.","The parcel will probably arrive tomorrow.","»Formentlig« udtrykker en antagelse.","B1");
+s("Holdning","formentlig","Han har {} glemt aftalen.","He has probably forgotten the appointment.","»Formentlig« udtrykker en antagelse.","B1");
+s("Holdning","formentlig","Vi er {} fremme ved middagstid.","We'll probably arrive around noon.","»Formentlig« udtrykker en antagelse.","B1");
+s("Holdning","formentlig","Vejret bliver {} bedre i weekenden.","The weather will probably be better at the weekend.","»Formentlig« udtrykker en antagelse.","B1");
+s("Holdning","sandsynligvis","Det bliver {} en god hoest i aar.","It'll most likely be a good harvest this year.","»Sandsynligvis« udtrykker, at noget er sandsynligt.","B2");
+s("Holdning","sandsynligvis","Hun vinder {} valget.","She'll most likely win the election.","»Sandsynligvis« udtrykker, at noget er sandsynligt.","B2");
+s("Holdning","sandsynligvis","Vi flytter {} til sommer.","We'll most likely move in the summer.","»Sandsynligvis« udtrykker, at noget er sandsynligt.","B2");
+s("Holdning","sandsynligvis","Projektet bliver {} forlaenget.","The project will most likely be extended.","»Sandsynligvis« udtrykker, at noget er sandsynligt.","B2");
+s("Tid","omsider","Efter en lang rejse var vi {} fremme.","After a long journey we finally arrived.","»Omsider« udtrykker, at noget sker efter lang tids ventetid.","B2");
+s("Tid","omsider","Vi ventede i timevis, og {} kom svaret.","We waited for hours, and at last the answer came.","»Omsider« udtrykker, at noget sker efter lang tids ventetid.","B2");
+s("Tid","omsider","{} forstod han, hvad der var sket.","At last he understood what had happened.","»Omsider« udtrykker, at noget sker efter lang tids ventetid.","B2");
+s("Tid","omsider","Efter mange forsoeg lykkedes det {}.","After many attempts it finally succeeded.","»Omsider« udtrykker, at noget sker efter lang tids ventetid.","B2");
+// ---- OPSUMMERING ----
+s("Opsummering","alt i alt","Der var smaa fejl, men {} var dagen god.","There were small mistakes, but all in all the day was good.","»Alt i alt« opsummerer helheden. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Opsummering","alt i alt","{} var rejsen pengene vaerd.","All in all the trip was worth the money.","»Alt i alt« opsummerer helheden. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Opsummering","alt i alt","{} klarede holdet sig flot i turneringen.","All in all the team did well in the tournament.","»Alt i alt« opsummerer helheden. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Opsummering","alt i alt","{} var det en laererig oplevelse.","All in all it was an instructive experience.","»Alt i alt« opsummerer helheden. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Opsummering","kort sagt","{} var festen en stor succes.","In short, the party was a great success.","»Kort sagt« opsummerer kort. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Opsummering","kort sagt","Han kom for sent, glemte talen og tabte papirerne; {} gik det galt.","He was late, forgot the speech and dropped the papers; in short, it went wrong.","»Kort sagt« opsummerer kort. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Opsummering","kort sagt","{} boer vi vaelge den billigste loesning.","In short, we should choose the cheapest solution.","»Kort sagt« opsummerer kort. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Opsummering","kort sagt","{} kan vi ikke naa det til tiden.","In short, we can't make it on time.","»Kort sagt« opsummerer kort. Står ordet først i sætningen, kommer verbet før grundleddet.","B2");
+s("Opsummering","sammenfattende kan man sige","{}, at projektet var en succes.","Summing up, one can say that the project was a success.","»Sammenfattende kan man sige« indleder en samlet konklusion og er formelt.","C1");
+s("Opsummering","sammenfattende kan man sige","{}, at vi naaede de fleste maal.","Summing up, one can say that we reached most goals.","»Sammenfattende kan man sige« indleder en samlet konklusion og er formelt.","C1");
+s("Opsummering","sammenfattende kan man sige","{}, at indsatsen var det vaerd.","Summing up, one can say the effort was worth it.","»Sammenfattende kan man sige« indleder en samlet konklusion og er formelt.","C1");
+s("Opsummering","sammenfattende kan man sige","{}, at samarbejdet fungerede godt.","Summing up, one can say the collaboration worked well.","»Sammenfattende kan man sige« indleder en samlet konklusion og er formelt.","C1");
+s("Opsummering","afslutningsvis","{} vil jeg takke for jeres opmaerksomhed.","In conclusion, I'd like to thank you for your attention.","»Afslutningsvis« markerer afslutningen på en fremstilling. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Opsummering","afslutningsvis","{} skal det naevnes, at alle bidrog.","In conclusion, it should be noted that everyone contributed.","»Afslutningsvis« markerer afslutningen på en fremstilling. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Opsummering","afslutningsvis","{} haaber jeg, vi ses igen snart.","In conclusion, I hope we'll meet again soon.","»Afslutningsvis« markerer afslutningen på en fremstilling. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Opsummering","afslutningsvis","{} vil jeg opfordre jer til at stemme.","In conclusion, I'd encourage you to vote.","»Afslutningsvis« markerer afslutningen på en fremstilling. Står ordet først i sætningen, kommer verbet før grundleddet.","C1");
+s("Opsummering","til slut","Vi spiste, vi dansede, og {} sang vi sammen.","We ate, we danced, and finally we sang together.","»Til slut« markerer afslutningen. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Opsummering","til slut","{} vil jeg oenske jer en god rejse.","Finally, I wish you a good journey.","»Til slut« markerer afslutningen. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Opsummering","til slut","{} ryddede vi op og slukkede lyset.","Finally we tidied up and turned off the light.","»Til slut« markerer afslutningen. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+s("Opsummering","til slut","{} takkede vi af og gik hjem.","Finally we said goodbye and went home.","»Til slut« markerer afslutningen. Står ordet først i sætningen, kommer verbet før grundleddet.","B1");
+/* ============================================================
+   BUILD  -  convert ASCII -> proper Danish, group, run game
+   ============================================================ */
+function dk(t){
+  const m=[["Aa","Å"],["Oe","Ø"],["Ae","Æ"],
+           ["aa","å"],["oe","ø"],["ae","æ"]];
+  for(const [a,b] of m){ t = t.split(a).join(b); }
+  return t;
+}
+const records = DATA.map(([cat,ans,da,en,note,lvl])=>({
+  cat: dk(cat), ans: dk(ans), da: dk(da),
+  en: en, note: dk(note), lvl: lvl, initial: da.indexOf("{}")===0
+}));
+const byCat = {};
+records.forEach(r=>{ (byCat[r.cat]=byCat[r.cat]||new Set()).add(r.ans); });
+Object.keys(byCat).forEach(k=> byCat[k]=Array.from(byCat[k]));
+const allAnswers = Array.from(new Set(records.map(r=>r.ans)));
+
+const $ = id => document.getElementById(id);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+/* ---------- SPEECH SYNTHESIS (Danish) ---------- */
+let voices = [];
+function refreshVoices(){
+  if(!('speechSynthesis' in window)) return;
+  voices = speechSynthesis.getVoices();
+}
+function danishVoice(){
+  return (window.DanskSpeech&&DanskSpeech.pickVoice(voices))||voices.find(v=>/da(-|_)?DK/i.test(v.lang)) || voices.find(v=>/^da/i.test(v.lang)) || null;
+}
+if('speechSynthesis' in window){
+  speechSynthesis.onvoiceschanged = refreshVoices;
+  refreshVoices();
+}
+function speak(text){
+  if(!('speechSynthesis' in window) || !text) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(window.DanskSpeech?DanskSpeech.normalize(text):text);
+    u.lang = "da-DK";
+    const v = danishVoice();
+    if(v) u.voice = v;
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  }catch(e){/* ignore */}
+}
+function speakerBtn(text, cls){
+  const b = document.createElement("button");
+  b.className = "dc-tts-button " + (cls||"");
+  b.type = "button";
+  b.title = "Lyt";
+  b.setAttribute("aria-label","Lyt til sætningen");
+  b.addEventListener("click", e=>{ e.stopPropagation(); speak(text); });
+  return b;
+}
+
+/* ---------- PROGRESS (localStorage) ---------- */
+const LS_KEY = 'forbindenor_v1';
+const defaultProgress = () => ({
+  total:0, correct:0, bestScore:0, bestStreak:0,
+  perWord:{}, perCat:{}
+});
+function loadProgress(){
+  try{
+    const r = JSON.parse(localStorage.getItem(LS_KEY));
+    if(!(r && r.perWord)) return defaultProgress();
+    // US-022: answer key "ovenikøbet" was renamed "oven i købet"; carry the old counts over
+    const oldK = "ovenikøbet", newK = "oven i købet";
+    if(r.perWord[oldK]){
+      const o = r.perWord[oldK], n = r.perWord[newK] || (r.perWord[newK]={t:0,c:0});
+      n.t += o.t||0; n.c += o.c||0; delete r.perWord[oldK];
+    }
+    return r;
+  }
+  catch(e){ return defaultProgress(); }
+}
+function saveProgress(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(P)); }catch(e){} }
+let P = loadProgress();
+
+const state = {score:0,streak:0,lives:6,i:0,order:shuffle([...Array(records.length).keys()]),answered:false,
+  weakMode:false,weakPool:[],weakOrder:[]};
+
+/* ---------- RUN STATE (US-048) ----------
+   Separate storage key (LS_KEY is untouched). Holds the position of the normal run so that a reload
+   resumes at the same item with the same score/streak/lives (incl. the shuffled option order and an
+   already-given answer). Weak mode is not persisted. Every access is guarded (storage may be blocked). */
+const RUN_KEY = 'forbindenor_run_v1';
+let restoredRun = null;                       // {opts, pick} when the page was resumed
+function runSig(){ let h=0; const s=records.map(r=>r.da).join('|'); for(let k=0;k<s.length;k++){ h=(h*31+s.charCodeAt(k))|0; } return records.length+':'+h; }
+function saveRun(opts,pick){
+  if(state.weakMode) return;
+  try{
+    localStorage.setItem(RUN_KEY, JSON.stringify({v:1, sig:runSig(), i:state.i, order:state.order,
+      score:state.score, streak:state.streak, lives:state.lives, opts:opts, pick:pick}));
+  }catch(e){}
+}
+function clearRun(){ try{ localStorage.removeItem(RUN_KEY); }catch(e){} }
+function loadRun(){
+  try{
+    const r = JSON.parse(localStorage.getItem(RUN_KEY));
+    const n = records.length;
+    if(!r || r.v!==1 || r.sig!==runSig()) return null;
+    const isInt = (x,lo,hi)=> typeof x==='number' && Math.floor(x)===x && x>=lo && x<=hi;
+    if(!Array.isArray(r.order) || r.order.length!==n || new Set(r.order).size!==n || !r.order.every(x=>isInt(x,0,n-1))) return null;
+    if(!isInt(r.i,0,n-1) || !isInt(r.score,0,1e9) || !isInt(r.streak,0,n) || !isInt(r.lives,0,6)) return null;
+    const rec = records[r.order[r.i]];
+    if(!Array.isArray(r.opts) || r.opts.length<2 || !r.opts.every(o=>typeof o==='string') || r.opts.indexOf(rec.ans)<0) return null;
+    if(r.pick!==null && (typeof r.pick!=='string' || r.opts.indexOf(r.pick)<0)) return null;
+    return r;
+  }catch(e){ return null; }
+}
+(function(){
+  const r = loadRun();
+  if(!r) return;
+  state.i=r.i; state.order=r.order; state.score=r.score; state.streak=r.streak; state.lives=r.lives;
+  restoredRun = {opts:r.opts, pick:r.pick};
+})();
+
+/* ---------- DISTRACTOR SAFETY (US-002, retry) ----------
+   The English translation is hidden until the learner answers, so any distractor that makes a
+   natural Danish sentence is a defensible answer. Distractors are therefore chosen from a strict
+   WHITELIST of word kinds that cannot fill the frame of the answer's kind.
+     - every answer word has a KIND (conjunction, quantifier, preposition, adverbial, ...);
+     - KIND_PAIRS lists the unordered pairs of kinds that are semantically/syntactically
+       incompatible in the same frame; the matrix is built symmetric from that list;
+     - ADV (all sequencing/additive/consequence/summary/time/contrast adverbials) is NOT paired with
+       itself: after "og"/";" any of them yields a natural sentence, so they are never each other's
+       distractors; MOD (Holdning adverbs) is answer-only and never offered as a distractor;
+     - WILDCARD words (da, for, som, ligesom, faktisk, ...) fit almost any frame and are never offered;
+     - SYN_GROUPS: synonyms are never offered; ITEM_EXCL: per-item words that must not be offered.
+   The conjunction-vs-adverbial slot class is part of the kinds (CAUSC/CONTRC = conjunctions, ADV =
+   adverbials): a kind is only paired with kinds that cannot fill its slot. Consequently every
+   distractor is syntactically impossible in the frame (the game is easier than before, but never
+   unfair). Groups use the ASCII spelling of DATA and are converted with dk(). */
+const SYN_GROUPS = [
+  ["fx","eksempelvis","bl.a.","som"],
+  ["isaer","specielt"],
+  ["formentlig","formodentlig","sandsynligvis","muligvis","maaske"],
+  ["naturligvis","selvfoelgelig"],
+  ["desvaerre","uheldigvis"],
+  ["derfor","af den grund","foelgelig","dermed","saaledes","saa"],
+  ["fordi","da","eftersom","idet","mens","som"],
+  ["bagefter","derefter","dernaest","derpaa","saa","senere","kort efter"],
+  ["alt i alt","kort sagt","sammenfattende kan man sige","afslutningsvis"],
+  ["omsider","endelig","til sidst","til slut"],
+  ["mens","hvorimod"],
+  ["dvs.","m.a.o.","det betyder","altsaa"],
+  ["det betyder","sammenfattende kan man sige"],
+  ["desuden","derudover","endvidere","ydermere","yderligere","ligeledes","tilmed","oven i koebet"],
+  ["imidlertid","dog","alligevel","ikke desto mindre","derimod","til gengaeld"]
+].map(g=>g.map(dk));
+const KIND_WORDS = {
+  CAUSC:["fordi","da","eftersom","idet","for"],            // causal/temporal subordinators (+ for)
+  CONTRC:["men","mens","hvorimod","selvom"],               // contrast / concession conjunctions
+  COMPC:["ligesom"],
+  EXC:["som"],
+  QUANT:["baade","begge","alle","hverken","ingen af dem","dels"],
+  PREP:["pga."],
+  CONTRPREP:["i modsaetning til"],
+  UCONJ:["dvs.","m.a.o."],                                 // restating, no inversion
+  ATCL:["det betyder","sammenfattende kan man sige"],      // frame ", at ..."
+  EXADV:["eksempelvis","fx","bl.a.","endda"],              // fragment-introducing
+  EXADV2:["isaer","specielt"],                             // fragment-introducing, also fits ", at"
+  TCONJ:["foer"]                                           // temporal conj/adverb "before"
+  // SAAC ("saa" in Konsekvens) is assigned in kindOf()
+};
+const KIND_OF = {};
+Object.keys(KIND_WORDS).forEach(k=>KIND_WORDS[k].forEach(w=>{ KIND_OF[dk(w)]=k; }));
+function kindOf(rec){
+  if(rec.cat===dk("Holdning") && rec.ans!==dk("omsider")) return "MOD";
+  if(rec.cat===dk("Konsekvens") && rec.ans===dk("saa")) return "SAAC";   // "saa" as coordinating conjunction (main-clause order)
+  return KIND_OF[rec.ans]||"ADV";
+}
+// unordered pairs of kinds that are incompatible in the same frame (matrix is symmetric by construction)
+const KIND_PAIRS = [
+  ["ADV","CAUSC"],["ADV","CONTRC"],["ADV","ATCL"],["ADV","CONTRPREP"],
+  ["SAAC","ADV"],["SAAC","QUANT"],["SAAC","CONTRPREP"],
+  ["MOD","CAUSC"],["MOD","CONTRC"],["MOD","ATCL"],["MOD","PREP"],["MOD","CONTRPREP"],
+  ["EXADV","CAUSC"],["EXADV","ATCL"],
+  ["EXADV2","CAUSC"],
+  ["CAUSC","PREP"],["CAUSC","QUANT"],
+  ["CONTRC","QUANT"],["CONTRC","PREP"],
+  ["COMPC","UCONJ"],["COMPC","ATCL"],["COMPC","QUANT"],
+  ["EXC","QUANT"],["EXC","PREP"],["EXC","ATCL"],
+  ["PREP","QUANT"],
+  ["CONTRPREP","QUANT"],
+  ["UCONJ","QUANT"],
+  ["ATCL","QUANT"],
+  ["TCONJ","QUANT"],["TCONJ","PREP"],["TCONJ","CONTRPREP"],["TCONJ","UCONJ"],["TCONJ","ATCL"]
+];
+const KIND_OK = new Set();
+KIND_PAIRS.forEach(p=>{ KIND_OK.add(p[0]+"|"+p[1]); KIND_OK.add(p[1]+"|"+p[0]); });
+// words that fit almost any frame (adverbs, particles, "then", "like", clause-introducing adverbials, "pga." + clause, "fx"/"isaer" + clause) - never offered as distractors,
+// even where the kind matrix would pair them (the matrix stays symmetric; this list only removes candidates)
+const WILDCARD = new Set(["faktisk","altsaa","ogsaa","nemlig","endda","nu","dog","alligevel","saa","da","for","som","ligesom","foer","samtidig","kort efter","dels","kort sagt","alt i alt","afslutningsvis","pga.","eksempelvis","fx","bl.a.","isaer","specielt"].map(dk));
+/* per-item exclusions: [item index, expected answer, words that must never be offered].
+   Checked against the answer so a reordered DATA list cannot silently misapply them. */
+const RESTATE=["dvs.","m.a.o.","det betyder","sammenfattende kan man sige"];
+const ITEM_EXCL = [
+  [36,"foer",RESTATE],[38,"foer",RESTATE],
+  [62,"dels",["dvs.","m.a.o."]],
+  [102,"ligeledes",["i modsaetning til"]],
+  [167,"baade",["dvs.","m.a.o."]],[168,"baade",["dvs.","m.a.o."]],[169,"baade",["dvs.","m.a.o."]],
+  [170,"baade",["dvs.","m.a.o."]],[171,"begge",["dvs.","m.a.o."]],
+  [172,"begge",["fordi","eftersom","idet","men","mens","hvorimod","selvom"].concat(RESTATE)],
+  [174,"begge",RESTATE],[175,"alle",RESTATE],[177,"alle",RESTATE],
+  [191,"ligesom",RESTATE],
+  [192,"ligesom",["dvs.","m.a.o.","alle","begge","ingen af dem"]],
+  [227,"i modsaetning til",["alle","begge","ingen af dem"]],
+  [347,"sammenfattende kan man sige",["endelig"]],[348,"sammenfattende kan man sige",["endelig"]],
+  [349,"sammenfattende kan man sige",["endelig"]],[350,"sammenfattende kan man sige",["endelig"]]
+];
+// extra kinds whose words may be offered for one item although the matrix does not pair them
+const ITEM_ADDKIND = {};
+// item 172 ("{} forslag er gode"): the frame is open to many conjunctions/quantifiers/adjective-like adverbs (tidligere, yderligere, senere, alle ...),
+// so only connector adverbs that cannot stand in front of a bare plural noun are offered
+const ITEM_ONLY = { 172:{ans:"begge",words:["derfor","dermed","foelgelig","af den grund"]} };
+const ITEM_EXCL_MAP = {};
+ITEM_EXCL.forEach(e=>{ ITEM_EXCL_MAP[e[0]]={ans:dk(e[1]),ex:new Set(e[2].map(dk))}; });
+records.forEach((r,i)=>{ r.idx=i; });
+function synSet(word){
+  const s=new Set([word]);
+  SYN_GROUPS.forEach(g=>{ if(g.indexOf(word)>=0) g.forEach(w=>s.add(w)); });
+  return s;
+}
+// every distinct answer word (with its category/kind) is a candidate distractor
+const candidatePairs = (function(){
+  const seen={}, out=[];
+  records.forEach(r=>{ if(!seen[r.ans]){ seen[r.ans]=1; out.push({ans:r.ans,cat:r.cat,kind:kindOf(r)}); } });
+  return out;
+})();
+function allowedPool(rec){
+  const syn=synSet(rec.ans), kind=kindOf(rec);
+  const ie=ITEM_EXCL_MAP[rec.idx], ex=(ie&&ie.ans===rec.ans)?ie.ex:null;
+  const ia=ITEM_ADDKIND[rec.idx], ak=(ia&&ia.ans===rec.ans)?ia.kinds:null;
+  const out=[];
+  candidatePairs.forEach(c=>{
+    if(syn.has(c.ans) || WILDCARD.has(c.ans) || c.kind==="MOD" || c.cat===dk("Holdning") || c.ans===dk("omsider")) return;   // omsider moved Holdning->Tid (US-048): keep it answer-only as before
+    if(synSet(c.ans).has(rec.ans)) return;
+    if(!KIND_OK.has(kind+"|"+c.kind) && !(ak && ak.indexOf(c.kind)>=0) && !(ITEM_ONLY[rec.idx] && ITEM_ONLY[rec.idx].ans===rec.ans)) return;
+    if(ex && ex.has(c.ans)) return;
+    const io=ITEM_ONLY[rec.idx];
+    if(io && io.ans===rec.ans && io.words.map(dk).indexOf(c.ans)<0) return;
+    out.push({ans:c.ans, kind:c.kind});
+  });
+  return out;
+}
+function distractors(rec){
+  return shuffle(allowedPool(rec).map(c=>c.ans)).slice(0,3);
+}
+function render(noFocus){
+  state.answered=false;
+  const pool = state.weakMode ? state.weakPool : records;
+  const order = state.weakMode ? state.weakOrder : state.order;
+  const rec=pool[order[state.i]];
+  $('cat').textContent=rec.cat;
+  $('sentence').innerHTML=esc(rec.da).replace('{}','<span class="sd-gap blank" id="bk" role="img" aria-label="mellemrum"></span>');
+  const fullSentence=rec.da.replace('{}',rec.initial?cap(rec.ans):rec.ans);
+  const slot=$('speakerSlot'); slot.innerHTML='';
+  slot.appendChild(speakerBtn(fullSentence));
+  let opts;
+  const resume = restoredRun; restoredRun = null;     // only the first render after a reload
+  if(resume && !state.weakMode) opts = resume.opts; else opts=shuffle([rec.ans,...distractors(rec)]);
+  const box=$('opts'); box.innerHTML='';
+  opts.forEach(w=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.textContent=w;
+    b.onclick=()=>choose(b,w,rec);
+    box.appendChild(b);
+  });
+  $('reveal').classList.remove('show');
+  $('next').classList.remove('show');
+  $('tr').textContent=rec.en;
+  $('note').innerHTML=esc(rec.note).replace(/'([^']+)'/g,"<b>$1</b>");
+  updateHud();
+  const total = order.length;
+  $('bar').style.width=(state.i/total*100)+'%';
+  $('count').textContent='Sekvens '+(state.i+1)+' / '+total+(state.weakMode?' · Svage ord':'');
+  saveRun(opts,(resume && !state.weakMode)?resume.pick:null);   // keep the stored answer when re-rendering a restored answered item
+  if(resume && resume.pick!==null && !state.weakMode){ showAnswered(rec,resume.pick); }
+  else if(!noFocus){ focusEl(box.querySelector('.opt')); }   // US-031: focus the first option
+}
+// US-031: move focus without scroll jumps, keep the target in view
+function focusEl(el){
+  if(!el) return;
+  try{ el.focus({preventScroll:true}); }catch(e){ el.focus(); }
+  try{ el.scrollIntoView({block:'nearest'}); }catch(e){}
+}
+// restore the visual state of an already answered item after a reload (no scoring / recording)
+function showAnswered(rec,w){
+  state.answered=true;
+  const bk=$('bk');
+  document.querySelectorAll('.opt').forEach(o=>{
+    o.disabled=true;
+    if(o.textContent===rec.ans) o.classList.add('correct');
+    else if(o.textContent===w) o.classList.add('wrong');
+  });
+  bk.textContent=rec.initial?cap(rec.ans):rec.ans; bk.removeAttribute('role'); bk.removeAttribute('aria-label'); bk.classList.add('filled','is-filled','is-ok');
+  $('reveal').classList.add('show');
+  if(state.lives<=0){ $('next').textContent='Se resultat »'; }
+  $('next').classList.add('show');
+}
+function choose(btn,w,rec){
+  if(state.answered) return;
+  state.answered=true;
+  const disp=rec.initial?cap(rec.ans):rec.ans;
+  const bk=$('bk');
+  document.querySelectorAll('.opt').forEach(o=>{
+    o.disabled=true;
+    if(o.textContent===rec.ans) o.classList.add('correct');
+  });
+  bk.textContent=disp; bk.removeAttribute('role'); bk.removeAttribute('aria-label'); bk.classList.add('filled','is-filled','is-ok');
+  const isCorrect = w===rec.ans;
+  if(isCorrect){
+    btn.classList.add('correct'); Sjovt.fx.correct(btn);
+    state.streak++; state.score+=100+Math.min(state.streak,10)*10;
+    if(state.streak%5===0){
+      if(state.lives<6){ state.lives++; energyPopup('+1 ENERGI'); }
+      else { energyPopup('ENERGI FULD'); }
+    }
+  }else{
+    btn.classList.add('wrong'); Sjovt.fx.wrong(btn);
+    state.streak=0; state.lives--;
+  }
+  recordAnswer(rec,isCorrect);
+  updateHud();
+  $('reveal').classList.add('show');
+  if(state.lives<=0){ $('next').textContent='Se resultat »'; }
+  $('next').classList.add('show');
+  saveRun(Array.from(document.querySelectorAll('.opt')).map(o=>o.textContent), w);
+  focusEl($('next'));                                  // US-031: focus the Next button after an answer
+}
+function recordAnswer(rec,isCorrect){
+  P.total++;
+  if(isCorrect) P.correct++;
+  if(state.streak>P.bestStreak) P.bestStreak=state.streak;
+  if(state.score>P.bestScore) P.bestScore=state.score;
+  const pw = P.perWord[rec.ans] || (P.perWord[rec.ans]={t:0,c:0,s:0});
+  pw.t++; if(isCorrect) pw.c++;
+  pw.s = isCorrect ? (pw.s||0)+1 : 0;   // US-012: consecutive-correct streak (missing in old saves = 0)
+  const pc = P.perCat[rec.cat] || (P.perCat[rec.cat]={t:0,c:0});
+  pc.t++; if(isCorrect) pc.c++;
+  saveProgress();
+  refreshWeakBtn();
+}
+function energyPopup(msg){
+  const t=$('toast');
+  t.textContent=msg;
+  t.classList.remove('show');
+  void t.offsetWidth;           // restart the animation
+  t.classList.add('show');
+}
+function updateHud(){
+  if($('score').textContent!==String(state.score)) Sjovt.fx.bump($('score'));
+  $('score').textContent=state.score;
+  $('streak').textContent=state.streak;
+  $('lives').textContent='◆'.repeat(Math.max(state.lives,0))||'—';
+  $('best').textContent=Math.max(P.bestScore,state.score);
+}
+$('next').onclick=()=>{
+  if(state.lives<=0) return end(false);
+  state.i++;
+  const limit = state.weakMode ? state.weakOrder.length : records.length;
+  if(state.i>=limit){
+    if(state.weakMode){
+      // Rebuild weak pool in case words were "cured", then loop
+      rebuildWeakPool();
+      if(state.weakPool.length===0){ exitWeakMode(); return; }
+      state.i=0;
+      render();
+      return;
+    }
+    return end(true);
+  }
+  render();
+};
+function end(win){
+  clearRun();
+  $('game').style.display='none';
+  $('end').classList.add('show');
+  $('weakBanner').classList.remove('show');
+  $('finalScore').textContent=state.score;
+  Sjovt.fx.enter($('end')); Sjovt.fx.celebrate();
+  $('endMsg').textContent=win
+    ? 'Du gennemførte alle '+records.length+' sekvenser. Flot klaret!'
+    : 'Energien er brugt op efter '+(state.i+1)+' sekvenser. Prøv igen!';
+  focusEl($('again'));                                 // US-031: focus after the screen is visible
+}
+function startOver(){
+  state.score=0;state.streak=0;state.lives=6;state.i=0;
+  state.order=shuffle([...Array(records.length).keys()]);
+  state.weakMode=false; state.weakPool=[]; state.weakOrder=[];
+  $('end').classList.remove('show');
+  $('weakBanner').classList.remove('show');
+  $('game').style.display='block';
+  refreshWeakBtn();
+  render();
+}
+$('again').onclick=startOver;
+
+/* ---------- RESET (US-030) ---------- */
+$('resetBtn').onclick=()=>{
+  if(!window.confirm('Vil du nulstille al fremskridt i Forbindeord? Point, rekord og svage ord slettes, og spillet starter forfra.')){
+    focusEl($('resetBtn')); return;
+  }
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  clearRun();
+  P = defaultProgress();
+  startOver();
+};
+
+/* ---------- WEAK MODE ---------- */
+const WEAK_CLEAR_STREAK = 2;
+function buildWeakPool(){
+  return records.filter(r=>{
+    const pw=P.perWord[r.ans];
+    // weak = at least one miss ever AND fewer than WEAK_CLEAR_STREAK correct answers in a row (US-012)
+    return pw && pw.c < pw.t && (pw.s||0) < WEAK_CLEAR_STREAK;
+  });
+}
+function rebuildWeakPool(){
+  state.weakPool=buildWeakPool();
+  state.weakOrder=shuffle([...Array(state.weakPool.length).keys()]);
+}
+function refreshWeakBtn(){
+  const hasWeak = buildWeakPool().length > 0;
+  const btn=$('weakBtn');
+  btn.style.display = hasWeak ? 'block' : 'none';
+}
+function enterWeakMode(){
+  rebuildWeakPool();
+  if(state.weakPool.length===0) return;
+  state.weakMode=true;
+  state.i=0;
+  const cnt=new Set(state.weakPool.map(r=>r.ans)).size;
+  $('weakCount').textContent=cnt+' svage ord ('+state.weakPool.length+' sekvenser)';
+  $('weakBanner').classList.add('show');
+  render();
+}
+function exitWeakMode(){
+  state.weakMode=false; state.weakPool=[]; state.weakOrder=[];
+  $('weakBanner').classList.remove('show');
+  energyPopup('✓ Ingen svage ord tilbage!');
+  render();
+}
+$('weakBtn').onclick=()=>{ if(!state.weakMode) enterWeakMode(); };
+$('backBtn').onclick=()=>exitWeakMode();
+
+refreshWeakBtn();
+render(true);
+Sjovt.watchScreens('#game');
+</script>
+<section class="sd-about" aria-labelledby="sd-about-h">
+  <h2 id="sd-about-h">Forbindeord: få en dansk tekst til at hænge sammen</h2>
+  <p>Forbindeord er gratis øvelser på B1-niveau i de ord, der binder en hel tekst sammen, ikke kun enkelte sætninger. Du vælger det rigtige overgangsord, så en tekst flyder naturligt: ord der viser modsætning, årsag, tilføjelse eller rækkefølge. Det er et skridt op fra enkle konjunktioner, fordi du skal se på hele afsnittets sammenhæng for at vælge rigtigt, ikke kun den enkelte sætning.</p>
+  <h3>Ofte stillede spørgsmål</h3>
+  <details><summary>Hvad er forskellen på et konjunktion og et forbindeord her?</summary><p>Konjunktioner binder to sætninger sammen, mens forbindeord i dette spil ofte binder hele afsnit eller tankerækker sammen på tværs af flere sætninger.</p></details>
+  <details><summary>Hvorfor er det svært at vælge det rigtige forbindeord?</summary><p>Fordi flere ord kan give mening rent grammatisk, men kun ét passer til den logiske sammenhæng i teksten, for eksempel om noget er en modsætning eller en konsekvens.</p></details>
+  <details><summary>Hvilket niveau er Forbindeord til?</summary><p>Spillet passer til B1-niveau, når du allerede kan bygge sætninger og vil skrive mere sammenhængende tekst.</p></details>
+  <details><summary>Får jeg forklaringer til mine svar?</summary><p>Ja, øvelserne har svar, så du kan se, hvorfor et forbindeord passer bedre end et andet.</p></details>
+</section>
+<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../konjunktioner/konjunktioner.html">Konjunktion Crush – øv konjunktioner →</a></li><li><a href="../adverbs.html">Adverbier og bindeord – byg sætninger →</a></li></ul></nav>
+</body>
+</html>

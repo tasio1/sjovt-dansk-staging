@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Modsætninger på dansk – øv antonymer | Sjovt Dansk</title>
+<meta name="description" content="Modsætninger på dansk: lær ord, der betyder det modsatte, gennem quiz og par-spil, og styrk dit ordforråd. Gratis antonym-øvelser på B1–B2-niveau." />
+<meta property="og:title" content="Modsætninger på dansk – øv antonymer | Sjovt Dansk" />
+<meta property="og:description" content="Modsætninger på dansk: lær ord, der betyder det modsatte, gennem quiz og par-spil, og styrk dit ordforråd. Gratis antonym-øvelser på B1–B2-niveau." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sjovtdansk.dk/danish-antonyms-game.html" />
+<meta property="og:locale" content="da_DK" />
+<link rel="canonical" href="https://sjovtdansk.dk/danish-antonyms-game.html" />
+<link rel="icon" href="shared/icons/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="shared/icons/favicon-36.png" type="image/png" sizes="36x36" />
+<link rel="apple-touch-icon" href="shared/icons/apple-touch-icon.png" />
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sjovt Dansk: lær dansk ved at spille. Pølle-maskotten i pixelstil." />
+<meta name="twitter:card" content="summary_large_image" />
+<script src="shared/dansk-speech.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Danske Modsætninger",
+  "description": "Modsætninger på dansk: lær ord, der betyder det modsatte, gennem quiz og par-spil, og styrk dit ordforråd. Gratis antonym-øvelser på B1–B2-niveau.",
+  "url": "https://sjovtdansk.dk/danish-antonyms-game.html",
+  "author": {
+    "@type": "Organization",
+    "name": "Sjovt Dansk"
+  },
+  "teaches": [
+    "Antonymer",
+    "Ordforråd",
+    "Danske ord"
+  ],
+  "educationalLevel": [
+    "B1",
+    "B2",
+    "C1"
+  ],
+  "inLanguage": "da",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+    "Spil",
+    "Øvelse"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Hjem",
+      "item": "https://sjovtdansk.dk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Danske Modsætninger",
+      "item": "https://sjovtdansk.dk/danish-antonyms-game.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hvad er en antonym?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En antonym er et ord, der betyder det modsatte af et andet ord, som varm og kold."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvorfor er det nyttigt at lære modsætninger sammen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Når du kender begge ord i et par, er det lettere at huske dem, og du kan ofte gætte betydningen af et nyt ord, hvis du kender dets modsætning."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvilket niveau er Danske Modsætninger til?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spillet går fra B1 til C1, så både øvede og viderekomne kan finde ord på deres niveau."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Er spillet kun quiz, eller kan jeg også spille et parspil?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Begge dele: du kan både blive testet i quizform og matche par i et hukommelsesspil."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  /* =========================================================
+     THEME / DESIGN TOKENS
+     ========================================================= */
+  :root{
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --ink:#1f2a44;
+    --muted:#6b7891;
+    --line:#e6ebf3;
+    --brand:#3aa76d;        /* friendly green */
+    --brand-dark:#2c8857;
+    --brand-soft:#e7f6ee;
+    --blue:#3b82f6;
+    --blue-soft:#e8f0fe;
+    --purple:#7c5cff;
+    --amber:#f5a524;
+    --red:#ef4444;
+    --red-soft:#fdecec;
+    --green:#22c55e;
+    --green-soft:#e7f9ee;
+    --radius:18px;
+    --radius-sm:12px;
+    --shadow:0 6px 22px rgba(31,42,68,.08);
+    --shadow-lg:0 14px 40px rgba(31,42,68,.16);
+    --font:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .hidden{display:none !important}
+
+  /* =========================================================
+     APP SHELL
+     ========================================================= */
+  .app{max-width:920px;margin:0 auto;padding:0 16px 120px}
+
+  header.topbar{
+    position:sticky;top:0;z-index:30;
+    background:rgba(244,247,251,.85);
+    backdrop-filter:blur(8px);
+    padding:14px 0 10px;
+    margin-bottom:8px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
+  .brand .logo{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--brand),var(--blue));
+    display:grid;place-items:center;color:#fff;font-size:1.1rem;
+    box-shadow:var(--shadow);
+  }
+  .brand small{display:block;font-size:.7rem;font-weight:600;color:var(--muted)}
+
+  /* HUD stat chips */
+  .hud{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;
+    box-shadow:var(--shadow);
+  }
+  .chip .ic{font-size:1rem}
+  .chip.level{color:var(--purple)}
+  .chip.xp{color:var(--brand-dark)}
+  .chip.streak{color:var(--amber)}
+  .chip.acc{color:var(--blue)}
+
+  .xpbar{height:8px;background:var(--line);border-radius:999px;margin-top:10px;overflow:hidden}
+  .xpbar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--blue));transition:width .4s ease}
+
+  /* =========================================================
+     CARDS / GRID
+     ========================================================= */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+  .section-title{font-size:1.05rem;font-weight:800;margin:22px 4px 12px}
+  .section-title.first{margin-top:8px}
+
+  .grid{display:grid;gap:12px}
+  .modes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .mode-btn{
+    text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;box-shadow:var(--shadow);transition:transform .12s ease, box-shadow .12s ease;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  .mode-btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .mode-btn .emoji{font-size:1.7rem}
+  .mode-btn .t{font-weight:800}
+  .mode-btn .d{font-size:.8rem;color:var(--muted)}
+
+  .stats-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px;box-shadow:var(--shadow)}
+  .stat .n{font-size:1.5rem;font-weight:800}
+  .stat .l{font-size:.78rem;color:var(--muted);font-weight:600}
+
+  /* =========================================================
+     BUTTONS
+     ========================================================= */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--brand);color:#fff;font-weight:800;border-radius:14px;
+    padding:13px 18px;font-size:1rem;box-shadow:0 4px 0 var(--brand-dark);
+    transition:transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-dark)}
+  .btn.block{width:100%}
+  .btn.alt{background:var(--blue);box-shadow:0 4px 0 #2b66c9}
+  .btn.alt:active{box-shadow:0 1px 0 #2b66c9}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .btn.ghost:active{transform:translateY(2px)}
+  .btn.danger{background:var(--red);box-shadow:0 4px 0 #c43333}
+  .btn.small{padding:9px 13px;font-size:.85rem;border-radius:11px}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row.between{justify-content:space-between;align-items:center}
+
+  /* selectable filter pills */
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;
+    font-weight:700;font-size:.88rem;color:var(--ink);box-shadow:var(--shadow);
+  }
+  .pill.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark)}
+
+  /* =========================================================
+     QUESTION SCREEN
+     ========================================================= */
+  .q-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+  .progress-line{flex:1;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .progress-line > i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s ease}
+  .run-streak{font-weight:800;color:var(--amber);white-space:nowrap}
+
+  .prompt{
+    text-align:center;padding:26px 16px;border-radius:var(--radius);
+    background:linear-gradient(135deg,var(--brand-soft),var(--blue-soft));
+    border:1px solid var(--line);margin-bottom:8px;
+  }
+  .prompt .label{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .prompt .word{font-size:2.4rem;font-weight:800;margin:6px 0;display:inline-flex;align-items:center;gap:10px}
+  .prompt .sub{color:var(--muted);font-weight:600}
+
+
+  .options{display:grid;gap:12px;margin-top:16px}
+  .options.two{grid-template-columns:1fr 1fr}
+  .option{
+    text-align:center;background:#fff;border:2px solid var(--line);border-radius:14px;
+    padding:16px;font-size:1.15rem;font-weight:700;box-shadow:var(--shadow);
+    transition:transform .08s ease,border-color .12s ease,background .12s ease;
+  }
+  .option:hover{transform:translateY(-2px)}
+  .option.correct{background:var(--green-soft);border-color:var(--green);color:var(--brand-dark)}
+  .option.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+  .option:disabled{cursor:default}
+
+  .typebox{display:flex;gap:10px;margin-top:16px}
+  .typebox input{
+    flex:1;padding:15px;border-radius:14px;border:2px solid var(--line);font-size:1.2rem;font-weight:700;
+    text-align:center;outline:none;
+  }
+  .typebox input:focus{border-color:var(--brand)}
+
+  /* match mode */
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .match-col{display:flex;flex-direction:column;gap:10px}
+  .match-item{
+    background:#fff;border:2px solid var(--line);border-radius:13px;padding:14px;font-weight:700;
+    box-shadow:var(--shadow);transition:all .12s ease;font-size:1.05rem;text-align:center;
+  }
+  .match-item.selected{border-color:var(--blue);background:var(--blue-soft)}
+  .match-item.done{background:var(--green-soft);border-color:var(--green);color:var(--brand-dark);opacity:.7}
+  .match-item.bad{border-color:var(--red);background:var(--red-soft);animation:shake .3s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  /* feedback panel */
+  .feedback{margin-top:16px;border-radius:var(--radius);padding:18px;border:1px solid var(--line)}
+  .feedback.ok{background:var(--green-soft);border-color:var(--green)}
+  .feedback.no{background:var(--red-soft);border-color:var(--red)}
+  .feedback .verdict{font-size:1.2rem;font-weight:800;display:flex;align-items:center;gap:8px}
+  .feedback.ok .verdict{color:var(--brand-dark)}
+  .feedback.no .verdict{color:var(--red)}
+  .pairline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:1.15rem;font-weight:800}
+  .pairline .arrow{color:var(--muted)}
+  .trans{color:var(--muted);font-weight:700;margin-top:4px}
+  .examples{margin-top:10px;font-size:.95rem}
+  .examples .ex{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .examples .ex em{font-style:normal;color:var(--ink)}
+  .explain{margin-top:10px;font-size:.9rem;color:var(--muted)}
+
+  /* speed timer */
+  .timer{font-size:1.3rem;font-weight:800;color:var(--red)}
+  .timer.calm{color:var(--brand-dark)}
+
+  /* summary */
+  .summary{text-align:center;padding:24px}
+  .summary .big{font-size:3rem}
+  .summary .score{font-size:2rem;font-weight:800;margin:6px 0}
+
+  /* settings toggles */
+  .toggle-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+  .toggle-row:last-child{border-bottom:none}
+  .toggle-row .t{font-weight:700}
+  .toggle-row .d{font-size:.8rem;color:var(--muted)}
+  .switch{position:relative;width:52px;height:30px;flex:none}
+  .switch input{display:none}
+  .switch label{position:absolute;inset:0;background:var(--line);border-radius:999px;transition:.2s;cursor:pointer}
+  .switch label::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  .switch input:checked + label{background:var(--brand)}
+  .switch input:checked + label::after{left:25px}
+
+  /* review list */
+  .review-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .review-item:last-child{border-bottom:none}
+  .review-item .w{font-weight:800}
+  .review-item .e{font-size:.82rem;color:var(--muted)}
+  .badge{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px}
+  .badge.weak{background:var(--red-soft);color:var(--red)}
+  .badge.master{background:var(--green-soft);color:var(--brand-dark)}
+
+  /* toast */
+  #toast{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(40px);
+    background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;
+    box-shadow:var(--shadow-lg);opacity:0;transition:.3s;z-index:50;pointer-events:none;
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .back-link{color:var(--muted);font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:6px;margin-bottom:6px}
+
+  @media (max-width:560px){
+    .prompt .word{font-size:2rem}
+    .options.two{grid-template-columns:1fr}
+    .brand{font-size:1.1rem}
+  }
+  .dsg-home{position:fixed;top:14px;right:14px;z-index:999999;display:inline-flex;align-items:center;gap:6px;background:rgba(20,20,30,.62);color:#fff;text-decoration:none;font:700 .85rem 'Segoe UI',system-ui,sans-serif;padding:9px 16px;border-radius:999px;backdrop-filter:blur(4px);box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s ease,background .15s ease}
+  .dsg-home:hover{transform:translateY(-2px);background:rgba(20,20,30,.8)}
+</style>
+<link rel="stylesheet" href="shared/sjovt.css">
+<script src="shared/sjovt.js"></script>
+<link rel="stylesheet" href="shared/themes/antonyms.css">
+<link rel="stylesheet" href="shared/tts-button.css">
+</head>
+<body>
+<nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="index.html">← MENU</a></nav>
+
+
+<div class="app">
+  <!-- ===================== TOP BAR / HUD ===================== -->
+  <header class="topbar">
+    <div class="row between">
+      <div class="brand">
+        <span class="logo" data-sd-sprite="modsat" data-scale="3" aria-hidden="true"></span>
+        <span>Modsat<small>Træn danske modsætninger</small></span>
+      </div>
+      <button class="btn ghost small" id="navSettings">Indstillinger</button>
+    </div>
+    <div class="hud">
+      <span class="chip level"><span class="ic" data-sd-sprite="pokal" data-scale="2" aria-hidden="true"></span><span id="hudLevel">Niv. 1</span></span>
+      <span class="chip xp"><span class="ic" data-sd-sprite="stjerne" data-scale="2" aria-hidden="true"></span><span id="hudXP">0 XP</span></span>
+      <span class="chip streak"><span class="ic" data-sd-sprite="molle" data-scale="2" aria-hidden="true"></span><span id="hudStreak">0</span></span>
+      <span class="chip acc"><span id="hudAcc">0%</span></span>
+    </div>
+    <div class="xpbar"><i id="xpFill"></i></div>
+  </header>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <section id="screen-dashboard" class="screen">
+    <h2 class="section-title first">Vælg en spiltype</h2>
+    <div class="grid modes" id="modeGrid"><!-- mode buttons injected --></div>
+
+    <!-- ===================== INTRO ===================== -->
+    <section style="background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 16px 0; box-shadow: var(--shadow);">
+      <h1 style="margin: 0 0 12px; font-size: 20px; font-weight: 800; color: var(--ink);">Danske modsætninger – øv antonymer</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.55; color: var(--muted);">Øv danske modsætningsord (antonymer) gennem quiz og par-spil. Lær ord, der betyder det modsatte, og styrk dit ordforråd på B1–C1-niveau.</p>
+    </section>
+
+    <h2 class="section-title">Din fremgang</h2>
+    <div class="grid stats-grid">
+      <div class="stat"><div class="n" id="stTotal">0</div><div class="l">Besvarede spørgsmål</div></div>
+      <div class="stat"><div class="n" id="stCorrect">0</div><div class="l">Rigtige</div></div>
+      <div class="stat"><div class="n" id="stIncorrect">0</div><div class="l">Forkerte</div></div>
+      <div class="stat"><div class="n" id="stMastered">0</div><div class="l">Mestrede par</div></div>
+      <div class="stat"><div class="n" id="stWeak">0</div><div class="l">Svage par</div></div>
+      <div class="stat"><div class="n" id="stSpeed">0</div><div class="l">Bedste hurtigrunde</div></div>
+    </div>
+  </section>
+
+  <!-- ===================== CATEGORY PICKER ===================== -->
+  <section id="screen-category" class="screen hidden">
+    <button type="button" class="back-link" data-back>← TILBAGE</button>
+    <div class="card">
+      <h2 class="section-title first">Øv efter emne</h2>
+      <div class="pills" id="categoryPills"></div>
+      <div style="margin-top:18px"><button class="btn block" id="startCategory">Start øvelsen</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== DIFFICULTY PICKER ===================== -->
+  <section id="screen-difficulty" class="screen hidden">
+    <button type="button" class="back-link" data-back>← TILBAGE</button>
+    <div class="card">
+      <h2 class="section-title first">Øv efter sværhedsgrad</h2>
+      <div class="pills" id="difficultyPills"></div>
+      <div style="margin-top:18px"><button class="btn block" id="startDifficulty">Start øvelsen</button></div>
+    </div>
+  </section>
+
+  <!-- ===================== QUESTION SCREEN ===================== -->
+  <section id="screen-play" class="screen hidden">
+    <div class="q-head">
+      <button class="btn ghost small" id="quitPlay">✕ Afslut</button>
+      <div class="progress-line"><i id="qProgress"></i></div>
+      <span class="run-streak" id="runStreak">Serie 0</span>
+      <span class="timer hidden" id="speedTimer">60</span>
+    </div>
+    <div id="playArea"></div>
+    <div id="feedbackArea" tabindex="-1"></div>
+    <div style="margin-top:16px" class="hidden" id="nextWrap">
+      <button class="btn block alt" id="nextBtn">Fortsæt →</button>
+    </div>
+  </section>
+
+  <!-- ===================== SUMMARY SCREEN ===================== -->
+  <section id="screen-summary" class="screen hidden">
+    <div class="card summary">
+      <div class="big" id="sumEmoji" aria-hidden="true"><span data-sd-sprite="pokal" data-scale="8" class="sd-bob"></span></div>
+      <div class="score" id="sumScore">0 / 0</div>
+      <div class="trans" id="sumLine">Godt gået!</div>
+      <div class="row" style="justify-content:center;margin-top:18px">
+        <button class="btn" id="sumAgain">Spil igen</button>
+        <button class="btn ghost" data-home>Forside</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REVIEW SCREEN ===================== -->
+  <section id="screen-review" class="screen hidden">
+    <button type="button" class="back-link" data-back>← TILBAGE</button>
+    <div class="card">
+      <div class="row between">
+        <h2 class="section-title first" style="margin:0">Gennemgang og fejl</h2>
+        <button class="btn small" id="practiceWeak">Øv de svage</button>
+      </div>
+      <p class="trans" id="reviewEmpty">Ingen fejl endnu – øv dig videre!</p>
+      <div id="weakList"></div>
+      <h2 class="section-title">Mestrede par</h2>
+      <div id="masterList"></div>
+    </div>
+  </section>
+
+  <!-- ===================== SETTINGS SCREEN ===================== -->
+  <section id="screen-settings" class="screen hidden">
+    <button type="button" class="back-link" data-back>← TILBAGE</button>
+    <div class="card">
+      <h2 class="section-title first">Indstillinger</h2>
+      <div class="toggle-row">
+        <div><div class="t">Vis eksempelsætninger</div><div class="d">Vis eksempler, når du har svaret</div></div>
+        <span class="switch"><input type="checkbox" id="setExamples"><label for="setExamples"></label></span>
+      </div>
+      <div class="toggle-row">
+        <div><div class="t">Øv kun svage ord</div><div class="d">Spørg kun om de par, du har svaret forkert på</div></div>
+        <span class="switch"><input type="checkbox" id="setWeakOnly"><label for="setWeakOnly"></label></span>
+      </div>
+      <div class="toggle-row">
+        <div><div class="t">Øv kun ord, du ikke har mestret</div><div class="d">Spring de par over, du allerede mestrer</div></div>
+        <span class="switch"><input type="checkbox" id="setUnmasteredOnly"><label for="setUnmasteredOnly"></label></span>
+      </div>
+      <div class="toggle-row">
+        <div><div class="t">Dansk stemme</div><div class="d" id="voiceInfo">Leder efter stemme …</div></div>
+        <button class="btn ghost small" id="testVoice">Prøv</button>
+      </div>
+      <div style="margin-top:18px">
+        <button class="btn danger block" id="resetBtn">Nulstil alle fremskridt</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ============================================================
+   1) DATA  —  PASTE YOUR 500 ANTONYM PAIRS HERE
+   ------------------------------------------------------------
+   Each object MUST follow this exact shape:
+   {
+     wordA:   "stor",            // Danish word 1
+     wordB:   "lille",           // Danish word 2 (the antonym)
+     enA:     "big",             // English translation of word 1
+     enB:     "small",           // English translation of word 2
+     category:"Size",            // see CATEGORIES list below
+     difficulty:"Easy",          // "Easy" | "Medium" | "Hard"
+     exampleA:"Huset er stort.", // example sentence using word 1
+     exampleB:"Værelset er lille."// example sentence using word 2
+   }
+
+   Valid categories (used by Category Practice):
+   "Size","Time","Feelings","Personality","Direction","Quantity",
+   "Quality","Movement","Everyday adjectives","Verbs","Adverbs","Other"
+
+   ➜ Replace the sample array below with your full list of 500 pairs.
+     Keep the variable name ANTONYMS and the field names unchanged,
+     and the rest of the app will work automatically.
+   ============================================================ */
+
+const ANTONYMS = [
+  {wordA:"stor",wordB:"lille",enA:"big",enB:"small",category:"Size",difficulty:"Easy",exampleA:"Huset er stort.",exampleB:"Lejligheden er lille."},
+  {wordA:"høj",wordB:"lav",enA:"tall",enB:"short",category:"Size",difficulty:"Easy",exampleA:"Han er meget høj.",exampleB:"Bordet er lavt."},
+  {wordA:"bred",wordB:"smal",enA:"wide",enB:"narrow",category:"Size",difficulty:"Medium",exampleA:"Floden er bred her.",exampleB:"Gyden er smal."},
+  {wordA:"tyk",wordB:"tynd",enA:"thick",enB:"thin",category:"Size",difficulty:"Easy",exampleA:"Muren er tyk.",exampleB:"Tråden er tynd."},
+  {wordA:"dyb",wordB:"lavvandet",enA:"deep",enB:"shallow",category:"Size",difficulty:"Medium",exampleA:"Søen er meget dyb.",exampleB:"Bugten er lavvandet."},
+  {wordA:"fed",wordB:"mager",enA:"fat",enB:"skinny",category:"Everyday adjectives",difficulty:"Medium",exampleA:"Grisen er fed.",exampleB:"Katten er mager."},
+  {wordA:"hvid",wordB:"sort",enA:"white",enB:"black",category:"Everyday adjectives",difficulty:"Easy",exampleA:"Sneen er hvid.",exampleB:"Kullet er sort."},
+  {wordA:"mørk",wordB:"lys",enA:"dark",enB:"light",category:"Everyday adjectives",difficulty:"Easy",exampleA:"Kælderen er mørk.",exampleB:"Stuen er lys."},
+  {wordA:"klar",wordB:"mat",enA:"bright",enB:"dull",category:"Quality",difficulty:"Medium",exampleA:"Lyset er klart.",exampleB:"Farven virker mat."},
+  {wordA:"varm",wordB:"kold",enA:"hot",enB:"cold",category:"Everyday adjectives",difficulty:"Easy",exampleA:"Suppen er varm.",exampleB:"Vandet er koldt."},
+  {wordA:"lun",wordB:"kølig",enA:"warm",enB:"cool",category:"Everyday adjectives",difficulty:"Medium",exampleA:"Vejret er lunt i dag.",exampleB:"Aftenen er kølig."},
+  {wordA:"dag",wordB:"nat",enA:"day",enB:"night",category:"Time",difficulty:"Easy",exampleA:"Det er lys dag.",exampleB:"Det er mørk nat."},
+  {wordA:"morgen",wordB:"aften",enA:"morning",enB:"evening",category:"Time",difficulty:"Easy",exampleA:"Jeg løber om morgenen.",exampleB:"Vi spiser om aftenen."},
+  {wordA:"tidlig",wordB:"sen",enA:"early",enB:"late",category:"Time",difficulty:"Medium",exampleA:"Jeg står tidligt op.",exampleB:"Han kom sent."},
+  {wordA:"ung",wordB:"gammel",enA:"young",enB:"old",category:"Time",difficulty:"Easy",exampleA:"Hunden er ung.",exampleB:"Manden er gammel."},
+  {wordA:"ny",wordB:"gammel",enA:"new",enB:"old",category:"Quality",difficulty:"Easy",exampleA:"Telefonen er ny.",exampleB:"Huset er gammelt."},
+  {wordA:"hurtig",wordB:"langsom",enA:"fast",enB:"slow",category:"Everyday adjectives",difficulty:"Easy",exampleA:"Bilen er hurtig.",exampleB:"Sneglen er langsom."},
+  {wordA:"glad",wordB:"ked af det",enA:"happy",enB:"sad",category:"Feelings",difficulty:"Easy",exampleA:"Jeg er glad i dag.",exampleB:"Han er ked af det."},
+  {wordA:"rolig",wordB:"vred",enA:"calm",enB:"angry",category:"Feelings",difficulty:"Medium",exampleA:"Hun er helt rolig.",exampleB:"Chefen er vred."},
+  {wordA:"modig",wordB:"fej",enA:"brave",enB:"cowardly",category:"Feelings",difficulty:"Medium",exampleA:"Drengen er modig.",exampleB:"Han var alt for fej."},
+  {wordA:"selvsikker",wordB:"genert",enA:"confident",enB:"shy",category:"Personality",difficulty:"Medium",exampleA:"Hun virker selvsikker.",exampleB:"Drengen er genert."},
+  {wordA:"stolt",wordB:"skamfuld",enA:"proud",enB:"ashamed",category:"Feelings",difficulty:"Medium",exampleA:"Faren er stolt af sin søn.",exampleB:"Hun følte sig skamfuld."},
+  {wordA:"kærlighed",wordB:"had",enA:"love",enB:"hate",category:"Feelings",difficulty:"Hard",exampleA:"Kærlighed er stærk.",exampleB:"Had er farligt."},
+  {wordA:"våd",wordB:"tør",enA:"wet",enB:"dry",category:"Everyday adjectives",difficulty:"Easy",exampleA:"Tøjet er vådt.",exampleB:"Håndklædet er tørt."},
+  {wordA:"ren",wordB:"snavset",enA:"clean",enB:"dirty",category:"Quality",difficulty:"Medium",exampleA:"Skjorten er ren.",exampleB:"Gulvet er snavset."},
+  {wordA:"stærk",wordB:"svag",enA:"strong",enB:"weak",category:"Everyday adjectives",difficulty:"Medium",exampleA:"Han er meget stærk.",exampleB:"Kaffen er for svag."},
+  {wordA:"rask",wordB:"syg",enA:"healthy",enB:"sick",category:"Everyday adjectives",difficulty:"Easy",exampleA:"Barnet er rask igen.",exampleB:"Hun er syg i dag."},
+  {wordA:"levende",wordB:"død",enA:"alive",enB:"dead",category:"Quality",difficulty:"Medium",exampleA:"Planten er levende.",exampleB:"Træet er dødt."},
+  {wordA:"glat",wordB:"ru",enA:"smooth",enB:"rough",category:"Quality",difficulty:"Medium",exampleA:"Silken er glat.",exampleB:"Overfladen er ru."},
+  {wordA:"hård",wordB:"blød",enA:"hard",enB:"soft",category:"Quality",difficulty:"Easy",exampleA:"Stenen er hård.",exampleB:"Puden er blød."},
+  {wordA:"op",wordB:"ned",enA:"up",enB:"down",category:"Direction",difficulty:"Easy",exampleA:"Vi går op ad trappen.",exampleB:"Hun gik ned i kælderen."},
+  {wordA:"frem",wordB:"tilbage",enA:"forward",enB:"backward",category:"Direction",difficulty:"Medium",exampleA:"Gå et skridt frem.",exampleB:"Han trådte tilbage."},
+  {wordA:"ind",wordB:"ud",enA:"in",enB:"out",category:"Direction",difficulty:"Easy",exampleA:"Kom ind i huset.",exampleB:"Gå ud i haven."},
+  {wordA:"venstre",wordB:"højre",enA:"left",enB:"right",category:"Direction",difficulty:"Easy",exampleA:"Drej til venstre.",exampleB:"Drej til højre."},
+  {wordA:"nær",wordB:"fjern",enA:"near",enB:"far",category:"Direction",difficulty:"Medium",exampleA:"Vi bor nær skolen.",exampleB:"Byen er fjern herfra."},
+  {wordA:"over",wordB:"under",enA:"above",enB:"below",category:"Direction",difficulty:"Medium",exampleA:"Lampen hænger over bordet.",exampleB:"Katten sover under bordet."},
+  {wordA:"foran",wordB:"bag",enA:"front",enB:"back",category:"Direction",difficulty:"Medium",exampleA:"Bilen holder foran huset.",exampleB:"Haven ligger bag huset."},
+  {wordA:"god",wordB:"dårlig",enA:"good",enB:"bad",category:"Quality",difficulty:"Easy",exampleA:"Maden er god.",exampleB:"Vejret er dårligt."},
+  {wordA:"smuk",wordB:"grim",enA:"beautiful",enB:"ugly",category:"Quality",difficulty:"Medium",exampleA:"Hun er meget smuk.",exampleB:"Bygningen er grim."},
+  {wordA:"rigtig",wordB:"forkert",enA:"right",enB:"wrong",category:"Quality",difficulty:"Easy",exampleA:"Svaret er rigtigt.",exampleB:"Det var et forkert valg."},
+  {wordA:"sand",wordB:"falsk",enA:"true",enB:"false",category:"Other",difficulty:"Medium",exampleA:"Historien er sand.",exampleB:"Påstanden er falsk."},
+  {wordA:"retfærdig",wordB:"uretfærdig",enA:"fair",enB:"unfair",category:"Quality",difficulty:"Medium",exampleA:"Dommen var retfærdig.",exampleB:"Reglen er uretfærdig."},
+  {wordA:"mange",wordB:"få",enA:"many",enB:"few",category:"Quantity",difficulty:"Easy",exampleA:"Der er mange mennesker.",exampleB:"Der er få stole."},
+  {wordA:"meget",wordB:"lidt",enA:"much",enB:"little",category:"Quantity",difficulty:"Easy",exampleA:"Jeg har meget tid.",exampleB:"Hun har lidt mælk."},
+  {wordA:"fuld",wordB:"tom",enA:"full",enB:"empty",category:"Quantity",difficulty:"Easy",exampleA:"Glasset er fuldt.",exampleB:"Flasken er tom."},
+  {wordA:"tæt",wordB:"sparsom",enA:"dense",enB:"sparse",category:"Quantity",difficulty:"Hard",exampleA:"Skoven er tæt.",exampleB:"Trafikken var sparsom."},
+  {wordA:"høj",wordB:"stille",enA:"loud",enB:"quiet",category:"Quality",difficulty:"Easy",exampleA:"Musikken er høj.",exampleB:"Biblioteket er stille."},
+  {wordA:"støjende",wordB:"tavs",enA:"noisy",enB:"silent",category:"Quality",difficulty:"Medium",exampleA:"Klassen er støjende.",exampleB:"Rummet blev helt tavst."},
+  {wordA:"hård",wordB:"blid",enA:"harsh",enB:"gentle",category:"Personality",difficulty:"Medium",exampleA:"Tonen var hård.",exampleB:"Hun er blid mod børnene."},
+  {wordA:"solrig",wordB:"regnfuld",enA:"sunny",enB:"rainy",category:"Quality",difficulty:"Medium",exampleA:"Det er en solrig dag.",exampleB:"Sommeren var regnfuld."},
+  {wordA:"klar",wordB:"skyet",enA:"clear",enB:"cloudy",category:"Quality",difficulty:"Easy",exampleA:"Himlen er klar i dag.",exampleB:"Det er skyet i morgen."},
+  {wordA:"blæsende",wordB:"vindstille",enA:"windy",enB:"calm",category:"Quality",difficulty:"Hard",exampleA:"Det er blæsende i dag.",exampleB:"Vejret er vindstille."},
+  {wordA:"tør",wordB:"fugtig",enA:"dry",enB:"humid",category:"Quality",difficulty:"Medium",exampleA:"Luften er tør om vinteren.",exampleB:"Junglen er fugtig."},
+  {wordA:"åben",wordB:"lukket",enA:"open",enB:"closed",category:"Everyday adjectives",difficulty:"Easy",exampleA:"Butikken er åben.",exampleB:"Døren er lukket."},
+  {wordA:"starte",wordB:"stoppe",enA:"to start",enB:"to stop",category:"Verbs",difficulty:"Easy",exampleA:"Vi starter nu.",exampleB:"Bussen stopper her."},
+  {wordA:"begynde",wordB:"slutte",enA:"to begin",enB:"to end",category:"Verbs",difficulty:"Easy",exampleA:"Filmen begynder klokken otte.",exampleB:"Mødet slutter snart."},
+  {wordA:"komme",wordB:"gå",enA:"to come",enB:"to go",category:"Verbs",difficulty:"Easy",exampleA:"Kom herhen.",exampleB:"Vi skal gå nu."},
+  {wordA:"give",wordB:"tage",enA:"to give",enB:"to take",category:"Verbs",difficulty:"Easy",exampleA:"Giv mig bogen.",exampleB:"Tag din jakke med."},
+  {wordA:"sidde",wordB:"stå",enA:"to sit",enB:"to stand",category:"Verbs",difficulty:"Easy",exampleA:"Sæt dig ned og sid.",exampleB:"Han blev ved med at stå."},
+  {wordA:"stige",wordB:"falde",enA:"to rise",enB:"to fall",category:"Movement",difficulty:"Medium",exampleA:"Priserne stiger.",exampleB:"Bladene falder."},
+  {wordA:"vågne",wordB:"sove",enA:"to wake",enB:"to sleep",category:"Verbs",difficulty:"Easy",exampleA:"Jeg vågner klokken syv.",exampleB:"Barnet sover trygt."},
+  {wordA:"bedre",wordB:"værre",enA:"better",enB:"worse",category:"Quality",difficulty:"Medium",exampleA:"Det går bedre nu.",exampleB:"Det blev kun værre."},
+  {wordA:"mere",wordB:"mindre",enA:"more",enB:"less",category:"Quantity",difficulty:"Easy",exampleA:"Jeg vil have mere kaffe.",exampleB:"Spis mindre slik."},
+  {wordA:"større",wordB:"mindre",enA:"larger",enB:"smaller",category:"Size",difficulty:"Medium",exampleA:"Huset blev større.",exampleB:"Lejligheden er mindre."},
+  {wordA:"stærkere",wordB:"svagere",enA:"stronger",enB:"weaker",category:"Everyday adjectives",difficulty:"Medium",exampleA:"Han blev stærkere med tiden.",exampleB:"Signalet er svagere her."},
+  {wordA:"højere",wordB:"lavere",enA:"higher",enB:"lower",category:"Size",difficulty:"Medium",exampleA:"Flyet steg højere.",exampleB:"Prisen blev lavere."},
+  {wordA:"viden",wordB:"uvidenhed",enA:"knowledge",enB:"ignorance",category:"Other",difficulty:"Hard",exampleA:"Viden giver magt.",exampleB:"Uvidenhed kan skade."},
+  {wordA:"orden",wordB:"kaos",enA:"order",enB:"chaos",category:"Other",difficulty:"Hard",exampleA:"Der er orden på hans kontor.",exampleB:"Der herskede kaos i køkkenet."},
+  {wordA:"fred",wordB:"krig",enA:"peace",enB:"war",category:"Other",difficulty:"Medium",exampleA:"Landet har fred nu.",exampleB:"Krig ødelægger byer."},
+  {wordA:"rig",wordB:"fattig",enA:"rich",enB:"poor",category:"Everyday adjectives",difficulty:"Medium",exampleA:"Manden er meget rig.",exampleB:"Familien er fattig."},
+  {wordA:"succes",wordB:"fiasko",enA:"success",enB:"failure",category:"Other",difficulty:"Hard",exampleA:"Projektet blev en succes.",exampleB:"Forsøget endte i fiasko."},
+  {wordA:"lovlig",wordB:"ulovlig",enA:"legal",enB:"illegal",category:"Other",difficulty:"Medium",exampleA:"Det er fuldt lovligt.",exampleB:"Handlingen er ulovlig."},
+  {wordA:"mulig",wordB:"umulig",enA:"possible",enB:"impossible",category:"Other",difficulty:"Medium",exampleA:"Det er stadig muligt.",exampleB:"Opgaven virker umulig."},
+  {wordA:"svær",wordB:"let",enA:"difficult",enB:"easy",category:"Everyday adjectives",difficulty:"Medium",exampleA:"Eksamen var svær.",exampleB:"Opgaven er let."},
+  {wordA:"simpel",wordB:"kompleks",enA:"simple",enB:"complex",category:"Quality",difficulty:"Medium",exampleA:"Løsningen er simpel.",exampleB:"Systemet er komplekst."},
+  {wordA:"indre",wordB:"ydre",enA:"inner",enB:"outer",category:"Other",difficulty:"Hard",exampleA:"Hendes indre ro smitter.",exampleB:"Hans ydre fremtoning er rolig."},
+  {wordA:"indvendig",wordB:"udvendig",enA:"interior",enB:"exterior",category:"Other",difficulty:"Hard",exampleA:"Det indvendige rum er lyst.",exampleB:"Den udvendige mur er hvid."},
+  {wordA:"silkeblød",wordB:"ujævn",enA:"silky",enB:"bumpy",category:"Quality",difficulty:"Hard",exampleA:"Huden er silkeblød.",exampleB:"Vejen er ujævn."},
+  {wordA:"sød",wordB:"sur",enA:"sweet",enB:"sour",category:"Everyday adjectives",difficulty:"Easy",exampleA:"Kagen er sød.",exampleB:"Citronen er sur."},
+  {wordA:"bitter",wordB:"mild",enA:"bitter",enB:"bland",category:"Quality",difficulty:"Medium",exampleA:"Kaffen smager bittert.",exampleB:"Saucen er mild."},
+  {wordA:"duftende",wordB:"stinkende",enA:"fragrant",enB:"stinky",category:"Quality",difficulty:"Hard",exampleA:"Roserne er duftende.",exampleB:"Skraldet er stinkende."},
+  {wordA:"rodet",wordB:"ryddelig",enA:"messy",enB:"neat",category:"Quality",difficulty:"Medium",exampleA:"Værelset er rodet.",exampleB:"Skrivebordet er ryddeligt."},
+  {wordA:"krøllet",wordB:"presset",enA:"crumpled",enB:"pressed",category:"Quality",difficulty:"Hard",exampleA:"Skjorten er krøllet.",exampleB:"Bukserne er presset."},
+  {wordA:"synlig",wordB:"usynlig",enA:"visible",enB:"invisible",category:"Quality",difficulty:"Medium",exampleA:"Stjernen er synlig i nat.",exampleB:"Luften er usynlig."},
+  {wordA:"uigennemsigtig",wordB:"gennemsigtig",enA:"opaque",enB:"transparent",category:"Quality",difficulty:"Hard",exampleA:"Glasset er uigennemsigtigt.",exampleB:"Vinduet er gennemsigtigt."},
+  {wordA:"tit",wordB:"sjældent",enA:"often",enB:"rarely",category:"Adverbs",difficulty:"Medium",exampleA:"Vi ses tit.",exampleB:"Det sker sjældent."},
+  {wordA:"altid",wordB:"aldrig",enA:"always",enB:"never",category:"Adverbs",difficulty:"Medium",exampleA:"Jeg er altid glad.",exampleB:"Han er aldrig sur."},
+  {wordA:"intens",wordB:"mild",enA:"intense",enB:"mild",category:"Quality",difficulty:"Hard",exampleA:"Smerten var intens.",exampleB:"Klimaet er mildt."},
+  {wordA:"ekstrem",wordB:"moderat",enA:"extreme",enB:"moderate",category:"Quality",difficulty:"Hard",exampleA:"Vejret var ekstremt.",exampleB:"Han drikker moderat."},
+  {wordA:"tilstødende",wordB:"fjern",enA:"adjacent",enB:"distant",category:"Direction",difficulty:"Hard",exampleA:"Køkkenet har et tilstødende værelse.",exampleB:"Byen ligger fjern herfra."},
+  {wordA:"klar",wordB:"vag",enA:"clear",enB:"vague",category:"Quality",difficulty:"Medium",exampleA:"Beskeden var klar.",exampleB:"Svaret var vagt."},
+  {wordA:"tydelig",wordB:"sløret",enA:"distinct",enB:"blurry",category:"Quality",difficulty:"Medium",exampleA:"Billedet er tydeligt.",exampleB:"Fotoet er sløret."},
+  {wordA:"sandfærdig",wordB:"bedragerisk",enA:"truthful",enB:"deceptive",category:"Personality",difficulty:"Hard",exampleA:"Han gav et sandfærdigt svar.",exampleB:"Reklamen var bedragerisk."},
+  {wordA:"dydig",wordB:"syndig",enA:"virtuous",enB:"sinful",category:"Personality",difficulty:"Hard",exampleA:"Hun levede et dydigt liv.",exampleB:"Han følte sig syndig."},
+  {wordA:"favorit",wordB:"hadet",enA:"favorite",enB:"hated",category:"Feelings",difficulty:"Medium",exampleA:"Den film er min favorit.",exampleB:"Han er den mest hadede chef."},
+  {wordA:"smart",wordB:"dum",enA:"smart",enB:"stupid",category:"Personality",difficulty:"Easy",exampleA:"Hun er meget smart.",exampleB:"Det var en dum idé."},
+  {wordA:"vis",wordB:"tåbelig",enA:"wise",enB:"foolish",category:"Personality",difficulty:"Hard",exampleA:"Den gamle mand er vis.",exampleB:"Planen var tåbelig."},
+  {wordA:"tilregnelig",wordB:"sindssyg",enA:"sane",enB:"insane",category:"Personality",difficulty:"Hard",exampleA:"Lægen erklærede ham tilregnelig.",exampleB:"Planen lød sindssyg."},
+  {wordA:"lydig",wordB:"ulydig",enA:"obedient",enB:"defiant",category:"Personality",difficulty:"Medium",exampleA:"Hunden er lydig.",exampleB:"Barnet var ulydigt."},
+  {wordA:"høflig",wordB:"uforskammet",enA:"polite",enB:"rude",category:"Personality",difficulty:"Medium",exampleA:"Vær altid høflig.",exampleB:"Det var uforskammet."},
+  {wordA:"gavmild",wordB:"nærig",enA:"generous",enB:"stingy",category:"Personality",difficulty:"Hard",exampleA:"Han er meget gavmild.",exampleB:"Hun er lidt nærig."},
+  {wordA:"ærlig",wordB:"uærlig",enA:"honest",enB:"dishonest",category:"Personality",difficulty:"Medium",exampleA:"Han er en ærlig mand.",exampleB:"Det er uærligt at lyve."},
+  {wordA:"entusiastisk",wordB:"apatisk",enA:"enthusiastic",enB:"apathetic",category:"Personality",difficulty:"Hard",exampleA:"Hun var entusiastisk over jobbet.",exampleB:"Han virkede apatisk."},
+  {wordA:"ivrig",wordB:"modvillig",enA:"eager",enB:"reluctant",category:"Personality",difficulty:"Hard",exampleA:"Drengen var ivrig efter at starte.",exampleB:"Hun var modvillig og ville helst ikke hjælpe."},
+  {wordA:"vinder",wordB:"taber",enA:"winner",enB:"loser",category:"Other",difficulty:"Medium",exampleA:"Hun blev kåret som vinder.",exampleB:"Han følte sig som en taber."},
+  {wordA:"allieret",wordB:"fjendtlig",enA:"allied",enB:"hostile",category:"Other",difficulty:"Hard",exampleA:"Landene er allierede.",exampleB:"Stemningen var fjendtlig."},
+  {wordA:"ven",wordB:"fjende",enA:"friend",enB:"enemy",category:"Other",difficulty:"Easy",exampleA:"Han er min bedste ven.",exampleB:"De blev fjender."},
+  {wordA:"kærlighed",wordB:"fjendskab",enA:"love",enB:"enmity",category:"Feelings",difficulty:"Hard",exampleA:"Kærlighed bandt dem sammen.",exampleB:"Fjendskab splittede familien."},
+  {wordA:"rentabel",wordB:"urentabel",enA:"profitable",enB:"unprofitable",category:"Other",difficulty:"Hard",exampleA:"Forretningen er rentabel.",exampleB:"Projektet blev urentabelt."},
+  {wordA:"overkommelig",wordB:"dyr",enA:"affordable",enB:"expensive",category:"Quality",difficulty:"Medium",exampleA:"Lejligheden er overkommelig.",exampleB:"Bilen er dyr."},
+  {wordA:"i form",wordB:"ude af form",enA:"fit",enB:"unfit",category:"Other",difficulty:"Medium",exampleA:"Han er virkelig i form.",exampleB:"Jeg er helt ude af form."},
+  {wordA:"næringsrig",wordB:"næringsfattig",enA:"nutritious",enB:"empty of nutrients",category:"Quality",difficulty:"Hard",exampleA:"Grøntsager er næringsrige.",exampleB:"Slik er næringsfattigt."},
+  {wordA:"fremgang",wordB:"tilbagegang",enA:"progress",enB:"regress",category:"Other",difficulty:"Hard",exampleA:"Virksomheden viser fremgang.",exampleB:"Salget er i tilbagegang."},
+  {wordA:"vækst",wordB:"nedgang",enA:"growth",enB:"decline",category:"Other",difficulty:"Medium",exampleA:"Økonomien har vækst.",exampleB:"Befolkningen er i nedgang."},
+  {wordA:"fokus",wordB:"distraktion",enA:"focus",enB:"distraction",category:"Other",difficulty:"Medium",exampleA:"Hun arbejder med fuldt fokus.",exampleB:"Telefonen er en distraktion."},
+  {wordA:"opmærksom",wordB:"forsømmelig",enA:"attentive",enB:"negligent",category:"Personality",difficulty:"Hard",exampleA:"Læreren er meget opmærksom.",exampleB:"Han var forsømmelig med arbejdet."},
+  {wordA:"væsentlig",wordB:"ubetydelig",enA:"significant",enB:"insignificant",category:"Quality",difficulty:"Hard",exampleA:"Det er en væsentlig forskel.",exampleB:"Fejlen var ubetydelig."},
+  {wordA:"overlegen",wordB:"underlegen",enA:"superior",enB:"inferior",category:"Other",difficulty:"Hard",exampleA:"Holdet var overlegent.",exampleB:"Modstanderen virkede underlegen."},
+  {wordA:"dominerende",wordB:"underdanig",enA:"dominant",enB:"submissive",category:"Personality",difficulty:"Hard",exampleA:"Han har en dominerende stil.",exampleB:"Hunden var underdanig."},
+  {wordA:"vild",wordB:"tam",enA:"wild",enB:"tame",category:"Quality",difficulty:"Medium",exampleA:"Ulven er vild.",exampleB:"Kaninen er tam."},
+  {wordA:"civiliseret",wordB:"primitiv",enA:"civilized",enB:"primitive",category:"Other",difficulty:"Hard",exampleA:"Samfundet er civiliseret.",exampleB:"Værktøjet var primitivt."},
+  {wordA:"urban",wordB:"landlig",enA:"urban",enB:"rural",category:"Other",difficulty:"Medium",exampleA:"Hun bor i et urbant område.",exampleB:"De bor i et landligt område."},
+  {wordA:"komfortabel",wordB:"ubehagelig",enA:"comfortable",enB:"uncomfortable",category:"Quality",difficulty:"Medium",exampleA:"Sofaen er komfortabel.",exampleB:"Stolen er ubehagelig."},
+  {wordA:"fredelig",wordB:"hektisk",enA:"peaceful",enB:"hectic",category:"Quality",difficulty:"Medium",exampleA:"Landsbyen er fredelig.",exampleB:"Hverdagen er hektisk."},
+  {wordA:"afslappende",wordB:"stressende",enA:"relaxing",enB:"stressful",category:"Quality",difficulty:"Medium",exampleA:"Ferien var afslappende.",exampleB:"Eksamen var stressende."},
+  {wordA:"strålende",wordB:"mat",enA:"brilliant",enB:"dull",category:"Quality",difficulty:"Medium",exampleA:"Solen skinner strålende.",exampleB:"Lyset var mat."},
+  {wordA:"snakkesalig",wordB:"tavs",enA:"talkative",enB:"silent",category:"Personality",difficulty:"Hard",exampleA:"Hun er meget snakkesalig.",exampleB:"Han forblev tavs."},
+  {wordA:"verbal",wordB:"nonverbal",enA:"verbal",enB:"nonverbal",category:"Other",difficulty:"Hard",exampleA:"Det var en verbal aftale.",exampleB:"Han brugte nonverbal kommunikation."},
+  {wordA:"bestemt",wordB:"genert",enA:"assertive",enB:"timid",category:"Personality",difficulty:"Medium",exampleA:"Hun talte bestemt.",exampleB:"Drengen var genert."},
+  {wordA:"dristig",wordB:"forsigtig",enA:"bold",enB:"cautious",category:"Personality",difficulty:"Medium",exampleA:"Planen var dristig.",exampleB:"Han kørte forsigtigt."},
+  {wordA:"klar",wordB:"uforberedt",enA:"ready",enB:"unprepared",category:"Quality",difficulty:"Medium",exampleA:"Jeg er klar nu.",exampleB:"Han var helt uforberedt."},
+  {wordA:"organiseret",wordB:"kaotisk",enA:"organized",enB:"chaotic",category:"Quality",difficulty:"Medium",exampleA:"Skrivebordet er organiseret.",exampleB:"Mødet var kaotisk."},
+  {wordA:"passioneret",wordB:"kold",enA:"passionate",enB:"cold",category:"Feelings",difficulty:"Hard",exampleA:"Hun talte passioneret om sagen.",exampleB:"Hans svar var koldt."},
+  {wordA:"entusiastisk",wordB:"ligegyldig",enA:"enthusiastic",enB:"indifferent",category:"Feelings",difficulty:"Hard",exampleA:"Han var entusiastisk over rejsen.",exampleB:"Hun virkede ligegyldig."},
+  {wordA:"stabil",wordB:"ustabil",enA:"stable",enB:"unstable",category:"Quality",difficulty:"Medium",exampleA:"Økonomien er stabil.",exampleB:"Situationen er ustabil."},
+  {wordA:"elegant",wordB:"akavet",enA:"elegant",enB:"awkward",category:"Quality",difficulty:"Medium",exampleA:"Kjolen er elegant.",exampleB:"Situationen var akavet."},
+  {wordA:"graciøs",wordB:"klodset",enA:"graceful",enB:"clumsy",category:"Quality",difficulty:"Hard",exampleA:"Danseren var graciøs.",exampleB:"Han er lidt klodset."},
+  {wordA:"flydende",wordB:"hakkende",enA:"fluent",enB:"halting",category:"Quality",difficulty:"Hard",exampleA:"Hun taler flydende dansk.",exampleB:"Hans tale var hakkende."},
+  {wordA:"solid",wordB:"skrøbelig",enA:"solid",enB:"fragile",category:"Quality",difficulty:"Medium",exampleA:"Møblet er solidt.",exampleB:"Vasen er skrøbelig."},
+  {wordA:"stiv",wordB:"fleksibel",enA:"rigid",enB:"flexible",category:"Quality",difficulty:"Medium",exampleA:"Reglerne er stive.",exampleB:"Planen er fleksibel."},
+  {wordA:"oplyst",wordB:"skyggefuld",enA:"illuminated",enB:"shadowy",category:"Quality",difficulty:"Hard",exampleA:"Scenen var oplyst.",exampleB:"Gyden var skyggefuld."},
+  {wordA:"behagelig",wordB:"ubehagelig",enA:"pleasant",enB:"unpleasant",category:"Quality",difficulty:"Medium",exampleA:"Vejret er behageligt.",exampleB:"Lugten var ubehagelig."},
+  {wordA:"frisk",wordB:"gammel",enA:"fresh",enB:"stale",category:"Quality",difficulty:"Easy",exampleA:"Brødet er frisk.",exampleB:"Brødet er blevet gammelt."},
+  {wordA:"lækker",wordB:"ulækker",enA:"delicious",enB:"disgusting",category:"Everyday adjectives",difficulty:"Easy",exampleA:"Maden smager lækkert.",exampleB:"Lugten var ulækker."},
+  {wordA:"velsmagende",wordB:"fad",enA:"savory",enB:"bland",category:"Quality",difficulty:"Hard",exampleA:"Suppen er velsmagende.",exampleB:"Risen smagte fad."},
+  {wordA:"mør",wordB:"sej",enA:"tender",enB:"tough",category:"Quality",difficulty:"Medium",exampleA:"Kødet er mørt.",exampleB:"Bøffen var sej."},
+  {wordA:"musikalsk",wordB:"disharmonisk",enA:"musical",enB:"discordant",category:"Quality",difficulty:"Hard",exampleA:"Sangen lyder musikalsk.",exampleB:"Akkorden var disharmonisk."},
+  {wordA:"melodisk",wordB:"skinger",enA:"melodic",enB:"harsh",category:"Quality",difficulty:"Hard",exampleA:"Stemmen er melodisk.",exampleB:"Lyden var skinger."},
+  {wordA:"center",wordB:"kant",enA:"center",enB:"edge",category:"Direction",difficulty:"Medium",exampleA:"Bordet står i centrum.",exampleB:"Han sad helt ude i kanten."},
+  {wordA:"proksimal",wordB:"distal",enA:"proximal",enB:"distal",category:"Other",difficulty:"Hard",exampleA:"Smerten sidder proksimalt.",exampleB:"Følelsen var distal."},
+  {wordA:"mild",wordB:"alvorlig",enA:"mild",enB:"severe",category:"Quality",difficulty:"Medium",exampleA:"Forkølelsen var mild.",exampleB:"Skaden var alvorlig."},
+  {wordA:"blid",wordB:"voldsom",enA:"gentle",enB:"violent",category:"Quality",difficulty:"Medium",exampleA:"Brisen var blid.",exampleB:"Stormen var voldsom."},
+  {wordA:"øge",wordB:"mindske",enA:"to increase",enB:"to decrease",category:"Verbs",difficulty:"Medium",exampleA:"Vi vil øge salget.",exampleB:"De vil mindske udgifterne."},
+  {wordA:"udvide",wordB:"skrumpe",enA:"to expand",enB:"to shrink",category:"Verbs",difficulty:"Medium",exampleA:"Firmaet vil udvide.",exampleB:"Markedet begyndte at skrumpe."},
+  {wordA:"identisk",wordB:"forskellig",enA:"identical",enB:"different",category:"Quality",difficulty:"Medium",exampleA:"De to tasker er identiske.",exampleB:"Meningerne er forskellige."},
+  {wordA:"lignende",wordB:"uensartet",enA:"similar",enB:"dissimilar",category:"Quality",difficulty:"Hard",exampleA:"Vi har lignende huse.",exampleB:"Stilene er uensartede."},
+  {wordA:"samme",wordB:"modsat",enA:"same",enB:"opposite",category:"Other",difficulty:"Medium",exampleA:"Vi har samme mening.",exampleB:"Hun har den modsatte holdning."},
+  {wordA:"intern",wordB:"ekstern",enA:"internal",enB:"external",category:"Other",difficulty:"Hard",exampleA:"Det er et internt møde.",exampleB:"Vi har en ekstern konsulent."},
+  {wordA:"kort",wordB:"udvidet",enA:"brief",enB:"extended",category:"Time",difficulty:"Medium",exampleA:"Mødet var kort.",exampleB:"Vi fik en udvidet frist."},
+  {wordA:"midlertidig",wordB:"permanent",enA:"temporary",enB:"permanent",category:"Time",difficulty:"Hard",exampleA:"Det er en midlertidig løsning.",exampleB:"Han fik en permanent stilling."},
+  {wordA:"lille",wordB:"betydelig",enA:"slight",enB:"considerable",category:"Quantity",difficulty:"Medium",exampleA:"Der var en lille forskel.",exampleB:"Det kostede et betydeligt beløb."},
+  {wordA:"minimal",wordB:"maksimal",enA:"minimal",enB:"maximal",category:"Quantity",difficulty:"Hard",exampleA:"Risikoen er minimal.",exampleB:"Vi ønsker maksimal effekt."},
+  {wordA:"fortid",wordB:"fremtid",enA:"past",enB:"future",category:"Time",difficulty:"Hard",exampleA:"Det er fortid nu.",exampleB:"Tænk på fremtiden."},
+  {wordA:"førstnævnte",wordB:"sidstnævnte",enA:"former",enB:"latter",category:"Other",difficulty:"Hard",exampleA:"Førstnævnte mulighed er bedst.",exampleB:"Sidstnævnte er billigere."},
+  {wordA:"før",wordB:"efter",enA:"before",enB:"after",category:"Time",difficulty:"Easy",exampleA:"Vi mødes før frokost.",exampleB:"Han kom efter mig."},
+  {wordA:"virkelig",wordB:"imaginær",enA:"real",enB:"imaginary",category:"Other",difficulty:"Hard",exampleA:"Det er en virkelig historie.",exampleB:"Vennen er imaginær."},
+  {wordA:"faktisk",wordB:"potentiel",enA:"actual",enB:"potential",category:"Other",difficulty:"Hard",exampleA:"Det faktiske resultat var godt.",exampleB:"Hun er en potentiel kunde."},
+  {wordA:"konkret",wordB:"abstrakt",enA:"concrete",enB:"abstract",category:"Other",difficulty:"Hard",exampleA:"Giv mig et konkret eksempel.",exampleB:"Ideen er meget abstrakt."},
+  {wordA:"ægte",wordB:"forfalsket",enA:"authentic",enB:"counterfeit",category:"Quality",difficulty:"Hard",exampleA:"Maleriet er ægte.",exampleB:"Pengesedlen var forfalsket."},
+  {wordA:"ægte",wordB:"falsk",enA:"genuine",enB:"fake",category:"Quality",difficulty:"Medium",exampleA:"Diamanten er ægte.",exampleB:"Smykket er falsk."},
+  {wordA:"rigelig",wordB:"knap",enA:"abundant",enB:"scarce",category:"Quantity",difficulty:"Hard",exampleA:"Maden var rigelig.",exampleB:"Vandet er knapt."},
+  {wordA:"overskud",wordB:"underskud",enA:"surplus",enB:"deficit",category:"Other",difficulty:"Hard",exampleA:"Firmaet har overskud i år.",exampleB:"Budgettet har et underskud."},
+  {wordA:"vinde",wordB:"opgive",enA:"to gain",enB:"to relinquish",category:"Verbs",difficulty:"Medium",exampleA:"Vi vil vinde indflydelse.",exampleB:"Han måtte opgive sin titel."},
+  {wordA:"aktiv",wordB:"passiv",enA:"active",enB:"passive",category:"Quality",difficulty:"Medium",exampleA:"Hun er meget aktiv.",exampleB:"Han er ret passiv."},
+  {wordA:"dynamisk",wordB:"statisk",enA:"dynamic",enB:"static",category:"Quality",difficulty:"Hard",exampleA:"Teamet er dynamisk.",exampleB:"Situationen er statisk."},
+  {wordA:"hel",wordB:"delvis",enA:"whole",enB:"partial",category:"Quantity",difficulty:"Medium",exampleA:"Han spiste hele kagen.",exampleB:"Vi fik kun delvis betaling."},
+  {wordA:"komplet",wordB:"ufuldstændig",enA:"complete",enB:"incomplete",category:"Quality",difficulty:"Medium",exampleA:"Listen er komplet.",exampleB:"Rapporten er ufuldstændig."},
+  {wordA:"intens",wordB:"afslappet",enA:"intense",enB:"relaxed",category:"Quality",difficulty:"Medium",exampleA:"Træningen var intens.",exampleB:"Stemningen var afslappet."},
+  {wordA:"massiv",wordB:"lille",enA:"massive",enB:"tiny",category:"Size",difficulty:"Medium",exampleA:"Bygningen er massiv.",exampleB:"Insektet er lille."},
+  {wordA:"enorm",wordB:"mikroskopisk",enA:"enormous",enB:"microscopic",category:"Size",difficulty:"Hard",exampleA:"Elefanten er enorm.",exampleB:"Bakterien er mikroskopisk."},
+  {wordA:"offentlig",wordB:"privat",enA:"public",enB:"private",category:"Other",difficulty:"Medium",exampleA:"Det er en offentlig park.",exampleB:"Det er en privat have."},
+  {wordA:"logisk",wordB:"ulogisk",enA:"logical",enB:"illogical",category:"Quality",difficulty:"Medium",exampleA:"Argumentet er logisk.",exampleB:"Hans reaktion var ulogisk."},
+  {wordA:"rationel",wordB:"irrationel",enA:"rational",enB:"irrational",category:"Quality",difficulty:"Hard",exampleA:"Beslutningen var rationel.",exampleB:"Frygten er irrationel."},
+  {wordA:"sandsynlig",wordB:"usandsynlig",enA:"probable",enB:"improbable",category:"Quality",difficulty:"Hard",exampleA:"Det er sandsynligt, at det regner.",exampleB:"Det er usandsynligt, at han kommer."},
+  {wordA:"sikker",wordB:"usikker",enA:"certain",enB:"uncertain",category:"Quality",difficulty:"Medium",exampleA:"Jeg er sikker på det.",exampleB:"Hun er usikker på valget."},
+  {wordA:"sikker",wordB:"tvivlsom",enA:"sure",enB:"doubtful",category:"Quality",difficulty:"Medium",exampleA:"Han er sikker i sin sag.",exampleB:"Resultatet er tvivlsomt."},
+  {wordA:"selvsikker",wordB:"usikker",enA:"confident",enB:"unsure",category:"Personality",difficulty:"Medium",exampleA:"Hun virker selvsikker.",exampleB:"Han er usikker på sig selv."},
+  {wordA:"gunstig",wordB:"ugunstig",enA:"favorable",enB:"unfavorable",category:"Quality",difficulty:"Hard",exampleA:"Vilkårene er gunstige.",exampleB:"Vejret var ugunstigt."},
+  {wordA:"detaljeret",wordB:"vag",enA:"detailed",enB:"vague",category:"Quality",difficulty:"Hard",exampleA:"Planen er detaljeret.",exampleB:"Beskrivelsen er vag."},
+  {wordA:"specifik",wordB:"generel",enA:"specific",enB:"general",category:"Quality",difficulty:"Medium",exampleA:"Giv mig et specifikt eksempel.",exampleB:"Det er en generel regel."},
+  {wordA:"troværdig",wordB:"upålidelig",enA:"trustworthy",enB:"unreliable",category:"Personality",difficulty:"Hard",exampleA:"Han er en troværdig kilde.",exampleB:"Bilen er upålidelig."},
+  {wordA:"pålidelig",wordB:"inkonsekvent",enA:"dependable",enB:"inconsistent",category:"Personality",difficulty:"Hard",exampleA:"Hun er meget pålidelig.",exampleB:"Hans humør er inkonsekvent."},
+  {wordA:"sikker",wordB:"farlig",enA:"safe",enB:"dangerous",category:"Quality",difficulty:"Easy",exampleA:"Vejen er sikker.",exampleB:"Isen er farlig."},
+  {wordA:"stram",wordB:"løs",enA:"tight",enB:"loose",category:"Quality",difficulty:"Medium",exampleA:"Bukserne er stramme.",exampleB:"Skruen er løs."},
+  {wordA:"respekt",wordB:"respektløshed",enA:"respect",enB:"disrespect",category:"Other",difficulty:"Hard",exampleA:"Han viser respekt for andre.",exampleB:"Det var ren respektløshed."},
+  {wordA:"beundring",wordB:"foragt",enA:"admiration",enB:"contempt",category:"Feelings",difficulty:"Hard",exampleA:"Hun så på ham med beundring.",exampleB:"Han talte med foragt."},
+  {wordA:"skør",wordB:"holdbar",enA:"brittle",enB:"durable",category:"Quality",difficulty:"Hard",exampleA:"Glasset er skørt.",exampleB:"Materialet er holdbart."},
+  {wordA:"fleksibel",wordB:"ufleksibel",enA:"flexible",enB:"inflexible",category:"Quality",difficulty:"Medium",exampleA:"Skemaet er fleksibelt.",exampleB:"Reglerne er ufleksible."},
+  {wordA:"ryddelig",wordB:"uordentlig",enA:"neat",enB:"untidy",category:"Quality",difficulty:"Medium",exampleA:"Køkkenet er ryddeligt.",exampleB:"Værelset er uordentligt."},
+  {wordA:"pletfri",wordB:"plettet",enA:"spotless",enB:"stained",category:"Quality",difficulty:"Hard",exampleA:"Bordet er pletfrit.",exampleB:"Dugen er plettet."},
+  {wordA:"beskeden",wordB:"pralende",enA:"modest",enB:"boastful",category:"Personality",difficulty:"Hard",exampleA:"Hun er meget beskeden.",exampleB:"Han er pralende af natur."},
+  {wordA:"venlig",wordB:"grusom",enA:"kind",enB:"cruel",category:"Personality",difficulty:"Medium",exampleA:"Hun er altid venlig.",exampleB:"Han var grusom mod dyrene."},
+  {wordA:"sympatisk",wordB:"usympatisk",enA:"likeable",enB:"unlikeable",category:"Personality",difficulty:"Hard",exampleA:"Lægen var sympatisk.",exampleB:"Chefen virkede usympatisk."},
+  {wordA:"omsorgsfuld",wordB:"forsømmelig",enA:"caring",enB:"neglectful",category:"Personality",difficulty:"Hard",exampleA:"Hun er en omsorgsfuld mor.",exampleB:"Faren var forsømmelig."},
+  {wordA:"loyal",wordB:"forræderisk",enA:"loyal",enB:"treacherous",category:"Personality",difficulty:"Hard",exampleA:"Hunden er loyal.",exampleB:"Vennen var forræderisk."},
+  {wordA:"trofast",wordB:"utro",enA:"faithful",enB:"unfaithful",category:"Personality",difficulty:"Medium",exampleA:"Han er trofast mod hende.",exampleB:"Hun var utro mod ham."},
+  {wordA:"oprigtig",wordB:"hyklerisk",enA:"sincere",enB:"hypocritical",category:"Personality",difficulty:"Hard",exampleA:"Hendes undskyldning var oprigtig.",exampleB:"Hans ord virkede hykleriske."},
+  {wordA:"åben",wordB:"hemmelighedsfuld",enA:"transparent",enB:"secretive",category:"Personality",difficulty:"Medium",exampleA:"Chefen er åben om planerne.",exampleB:"Han er meget hemmelighedsfuld."},
+  {wordA:"munter",wordB:"melankolsk",enA:"cheerful",enB:"melancholy",category:"Feelings",difficulty:"Hard",exampleA:"Hun er altid munter.",exampleB:"Sangen lyder melankolsk."},
+  {wordA:"lystig",wordB:"dyster",enA:"jolly",enB:"somber",category:"Feelings",difficulty:"Hard",exampleA:"Festen var lystig.",exampleB:"Stemningen blev dyster."},
+  {wordA:"livlig",wordB:"kedelig",enA:"lively",enB:"dull",category:"Feelings",difficulty:"Medium",exampleA:"Barnet er livligt.",exampleB:"Foredraget var kedeligt."},
+  {wordA:"levende",wordB:"bleg",enA:"vibrant",enB:"pale",category:"Quality",difficulty:"Medium",exampleA:"Farverne er levende.",exampleB:"Hendes ansigt var blegt."},
+  {wordA:"udadvendt",wordB:"reserveret",enA:"outgoing",enB:"reserved",category:"Personality",difficulty:"Hard",exampleA:"Hun er meget udadvendt.",exampleB:"Han er ret reserveret."},
+  {wordA:"opmærksom",wordB:"tungnem",enA:"perceptive",enB:"obtuse",category:"Personality",difficulty:"Hard",exampleA:"Læreren er opmærksom på detaljer.",exampleB:"Han virkede tungnem."},
+  {wordA:"indsigtsfuld",wordB:"overfladisk",enA:"insightful",enB:"shallow",category:"Personality",difficulty:"Hard",exampleA:"Hendes kommentar var indsigtsfuld.",exampleB:"Samtalen var overfladisk."},
+  {wordA:"vidende",wordB:"uvidende",enA:"knowledgeable",enB:"ignorant",category:"Personality",difficulty:"Hard",exampleA:"Han er meget vidende om historie.",exampleB:"Hun var uvidende om reglerne."},
+  {wordA:"lærd",wordB:"uskolet",enA:"learned",enB:"unschooled",category:"Personality",difficulty:"Hard",exampleA:"Professoren er meget lærd.",exampleB:"Arbejderen var uskolet."},
+  {wordA:"analytisk",wordB:"intuitiv",enA:"analytical",enB:"intuitive",category:"Personality",difficulty:"Hard",exampleA:"Han tænker analytisk.",exampleB:"Hun handler intuitivt."},
+  {wordA:"metodisk",wordB:"tilfældig",enA:"methodical",enB:"haphazard",category:"Personality",difficulty:"Hard",exampleA:"Hun arbejder metodisk.",exampleB:"Planen virkede tilfældig."},
+  {wordA:"muskuløs",wordB:"svag",enA:"muscular",enB:"weak",category:"Everyday adjectives",difficulty:"Medium",exampleA:"Han er meget muskuløs.",exampleB:"Armen føltes svag."},
+  {wordA:"adræt",wordB:"klodset",enA:"agile",enB:"clumsy",category:"Quality",difficulty:"Hard",exampleA:"Katten er adræt.",exampleB:"Han er lidt klodset."},
+  {wordA:"atletisk",wordB:"stillesiddende",enA:"athletic",enB:"sedentary",category:"Quality",difficulty:"Hard",exampleA:"Hun har en atletisk krop.",exampleB:"Han har et stillesiddende job."},
+  {wordA:"energisk",wordB:"sløv",enA:"energetic",enB:"lethargic",category:"Quality",difficulty:"Medium",exampleA:"Hunden er energisk.",exampleB:"Han følte sig sløv."},
+  {wordA:"kraftfuld",wordB:"svagelig",enA:"vigorous",enB:"feeble",category:"Quality",difficulty:"Hard",exampleA:"Motoren er kraftfuld.",exampleB:"Den gamle mand er svagelig."},
+  {wordA:"skinger",wordB:"dyb",enA:"shrill",enB:"deep",category:"Quality",difficulty:"Hard",exampleA:"Stemmen var skinger.",exampleB:"Hans stemme er dyb."},
+  {wordA:"prikkende",wordB:"følelsesløs",enA:"tingling",enB:"numb",category:"Quality",difficulty:"Hard",exampleA:"Foden føltes prikkende.",exampleB:"Hånden var følelsesløs."},
+  {wordA:"skarp",wordB:"mild",enA:"pungent",enB:"mild",category:"Quality",difficulty:"Hard",exampleA:"Osten har en skarp lugt.",exampleB:"Smagen er mild."},
+  {wordA:"besk",wordB:"sød",enA:"acrid",enB:"sweet",category:"Quality",difficulty:"Hard",exampleA:"Røgen lugtede besk.",exampleB:"Frugten smager sødt."},
+  {wordA:"stærk",wordB:"mild",enA:"spicy",enB:"bland",category:"Everyday adjectives",difficulty:"Medium",exampleA:"Curryen er stærk.",exampleB:"Suppen er mild."},
+  {wordA:"syrlig",wordB:"mild",enA:"tart",enB:"mellow",category:"Quality",difficulty:"Hard",exampleA:"Æblet smager syrligt.",exampleB:"Vinen er mild."},
+  {wordA:"kortvarig",wordB:"evig",enA:"momentary",enB:"eternal",category:"Time",difficulty:"Hard",exampleA:"Glæden var kortvarig.",exampleB:"Kærligheden er evig."},
+  {wordA:"flygtig",wordB:"varig",enA:"fleeting",enB:"lasting",category:"Time",difficulty:"Hard",exampleA:"Øjeblikket var flygtigt.",exampleB:"Indtrykket var varigt."},
+  {wordA:"forbigående",wordB:"permanent",enA:"transient",enB:"permanent",category:"Time",difficulty:"Hard",exampleA:"Smerten er forbigående.",exampleB:"Løsningen er permanent."},
+  {wordA:"flygtig",wordB:"vedvarende",enA:"ephemeral",enB:"enduring",category:"Time",difficulty:"Hard",exampleA:"Modens trends er flygtige.",exampleB:"Venskabet er vedvarende."},
+  {wordA:"pludselig",wordB:"gradvis",enA:"abrupt",enB:"gradual",category:"Time",difficulty:"Hard",exampleA:"Stoppet var pludseligt.",exampleB:"Forandringen var gradvis."},
+  {wordA:"pludselig",wordB:"langsom",enA:"sudden",enB:"slow",category:"Time",difficulty:"Medium",exampleA:"Det kom som et pludseligt chok.",exampleB:"Bedringen var langsom."},
+  {wordA:"hurtig",wordB:"adstadig",enA:"rapid",enB:"leisurely",category:"Everyday adjectives",difficulty:"Hard",exampleA:"Udviklingen var hurtig.",exampleB:"De tog en adstadig gåtur."},
+  {wordA:"rap",wordB:"træg",enA:"swift",enB:"sluggish",category:"Quality",difficulty:"Hard",exampleA:"Reaktionen var rap.",exampleB:"Systemet var trægt."},
+  {wordA:"prompte",wordB:"forsinket",enA:"prompt",enB:"tardy",category:"Quality",difficulty:"Hard",exampleA:"Hun svarede prompte på mailen.",exampleB:"Toget var forsinket."},
+  {wordA:"miniature",wordB:"gigantisk",enA:"miniature",enB:"gigantic",category:"Size",difficulty:"Hard",exampleA:"Huset er bygget i miniature.",exampleB:"Bygningen er gigantisk."},
+  {wordA:"spinkel",wordB:"overstørrelse",enA:"petite",enB:"oversized",category:"Size",difficulty:"Hard",exampleA:"Hun har en spinkel figur.",exampleB:"Trøjen er i overstørrelse."},
+  {wordA:"bred",wordB:"begrænset",enA:"wide",enB:"restricted",category:"Size",difficulty:"Medium",exampleA:"Han har et bredt udvalg.",exampleB:"Adgangen er begrænset."},
+  {wordA:"vidtstrakt",wordB:"begrænset",enA:"expansive",enB:"limited",category:"Size",difficulty:"Hard",exampleA:"Udsigten er vidtstrakt.",exampleB:"Budgettet er begrænset."},
+  {wordA:"absolut",wordB:"relativt",enA:"absolutely",enB:"relatively",category:"Adverbs",difficulty:"Hard",exampleA:"Det er absolut sandt.",exampleB:"Prisen er relativt høj."},
+  {wordA:"ekstremt",wordB:"let",enA:"extremely",enB:"slightly",category:"Adverbs",difficulty:"Medium",exampleA:"Det var ekstremt koldt.",exampleB:"Suppen er let krydret."},
+  {wordA:"fuldstændig",wordB:"delvist",enA:"utterly",enB:"partially",category:"Adverbs",difficulty:"Hard",exampleA:"Han var fuldstændig udmattet.",exampleB:"Opgaven er delvist løst."},
+  {wordA:"helt",wordB:"noget",enA:"completely",enB:"somewhat",category:"Adverbs",difficulty:"Medium",exampleA:"Jeg er helt enig.",exampleB:"Det er noget usikkert."},
+  {wordA:"med uret",wordB:"mod uret",enA:"clockwise",enB:"counterclockwise",category:"Direction",difficulty:"Hard",exampleA:"Drej skruen med uret.",exampleB:"Vrid hætten mod uret."},
+  {wordA:"indad",wordB:"udad",enA:"inward",enB:"outward",category:"Direction",difficulty:"Hard",exampleA:"Døren åbner indad.",exampleB:"Vinduet åbner udad."},
+  {wordA:"positiv",wordB:"negativ",enA:"positive",enB:"negative",category:"Quality",difficulty:"Medium",exampleA:"Resultatet var positivt.",exampleB:"Han havde en negativ holdning."},
+  {wordA:"lige",wordB:"ulige",enA:"equal",enB:"unequal",category:"Quantity",difficulty:"Medium",exampleA:"Delene er lige store.",exampleB:"Fordelingen er ulige."},
+  {wordA:"primtal",wordB:"sammensat tal",enA:"prime",enB:"composite",category:"Other",difficulty:"Hard",exampleA:"Syv er et primtal.",exampleB:"Otte er et sammensat tal."},
+  {wordA:"rigelig",wordB:"sparsom",enA:"plentiful",enB:"meager",category:"Quantity",difficulty:"Hard",exampleA:"Høsten var rigelig.",exampleB:"Lønnen var sparsom."},
+  {wordA:"rigelig",wordB:"utilstrækkelig",enA:"ample",enB:"insufficient",category:"Quantity",difficulty:"Hard",exampleA:"Der var rigelig plads.",exampleB:"Budgettet var utilstrækkeligt."},
+  {wordA:"regelmæssig",wordB:"uregelmæssig",enA:"regular",enB:"irregular",category:"Quality",difficulty:"Medium",exampleA:"Pulsen er regelmæssig.",exampleB:"Mønsteret er uregelmæssigt."},
+  {wordA:"ensartet",wordB:"varieret",enA:"uniform",enB:"varied",category:"Quality",difficulty:"Hard",exampleA:"Farven er ensartet.",exampleB:"Menuen er varieret."},
+  {wordA:"overensstemmende",wordB:"uoverensstemmende",enA:"concordant",enB:"discordant",category:"Other",difficulty:"Hard",exampleA:"Tonerne er overensstemmende.",exampleB:"Meningerne er uoverensstemmende."},
+  {wordA:"harmonisk",wordB:"modstridende",enA:"harmonious",enB:"conflicting",category:"Quality",difficulty:"Hard",exampleA:"Forholdet er harmonisk.",exampleB:"Beskederne var modstridende."},
+  {wordA:"justeret",wordB:"fejljusteret",enA:"aligned",enB:"misaligned",category:"Quality",difficulty:"Hard",exampleA:"Hjulene er justeret.",exampleB:"Hjulet er fejljusteret."},
+  {wordA:"lige",wordB:"skæv",enA:"straight",enB:"crooked",category:"Quality",difficulty:"Medium",exampleA:"Linjen er lige.",exampleB:"Billedet hænger skævt."},
+  {wordA:"afbalanceret",wordB:"ubalanceret",enA:"balanced",enB:"unbalanced",category:"Quality",difficulty:"Hard",exampleA:"Kosten er afbalanceret.",exampleB:"Hjulet er ubalanceret."},
+  {wordA:"symmetrisk",wordB:"asymmetrisk",enA:"symmetrical",enB:"asymmetrical",category:"Quality",difficulty:"Hard",exampleA:"Mønsteret er symmetrisk.",exampleB:"Frisuren er asymmetrisk."},
+  {wordA:"prydet",wordB:"enkel",enA:"ornate",enB:"austere",category:"Quality",difficulty:"Hard",exampleA:"Rammen er prydet med guld.",exampleB:"Rummet er meget enkelt."},
+  {wordA:"silke",wordB:"sækkelærred",enA:"silk",enB:"burlap",category:"Quality",difficulty:"Hard",exampleA:"Kjolen er lavet af silke.",exampleB:"Sækken er lavet af sækkelærred."},
+  {wordA:"fast",wordB:"flydende",enA:"solid",enB:"liquid",category:"Quality",difficulty:"Medium",exampleA:"Isen er fast.",exampleB:"Vandet er flydende."},
+  {wordA:"uigennemsigtig",wordB:"gennemskinnelig",enA:"opaque",enB:"translucent",category:"Quality",difficulty:"Hard",exampleA:"Gardinet er uigennemsigtigt.",exampleB:"Glasset er gennemskinneligt."},
+  {wordA:"tæt",wordB:"porøs",enA:"dense",enB:"porous",category:"Quality",difficulty:"Hard",exampleA:"Materialet er tæt.",exampleB:"Stenen er porøs."},
+  {wordA:"ledende",wordB:"isolerende",enA:"conductive",enB:"insulating",category:"Quality",difficulty:"Hard",exampleA:"Metal er ledende.",exampleB:"Gummi er isolerende."},
+  {wordA:"gennemtrængelig",wordB:"uigennemtrængelig",enA:"permeable",enB:"impermeable",category:"Quality",difficulty:"Hard",exampleA:"Stoffet er gennemtrængeligt.",exampleB:"Membranen er uigennemtrængelig."},
+  {wordA:"accelererende",wordB:"decelererende",enA:"accelerating",enB:"decelerating",category:"Movement",difficulty:"Hard",exampleA:"Den accelererende bil overhalede os.",exampleB:"Den decelererende bil nærmede sig lyskrydset."},
+  {wordA:"stigende",wordB:"faldende",enA:"increasing",enB:"decreasing",category:"Movement",difficulty:"Medium",exampleA:"Temperaturen er stigende.",exampleB:"Salget er faldende."},
+  {wordA:"eskalerende",wordB:"deeskalerende",enA:"escalating",enB:"deescalating",category:"Movement",difficulty:"Hard",exampleA:"Konflikten er eskalerende.",exampleB:"Situationen er deeskalerende."},
+  {wordA:"konstant",wordB:"variabel",enA:"constant",enB:"variable",category:"Quality",difficulty:"Hard",exampleA:"Hastigheden er konstant.",exampleB:"Renten er variabel."},
+  {wordA:"fast",wordB:"svingende",enA:"fixed",enB:"fluctuating",category:"Quality",difficulty:"Hard",exampleA:"Prisen er fast.",exampleB:"Kursen er svingende."},
+  {wordA:"modtagelig",wordB:"modstandsdygtig",enA:"receptive",enB:"resistant",category:"Personality",difficulty:"Hard",exampleA:"Hun er modtagelig over for kritik.",exampleB:"Materialet er modstandsdygtigt."},
+  {wordA:"lydhør",wordB:"uimodtagelig",enA:"responsive",enB:"unresponsive",category:"Personality",difficulty:"Hard",exampleA:"Læreren er lydhør over for elever.",exampleB:"Han var uimodtagelig over for forslag."},
+  {wordA:"følsom",wordB:"ufølsom",enA:"sensitive",enB:"insensitive",category:"Personality",difficulty:"Medium",exampleA:"Huden er følsom.",exampleB:"Bemærkningen var ufølsom."},
+  {wordA:"formel",wordB:"uformel",enA:"formal",enB:"informal",category:"Quality",difficulty:"Medium",exampleA:"Tonen var formel.",exampleB:"Mødet var uformelt."},
+  {wordA:"officiel",wordB:"uformel",enA:"official",enB:"casual",category:"Quality",difficulty:"Medium",exampleA:"Det er en officiel udtalelse.",exampleB:"Tøjet var uformelt."},
+  {wordA:"raffineret",wordB:"grov",enA:"refined",enB:"crude",category:"Quality",difficulty:"Hard",exampleA:"Smagen er raffineret.",exampleB:"Materialet er groft."},
+  {wordA:"elegant",wordB:"sjusket",enA:"elegant",enB:"sloppy",category:"Quality",difficulty:"Medium",exampleA:"Hun klæder sig elegant.",exampleB:"Arbejdet var sjusket."},
+  {wordA:"ordrig",wordB:"kortfattet",enA:"verbose",enB:"concise",category:"Quality",difficulty:"Hard",exampleA:"Forklaringen var ordrig.",exampleB:"Svaret var kortfattet."},
+  {wordA:"veltalende",wordB:"mumlende",enA:"eloquent",enB:"mumbling",category:"Personality",difficulty:"Hard",exampleA:"Taleren var veltalende.",exampleB:"Han svarede mumlende."},
+  {wordA:"velformuleret",wordB:"uartikuleret",enA:"articulate",enB:"inarticulate",category:"Personality",difficulty:"Hard",exampleA:"Hendes svar var velformuleret.",exampleB:"Han var uartikuleret under pres."},
+  {wordA:"dekoreret",wordB:"enkel",enA:"decorated",enB:"plain",category:"Quality",difficulty:"Medium",exampleA:"Kagen er flot dekoreret.",exampleB:"Designet er enkelt."},
+  {wordA:"udsmykket",wordB:"nøgen",enA:"embellished",enB:"stark",category:"Quality",difficulty:"Hard",exampleA:"Salen var udsmykket.",exampleB:"Væggen var helt nøgen."},
+  {wordA:"pyntet",wordB:"upyntet",enA:"adorned",enB:"unadorned",category:"Quality",difficulty:"Hard",exampleA:"Træet er pyntet til jul.",exampleB:"Rummet er upyntet."},
+  {wordA:"uberørt",wordB:"slidt",enA:"pristine",enB:"worn",category:"Quality",difficulty:"Hard",exampleA:"Naturen er uberørt her.",exampleB:"Skoene er slidte."},
+  {wordA:"pletfri",wordB:"tilsmudset",enA:"immaculate",enB:"soiled",category:"Quality",difficulty:"Hard",exampleA:"Køkkenet er pletfrit.",exampleB:"Forklædet var tilsmudset."},
+  {wordA:"fejlfri",wordB:"skæmmet",enA:"flawless",enB:"marred",category:"Quality",difficulty:"Hard",exampleA:"Huden er fejlfri.",exampleB:"Overfladen var skæmmet af ridser."},
+  {wordA:"intakt",wordB:"i stykker",enA:"intact",enB:"broken",category:"Quality",difficulty:"Medium",exampleA:"Æsken er intakt.",exampleB:"Kruset gik i stykker."},
+  {wordA:"poleret",wordB:"mat",enA:"polished",enB:"dull",category:"Quality",difficulty:"Medium",exampleA:"Gulvet er poleret.",exampleB:"Metallet ser mat ud."},
+  {wordA:"velplejet",wordB:"uplejet",enA:"groomed",enB:"unkempt",category:"Quality",difficulty:"Hard",exampleA:"Hunden er velplejet.",exampleB:"Haven er uplejet."},
+  {wordA:"velplejet",wordB:"forsømt",enA:"manicured",enB:"neglected",category:"Quality",difficulty:"Hard",exampleA:"Plænen er velplejet.",exampleB:"Bygningen er forsømt."},
+  {wordA:"hel",wordB:"fragmenteret",enA:"whole",enB:"fragmented",category:"Quantity",difficulty:"Hard",exampleA:"Vasen er hel.",exampleB:"Historien er fragmenteret."},
+  {wordA:"ubeskadiget",wordB:"beskadiget",enA:"undamaged",enB:"damaged",category:"Quality",difficulty:"Medium",exampleA:"Pakken er ubeskadiget.",exampleB:"Bilen er beskadiget."},
+  {wordA:"succesfuld",wordB:"mislykket",enA:"successful",enB:"failed",category:"Quality",difficulty:"Medium",exampleA:"Forretningen er succesfuld.",exampleB:"Forsøget var mislykket."},
+  {wordA:"opnået",wordB:"uopfyldt",enA:"achieved",enB:"unfulfilled",category:"Quality",difficulty:"Hard",exampleA:"Målet er opnået.",exampleB:"Ønsket forblev uopfyldt."},
+  {wordA:"fuldført",wordB:"ufuldstændig",enA:"completed",enB:"incomplete",category:"Quality",difficulty:"Medium",exampleA:"Opgaven er fuldført.",exampleB:"Arbejdet er ufuldstændigt."},
+  {wordA:"færdig",wordB:"ufærdig",enA:"finished",enB:"unfinished",category:"Quality",difficulty:"Easy",exampleA:"Maden er færdig.",exampleB:"Huset er ufærdigt."},
+  {wordA:"ekspert",wordB:"amatør",enA:"expert",enB:"amateur",category:"Other",difficulty:"Medium",exampleA:"Han er ekspert i sit fag.",exampleB:"Hun er stadig amatør."},
+  {wordA:"dygtig",wordB:"udygtig",enA:"proficient",enB:"inept",category:"Personality",difficulty:"Hard",exampleA:"Han er dygtig til matematik.",exampleB:"Hun er udygtig til at lave mad."},
+  {wordA:"talentfuld",wordB:"utalentfuld",enA:"talented",enB:"untalented",category:"Personality",difficulty:"Hard",exampleA:"Hun er meget talentfuld.",exampleB:"Han er ret utalentfuld."},
+  {wordA:"kompetent",wordB:"inkompetent",enA:"competent",enB:"incompetent",category:"Personality",difficulty:"Hard",exampleA:"Lederen er kompetent.",exampleB:"Medarbejderen virkede inkompetent."},
+  {wordA:"erfaren",wordB:"uerfaren",enA:"experienced",enB:"inexperienced",category:"Personality",difficulty:"Medium",exampleA:"Piloten er erfaren.",exampleB:"Den nye praktikant er uerfaren."},
+  {wordA:"erfaren",wordB:"grøn",enA:"seasoned",enB:"green",category:"Personality",difficulty:"Hard",exampleA:"Han er en erfaren leder.",exampleB:"Hun er stadig lidt grøn."},
+  {wordA:"veteran",wordB:"novice",enA:"veteran",enB:"novice",category:"Other",difficulty:"Hard",exampleA:"Han er veteran i branchen.",exampleB:"Hun er novice som programmør."},
+  {wordA:"mester",wordB:"lærling",enA:"master",enB:"apprentice",category:"Other",difficulty:"Medium",exampleA:"Han er mester i sit håndværk.",exampleB:"Drengen er lærling hos en tømrer."},
+  {wordA:"specialist",wordB:"generalist",enA:"specialist",enB:"generalist",category:"Other",difficulty:"Hard",exampleA:"Hun er specialist i hjertesygdomme.",exampleB:"Han er generalist i firmaet."},
+  {wordA:"fokuseret",wordB:"bred",enA:"focused",enB:"broad",category:"Quality",difficulty:"Medium",exampleA:"Strategien er fokuseret.",exampleB:"Tilgangen er bred."},
+  {wordA:"overordnet",wordB:"underordnet",enA:"superior",enB:"subordinate",category:"Other",difficulty:"Hard",exampleA:"Han er min overordnede.",exampleB:"Hun er underordnet direktøren."},
+  {wordA:"leder",wordB:"følger",enA:"leader",enB:"follower",category:"Other",difficulty:"Medium",exampleA:"Hun er leder for teamet.",exampleB:"Han er bare en følger."},
+  {wordA:"primær",wordB:"sekundær",enA:"principal",enB:"secondary",category:"Other",difficulty:"Hard",exampleA:"Det er det primære mål.",exampleB:"Det er kun et sekundært hensyn."},
+  {wordA:"uafhængig",wordB:"afhængig",enA:"independent",enB:"dependent",category:"Other",difficulty:"Medium",exampleA:"Hun er økonomisk uafhængig.",exampleB:"Barnet er afhængig af forældrene."},
+  {wordA:"selvhjulpen",wordB:"afhængig",enA:"self-reliant",enB:"needy",category:"Personality",difficulty:"Hard",exampleA:"Den ældre dame er selvhjulpen.",exampleB:"Patienten var meget afhængig af hjælp."},
+  {wordA:"autonom",wordB:"afhængig",enA:"autonomous",enB:"reliant",category:"Other",difficulty:"Hard",exampleA:"Robotten er autonom.",exampleB:"Han er afhængig af andre."}
+];
+
+/* The 12 categories shown in Category Practice (order matters for the UI). */
+const CAT_DA = {"Size":"Størrelse","Time":"Tid","Feelings":"Følelser","Personality":"Personlighed","Direction":"Retning","Quantity":"Mængde","Quality":"Egenskaber","Movement":"Bevægelse","Everyday adjectives":"Hverdagens tillægsord","Verbs":"Verber","Adverbs":"Biord","Other":"Andet"};
+const DIFF_DA = {"Easy":"Let","Medium":"Middel","Hard":"Svær","Mixed":"Blandet"};
+const catDa = c => CAT_DA[c] || c;
+const diffDa = d => DIFF_DA[d] || d;
+const CATEGORIES = ["Size","Time","Feelings","Personality","Direction","Quantity",
+  "Quality","Movement","Everyday adjectives","Verbs","Adverbs","Other"];
+
+/* ============================================================
+   2) STATE & PERSISTENCE  (localStorage)
+   ============================================================ */
+const STORAGE_KEY = "modsat_danish_antonyms_v1";
+
+const defaultState = () => ({
+  xp:0,
+  level:1,
+  streak:0,                 // daily streak
+  lastPlayedDate:null,
+  totalQuestions:0,
+  correct:0,
+  incorrect:0,
+  bestSpeed:0,
+  mastery:{},               // { "wordA|wordB": 0..3 }
+  mistakes:[],              // array of pair keys answered incorrectly (still weak)
+  settings:{
+    examples:true,
+    weakOnly:false,
+    unmasteredOnly:false
+  }
+});
+
+/* Pairs that were duplicated in the data (same pair in reverse order) were merged.
+   Progress saved under the removed key is carried over to the kept key. */
+const KEY_ALIASES = {"lys|mørk":"mørk|lys","alvorlig|mild":"mild|alvorlig","ulige|lige":"lige|ulige"};
+function migrateKeys(s){
+  try{
+    if(!s.mastery || typeof s.mastery!=="object") s.mastery = {};
+    if(!Array.isArray(s.mistakes)) s.mistakes = [];
+    Object.keys(KEY_ALIASES).forEach(old=>{
+      const nw = KEY_ALIASES[old];
+      if(old in s.mastery){
+        s.mastery[nw] = Math.max(s.mastery[nw]||0, s.mastery[old]||0);
+        delete s.mastery[old];
+      }
+      if(s.mistakes.includes(old)){
+        s.mistakes = s.mistakes.filter(k=>k!==old);
+        if(!s.mistakes.includes(nw)) s.mistakes.push(nw);
+      }
+    });
+  }catch(e){}
+  return s;
+}
+
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    // merge to be safe against older/partial saves
+    const s = Object.assign(defaultState(), parsed, {
+      settings:Object.assign(defaultState().settings, parsed.settings||{})
+    });
+    return migrateKeys(s);
+  }catch(e){ return defaultState(); }
+}
+function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ============================================================
+   3) HELPERS
+   ============================================================ */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => Array.from(document.querySelectorAll(sel));
+const keyOf = p => p.wordA + "|" + p.wordB;
+/* word -> Set of every Danish word it is paired with (either direction) */
+const ANT_MAP = new Map();
+ANTONYMS.forEach(p=>{
+  [[p.wordA,p.wordB],[p.wordB,p.wordA]].forEach(([a,b])=>{
+    if(!ANT_MAP.has(a)) ANT_MAP.set(a,new Set());
+    ANT_MAP.get(a).add(b);
+  });
+});
+const antonymsOf = w => ANT_MAP.get(w) || new Set();
+const VALID_KEYS = new Set(ANTONYMS.map(keyOf));
+/* shortest prefix of answer that no other accepted answer shares */
+function hintPrefix(answer, accepted){
+  const others = accepted.filter(w=>w!==answer);
+  for(let n=1;n<=answer.length;n++){
+    const pre = answer.slice(0,n).toLowerCase();
+    if(!others.some(w=>w.toLowerCase().startsWith(pre))) return answer.slice(0,n);
+  }
+  return answer;
+}
+const shuffle = arr => arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+const sample = (arr,n) => shuffle(arr).slice(0,n);
+
+function masteryOf(p){ return state.mastery[keyOf(p)] || 0; }
+function isMastered(p){ return masteryOf(p) >= 3; }
+function isWeak(p){ return state.mistakes.includes(keyOf(p)); }
+
+function normalize(s){
+  return (s||"").toLowerCase().trim().replace(/\s+/g," ");
+}
+
+/* Toast notification */
+let toastTimer;
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 1800);
+}
+
+/* ============================================================
+   4) SPEECH SYNTHESIS (Danish)
+   ============================================================ */
+let voices = [];
+function refreshVoices(){
+  if(!('speechSynthesis' in window)) return;
+  voices = speechSynthesis.getVoices();
+  const v = danishVoice();
+  const info = $("#voiceInfo");
+  if(info) info.textContent = v ? ("Bruger: " + v.name) : "Ingen dansk stemme fundet (bruger standardstemmen)";
+}
+function danishVoice(){
+  return (window.DanskSpeech&&DanskSpeech.pickVoice(voices))||voices.find(v=>/da(-|_)?DK/i.test(v.lang)) || voices.find(v=>/^da/i.test(v.lang)) || null;
+}
+if('speechSynthesis' in window){
+  speechSynthesis.onvoiceschanged = refreshVoices;
+  refreshVoices();
+}
+function speak(text){
+  if(!('speechSynthesis' in window) || !text) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(window.DanskSpeech?DanskSpeech.normalize(text):text);
+    u.lang = "da-DK";
+    const v = danishVoice();
+    if(v) u.voice = v;
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  }catch(e){/* ignore */}
+}
+/* small speaker button markup helper */
+function speakerBtn(text, cls){
+  const b = document.createElement("button");
+  b.className = "dc-tts-button" + (cls==="sm" ? " dc-tts-button--sm" : "");
+  b.type = "button";
+  b.setAttribute("aria-label","Lyt");
+  b.addEventListener("click", e=>{ e.stopPropagation(); speak(text); });
+  return b;
+}
+
+/* ============================================================
+   5) NAVIGATION
+   ============================================================ */
+const screens = ["dashboard","category","difficulty","play","summary","review","settings"];
+function focusEl(el){
+  if(!el) return;
+  try{ el.focus({preventScroll:true}); }catch(e){ try{ el.focus(); }catch(_){} }
+}
+function showScreen(name, noFocus){
+  screens.forEach(s=>$("#screen-"+s).classList.toggle("hidden", s!==name));
+  window.scrollTo({top:0,behavior:"smooth"});
+  /* focus after the screen is visible (US-031); the play screen focuses its own first control */
+  if(noFocus || name==="play") return;
+  const scr = $("#screen-"+name);
+  focusEl(name==="summary" ? $("#sumAgain") : scr.querySelector(".back-link, .mode-btn, .btn"));
+}
+
+/* ============================================================
+   6) HUD / DASHBOARD RENDERING
+   ============================================================ */
+function levelFromXP(xp){ return Math.floor(xp/100)+1; }
+function updateHud(){
+  state.level = levelFromXP(state.xp);
+  $("#hudLevel").textContent = "Niv. " + state.level;
+  $("#hudXP").textContent = state.xp + " XP";
+  $("#hudStreak").textContent = state.streak;
+  const acc = state.totalQuestions ? Math.round(state.correct/state.totalQuestions*100) : 0;
+  $("#hudAcc").textContent = acc + "%";
+  $("#xpFill").style.width = (state.xp % 100) + "%";
+}
+function masteredCount(){ return Object.keys(state.mastery).filter(k=>VALID_KEYS.has(k) && state.mastery[k]>=3).length; }
+function updateDashboard(){
+  $("#stTotal").textContent = state.totalQuestions;
+  $("#stCorrect").textContent = state.correct;
+  $("#stIncorrect").textContent = state.incorrect;
+  $("#stMastered").textContent = masteredCount();
+  $("#stWeak").textContent = state.mistakes.filter(k=>VALID_KEYS.has(k)).length;
+  $("#stSpeed").textContent = state.bestSpeed;
+}
+
+/* ============================================================
+   7) DAILY STREAK + XP + MASTERY
+   ============================================================ */
+function touchDailyStreak(){
+  const today = new Date().toDateString();
+  if(state.lastPlayedDate === today){ return; }
+  const yesterday = new Date(Date.now()-86400000).toDateString();
+  state.streak = (state.lastPlayedDate === yesterday) ? state.streak+1 : 1;
+  state.lastPlayedDate = today;
+  save();
+}
+function addXP(n){
+  const before = state.level;
+  state.xp += n;
+  state.level = levelFromXP(state.xp);
+  if(state.level > before) toast("Nyt niveau! Niveau " + state.level);
+}
+function bumpMastery(p, delta){
+  const k = keyOf(p);
+  let v = (state.mastery[k]||0) + delta;
+  v = Math.max(0, Math.min(3, v));
+  state.mastery[k] = v;
+  if(v >= 3){
+    // mastered → no longer a "weak" pair
+    state.mistakes = state.mistakes.filter(x=>x!==k);
+  }
+}
+function addMistake(p){
+  const k = keyOf(p);
+  if(!state.mistakes.includes(k)) state.mistakes.push(k);
+}
+
+/* Central answer recorder — used by every mode */
+function recordAnswer(pair, isCorrect){
+  state.totalQuestions++;
+  if(isCorrect){
+    state.correct++;
+    addXP(10);
+    session.runStreak++;
+    bumpMastery(pair, +1);
+  }else{
+    state.incorrect++;
+    session.runStreak = 0;
+    bumpMastery(pair, -1);
+    addMistake(pair);
+  }
+  session.askedCorrect += isCorrect ? 1 : 0;
+  session.asked++;
+  save();
+  updateHud();
+  $("#runStreak").textContent = "Serie " + session.runStreak;
+}
+
+/* ============================================================
+   8) POOL SELECTION (filters from settings / category / difficulty)
+   ============================================================ */
+function getPool(opts){
+  opts = opts || {};
+  let pool = ANTONYMS.slice();
+  if(opts.category) pool = pool.filter(p=>p.category===opts.category);
+  if(opts.difficulty && opts.difficulty!=="Mixed") pool = pool.filter(p=>p.difficulty===opts.difficulty);
+  if(opts.mistakesOnly) pool = pool.filter(isWeak);
+  // global settings filters
+  if(state.settings.weakOnly && !opts.ignoreSettings){
+    const weak = pool.filter(isWeak);
+    if(weak.length) pool = weak;
+  }
+  if(state.settings.unmasteredOnly && !opts.ignoreSettings){
+    const um = pool.filter(p=>!isMastered(p));
+    if(um.length) pool = um;
+  }
+  return pool;
+}
+
+/* ============================================================
+   9) GAME SESSION ENGINE
+   ============================================================ */
+let session = null;
+const QUESTIONS_PER_ROUND = 10;
+/* Advance / summary timeouts are tracked so leaving a round can cancel them (US-041). */
+let pendingTimers = [];
+function later(fn, ms){
+  const id = setTimeout(()=>{ pendingTimers = pendingTimers.filter(t=>t!==id); fn(); }, ms);
+  pendingTimers.push(id);
+  return id;
+}
+function clearPending(){ pendingTimers.forEach(clearTimeout); pendingTimers = []; }
+
+function startSession(mode, opts){
+  opts = opts || {};
+  clearPending();
+  let pool = getPool(opts);
+  if(pool.length < 1){
+    toast("Ingen par matcher filteret endnu.");
+    return;
+  }
+  touchDailyStreak();
+  updateHud();
+
+  session = {
+    mode, opts, pool,
+    asked:0, askedCorrect:0, runStreak:0,
+    total: mode==="speed" ? Infinity : Math.min(QUESTIONS_PER_ROUND, pool.length<4?pool.length:QUESTIONS_PER_ROUND),
+    timeLeft:60, timerId:null
+  };
+
+  $("#speedTimer").classList.toggle("hidden", mode!=="speed");
+  $("#runStreak").textContent = "Serie 0";
+  showScreen("play");
+
+  if(mode==="speed") startSpeedTimer();
+  nextQuestion();
+}
+
+function endSession(){
+  clearPending();
+  if(session){ session.over = true; if(session.timerId){ clearInterval(session.timerId); } }
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+}
+
+function nextQuestion(){
+  if(!session || session.over) return;
+  $("#feedbackArea").innerHTML = "";
+  $("#nextWrap").classList.add("hidden");
+
+  // round complete?
+  if(session.mode!=="speed" && session.asked >= session.total){
+    return showSummary();
+  }
+  // progress bar
+  if(session.mode!=="speed"){
+    $("#qProgress").style.width = Math.round(session.asked/session.total*100) + "%";
+  }else{
+    $("#qProgress").style.width = "100%";
+  }
+
+  // pick render based on mode
+  const renderers = {
+    choice: renderChoice,
+    reverse: renderReverse,
+    missing: renderMissing,
+    match: renderMatch,
+    speed: renderChoice,         // speed reuses the multiple-choice format
+    review: renderChoice,
+    category: renderChoice,
+    difficulty: renderChoice
+  };
+  (renderers[session.mode] || renderChoice)();
+}
+
+/* ---------- MODE 1 & 5/6/7/8: Antonym Choice ---------- */
+function renderChoice(){
+  const pair = sample(session.pool,1)[0];
+  const dir = Math.random()<0.5;             // randomize which side is shown
+  const shown = dir ? pair.wordA : pair.wordB;
+  const shownEn = dir ? pair.enA : pair.enB;
+  const answer = dir ? pair.wordB : pair.wordA;
+
+  // distractors: other Danish words that are not the answer/shown
+  const valid = antonymsOf(shown);
+  const others = ANTONYMS.flatMap(p=>[p.wordA,p.wordB])
+    .filter(w=>w!==answer && w!==shown && !valid.has(w));
+  const opts = shuffle([answer, ...sample([...new Set(others)],3)]);
+
+  const area = $("#playArea");
+  area.innerHTML = `
+    <div class="prompt">
+      <div class="label">Hvad er det modsatte?</div>
+      <div class="word" id="promptWord">${shown}</div>
+      <div class="sub">(${shownEn})</div>
+    </div>
+    <div class="options" id="opts"></div>`;
+  $("#promptWord").appendChild(speakerBtn(shown));
+  if(session.mode!=="speed") speak(shown);
+
+  const box = $("#opts");
+  opts.forEach(opt=>{
+    const b = document.createElement("button");
+    b.className = "option"; b.textContent = opt;
+    b.addEventListener("click", ()=>{
+      const ok = opt===answer;
+      $$("#opts .option").forEach(el=>{
+        el.disabled = true;
+        if(el.textContent===answer) el.classList.add("correct");
+        else if(el===b && !ok) el.classList.add("wrong");
+      });
+      recordAnswer(pair, ok);
+      showFeedback(pair, ok);
+    });
+    box.appendChild(b);
+  });
+  focusEl(box.querySelector(".option"));
+}
+
+/* ---------- MODE 3: Reverse Translation ---------- */
+function renderReverse(){
+  const pair = sample(session.pool,1)[0];
+  const answerText = pair.wordA + " / " + pair.wordB;
+
+  const distract = sample(ANTONYMS.filter(p=>keyOf(p)!==keyOf(pair)),3)
+    .map(p=>p.wordA + " / " + p.wordB);
+  const opts = shuffle([answerText, ...distract]);
+
+  const area = $("#playArea");
+  area.innerHTML = `
+    <div class="prompt">
+      <div class="label">Vælg det danske modsætningspar</div>
+      <div class="word">${pair.enA} / ${pair.enB}</div>
+      <div class="sub">Engelsk betydning</div>
+    </div>
+    <div class="options" id="opts"></div>`;
+
+  const box = $("#opts");
+  opts.forEach(opt=>{
+    const b = document.createElement("button");
+    b.className="option"; b.textContent=opt;
+    b.addEventListener("click", ()=>{
+      const ok = opt===answerText;
+      $$("#opts .option").forEach(el=>{
+        el.disabled=true;
+        if(el.textContent===answerText) el.classList.add("correct");
+        else if(el===b && !ok) el.classList.add("wrong");
+      });
+      recordAnswer(pair, ok);
+      showFeedback(pair, ok);
+    });
+    box.appendChild(b);
+  });
+  focusEl(box.querySelector(".option"));
+}
+
+/* ---------- MODE 4: Missing Antonym (type the answer) ---------- */
+function renderMissing(){
+  const pair = sample(session.pool,1)[0];
+  const dir = Math.random()<0.5;
+  const shown = dir ? pair.wordA : pair.wordB;
+  const answer = dir ? pair.wordB : pair.wordA;
+  const accepted = Array.from(antonymsOf(shown));
+  const acceptedNorm = accepted.map(normalize);
+
+  const area = $("#playArea");
+  area.innerHTML = `
+    <div class="prompt">
+      <div class="label">Skriv det modsatte</div>
+      <div class="word" id="promptWord">${shown} →&nbsp;?</div>
+      <div class="sub">Hint: begynder med »${hintPrefix(answer, accepted)}«</div>
+    </div>
+    <div class="typebox">
+      <input id="answerInput" type="text" autocomplete="off" autocapitalize="off"
+             spellcheck="false" placeholder="Skriv her…" />
+      <button class="btn" id="checkBtn">Tjek</button>
+    </div>`;
+  $("#promptWord").appendChild(speakerBtn(shown,"sm"));
+  if(session.mode!=="speed") speak(shown);
+
+  const input = $("#answerInput");
+  focusEl(input);
+  const submit = ()=>{
+    const ok = acceptedNorm.includes(normalize(input.value));
+    input.disabled = true; $("#checkBtn").disabled = true;
+    recordAnswer(pair, ok);
+    showFeedback(pair, ok);
+  };
+  $("#checkBtn").addEventListener("click", submit);
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); if(!input.disabled) submit(); } });   // preventDefault: the Enter keypress must not also click the Fortsæt button that receives focus
+}
+
+/* ---------- MODE 2: Match Pairs ---------- */
+function renderMatch(){
+  // match consumes the whole "round" at once
+  const count = Math.min(5, session.pool.length);
+  const pairs = sample(session.pool, count);
+  const left = shuffle(pairs.map(p=>({k:keyOf(p),text:p.wordA,pair:p})));
+  const right = shuffle(pairs.map(p=>({k:keyOf(p),text:p.wordB,pair:p})));
+
+  $("#qProgress").style.width = "100%";
+  const area = $("#playArea");
+  area.innerHTML = `
+    <div class="prompt" style="padding:16px">
+      <div class="label">Find modsætningen til hvert ord</div>
+    </div>
+    <div class="match-grid">
+      <div class="match-col" id="colL"></div>
+      <div class="match-col" id="colR"></div>
+    </div>`;
+
+  let selected = null;     // {el, item, side}
+  let solved = 0;
+
+  function makeItem(item, side){
+    const el = document.createElement("button");
+    el.className="match-item"; el.textContent=item.text;
+    el.addEventListener("click", ()=>{
+      if(el.classList.contains("done")) return;
+      if(side==="L"){
+        if(item.pair) speak(item.text);
+        $("#feedbackArea").innerHTML = "";
+        clearSel("L"); el.classList.add("selected"); selected={el,item,side};
+      }else{
+        if(!selected){ el.classList.add("selected"); setTimeout(()=>el.classList.remove("selected"),200); return; }
+        const ok = selected.item.k===item.k;
+        /* a miss is recorded against the prompted (left) word's pair, not the wrongly tapped partner */
+        recordAnswer(ok ? item.pair : selected.item.pair, ok);
+        if(ok){
+          el.classList.add("done"); selected.el.classList.add("done");
+          selected=null; solved++;
+          if(solved===count) later(showSummary, 500);
+        }else{
+          el.classList.add("bad");
+          const badL = selected.el; badL.classList.add("bad");
+          setTimeout(()=>{el.classList.remove("bad","selected");badL.classList.remove("bad","selected");},400);
+          const missPair = selected.item.pair;
+          selected=null;
+          showFeedback(missPair, false, true);
+        }
+      }
+    });
+    return el;
+  }
+  function clearSel(){ $$("#colL .match-item").forEach(e=>e.classList.remove("selected")); }
+
+  const colL=$("#colL"), colR=$("#colR");
+  left.forEach(it=>colL.appendChild(makeItem(it,"L")));
+  right.forEach(it=>colR.appendChild(makeItem(it,"R")));
+  focusEl(colL.querySelector(".match-item"));
+  // match mode has no per-question feedback panel
+}
+
+/* ============================================================
+   10) FEEDBACK PANEL
+   ============================================================ */
+function showFeedback(pair, ok, inline){
+  const fb = document.createElement("div");
+  fb.className = "feedback " + (ok?"ok":"no");
+
+  const examplesHtml = state.settings.examples ? `
+    <div class="examples">
+      <div class="ex"><strong>${pair.wordA}:</strong> <em>${pair.exampleA}</em></div>
+      <div class="ex"><strong>${pair.wordB}:</strong> <em>${pair.exampleB}</em></div>
+    </div>` : "";
+
+  fb.innerHTML = `
+    <div class="verdict">${ok?"✓ Rigtigt!":"✗ Ikke helt"}</div>
+    <div class="pairline">
+      <span id="fbA">${pair.wordA}</span>
+      <span class="arrow">⇄</span>
+      <span id="fbB">${pair.wordB}</span>
+    </div>
+    <div class="trans">${pair.enA} ⇄ ${pair.enB} · ${catDa(pair.category)} · ${diffDa(pair.difficulty)}</div>
+    ${examplesHtml}
+    <div class="explain">»${pair.wordA}« betyder <strong>${pair.enA}</strong>. Det modsatte er »${pair.wordB}« (<strong>${pair.enB}</strong>).</div>`;
+  $("#feedbackArea").appendChild(fb);
+
+  // add speaker buttons to the words & examples
+  $("#fbA").appendChild(speakerBtn(pair.wordA,"sm"));
+  $("#fbB").appendChild(speakerBtn(pair.wordB,"sm"));
+  if(state.settings.examples){
+    const exs = fb.querySelectorAll(".examples .ex");
+    if(exs[0]) exs[0].appendChild(speakerBtn(pair.exampleA,"sm"));
+    if(exs[1]) exs[1].appendChild(speakerBtn(pair.exampleB,"sm"));
+  }
+
+  // speak the correct antonym
+  speak(ok ? pair.wordB : (pair.wordA + ", " + pair.wordB));
+
+  if(inline){   // Find par: feedback stays beside the board, no Fortsæt / auto-advance
+    try{ fb.scrollIntoView({block:"nearest", behavior:"auto"}); }catch(e){}
+    return;
+  }
+  if(session.mode==="speed"){
+    focusEl($("#feedbackArea"));   // answered controls are disabled: keep focus off <body>
+    // auto-advance quickly in speed mode
+    later(()=>{ if(session && !session.over && session.mode==="speed") nextQuestion(); }, 650);
+  }else{
+    $("#nextWrap").classList.remove("hidden");
+    revealNext();
+  }
+}
+
+/* Keep the feedback and the Fortsæt button in view: focus Fortsæt without a
+   jump, then scroll so the button (and as much feedback as fits) is visible. */
+function revealNext(){
+  const btn = $("#nextBtn"), fb = $("#feedbackArea");
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const behavior = reduce ? "auto" : "smooth";
+  try{ btn.focus({preventScroll:true}); }catch(e){ btn.focus(); }
+  try{
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    const fbTop = fb.getBoundingClientRect().top;
+    const btnBottom = btn.getBoundingClientRect().bottom;
+    // scroll down just enough to show the button; but never push the feedback top above the viewport top
+    const need = Math.max(0, btnBottom - vh + 12);
+    const maxUp = Math.max(0, fbTop - 8);
+    const dy = Math.min(need, maxUp);
+    if(need>maxUp) btn.scrollIntoView({block:"nearest", behavior}); // too tall to fit: button wins
+    else if(dy>0) window.scrollBy({top:dy, behavior});
+  }catch(e){ try{ btn.scrollIntoView({block:"nearest"}); }catch(_){} }
+}
+
+/* ============================================================
+   11) SPEED ROUND TIMER
+   ============================================================ */
+function startSpeedTimer(){
+  session.timeLeft = 60;
+  const el = $("#speedTimer");
+  el.textContent = "60"; el.classList.remove("calm");
+  session.timerId = setInterval(()=>{
+    session.timeLeft--;
+    el.textContent = session.timeLeft;
+    el.classList.toggle("calm", session.timeLeft>10);
+    if(session.over){ clearInterval(session.timerId); return; }
+    if(session.timeLeft<=0){
+      clearInterval(session.timerId);
+      // score = correct answers this round
+      if(session.askedCorrect > state.bestSpeed){
+        state.bestSpeed = session.askedCorrect; save();
+        toast("Ny rekord i hurtigrunden: " + session.askedCorrect + "!");
+      }
+      showSummary(true);
+    }
+  },1000);
+}
+
+/* ============================================================
+   12) SUMMARY
+   ============================================================ */
+function showSummary(isSpeed){
+  endSession();
+  const correct = session.askedCorrect, total = session.asked;
+  const pct = total ? Math.round(correct/total*100) : 0;
+  $("#sumScore").textContent = correct + " / " + total + " rigtige";
+  if(window.Sjovt) Sjovt.fx.celebrate();
+  $("#sumLine").textContent = isSpeed
+    ? ("Hurtigrunde! " + correct + " rigtige på 60 sekunder. Træfsikkerhed: " + pct + " %.")
+    : ("Runden er slut – træfsikkerhed: " + pct + " %. Du har optjent " + (correct*10) + " XP.");
+  updateDashboard();
+  showScreen("summary");
+}
+
+/* ============================================================
+   13) MODE MENU (dashboard)
+   ============================================================ */
+const MODES = [
+  {id:"choice",   emoji:"bog", t:"Vælg modsætningen",   d:"Find det modsatte blandt fire ord"},
+  {id:"match",    emoji:"net", t:"Find par",       d:"Forbind ordene med deres modsætninger"},
+  {id:"reverse",  emoji:"modsat", t:"Omvendt oversættelse",d:"Fra engelsk betydning til dansk par"},
+  {id:"missing",  emoji:"snak", t:"Det manglende ord",   d:"Skriv det modsatte ord"},
+  {id:"speed",    emoji:"tryllestav", t:"Hurtigrunde",        d:"Så mange du kan nå på 60 sekunder"},
+  {id:"review",   emoji:"lup", t:"Gentag fejlene",   d:"Øv de par, du har svaret forkert på"},
+  {id:"category", emoji:"kiste", t:"Øv efter emne", d:"Fokuser på ét emne"},
+  {id:"difficulty",emoji:"stjerne",t:"Øv efter sværhedsgrad",d:"Let, middel, svær eller blandet"}
+];
+function buildModeMenu(){
+  const grid = $("#modeGrid");
+  grid.innerHTML = "";
+  MODES.forEach(m=>{
+    const b = document.createElement("button");
+    b.className="mode-btn";
+    b.innerHTML = `<span class="emoji" data-sd-sprite="${m.emoji}" data-scale="4" aria-hidden="true"></span><span class="t">${m.t}</span><span class="d">${m.d}</span>`;
+    b.addEventListener("click", ()=>launchMode(m.id));
+    grid.appendChild(b);
+  });
+  if(window.Sjovt) Sjovt.hydrate(grid);
+}
+function launchMode(id){
+  if(id==="category"){ showScreen("category"); return; }
+  if(id==="difficulty"){ showScreen("difficulty"); return; }
+  if(id==="review"){
+    buildReview();
+    showScreen("review"); return;
+  }
+  startSession(id, {});
+}
+
+/* ============================================================
+   14) CATEGORY & DIFFICULTY PICKERS
+   ============================================================ */
+let chosenCategory = null, chosenDifficulty = "Mixed";
+function buildCategoryPills(){
+  const box = $("#categoryPills"); box.innerHTML="";
+  CATEGORIES.forEach(c=>{
+    const count = ANTONYMS.filter(p=>p.category===c).length;
+    const pill = document.createElement("button");
+    pill.className="pill"; pill.textContent = catDa(c) + " (" + count + ")";
+    pill.addEventListener("click", ()=>{
+      chosenCategory = c;
+      $$("#categoryPills .pill").forEach(p=>p.classList.remove("active"));
+      pill.classList.add("active");
+    });
+    box.appendChild(pill);
+  });
+}
+function buildDifficultyPills(){
+  const box = $("#difficultyPills"); box.innerHTML="";
+  ["Easy","Medium","Hard","Mixed"].forEach(d=>{
+    const pill = document.createElement("button");
+    pill.className="pill" + (d==="Mixed"?" active":"");
+    pill.textContent = diffDa(d);
+    pill.addEventListener("click", ()=>{
+      chosenDifficulty = d;
+      $$("#difficultyPills .pill").forEach(p=>p.classList.remove("active"));
+      pill.classList.add("active");
+    });
+    box.appendChild(pill);
+  });
+}
+
+/* ============================================================
+   15) REVIEW SCREEN
+   ============================================================ */
+function buildReview(){
+  const weakBox = $("#weakList"); const masterBox = $("#masterList");
+  weakBox.innerHTML=""; masterBox.innerHTML="";
+
+  const weakPairs = ANTONYMS.filter(isWeak);
+  const masterPairs = ANTONYMS.filter(isMastered);
+
+  $("#reviewEmpty").style.display = weakPairs.length ? "none" : "block";
+
+  weakPairs.forEach(p=>weakBox.appendChild(reviewRow(p,"weak")));
+  if(masterPairs.length===0){
+    masterBox.innerHTML = `<p class="trans">Ingen mestrede par endnu – svar rigtigt på et par tre gange for at mestre det.</p>`;
+  }else{
+    masterPairs.forEach(p=>masterBox.appendChild(reviewRow(p,"master")));
+  }
+}
+function reviewRow(p, type){
+  const row = document.createElement("div");
+  row.className="review-item";
+  row.innerHTML = `
+    <div>
+      <div class="w">${p.wordA} ⇄ ${p.wordB}</div>
+      <div class="e">${p.enA} / ${p.enB} · ${catDa(p.category)}</div>
+    </div>
+    <span class="badge ${type==='weak'?'weak':'master'}">${type==='weak'?('★ '+masteryOf(p)+'/3'):'✓ mestret'}</span>`;
+  row.querySelector(".w").appendChild(speakerBtn(p.wordA,"sm"));
+  return row;
+}
+
+/* ============================================================
+   16) SETTINGS
+   ============================================================ */
+function bindSettings(){
+  const map = {setExamples:"examples",setWeakOnly:"weakOnly",setUnmasteredOnly:"unmasteredOnly"};
+  Object.entries(map).forEach(([id,key])=>{
+    const el = $("#"+id);
+    el.checked = !!state.settings[key];
+    el.addEventListener("change", ()=>{ state.settings[key]=el.checked; save(); });
+  });
+  $("#testVoice").addEventListener("click", ()=>{ refreshVoices(); speak("Goddag, dette er dansk udtale."); });
+  $("#resetBtn").addEventListener("click", ()=>{
+    if(confirm("Vil du nulstille alle fremskridt, al XP, alle serier og alle gemte data? Det kan ikke fortrydes.")){
+      try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+      state = defaultState();
+      save(); updateHud(); updateDashboard(); bindSettings();
+      toast("Fremskridt nulstillet.");
+      showScreen("dashboard");
+    }
+  });
+}
+
+/* ============================================================
+   17) GLOBAL EVENT WIRING
+   ============================================================ */
+function wire(){
+  $("#navSettings").addEventListener("click", ()=>{ refreshVoices(); showScreen("settings"); });
+  $$("[data-back]").forEach(b=>b.addEventListener("click", ()=>{ buildReview(); updateDashboard(); showScreen("dashboard"); }));
+  $$("[data-home]").forEach(b=>b.addEventListener("click", ()=>{ updateDashboard(); showScreen("dashboard"); }));
+
+  $("#quitPlay").addEventListener("click", ()=>{ endSession(); updateDashboard(); showScreen("dashboard"); });
+  $("#nextBtn").addEventListener("click", nextQuestion);
+
+  $("#startCategory").addEventListener("click", ()=>{
+    if(!chosenCategory){ toast("Vælg først et emne."); return; }
+    startSession("category", {category:chosenCategory});
+  });
+  $("#startDifficulty").addEventListener("click", ()=>{
+    startSession("difficulty", {difficulty:chosenDifficulty});
+  });
+
+  $("#sumAgain").addEventListener("click", ()=>{
+    if(!session){ showScreen("dashboard"); return; }
+    startSession(session.mode, session.opts);
+  });
+
+  // Review entry from dashboard handled via mode menu; also expose a quick link:
+  $("#practiceWeak").addEventListener("click", ()=>{
+    if(state.mistakes.length===0){ toast("Ingen svage par!"); return; }
+    startSession("review", {mistakesOnly:true, ignoreSettings:true});
+  });
+}
+
+/* ============================================================
+   18) INIT
+   ============================================================ */
+function init(){
+  buildModeMenu();
+  buildCategoryPills();
+  buildDifficultyPills();
+  bindSettings();
+  wire();
+  updateHud();
+  updateDashboard();
+  buildReview();
+  // add a "Review" shortcut on dashboard via the mode menu already.
+  showScreen("dashboard", true);
+
+  // refresh daily streak display on load (without incrementing)
+  const today = new Date().toDateString();
+  if(state.lastPlayedDate && state.lastPlayedDate !== today){
+    const yesterday = new Date(Date.now()-86400000).toDateString();
+    if(state.lastPlayedDate !== yesterday){
+      // streak broken if last play was before yesterday
+      state.streak = 0; save(); updateHud();
+    }
+  }
+}
+init();
+</script>
+<script>
+/* Sjovt Dansk fx hooks (additive only; game logic untouched) */
+(function(){
+  if(!window.Sjovt) return;
+  var S = window.Sjovt;
+  S.watchScreens(".screen");
+  // feedback panel appears -> pop/shake the answered control + enter animation
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      m.addedNodes.forEach(function(n){
+        if(!n.classList || !n.classList.contains("feedback")) return;
+        var ok = n.classList.contains("ok");
+        var target = document.querySelector("#opts .option." + (ok ? "correct" : "wrong")) || document.getElementById("answerInput");
+        if(ok) S.fx.correct(target); else S.fx.wrong(target);
+        S.fx.enter(n);
+      });
+    });
+  }).observe(document.getElementById("feedbackArea"), {childList:true});
+  // match mode: pop matched pair
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      var t = m.target;
+      if(t.classList && t.classList.contains("done") && !t.dataset.fxDone){ t.dataset.fxDone = "1"; S.fx.correct(t); }
+    });
+  }).observe(document.getElementById("playArea"), {attributes:true, attributeFilter:["class"], subtree:true});
+  // HUD / streak bumps
+  var origHud = window.updateHud, prevXp = null, prevLv = null;
+  window.updateHud = function(){
+    origHud.apply(this, arguments);
+    if(prevXp !== null && state.xp !== prevXp) S.fx.bump(document.getElementById("hudXP"));
+    if(prevLv !== null && state.level > prevLv){ S.fx.bump(document.getElementById("hudLevel")); S.fx.celebrate(); }
+    prevXp = state.xp; prevLv = state.level;
+  };
+  var origRec = window.recordAnswer;
+  window.recordAnswer = function(){ origRec.apply(this, arguments); S.fx.bump(document.getElementById("runStreak")); };
+})();
+</script>
+<section class="sd-about" aria-labelledby="sd-about-h">
+  <h2 id="sd-about-h">Danske Modsætninger: øv antonymer</h2>
+  <p>Danske Modsætninger er gratis ordforrådsøvelser på B1–C1-niveau, hvor du lærer ord, der betyder det modsatte af hinanden. I quiz og par-spil matcher du modsætninger som stor og lille eller hurtig og langsom, og du støder på mere avancerede par, efterhånden som niveauet stiger. At kende modsætningerne gør det lettere at huske nye ord og at udtrykke sig mere præcist, når det modsatte ord ligger lige på tungen.</p>
+  <h3>Ofte stillede spørgsmål</h3>
+  <details><summary>Hvad er en antonym?</summary><p>En antonym er et ord, der betyder det modsatte af et andet ord, som varm og kold.</p></details>
+  <details><summary>Hvorfor er det nyttigt at lære modsætninger sammen?</summary><p>Når du kender begge ord i et par, er det lettere at huske dem, og du kan ofte gætte betydningen af et nyt ord, hvis du kender dets modsætning.</p></details>
+  <details><summary>Hvilket niveau er Danske Modsætninger til?</summary><p>Spillet går fra B1 til C1, så både øvede og viderekomne kan finde ord på deres niveau.</p></details>
+  <details><summary>Er spillet kun quiz, eller kan jeg også spille et parspil?</summary><p>Begge dele: du kan både blive testet i quizform og matche par i et hukommelsesspil.</p></details>
+</section>
+<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="idiomjaeger.html">Idiomjægeren – danske talemåder og idiomer →</a></li><li><a href="danish_flashcards/danish_flashcards_game/index.html">Verb-glosekort – lær verbernes former →</a></li></ul></nav>
+</body>
+</html>

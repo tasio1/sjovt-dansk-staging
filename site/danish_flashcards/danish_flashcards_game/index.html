@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danske verber som flashcards – glosekort | Sjovt Dansk</title>
+    <meta name="description" content="Danske verber som flashcards: vend glosekortene, og lær verbernes former i infinitiv, nutid og datid. Gratis glosekort på A2–B1-niveau i browseren." />
+    <meta property="og:title" content="Danske verber som flashcards – glosekort | Sjovt Dansk" />
+    <meta property="og:description" content="Danske verber som flashcards: vend glosekortene, og lær verbernes former i infinitiv, nutid og datid. Gratis glosekort på A2–B1-niveau i browseren." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sjovtdansk.dk/danish_flashcards/danish_flashcards_game/index.html" />
+    <meta property="og:locale" content="da_DK" />
+    <link rel="canonical" href="https://sjovtdansk.dk/danish_flashcards/danish_flashcards_game/index.html" />
+<link rel="icon" href="../../shared/icons/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../../shared/icons/favicon-36.png" type="image/png" sizes="36x36" />
+<link rel="apple-touch-icon" href="../../shared/icons/apple-touch-icon.png" />
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sjovt Dansk: lær dansk ved at spille. Pølle-maskotten i pixelstil." />
+<meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Verb-glosekort",
+  "description": "Danske verber som flashcards: vend glosekortene, og lær verbernes former i infinitiv, nutid og datid. Gratis glosekort på A2–B1-niveau i browseren.",
+  "url": "https://sjovtdansk.dk/danish_flashcards/danish_flashcards_game/index.html",
+  "author": {
+    "@type": "Organization",
+    "name": "Sjovt Dansk"
+  },
+  "teaches": [
+    "Dansk ordforråd",
+    "Danske ord",
+    "Memorering"
+  ],
+  "educationalLevel": [
+    "A2",
+    "B1"
+  ],
+  "inLanguage": "da",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+    "Spil",
+    "Øvelse"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Hjem",
+      "item": "https://sjovtdansk.dk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Verb-glosekort",
+      "item": "https://sjovtdansk.dk/danish_flashcards/danish_flashcards_game/index.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hvorfor skal jeg lære verbernes former udenad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mange danske verber er uregelmæssige og ændrer form helt, for eksempel gå i nutid og gik i datid, så de skal læres som faste par."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Bøjes danske verber efter person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nej. Samme form bruges til jeg, du, han, vi og de: jeg går, du går, de går."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvilket niveau er glosekortene til?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spillet passer til A2–B1-niveau, når du har styr på de mest almindelige verber og vil udvide ordforrådet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvad er forskellen på Verb-glosekort og Magiske Verber?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verb-glosekort er til at memorere formerne med flashcards, mens Magiske Verber træner dig i at vælge den rigtige form i en sætning."
+      }
+    }
+  ]
+}
+</script>
+    <link rel="stylesheet" href="../../shared/sjovt.css">
+    <script src="../../shared/sjovt.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../shared/themes/flashcards.css">
+    <link rel="stylesheet" href="../../shared/tts-button.css">
+    <link rel="stylesheet" href="../../shared/sd-extras.css">
+</head>
+<body>
+<nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../../index.html">← MENU</a></nav>
+    <div class="wl-bg" aria-hidden="true">
+        <span class="wl-card wl-c1">♠</span>
+        <span class="wl-card wl-c2">♥</span>
+        <span class="wl-card wl-c3">♦</span>
+        <span class="wl-card wl-c4">♣</span>
+        <span class="wl-card wl-c5">♥</span>
+        <span class="wl-card wl-c6">♠</span>
+    </div>
+    <div class="app-container">
+        <!-- Sidebar showing the list of verbs -->
+        <aside class="sidebar">
+            <h2>Verber</h2>
+            <ul id="verb-list">
+                <!-- Verb items will be populated here dynamically -->
+            </ul>
+        </aside>
+
+        <!-- Main content showing the card and controls -->
+        <section class="main-content">
+            <h1 class="wl-title"><span data-sd-sprite="kort" data-scale="4" class="sd-bob" aria-hidden="true"></span> Verb-glosekort</h1>
+            <div class="scoreboard">
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+                <div class="score-row">
+                    <div class="progress-info">
+                        <span id="card-number">Kort 1 af 1</span>
+                        <span id="remaining">Tilbage: 0</span>
+                    </div>
+                    <div class="score-info">
+                        <span id="correct-count">Rigtige: 0</span>
+                        <span id="wrong-count">Forkerte: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="review-mode-banner" class="review-mode-banner" style="display:none;">
+                <span>Repetition – ret dine fejl</span>
+                <button id="exit-review-btn" type="button">Tilbage til hele bunken</button>
+            </div>
+
+            <div id="sd-done" class="sd-done" hidden role="status">
+                <span data-sd-sprite="pokal" data-scale="4" class="sd-hop" aria-hidden="true"></span>
+                <div><strong>✓ Bunken er færdig!</strong> <span id="sd-done-text"></span></div>
+            </div>
+
+            <div class="card-wrapper">
+                <!-- Card will be injected here -->
+            </div>
+
+            <p id="sd-fb" class="sd-fb-line" role="status" aria-live="polite"></p>
+
+            <div class="action-buttons">
+                <button id="wrong-btn" class="wrong">Det vidste jeg ikke</button>
+                <button id="right-btn" class="right">Det vidste jeg</button>
+            </div>
+
+            <div class="restart">
+                <button id="restart-btn">Start forfra</button>
+            </div>
+
+            <div class="review-mistakes-wrap">
+                <button id="review-mistakes-btn" class="review-mistakes-btn" disabled title="Ingen fejl endnu – øv dig videre!">Gentag fejlene</button>
+            </div>
+        </section>
+    </div>
+
+    <script src="../../shared/dansk-speech.js"></script>
+<script src="script.js"></script>
+<section class="sd-about" aria-labelledby="sd-about-h">
+  <h2 id="sd-about-h">Verb-glosekort: lær danske verbers former</h2>
+  <p>Verb-glosekort er gratis flashcards til dig, der vil lære de danske verbers former udenad på A2–B1-niveau. Du vender kortene og øver infinitiv, nutid og datid for hundredvis af almindelige verber, både regelmæssige og uregelmæssige. Fordi danske verber ikke bøjes efter person (jeg går, du går, de går), er det formerne i de forskellige tider, der er værd at træne, og glosekort er en hurtig måde at gøre det på.</p>
+  <h3>Ofte stillede spørgsmål</h3>
+  <details><summary>Hvorfor skal jeg lære verbernes former udenad?</summary><p>Mange danske verber er uregelmæssige og ændrer form helt, for eksempel gå i nutid og gik i datid, så de skal læres som faste par.</p></details>
+  <details><summary>Bøjes danske verber efter person?</summary><p>Nej. Samme form bruges til jeg, du, han, vi og de: jeg går, du går, de går.</p></details>
+  <details><summary>Hvilket niveau er glosekortene til?</summary><p>Spillet passer til A2–B1-niveau, når du har styr på de mest almindelige verber og vil udvide ordforrådet.</p></details>
+  <details><summary>Hvad er forskellen på Verb-glosekort og Magiske Verber?</summary><p>Verb-glosekort er til at memorere formerne med flashcards, mens Magiske Verber træner dig i at vælge den rigtige form i en sætning.</p></details>
+</section>
+<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../../magiske_verber.html">Magiske Verber – øv bøjning af verber →</a></li><li><a href="../../tidsmaskinen/index.html">Tidsmaskinen – øv datid, førnutid og fremtid →</a></li></ul></nav>
+</body>
+</html>

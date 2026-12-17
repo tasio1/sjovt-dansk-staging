@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="da" data-explainer="tider-nutid-datid,foernutid-har,datid-foernutid,modalverber,pluskvamperfektum,fremtid,hvis-betingelse,at-infinitiv,passiv,imperativ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danske tider – øvelser i Tidsmaskinen | Sjovt Dansk</title>
+<meta name="description" content="Danske tider øvelser: vælg mellem nutid, datid, førnutid, førdatid og fremtid i små tekster, og øv modalverber. Gratis grammatik på A2–C1-niveau." />
+<meta property="og:title" content="Danske tider – øvelser i Tidsmaskinen | Sjovt Dansk" />
+<meta property="og:description" content="Danske tider øvelser: vælg mellem nutid, datid, førnutid, førdatid og fremtid i små tekster, og øv modalverber. Gratis grammatik på A2–C1-niveau." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sjovtdansk.dk/tidsmaskinen/index.html" />
+<meta property="og:locale" content="da_DK" />
+<link rel="canonical" href="https://sjovtdansk.dk/tidsmaskinen/index.html" />
+<link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="../shared/icons/favicon-36.png" type="image/png" sizes="36x36" />
+<link rel="apple-touch-icon" href="../shared/icons/apple-touch-icon.png" />
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sjovt Dansk: lær dansk ved at spille. Pølle-maskotten i pixelstil." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" hreflang="da" href="https://sjovtdansk.dk/tidsmaskinen/index.html" />
+<link rel="alternate" hreflang="en" href="https://sjovtdansk.dk/en/danish-verb-tenses/index.html" />
+<link rel="alternate" hreflang="x-default" href="https://sjovtdansk.dk/tidsmaskinen/index.html" />
+<style>
+  /* ---- Tidsmaskinen — structural styles (timeline palette from specs 7.2 as custom properties;
+     the per-game theme in shared/themes/tidsmaskinen.css remaps the generic tokens). */
+  :root{
+    --t-deep:#17263B; --t-night:#0D1725; --t-cream:#EEE6D2;
+    --t-past:#B67A3D; --t-present:#3C93A8; --t-future:#7263A8;
+    --t-ongoing:#4D8A68; --t-done:#D2AA52; --t-wrong:#A74849;
+    --t-past-bg:rgba(182,122,61,.22); --t-present-bg:rgba(60,147,168,.22); --t-future-bg:rgba(114,99,168,.22);
+    --navy:#17263B; --paper:#EEE6D2;
+    --correct:#3C7B61; --wrong:#A74849;
+    --bg:#EEE6D2; --panel:#F8F2E2; --panel-2:#E7DEC5; --text:#17263B; --muted:#4A5160;
+    --line:rgba(23,38,59,.4); --accent:#D2AA52; --accent-fg:#0D1725;
+    --dc-fg:var(--text); --dc-btn-bg:var(--panel); --dc-border:var(--line); --dc-accent:var(--accent); --dc-accent-fg:var(--accent-fg);
+    --dc-input-bg:#fff; --dc-correct:var(--correct); --dc-correct-bg:rgba(60,123,97,.18);
+    --dc-wrong:var(--wrong); --dc-wrong-bg:rgba(167,72,73,.16);
+  }
+  html[data-theme="dark"]{
+    --bg:#0D1725; --panel:#17263B; --panel-2:#22364F; --text:#EEE6D2; --muted:#B9C0CC;
+    --line:rgba(210,170,82,.45); --dc-input-bg:#0D1725; --navy:#0D1725;
+    --t-past-bg:rgba(182,122,61,.3); --t-present-bg:rgba(60,147,168,.3); --t-future-bg:rgba(114,99,168,.34);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg);min-height:100vh;padding:18px 12px 48px;line-height:1.5}
+  .shell{width:100%;max-width:640px;margin:0 auto}
+  header.topbar{display:flex;align-items:center;gap:.6em;margin-bottom:16px}
+  .brand{font-weight:700;font-size:1.3rem;flex:1 1 auto;display:flex;align-items:center;gap:.4em;min-width:0;overflow-wrap:anywhere}
+  .icon-btn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:.9rem;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;cursor:pointer}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 18px;overflow-wrap:anywhere}
+  h1.title{margin:.1em 0 .5em;font-size:1.8rem}
+  .group-label{font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1em 0 .5em}
+  .chips{display:flex;flex-wrap:wrap;gap:.5em}
+  .chip{min-height:44px;min-width:44px;padding:.5em .95em;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font:inherit}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700}
+  .chip[aria-pressed="true"]::before{content:"✓ "}
+  .chip[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+  .modes{display:flex;flex-wrap:wrap;gap:.5em}
+  .mode-btn{display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:.45em .85em;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font:inherit;text-align:left}
+  .mode-btn .num{width:26px;height:26px;flex:0 0 auto;border-radius:7px;background:var(--navy);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+  .mode-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700}
+  button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  html[data-theme="dark"] button:focus-visible,html[data-theme="dark"] a:focus-visible,html[data-theme="dark"] input:focus-visible{outline-color:var(--paper)}
+  .primary{margin-top:1.3em;width:100%;min-height:56px;font:inherit;font-size:1.2rem;font-weight:700;border:none;border-radius:12px;cursor:pointer;background:var(--accent);color:var(--accent-fg)}
+  .btn{min-height:44px;min-width:44px;padding:.55em 1.1em;border-radius:10px;cursor:pointer;font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  .btn.accent{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  .playbar{display:flex;align-items:center;gap:.6em;margin-bottom:12px}
+  .progress{flex:1 1 auto;height:10px;border-radius:999px;background:var(--panel-2);overflow:hidden;border:1px solid var(--line)}
+  .progress > i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s ease}
+  .count{font-size:.85rem;color:var(--muted);min-width:3.2em;text-align:right}
+  .timer{font-size:.8rem;color:var(--muted);min-width:3em;text-align:right;font-variant-numeric:tabular-nums}
+
+  .case-tag{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 .4em}
+  .hint{margin:0 0 .6em;font-size:.9rem;color:var(--muted)}
+  .evidence{background:var(--panel-2);border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:.45em .75em;font-size:1.02rem;margin:.2em 0 .6em}
+  .target{font-size:1.3rem;line-height:1.6;margin:.4em 0;display:flex;align-items:center;gap:.5em;flex-wrap:wrap}
+  .target .sentence{flex:1 1 12em;min-width:0}
+  .blank{display:inline-block;min-width:3.2em;border-bottom:3px dashed var(--accent);text-align:center;font-weight:700}
+  .blank.done-correct{border-bottom:3px solid var(--correct);color:var(--correct)}
+  .blank.done-wrong{border-bottom:3px solid var(--wrong);color:var(--wrong)}
+  html[data-theme="dark"] .blank.done-correct{color:#8fd1b3}
+  html[data-theme="dark"] .blank.done-wrong{color:#f0a0a5}
+  .options{display:flex;flex-direction:column;gap:.5em;margin-top:.6em}
+  .opt{display:flex;align-items:center;gap:.7em;text-align:left;min-height:52px;padding:.5em .9em;border-radius:11px;font:inherit;font-size:1.15rem;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+  .opt .onum{width:28px;height:28px;flex:0 0 auto;border-radius:7px;background:var(--navy);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+  .opt:disabled{cursor:default;opacity:1;color:var(--text)}
+  .opt.chosen-correct,.opt.reveal-correct{border:2px solid var(--correct);background:var(--dc-correct-bg)}
+  .opt.chosen-wrong{border:2px solid var(--wrong);background:var(--dc-wrong-bg)}
+  .opt.chosen-correct .otxt::after,.opt.reveal-correct .otxt::after{content:"  ✓";color:var(--correct);font-weight:700}
+  .opt.chosen-wrong .otxt::after{content:"  ✗";color:var(--wrong);font-weight:700}
+  html[data-theme="dark"] .opt.chosen-correct .otxt::after,html[data-theme="dark"] .opt.reveal-correct .otxt::after{color:#8fd1b3}
+  html[data-theme="dark"] .opt.chosen-wrong .otxt::after{color:#f0a0a5}
+
+  /* ---- timeline ---- */
+  .tl{margin:.2em 0 .8em}
+  .tl-zones{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4px}
+  .tl-zone{--zc:var(--t-past);--zbg:var(--t-past-bg);min-width:0;border:2px solid var(--zc);border-radius:10px;padding:.3em .35em .4em;background:var(--panel-2);display:flex;flex-direction:column;gap:.3em}
+  .tl-zone[data-z="present"]{--zc:var(--t-present);--zbg:var(--t-present-bg)}
+  .tl-zone[data-z="future"]{--zc:var(--t-future);--zbg:var(--t-future-bg)}
+  .tl-zname{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .tl-zone.lit{background:var(--zbg);border-width:3px;padding:calc(.3em - 1px) calc(.35em - 1px) calc(.4em - 1px)}
+  .tl-zone.lit .tl-zname{color:var(--text)}
+  .tl-zone.lit .tl-zname::before{content:"■ "}
+  .tl-card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:.15em .4em;font-size:.82rem;line-height:1.3;overflow-wrap:anywhere}
+  .tl-card .role{display:block;font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .tl-card.active{border:2px solid var(--zc);font-weight:700}
+  .tl-card.new{animation:tl-pop .35s ease}
+  .tl-axis{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:4px;margin-top:5px}
+  .tl-seg{height:10px;border-radius:5px;border:2px dashed var(--line);background:transparent}
+  .tl-seg.planned{border-style:dashed}
+  .tl-seg.on{border:2px solid var(--t-done);background:var(--t-done)}
+  .tl-axis.ongoing .tl-seg.on{border-color:var(--t-ongoing);background:var(--t-ongoing)}
+  .tl-seg.sweep{position:relative;overflow:hidden}
+  .tl-seg.sweep::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-100%);animation:tl-sweep .6s ease forwards}
+  .tl-caption{margin:.4em 0 0;font-size:.85rem;color:var(--muted);min-height:1.3em}
+  @keyframes tl-sweep{to{transform:translateX(100%)}}
+  @keyframes tl-pop{0%{transform:scale(.9);opacity:.3}100%{transform:scale(1);opacity:1}}
+
+  /* ---- build step (mode 3) ---- */
+  .build{margin-top:.8em}
+  .build-label{margin:0 0 .4em;font-weight:700}
+  .build-answer,.build-bank{display:flex;flex-wrap:wrap;gap:.4em;min-height:52px;padding:.4em;border-radius:10px}
+  .build-answer{border:2px dashed var(--line);margin-bottom:.5em}
+  .tile{min-height:44px;min-width:44px;padding:.35em .7em;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:1.05rem;cursor:pointer;display:inline-flex;align-items:center;gap:.4em}
+  .tile .tn{font-size:.7rem;font-weight:700;color:var(--muted)}
+  .build-answer .tile{background:var(--panel-2)}
+  .build-answer.done-correct{border-color:var(--correct)}
+  .build-answer.done-wrong{border-color:var(--wrong)}
+
+  .slip{margin-top:1em;border-left:4px solid var(--accent);background:var(--panel-2);border-radius:0 8px 8px 0;padding:.7em .9em}
+  .slip.wrong{border-left-color:var(--wrong)}
+  .slip .sol{font-weight:700;color:var(--wrong)}
+  html[data-theme="dark"] .slip .sol{color:#f0a0a5}
+  .slip .note{margin-top:.35em}
+  .slip .actions{margin-top:.7em;display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+
+  .sum-head{font-size:1.4rem;margin:.1em 0 .6em}
+  .sum-stats{display:flex;gap:1.4em;flex-wrap:wrap;margin-bottom:1em}
+  .sum-stats .stat b{display:block;font-size:1.8rem}
+  .sum-stats .stat span{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .weak-list{list-style:none;padding:0;margin:.2em 0 1em;display:flex;flex-direction:column;gap:.4em}
+  .weak-list li{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:.5em .7em}
+  .xgame{display:inline-flex;align-items:center;min-height:44px;margin-top:.4em;text-decoration:none;background:var(--panel-2);border:1px solid var(--line);color:var(--text);padding:.55em .9em;border-radius:999px}
+  .sum-actions{display:flex;gap:.6em;flex-wrap:wrap;margin-top:1em}
+  .sum-actions .primary{width:auto;margin-top:0;padding:0 1.4em}
+  .empty-state{text-align:center;color:var(--muted);padding:1.5em .5em}
+  .hidden{display:none !important}
+  @keyframes press-in{0%{transform:scale(1)}45%{transform:scale(.98)}100%{transform:scale(1)}}
+  .press{animation:press-in .28s ease}
+  @media (prefers-reduced-motion: reduce){
+    .press,.tl-card.new{animation:none}
+    .tl-seg.sweep::after{animation:none;display:none}
+    .progress > i{transition:none}
+  }
+</style>
+<link rel="stylesheet" href="../shared/sjovt.css">
+<script src="../shared/sjovt.js"></script>
+<link rel="stylesheet" href="../shared/themes/tidsmaskinen.css">
+<link rel="stylesheet" href="../shared/tts-button.css">
+<link rel="stylesheet" href="../shared/sd-extras.css">
+<link rel="stylesheet" href="../shared/explainer/modal.css"><script src="../shared/explainer/modal.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Tidsmaskinen",
+  "description": "Danske tider øvelser: vælg mellem nutid, datid, førnutid, førdatid og fremtid i små tekster, og øv modalverber. Gratis grammatik på A2–C1-niveau.",
+  "url": "https://sjovtdansk.dk/tidsmaskinen/index.html",
+  "author": {
+    "@type": "Organization",
+    "name": "Sjovt Dansk"
+  },
+  "teaches": [
+    "Danske tider",
+    "Datid",
+    "Førnutid",
+    "Fremtid",
+    "Modalverber"
+  ],
+  "educationalLevel": [
+    "A2",
+    "B1",
+    "B2",
+    "C1"
+  ],
+  "learningResourceType": [
+    "Spil",
+    "Øvelse"
+  ],
+  "inLanguage": "da",
+  "isAccessibleForFree": true
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Hjem",
+      "item": "https://sjovtdansk.dk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tidsmaskinen",
+      "item": "https://sjovtdansk.dk/tidsmaskinen/index.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hvordan dannes fremtid på dansk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ofte med nutid og et tidsord (I morgen arbejder jeg), ellers med skal til planer (Jeg skal til Aarhus) eller kommer til at til gæt (Det kommer til at regne)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvornår bruger man datid, og hvornår førnutid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Datid bruges om noget afsluttet på et bestemt tidspunkt (i går, sidste år), mens førnutid bruges, når det stadig har betydning nu, eller det er en oplevelse uden bestemt tidspunkt."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvad er modalverber?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hjælpeverber som kan, skal, vil og må, der ændrer betydningen af hovedverbet og har deres egne bøjningsmønstre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvilket niveau er Tidsmaskinen til?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spillet spænder fra A2 til C1, fra de grundlæggende tider til de mere avancerede sammenhænge."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span data-sd-sprite="tidsstjerne" data-scale="3" aria-hidden="true"></span> Tidsmaskinen</div>
+    <button class="icon-btn" id="btn-reset" type="button" aria-label="Nulstil fremskridt" title="Nulstil fremskridt">NULSTIL</button>
+  </header>
+
+  <main id="start-screen" class="card">
+    <h1 class="title"><span data-sd-sprite="tidsstjerne" data-scale="5" aria-hidden="true"></span>Tidsmaskinen</h1>
+    <button class="primary" id="btn-play" type="button">Spil</button>
+    <div class="group-label" id="lbl-mode">Tilstand</div>
+    <div class="modes" id="mode-list" role="group" aria-labelledby="lbl-mode"></div>
+    <div class="group-label" id="lbl-level">Niveau</div>
+    <div class="chips" id="level-list" role="group" aria-labelledby="lbl-level"></div>
+    <div class="group-label" id="lbl-pace">Tempo</div>
+    <div class="chips" id="pace-list" role="group" aria-labelledby="lbl-pace"></div>
+  </main>
+
+  <main id="play-screen" class="card hidden">
+    <div class="playbar">
+      <button class="icon-btn" id="btn-back" type="button" aria-label="Tilbage til start" title="Tilbage">✕</button>
+      <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
+      <div class="count" id="progress-count">0/0</div>
+      <div class="timer hidden" id="timer" aria-hidden="true"></div>
+    </div>
+    <div id="item-host"></div>
+  </main>
+
+  <main id="summary-screen" class="card hidden">
+    <div id="summary-host"></div>
+  </main>
+</div>
+
+<script src="../shared/dansk-speech.js"></script>
+<script src="../shared/dansk-core.js"></script>
+<script src="./data.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var DC = window.DanskCore;
+  var DATA = window.TIDS_DATA || {};
+  var GAME_ID = 'tidsmaskinen';
+  var ROUND_SIZE = 10;
+  var LEVELS = ['A2','B1','B2','C1'];
+  var TIMED_UNLOCK = 10;      // rigtige svar i alt, før tidspres tilbydes (specs 2.8)
+  var TIME_PER_ITEM = 20;     // sekunder pr. opgave i Med tid
+  var TIME_PER_BUILD = 30;
+  var BUILD_FROM_INDEX = 7;   // mode 3: de sidste tre opgaver i en runde kræver, at sætningen bygges
+  var BUILD_MAX_WORDS = 12;
+
+  // Registry: key = TIDS_DATA key = item.mode. A mode is playable when it has a renderer AND data.
+  // Slice 2 adds conditional / infinitive / passive / imperative by registering RENDERERS[key] (+ optional TL_MODELS[key]).
+  var MODES = [
+    { key:'present_vs_preterite', num:1, name:'Nutid eller datid?',      patternType:'tense' },
+    { key:'preterite_vs_perfect', num:2, name:'Datid eller perfektum?',  patternType:'tense' },
+    { key:'pluperfect',           num:3, name:'Før fortiden',            patternType:'tense' },
+    { key:'future',               num:4, name:'Fremtidsværkstedet',      patternType:'future' },
+    { key:'modal',                num:5, name:'Modalcentralen',          patternType:'modal' },
+    { key:'conditional',          num:6, name:'Hvis-portalen',           patternType:'conditional' },
+    { key:'infinitive',           num:7, name:'At eller ikke at?',       patternType:'infinitive' },
+    { key:'passive',              num:8, name:'Aktiv eller passiv?',     patternType:'voice' },
+    { key:'imperative',           num:9, name:'Kommandoværkstedet',      patternType:'imperative' }
+  ];
+  var MODE_BY_KEY = {};
+  MODES.forEach(function(m){ MODE_BY_KEY[m.key] = m; });
+
+  // one cross-game chip at round end (only games that exist with an index)
+  var CROSS = {
+    present_vs_preterite: { href:'../magiske_verber.html',            text:'Træn verbernes former → Magiske verber' },
+    preterite_vs_perfect: { href:'../magiske_verber.html',            text:'Træn verbernes former → Magiske verber' },
+    pluperfect:           { href:'../magiske_verber.html',            text:'Træn verbernes former → Magiske verber' },
+    future:               { href:'../ordstilling-detektiv/index.html', text:'Træn ordstilling → Ordstillingsdetektiven' },
+    modal:                { href:'../ordstilling-detektiv/index.html', text:'Træn ordstilling → Ordstillingsdetektiven' },
+    conditional:          { href:'../konjunktioner/konjunktioner.html', text:'Træn bindeord → Konjunktion Crush' },
+    infinitive:           { href:'../ordstilling-detektiv/index.html', text:'Træn ordstilling → Ordstillingsdetektiven' },
+    passive:              { href:'../ordstilling-detektiv/index.html', text:'Træn ordstilling → Ordstillingsdetektiven' },
+    imperative:           { href:'../magiske_verber.html',            text:'Træn verbernes former → Magiske verber' }
+  };
+  var CROSS_DEFAULT = CROSS.present_vs_preterite;
+
+  // ---- sound theme (specs 7.5): clocks, phase shifts, restrained synth tones ----
+  var SOUND = {
+    select:function(){ DC.ui.sound.sequence([{type:'triangle',frequency:520,duration:0.04,gain:0.03}]); },
+    correct:function(){ DC.ui.sound.sequence([
+      {type:'sine',frequency:220,duration:0.09,gain:0.05},
+      {type:'sine',frequency:440,duration:0.09,gain:0.06,delay:0.08},
+      {type:'sine',frequency:660,duration:0.09,gain:0.05,delay:0.16}
+    ]); },
+    wrong:function(){ DC.ui.sound.sequence([
+      {type:'triangle',frequency:330,duration:0.05,gain:0.04},
+      {type:'triangle',frequency:220,duration:0.06,gain:0.035,delay:0.08}
+    ]); },
+    move:function(){ DC.ui.sound.sequence([
+      {type:'sine',frequency:300,duration:0.06,gain:0.02},
+      {type:'sine',frequency:420,duration:0.08,gain:0.02,delay:0.05}
+    ]); },
+    roundComplete:function(){ DC.ui.sound.sequence([
+      {type:'sine',frequency:262,duration:0.14,gain:0.07},
+      {type:'sine',frequency:330,duration:0.14,gain:0.07,delay:0.16},
+      {type:'sine',frequency:392,duration:0.14,gain:0.07,delay:0.32},
+      {type:'sine',frequency:523,duration:0.22,gain:0.07,delay:0.48},
+      {type:'triangle',frequency:900,duration:0.04,gain:0.04,delay:0.82}
+    ]); }
+  };
+
+  var prefs = DC.store.namespace(GAME_ID);
+  var srsState = DC.srs.load(GAME_ID);
+
+  var state = {
+    mode: 'present_vs_preterite',
+    levels: ['A2','B1','B2'],
+    timed: false,
+    round: [], idx: 0, correct: 0, missed: [], unanswered: []
+  };
+
+  var el = {
+    start: document.getElementById('start-screen'),
+    play: document.getElementById('play-screen'),
+    summary: document.getElementById('summary-screen'),
+    modeList: document.getElementById('mode-list'),
+    levelList: document.getElementById('level-list'),
+    paceList: document.getElementById('pace-list'),
+    itemHost: document.getElementById('item-host'),
+    sumHost: document.getElementById('summary-host'),
+    fill: document.getElementById('progress-fill'),
+    pcount: document.getElementById('progress-count'),
+    timer: document.getElementById('timer')
+  };
+
+  DC.ui.darkMode.init();
+  DC.ui.sound.init(true);   // US-040: mute lives in the shared bar (dc:sound-enabled)
+
+  var savedLevels = prefs.get('levels');
+  if (Array.isArray(savedLevels)) {
+    var okLv = savedLevels.filter(function(l){ return LEVELS.indexOf(l) !== -1; });
+    if (okLv.length) state.levels = okLv;
+  }
+  state.timed = prefs.get('timed') === true && timedUnlocked();
+
+  // US-030: reset progress (this game's keys only: srs:tidsmaskinen + tidsmaskinen:totalCorrect/hintDone/timed), after a Danish confirm
+  document.getElementById('btn-reset').addEventListener('click', function(){
+    var ok = false;
+    try { ok = window.confirm('Nulstil al fremgang i Tidsmaskinen? Det kan ikke fortrydes.'); } catch(e){ ok = false; }
+    if (!ok) return;
+    try { window.localStorage.removeItem('srs:' + GAME_ID); } catch(e){}
+    ['totalCorrect','hintDone','timed'].forEach(function(k){ prefs.remove(k); });
+    srsState = DC.srs.load(GAME_ID);
+    state.timed = false;
+    if (el.start.classList.contains('hidden')) showStart(); else buildStartControls();
+  });
+  document.getElementById('btn-play').addEventListener('click', startRound);
+  document.getElementById('btn-back').addEventListener('click', showStart);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !el.play.classList.contains('hidden')) showStart();
+  });
+
+  // ---- helpers ----
+  function shuffle(arr){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(ch){
+      return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch];
+    });
+  }
+  function slug(s){ return String(s).toLowerCase().replace(/[^a-zæøå0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function norm(s){ return DC.diff.normalize(String(s)); }
+  function effMode(item){ return item.mode || state.mode; }
+  function srsKey(item){ return GAME_ID + ':' + effMode(item) + ':' + item.id; }
+  function filled(item, word){ return String(item.sentence).replace(/_{2,}/, word); }
+  // full sentence for an item: single blank, or one word per slot for conditionals
+  function fullText(item, P){
+    if (P && P.slots){
+      var i = 0;
+      return String(item.sentence).replace(/_{2,}/g, function(){ var d = P.slots[i] ? P.slots[i].display : '___'; i++; return d; });
+    }
+    return filled(item, P.display);
+  }
+  function timedUnlocked(){ return (prefs.get('totalCorrect') || 0) >= TIMED_UNLOCK; }
+  function poolFor(modeKey, levels){
+    var all = Array.isArray(DATA[modeKey]) ? DATA[modeKey] : [];
+    return DC.level.filter(all, levels);
+  }
+  function levelsWithItems(modeKey){
+    var all = Array.isArray(DATA[modeKey]) ? DATA[modeKey] : [];
+    var have = {};
+    all.forEach(function(it){ have[it.level] = true; });
+    return LEVELS.filter(function(l){ return have[l]; });
+  }
+  function effectiveLevels(modeKey){
+    var avail = levelsWithItems(modeKey);
+    var sel = state.levels.filter(function(l){ return avail.indexOf(l) !== -1; });
+    return sel.length ? sel : avail;
+  }
+  function enabledModes(){
+    return MODES.filter(function(m){ return RENDERERS[m.key] && Array.isArray(DATA[m.key]) && DATA[m.key].length; });
+  }
+
+  // ---- tense classification (only used for timeline zones and pattern keys) ----
+  var ADV = /^(ikke|aldrig|altid|ofte|gerne|næsten|stadig|allerede|endnu|også|snart|ligeså)$/;
+  var PAST_FORMS = {
+    blev:1, drak:1, fandt:1, fik:1, gav:1, gik:1, holdt:1, kom:1, løb:1, lød:1, skrev:1, sov:1, steg:1,
+    stod:1, tog:1, var:1, 'så':1, sad:1, 'lå':1, vidste:1, kunne:1, 'måtte':1, skulle:1, ville:1, burde:1, havde:1, sagde:1
+  };
+  var PAST_MODALS = { kunne:1, 'måtte':1, skulle:1, ville:1, burde:1 };
+  function tenseClass(answer){
+    var w = norm(answer).split(' '), f = w[0] || '';
+    if (w.length > 1 && /^(har|er)$/.test(f) && (!ADV.test(w[1]) || w.length > 2)) return 'perfect';
+    if (w.length > 1 && /^(havde|var)$/.test(f) && (!ADV.test(w[1]) || w.length > 2)) return 'pluperfect';
+    if (PAST_FORMS[f] || /(ede|te|de)$/.test(f)) return 'past';
+    return 'present';
+  }
+  function futureConstruction(answer){
+    var w = norm(answer).split(' '), f = w[0] || '';
+    if (f === 'skal') return 'skal';
+    if (f === 'vil') return 'vil';
+    if (f === 'kommer' && w[1] === 'til') return 'kommer-til-at';
+    return 'nutid';
+  }
+
+  function condClass(P){
+    var cls = 'open';
+    P.slots.forEach(function(sl){
+      var d = norm(sl.display);
+      if (tenseClass(d) === 'pluperfect' || /(^| )(have|været)( |$)/.test(d)) cls = 'counterfactual';
+      else if (cls !== 'counterfactual' && tenseClass(d) === 'past') cls = 'hypothetical';
+    });
+    return cls;
+  }
+  function infClass(answer){
+    var a = norm(answer), f = a.split(' ')[0];
+    if (/^for at( |$)/.test(a)) return 'for-at';
+    if (/^ved at( |$)/.test(a)) return 'ved-at';
+    if (/^til at( |$)/.test(a)) return 'til-at';
+    if (/^at( |$)/.test(a)) return 'at';
+    if (/ at( |$)/.test(a) || /t$/.test(f)) return 'andre';
+    return 'ingen-at';
+  }
+  function voiceClass(answer){
+    var w = norm(answer).split(' '), f = w[0];
+    if (w.length > 1 && /^(bliver|blev|blive|bliv|er|var)$/.test(f) && w.slice(1).some(function(t){ return /^(blevet|blive)$/.test(t); })) return 'blive';
+    if (/^(bliver|blev)$/.test(f) && w.length > 1) return 'blive';
+    if (/^(er|var)$/.test(f) && w.length > 1) return 'tilstand';
+    if (w.some(function(t){ return t.length > 2 && /s$/.test(t) && !/ss$/.test(t); })) return 's-passiv';
+    return 'aktiv';
+  }
+  // pattern key: pattern:tidsmaskinen:<type>:<a>:<b>
+  function patternKey(item){
+    var mode = effMode(item), m = MODE_BY_KEY[mode];
+    var type = m ? m.patternType : 'other';
+    var P = prep(item), a, b;
+    if (mode === 'preterite_vs_perfect'){
+      var ong = item.timeline && item.timeline.ongoing;
+      a = tenseClass(P.display) === 'perfect' ? 'perfect' : 'preterite';
+      b = ong ? (/\bsiden\b/i.test(item.sentence + ' ' + (item.context || '')) ? 'ongoing-since' : 'ongoing') : 'completed';
+    } else if (mode === 'present_vs_preterite'){
+      a = tenseClass(P.display) === 'present' ? 'present' : 'past'; b = 'now-or-then';
+    } else if (mode === 'pluperfect'){
+      a = 'pluperfect'; b = 'before-past-event';
+    } else if (mode === 'future'){
+      a = futureConstruction(P.display); b = 'choice';
+    } else if (mode === 'modal'){
+      a = slug(P.display) || 'modal'; b = 'meaning';
+    } else if (mode === 'conditional'){
+      a = condClass(P); b = 'tense-consistency';
+    } else if (mode === 'infinitive'){
+      a = infClass(P.display); b = 'construction';
+    } else if (mode === 'passive'){
+      a = voiceClass(P.display); b = 'voice-choice';
+    } else if (mode === 'imperative'){
+      a = /^(lad|hold) /i.test(P.display) ? 'forbud' : (/\bikke\b/i.test(item.sentence) ? 'negativ' : 'form'); b = 'imperative';
+    } else {
+      a = slug(P.display) || 'answer'; b = 'choice';
+    }
+    return 'pattern:' + GAME_ID + ':' + type + ':' + a + ':' + b;
+  }
+
+  // ---- item preparation: options shown vs answers accepted ----
+  // MC modes: options + correct. Future: first accepted answer + distractors.
+  // accepted_answers that are not displayed are equivalents; they are graded correct but never rendered as options.
+  function prep(item){
+    if (Array.isArray(item.slots)){
+      var slotInfo = item.slots.map(function(sl){
+        var acc = (sl.accepted_answers || []).slice();
+        var dist = (sl.distractors || []).filter(function(d){ return !acc.some(function(a){ return norm(a) === norm(d); }); });
+        return { accepted: acc, display: acc[0], options: [acc[0]].concat(dist), extra: acc.slice(1) };
+      });
+      return { slots: slotInfo, display: slotInfo.map(function(x){ return x.display; }).join(' / '), accepted: [], options: [], extra: [],
+        isCorrect: function(){ return false; } };
+    }
+    var acc = (item.accepted_answers || []).slice();
+    if (item.correct && acc.map(norm).indexOf(norm(item.correct)) === -1) acc.unshift(item.correct);
+    var display, options;
+    if (Array.isArray(item.options) && item.options.length){
+      display = item.correct || acc[0];
+      options = item.options.slice();
+    } else {
+      display = acc[0];
+      options = [display].concat(item.distractors || []);
+    }
+    var extra = acc.filter(function(a){ return norm(a) !== norm(display) && options.map(norm).indexOf(norm(a)) === -1; });
+    return {
+      accepted: acc, display: display, options: options, extra: extra,
+      isCorrect: function(text){ var n = norm(text); return acc.some(function(a){ return norm(a) === n; }); }
+    };
+  }
+
+  // ---- timeline models (per mode, extensible) ----
+  var ZONES = [
+    { k:'past', name:'Datid' }, { k:'present', name:'Nu' }, { k:'future', name:'Fremtid' }
+  ];
+  var ZONE_NAME = { past:'Datid', present:'Nu', future:'Fremtid' };
+  var CLASS_ZONES = { present:['present'], past:['past'], perfect:['past','present'], pluperfect:['past'], future:['future'] };
+  var TL_MODELS = {};
+
+  TL_MODELS.preterite_vs_perfect = function(item, P){
+    var t = item.timeline;
+    if (!t) return TL_MODELS.present_vs_preterite(item, P);
+    if (t.ongoing){
+      return {
+        cards:[{ z:'past', role:'Start', label:t.start }, { z:'present', role:'Nu', label:'stadig sandt' }],
+        bar:{ zones:['past','present'], kind:'ongoing' }, lit:['past','present'],
+        caption:'Aktivt: igangværende, fra datid til nu',
+        aria:'Begynder: ' + t.start + '. Gælder stadig nu.'
+      };
+    }
+    var cards = [{ z:'past', role: t.end && t.end !== t.start ? 'Start' : 'Tidspunkt', label:t.start }];
+    if (t.end && t.end !== t.start) cards.push({ z:'past', role:'Slut', label:t.end });
+    return {
+      cards:cards, bar:{ zones:['past'], kind:'done' }, lit:['past'],
+      caption:'Aktivt: afsluttet i datid',
+      aria:'Afsluttet i fortiden: ' + t.start + (t.end && t.end !== t.start ? ' til ' + t.end : '') + '.'
+    };
+  };
+  TL_MODELS.pluperfect = function(item, P){
+    var t = item.timeline || { start:'første hændelse', end:'anden hændelse' };
+    return {
+      cards:[{ z:'past', role:'Først', label:t.start, first:true }, { z:'past', role:'Så', label:t.end }],
+      bar:{ zones:['past'], kind:'done' }, lit:['past'],
+      caption:'Aktivt: den første hændelse (pluskvamperfektum)',
+      aria:'To hændelser i fortiden. Først: ' + t.start + '. Så: ' + t.end + '.'
+    };
+  };
+  function simpleModel(zones, caption, label, zonesDef){
+    return { cards:[], bar:null, lit:zones, caption:caption, aria:'', resultCard:label, zonesDef:zonesDef };
+  }
+  // Conservative derivation: a zone / specific caption is shown ONLY when the item's own note states the meaning
+  // (the data has no meaning field). Anything not covered by a rule gets a neutral state: no zone lit,
+  // caption "Konstruktion: <svar>". Never a guess from the verb form.
+  function byNote(item, rules){
+    var n = item.note || '';
+    for (var i = 0; i < rules.length; i++) if (n.indexOf(rules[i][0]) === 0) return rules[i][1];
+    return null;
+  }
+  function modelFrom(rule, P, label, zonesDef){
+    if (!rule || !rule.lit || !rule.lit.length) return simpleModel([], (rule && rule.cap) || ('Konstruktion: ' + P.display), null, zonesDef);
+    return simpleModel(rule.lit, 'Aktivt: ' + rule.cap, label, zonesDef);
+  }
+  var R_PAST = { lit:['past'], cap:'Datid' }, R_NOW = { lit:['present'], cap:'Nu' }, R_FUT = { lit:['future'], cap:'Fremtid' };
+  var M1_RULES = [
+    ['Planlagte begivenheder i fremtiden', { lit:['future'], cap:'Fremtid (nutid bruges om det planlagte)' }],
+    ['Tidsudtryk som', R_PAST], ['En afsluttet handling', R_PAST], ['I en fortælling om afsluttede', R_PAST], ['Vaner, der hørte til en afsluttet', R_PAST],
+    ['Det, der foregår nu', R_NOW], ['Vaner, der stadig gælder', R_NOW], ['Når noget gælder stadig', R_NOW],
+    ['Generelle sandheder', { lit:['present'], cap:'Nu (gælder altid)' }],
+    ['Nutid kan bruges til at gøre en historisk', { lit:[], cap:'Nutid bruges om fortiden' }]
+  ];
+  TL_MODELS.present_vs_preterite = function(item, P){ return modelFrom(byNote(item, M1_RULES), P, P.display); };
+  var M4_RULES = [
+    ['Faste planer', R_FUT], ['Kommer til at bruges', R_FUT], ['Skal udtrykker en aftale', R_FUT], ['Bliver bruges om tilstande, der indtræder i fremtiden', R_FUT],
+    ['Har tænkt mig at', R_FUT], ['Planlagte fremtidige', R_FUT]
+  ];
+  TL_MODELS.future = function(item, P){ return modelFrom(byNote(item, M4_RULES), P, P.display); };
+  TL_MODELS.modal = function(item, P){
+    // only when the note itself says the meaning is about the past
+    return modelFrom(/fortiden/.test(item.note || '') ? R_PAST : null, P, P.display);
+  };
+  var M6_RULES = [
+    ['Åbne betingelser', { lit:['present', 'future'], cap:'Nu og Fremtid (åben betingelse)' }],
+    ['Efter ville i hovedsætningen står hvis-sætningen i datid', { lit:['present'], cap:'Nu (tænkt situation)' }],
+    ['Når hvis-sætningen står i datid', { lit:['present'], cap:'Nu (tænkt situation)' }],
+    ['Hypotetisk nutid', { lit:['present'], cap:'Nu (tænkt situation)' }],
+    ['Noget, der ikke skete i fortiden', { lit:['past'], cap:'Datid (det skete ikke)' }],
+    ['Følgen af en betingelse, der ikke blev opfyldt i fortiden', { lit:['past'], cap:'Datid (det skete ikke)' }],
+    ['Kontrafaktisk fortid', { lit:['past'], cap:'Datid (det skete ikke)' }],
+    ['Når betingelsen hører til fortiden, men følgen gælder nu', { lit:['past', 'present'], cap:'Datid og Nu (betingelse i fortiden, følge nu)' }]
+  ];
+  TL_MODELS.conditional = function(item, P){ return modelFrom(byNote(item, M6_RULES), P, fullText(item, P)); };
+  var INF_ZONES = [
+    { k:'ingen-at', name:'Ingen at', col:'past' }, { k:'at', name:'At', col:'present' }, { k:'for-at', name:'For at', col:'future' },
+    { k:'ved-at', name:'Ved at', col:'past' }, { k:'til-at', name:'Til at', col:'present' }, { k:'andre', name:'Andre', col:'future' }
+  ];
+  var M7_RULES = [
+    ['"For at" + infinitiv udtrykker formål', { lit:['for-at'], cap:'for at' }],
+    ['"Ved at" + infinitiv udtrykker måden', { lit:['ved-at'], cap:'ved at' }],
+    ['"Til at" + infinitiv bruges', { lit:['til-at'], cap:'til at' }],
+    ['Efter modalverber', { lit:['ingen-at'], cap:'infinitiv uden at' }],
+    ['Efter se, høre og føle', { lit:['ingen-at'], cap:'infinitiv uden at' }],
+    ['"Lade" + objekt', { lit:['ingen-at'], cap:'infinitiv uden at' }],
+    ['Efter mange almindelige verber', { lit:['at'], cap:'at + infinitiv' }],
+    ['Efter adjektiver som', { lit:['at'], cap:'at + infinitiv' }],
+    ['"Plejer" kræver', { lit:['at'], cap:'at + infinitiv' }],
+    ['"Uden at"', { lit:['andre'], cap:'uden at' }],
+    ['"Være ved at"', { lit:['andre'], cap:'fast forbindelse' }],
+    ['"Få noget + participium"', { lit:['andre'], cap:'fast forbindelse' }],
+    ['"Få nogen til at"', { lit:['andre'], cap:'fast forbindelse' }],
+    ['"Være nødt til"', { lit:['andre'], cap:'fast forbindelse' }],
+    ['"Lade være med at"', { lit:['andre'], cap:'fast forbindelse' }],
+    ['"Have brug for"', { lit:['andre'], cap:'fast forbindelse' }],
+    ['"Glad for"', { lit:['andre'], cap:'fast forbindelse' }],
+    ['Stolt kræver', { lit:['andre'], cap:'fast forbindelse' }],
+    ['Sikker kræver', { lit:['andre'], cap:'fast forbindelse' }],
+    ['Begejstret kræver', { lit:['andre'], cap:'fast forbindelse' }],
+    ['"I stedet for at"', { lit:['andre'], cap:'fast forbindelse' }]
+  ];
+  TL_MODELS.infinitive = function(item, P){
+    var r = byNote(item, M7_RULES);
+    // a form-specific cell is lit only when the answer really has that form
+    if (r && r.lit[0] !== 'andre' && r.lit[0] !== infClass(P.display)) r = null;
+    return modelFrom(r, P, P.display, INF_ZONES);
+  };
+  var VOICE_ZONES = [
+    { k:'aktiv', name:'Aktiv', col:'past' }, { k:'s-passiv', name:'S-passiv', col:'present' },
+    { k:'blive', name:'Blive', col:'future' }, { k:'tilstand', name:'Tilstand', col:'past' }
+  ];
+  var M8_RULES = [
+    ['Blev + participium', { lit:['blive'], cap:'blive-passiv' }], ['Bliver + participium', { lit:['blive'], cap:'blive-passiv' }],
+    ['Er blevet + participium', { lit:['blive'], cap:'blive-passiv' }],
+    ['Er + participium', { lit:['tilstand'], cap:'tilstand (resultat)' }], ['Var + participium', { lit:['tilstand'], cap:'tilstand (resultat)' }],
+    ['S-passiv passer til', { lit:['s-passiv'], cap:'s-passiv' }], ['Passiv i modalkonstruktion', { lit:['s-passiv'], cap:'s-passiv' }],
+    ['S-passiv bruges i upersonlig', { lit:['s-passiv'], cap:'s-passiv' }],
+    ['S-former kan udtrykke', { lit:[], suffix:'s-form' }],
+    ['Når subjektet selv udfører', { lit:['aktiv'], cap:'aktiv' }],
+    ['Nogle verber har s-form', { lit:[], suffix:'ikke passiv' }]
+  ];
+  TL_MODELS.passive = function(item, P){
+    var r = byNote(item, M8_RULES);
+    if (!r && /^I upersonlig passiv/.test(item.note || '')){
+      var c = voiceClass(P.display);
+      if (c === 'blive' || c === 's-passiv') r = { lit:[c], cap: c === 'blive' ? 'blive-passiv' : 's-passiv' };
+    }
+    if (r && !r.lit.length) r = { lit:[], cap:'Konstruktion: ' + P.display + ' (' + r.suffix + ')' };
+    return modelFrom(r, P, P.display, VOICE_ZONES);
+  };
+  TL_MODELS.imperative = function(item, P){
+    // the answer is not an imperative form for particles/"tak" (lowercase) and for the polite question "Vil du ..."
+    if (/^[a-zæøå]/.test(P.display) || /^vil /i.test(P.display)) return simpleModel([], 'Konstruktion: ' + P.display, null, [{ k:'imp', name:'Bydeform', col:'present' }]);
+    return simpleModel(['imp'], 'Aktivt: bydeform (du henvender dig direkte)', P.display, [{ k:'imp', name:'Bydeform', col:'present' }]);
+  };
+
+  function buildTimeline(item, P, host){
+    var mode = effMode(item);
+    var model = (TL_MODELS[mode] || TL_MODELS.present_vs_preterite)(item, P);
+    var root = document.createElement('div');
+    root.className = 'tl';
+    root.setAttribute('role', 'img');
+    var baseAria = (model.zonesDef ? 'Oversigt: ' + model.zonesDef.map(function(z){ return z.name; }).join(', ') + '.' : 'Tidslinje med datid, nu og fremtid.') + (model.aria ? ' ' + model.aria : '');
+    root.setAttribute('aria-label', baseAria);
+
+    var zonesEl = document.createElement('div');
+    zonesEl.className = 'tl-zones';
+    var ZD = model.zonesDef || ZONES;
+    var cols = model.zonesDef ? 'repeat(' + (ZD.length <= 3 ? ZD.length : (ZD.length === 4 ? 2 : 3)) + ',1fr)' : '';
+    if (cols) zonesEl.style.gridTemplateColumns = cols;
+    var zoneNodes = {}, cardHosts = {};
+    ZD.forEach(function(z){
+      var d = document.createElement('div');
+      d.className = 'tl-zone';
+      d.setAttribute('data-z', z.col || z.k);
+      var n = document.createElement('div');
+      n.className = 'tl-zname';
+      n.textContent = z.name;
+      d.appendChild(n);
+      zonesEl.appendChild(d);
+      zoneNodes[z.k] = d;
+      cardHosts[z.k] = d;
+    });
+    root.appendChild(zonesEl);
+
+    var cardNodes = [];
+    function addCard(c, isNew){
+      var card = document.createElement('div');
+      card.className = 'tl-card' + (isNew ? ' new' : '');
+      var r = document.createElement('span');
+      r.className = 'role';
+      r.textContent = c.role;
+      card.appendChild(r);
+      card.appendChild(document.createTextNode(c.label));
+      cardHosts[c.z].appendChild(card);
+      return card;
+    }
+    model.cards.forEach(function(c){ cardNodes.push({ c:c, node:addCard(c, false) }); });
+
+    var axis = document.createElement('div');
+    axis.className = 'tl-axis' + (model.bar && model.bar.kind === 'ongoing' ? ' ongoing' : '');
+    axis.setAttribute('aria-hidden', 'true');
+    if (model.zonesDef) axis.style.display = 'none';
+    var segs = {};
+    ZD.forEach(function(z){
+      var s = document.createElement('div');
+      s.className = 'tl-seg';
+      axis.appendChild(s);
+      segs[z.k] = s;
+    });
+    root.appendChild(axis);
+
+    var cap = document.createElement('p');
+    cap.className = 'tl-caption';
+    root.appendChild(cap);
+    host.appendChild(root);
+
+    var active = false;
+    return {
+      root: root,
+      model: model,
+      activate: function(){
+        if (active) return;
+        active = true;
+        var reduced = DC.ui.motion.isReduced();
+        model.lit.forEach(function(z){ zoneNodes[z].classList.add('lit'); });
+        if (model.bar){
+          model.bar.zones.forEach(function(z){
+            segs[z].classList.add('on');
+            if (!reduced) segs[z].classList.add('sweep');
+          });
+        }
+        cardNodes.forEach(function(cn){ if (cn.c.first) cn.node.classList.add('active'); });
+        if (model.resultCard && model.lit.length){
+          var card = addCard({ z:model.lit[model.lit.length - 1], role:'Svar', label:model.resultCard }, !reduced);
+          card.classList.add('active');
+        }
+        cap.textContent = model.caption;
+        root.setAttribute('aria-label', baseAria + ' ' + model.caption + '.');
+        SOUND.move();
+      }
+    };
+  }
+
+  // ---- start controls ----
+  function buildStartControls(){
+    var modes = enabledModes();
+    if (!MODE_BY_KEY[state.mode] || !modes.some(function(m){ return m.key === state.mode; })){
+      state.mode = modes.length ? modes[0].key : state.mode;
+    }
+    var saved = prefs.get('mode');
+    if (saved && modes.some(function(m){ return m.key === saved; }) && !el.modeList.childNodes.length) state.mode = saved;
+
+    el.modeList.innerHTML = '';
+    modes.forEach(function(m){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mode-btn';
+      btn.setAttribute('data-mode', m.key);
+      btn.setAttribute('aria-pressed', String(m.key === state.mode));
+      btn.innerHTML = '<span class="num" aria-hidden="true">' + m.num + '</span><span>' + esc(m.name) + '</span>';
+      btn.addEventListener('click', function(){
+        state.mode = m.key;
+        prefs.set('mode', m.key);
+        var bs = el.modeList.querySelectorAll('.mode-btn');
+        for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-mode') === state.mode));
+        buildLevelChips();
+      });
+      el.modeList.appendChild(btn);
+    });
+    buildLevelChips();
+    buildPaceChips();
+  }
+
+  function buildLevelChips(){
+    var avail = levelsWithItems(state.mode);
+    var eff = effectiveLevels(state.mode);
+    el.levelList.innerHTML = '';
+    LEVELS.forEach(function(lvl){
+      var has = avail.indexOf(lvl) !== -1;
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip';
+      c.textContent = lvl;
+      c.setAttribute('data-level', lvl);
+      c.setAttribute('aria-pressed', String(has && eff.indexOf(lvl) !== -1));
+      if (!has){
+        c.setAttribute('aria-disabled', 'true');
+        c.title = 'Ingen opgaver på dette niveau';
+      }
+      c.addEventListener('click', function(){
+        if (!has) return;
+        var i = state.levels.indexOf(lvl);
+        if (i === -1) state.levels.push(lvl);
+        else {
+          var remaining = state.levels.filter(function(l){ return l !== lvl && avail.indexOf(l) !== -1; });
+          if (remaining.length) state.levels.splice(i, 1);
+        }
+        prefs.set('levels', state.levels.slice());
+        buildLevelChips();
+      });
+      el.levelList.appendChild(c);
+    });
+  }
+
+  function buildPaceChips(){
+    var unlocked = timedUnlocked();
+    if (!unlocked) state.timed = false;
+    el.paceList.innerHTML = '';
+    [{ timed:false, label:'Træning' }, { timed:true, label:'Med tid' }].forEach(function(p){
+      var c = document.createElement('button');
+      c.type = 'button';
+      c.className = 'chip';
+      c.textContent = p.label;
+      c.setAttribute('data-pace', p.timed ? 'timed' : 'training');
+      c.setAttribute('aria-pressed', String(state.timed === p.timed));
+      if (p.timed && !unlocked){
+        c.setAttribute('aria-disabled', 'true');
+        c.title = 'Åbner efter ' + TIMED_UNLOCK + ' rigtige svar';
+        c.setAttribute('aria-label', 'Med tid, åbner efter ' + TIMED_UNLOCK + ' rigtige svar');
+      }
+      c.addEventListener('click', function(){
+        if (p.timed && !timedUnlocked()) return;
+        state.timed = p.timed;
+        prefs.set('timed', p.timed);
+        buildPaceChips();
+      });
+      el.paceList.appendChild(c);
+    });
+  }
+
+  function show(which){
+    el.start.classList.toggle('hidden', which !== 'start');
+    el.play.classList.toggle('hidden', which !== 'play');
+    el.summary.classList.toggle('hidden', which !== 'summary');
+  }
+
+  // ---- timer (Med tid) ----
+  var advanceTimer = null, activeKeyHandler = null, timerId = null, deadline = 0, onExpire = null;
+  function stopTimer(){
+    if (timerId){ clearInterval(timerId); timerId = null; }
+    onExpire = null;
+  }
+  function startTimer(seconds, cb){
+    stopTimer();
+    if (!state.timed){ el.timer.classList.add('hidden'); return; }
+    el.timer.classList.remove('hidden');
+    deadline = Date.now() + seconds * 1000;
+    onExpire = cb;
+    function tick(){
+      var left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      el.timer.textContent = '⏱ ' + left + ' s';
+      if (Date.now() >= deadline){
+        var f = onExpire;
+        stopTimer();
+        if (f) f();
+      }
+    }
+    tick();
+    if (timerId === null && onExpire) timerId = setInterval(tick, 250);
+  }
+  // explainer modal: hold the countdown while it is open (the deadline is pushed forward until it closes)
+  var xpHold = null;
+  document.addEventListener('explainer:open', function(){
+    if (timerId === null || xpHold) return;
+    var held = timerId, left = Math.max(0, deadline - Date.now());
+    xpHold = { id: held, left: left, iv: setInterval(function(){
+      if (timerId !== held){ clearInterval(xpHold.iv); xpHold = null; return; }
+      deadline = Date.now() + left + 60;
+    }, 40) };
+    deadline = Date.now() + left + 60;
+  });
+  document.addEventListener('explainer:close', function(){
+    if (!xpHold) return;
+    var h = xpHold; xpHold = null; clearInterval(h.iv);
+    if (timerId === h.id) deadline = Date.now() + h.left;
+  });
+  function clearPending(){
+    if (advanceTimer){ clearTimeout(advanceTimer); advanceTimer = null; }
+    if (activeKeyHandler){ document.removeEventListener('keydown', activeKeyHandler); activeKeyHandler = null; }
+    stopTimer();
+    el.timer.classList.add('hidden');
+  }
+
+  function showStart(){
+    clearPending();
+    buildStartControls();
+    show('start');
+    window.scrollTo(0, 0);
+    document.getElementById('btn-play').focus({ preventScroll: true });
+  }
+
+  // ---- round lifecycle ----
+  // Just-missed items (SRS box 1) first, then unseen, then the rest (due first). Uses DanskCore.srs for all state.
+  function buildRound(pool){
+    var boxed = [], unseen = [], rest = [];
+    shuffle(pool.slice()).forEach(function(it){
+      var e = srsState.items[srsKey(it)];
+      if (!e) unseen.push(it);
+      else if (e.box === 1) boxed.push(it);
+      else rest.push(it);
+    });
+    boxed.sort(function(a, b){ return (srsState.items[srsKey(b)].lastSeen || 0) - (srsState.items[srsKey(a)].lastSeen || 0); });
+    var due = rest.filter(function(it){ return DC.srs.isDue(srsState, srsKey(it)); });
+    var notDue = rest.filter(function(it){ return !DC.srs.isDue(srsState, srsKey(it)); });
+    notDue.sort(function(a, b){ return srsState.items[srsKey(a)].dueAt - srsState.items[srsKey(b)].dueAt; });
+    return shuffle(boxed.concat(unseen, due, notDue).slice(0, ROUND_SIZE));
+  }
+
+  function startRound(){
+    clearPending();
+    var levels = effectiveLevels(state.mode);
+    var pool = poolFor(state.mode, levels);
+    show('play');
+    if (!pool.length || !RENDERERS[state.mode]){ renderEmpty(); return; }
+    state.round = buildRound(pool);
+    state.idx = 0; state.correct = 0; state.missed = []; state.unanswered = [];
+    renderItem();
+  }
+
+  function renderEmpty(){
+    el.fill.style.width = '0%';
+    el.pcount.textContent = '';
+    el.itemHost.innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'empty-state';
+    box.innerHTML = '<p>Der er ingen opgaver til dette valg. Vælg et andet niveau.</p>';
+    var back = document.createElement('button');
+    back.className = 'btn accent'; back.type = 'button'; back.textContent = '← TILBAGE';
+    back.addEventListener('click', showStart);
+    box.appendChild(back);
+    el.itemHost.appendChild(box);
+    back.focus();
+  }
+
+  function renderItem(){
+    clearPending();
+    if (state.idx >= state.round.length){ finishRound(); return; }
+    var pct = Math.round((state.idx / state.round.length) * 100);
+    el.fill.style.width = pct + '%';
+    el.pcount.textContent = (state.idx + 1) + '/' + state.round.length;
+    var item = state.round[state.idx];
+    (RENDERERS[effMode(item)] || RENDERERS._default)(item);
+  }
+
+  function advance(){
+    if (advanceTimer){ clearTimeout(advanceTimer); advanceTimer = null; }
+    state.idx++;
+    renderItem();
+  }
+
+  function finishRound(){
+    el.fill.style.width = '100%';
+    SOUND.roundComplete();
+    renderSummary();
+    show('summary');
+    var again = el.sumHost.querySelector('.primary');
+    if (again) again.focus();
+  }
+
+  function recordAnswer(item, correct){
+    DC.srs.record(srsState, srsKey(item), correct);
+    DC.srs.pattern(srsState, patternKey(item), correct);
+    if (correct){
+      state.correct++;
+      prefs.set('totalCorrect', (prefs.get('totalCorrect') || 0) + 1);
+      prefs.set('hintDone', true);
+    } else state.missed.push(item);
+  }
+
+  // ---- shared renderer pieces ----
+  var RENDERERS = {};
+
+  function buildPrompt(item, P, wrap){
+    var m = MODE_BY_KEY[effMode(item)];
+    var tag = document.createElement('p');
+    tag.className = 'case-tag sd-badge sd-badge--panel';
+    tag.textContent = m ? m.name : '';
+    wrap.appendChild(tag);
+
+    if (!prefs.get('hintDone') && state.idx === 0){
+      var h = document.createElement('p');
+      h.className = 'hint';
+      h.textContent = 'Læs tidslinjen, og vælg formen.';
+      wrap.appendChild(h);
+    }
+
+    var tl = buildTimeline(item, P, wrap);
+
+    if (item.context){
+      var ctx = document.createElement('div');
+      ctx.className = 'evidence';
+      ctx.textContent = item.context;
+      wrap.appendChild(ctx);
+    }
+    var target = document.createElement('div');
+    target.className = 'target';
+    var sent = document.createElement('div');
+    sent.className = 'sentence';
+    var blank = null, blanks = [];
+    String(item.sentence).split(/_{2,}/).forEach(function(seg, i, arr){
+      sent.appendChild(document.createTextNode(seg));
+      if (i < arr.length - 1){
+        blank = document.createElement('span');
+        blanks.push(blank);
+        blank.className = 'blank sd-gap';
+        blank.textContent = '?';
+        blank.setAttribute('aria-label', 'tomt felt');
+        sent.appendChild(blank);
+      }
+    });
+    target.appendChild(sent);
+    var promptText = ((item.context || '') + ' ' + String(item.sentence).replace(/_{2,}/g, '…')).trim();
+    DC.ui.ttsButton(promptText, target);
+    wrap.appendChild(target);
+    return { timeline: tl, blank: blank, blanks: blanks, sentenceEl: sent, target: target };
+  }
+
+  // wrong / timeout feedback: correct answer + exactly one note + replay + Videre
+  function buildSlip(host, item, P, fullSentence, timeout){
+    host.innerHTML = '';
+    var slip = document.createElement('div');
+    slip.className = 'slip wrong';
+    if (timeout){
+      var t = document.createElement('div');
+      t.textContent = 'Tiden er gået.';
+      slip.appendChild(t);
+    }
+    var sol = document.createElement('div');
+    if (P.slots){
+      sol.innerHTML = 'Rigtigt svar: <span class="sol">' + P.slots.map(function(x){ return esc(x.display) + (x.extra.length ? ' (også: ' + esc(x.extra.join(', ')) + ')' : ''); }).join(', ') + '</span>';
+    } else {
+      sol.innerHTML = 'Rigtigt svar: <span class="sol">' + esc(P.display) + '</span>' +
+        (P.extra.length ? ' · også: ' + esc(P.extra.join(', ')) : '');
+    }
+    slip.appendChild(sol);
+    if (item.note){
+      var note = document.createElement('div');
+      note.className = 'note';
+      note.textContent = item.note;
+      slip.appendChild(note);
+    }
+    var actions = document.createElement('div');
+    actions.className = 'actions';
+    DC.ui.ttsButton(((item.context || '') + ' ' + fullSentence).trim(), actions);
+    var next = document.createElement('button');
+    next.className = 'btn accent';
+    next.type = 'button';
+    next.textContent = 'Videre';
+    next.addEventListener('click', advance);
+    actions.appendChild(next);
+    slip.appendChild(actions);
+    host.appendChild(slip);
+    next.focus();
+    sdFx(false, host);
+  }
+
+  function sdFx(correct, node){
+    var S = window.Sjovt;
+    if (!S || !S.fx || !node) return;
+    if (correct) S.fx.correct(node); else S.fx.wrong(node);
+  }
+
+  function setKeyHandler(fn){
+    if (activeKeyHandler) document.removeEventListener('keydown', activeKeyHandler);
+    activeKeyHandler = fn;
+    if (fn) document.addEventListener('keydown', fn);
+  }
+
+  // result: 'right' | 'wrong' | 'timeout' (shared by all renderers)
+  function concludeItem(c, result){
+    var item = c.item, P = c.P;
+    stopTimer();
+    el.timer.classList.add('hidden');
+    var full = fullText(item, P);
+    if (result === 'timeout'){
+      state.unanswered.push(item);
+      c.pr.timeline.activate();
+      SOUND.wrong();
+      DC.ui.announce('Tiden er gået. Rigtigt svar: ' + P.display + '. ' + (item.note || ''));
+      buildSlip(c.slip, item, P, full, true);
+      return;
+    }
+    var correct = result === 'right';
+    recordAnswer(item, correct);
+    if (correct){
+      SOUND.correct();
+      sdFx(true, c.wrap);
+      if (!DC.ui.motion.isReduced()) c.wrap.classList.add('press');
+      DC.ui.announce('Rigtigt.');
+      advanceTimer = setTimeout(advance, 800);
+    } else {
+      SOUND.wrong();
+      DC.ui.announce('Forkert. Rigtigt svar: ' + P.display + '. ' + (item.note || ''));
+      buildSlip(c.slip, item, P, full, false);
+    }
+  }
+
+  // ---- multiple-choice renderer (modes 1-5, 7-9; mode 3 adds the build step) ----
+  function needsBuild(item, P){
+    if (effMode(item) !== 'pluperfect') return false;
+    if (state.idx < BUILD_FROM_INDEX) return false;
+    return fullText(item, P).split(/\s+/).length <= BUILD_MAX_WORDS;
+  }
+
+  function renderMC(item){
+    var P = prep(item);
+    var wrap = document.createElement('div');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Opgave');
+    var pr = buildPrompt(item, P, wrap);
+
+    var opts = document.createElement('div');
+    opts.className = 'options';
+    opts.setAttribute('role', 'group');
+    opts.setAttribute('aria-label', 'Svarmuligheder');
+    wrap.appendChild(opts);
+    var extraHost = document.createElement('div');
+    wrap.appendChild(extraHost);
+    var slip = document.createElement('div');
+    wrap.appendChild(slip);
+
+    el.itemHost.innerHTML = '';
+    el.itemHost.appendChild(wrap);
+
+    var buttons = [];
+    var answered = false;
+    shuffle(P.options.slice()).forEach(function(text, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt';
+      b.setAttribute('data-value', text);
+      b.innerHTML = '<span class="onum" aria-hidden="true">' + (i + 1) + '</span><span class="otxt">' + esc(text) + '</span>';
+      b.addEventListener('click', function(){ choose(b); });
+      buttons.push(b);
+      opts.appendChild(b);
+    });
+
+    var ctx = { item: item, P: P, wrap: wrap, slip: slip, pr: pr };
+    function conclude(result){ concludeItem(ctx, result); }
+
+    function lockOptions(chosenBtn, correct){
+      buttons.forEach(function(b){
+        b.disabled = true;
+        if (b === chosenBtn) b.classList.add(correct ? 'chosen-correct' : 'chosen-wrong');
+        else if (!correct && norm(b.getAttribute('data-value')) === norm(P.display)) b.classList.add('reveal-correct');
+      });
+    }
+
+    function fillBlank(text, correct){
+      if (!pr.blank) return;
+      pr.blank.textContent = text;
+      pr.blank.removeAttribute('aria-label');
+      pr.blank.classList.add(correct ? 'done-correct' : 'done-wrong', 'is-filled', correct ? 'is-ok' : 'is-bad');
+    }
+
+    function choose(btn){
+      if (answered) return;
+      answered = true;
+      setKeyHandler(null);
+      stopTimer();
+      var text = btn.getAttribute('data-value');
+      var correct = P.isCorrect(text);
+      lockOptions(btn, correct);
+      fillBlank(correct ? text : P.display, correct);
+      pr.timeline.activate();
+      if (correct && needsBuild(item, P)){
+        startBuild(text);
+      } else {
+        conclude(correct ? 'right' : 'wrong');
+      }
+    }
+
+    // mode 3, later items: build the full sentence from word tiles
+    function startBuild(chosenText){
+      var words = filled(item, chosenText).split(/\s+/);
+      var target = words.join(' ');
+      pr.sentenceEl.textContent = 'Byg hele sætningen.';
+      var box = document.createElement('div');
+      box.className = 'build';
+      var lab = document.createElement('p');
+      lab.className = 'build-label';
+      lab.textContent = 'Sæt ordene i rækkefølge';
+      var ans = document.createElement('div');
+      ans.className = 'build-answer';
+      ans.setAttribute('role', 'group');
+      ans.setAttribute('aria-label', 'Din sætning');
+      var bank = document.createElement('div');
+      bank.className = 'build-bank';
+      bank.setAttribute('role', 'group');
+      bank.setAttribute('aria-label', 'Ord');
+      var actions = document.createElement('div');
+      actions.className = 'actions';
+      var check = document.createElement('button');
+      check.type = 'button'; check.className = 'btn accent'; check.textContent = 'Tjek'; check.disabled = true;
+      actions.appendChild(check);
+      box.appendChild(lab); box.appendChild(ans); box.appendChild(bank); box.appendChild(actions);
+      extraHost.appendChild(box);
+
+      var order = words.map(function(w, i){ return i; });
+      var tries = 0;
+      do { shuffle(order); tries++; } while (tries < 20 && order.every(function(v, i){ return v === i; }));
+      var done = false;
+      order.forEach(function(wi){
+        var t = document.createElement('button');
+        t.type = 'button'; t.className = 'tile';
+        t.setAttribute('data-word', words[wi]);
+        t.innerHTML = '<span class="tn" aria-hidden="true"></span><span class="tw">' + esc(words[wi]) + '</span>';
+        t.addEventListener('click', function(){ move(t); });
+        bank.appendChild(t);
+      });
+      function renumber(){
+        var ts = bank.querySelectorAll('.tile');
+        for (var i = 0; i < ts.length; i++) ts[i].querySelector('.tn').textContent = i < 9 ? String(i + 1) : '';
+        check.disabled = bank.children.length !== 0;
+      }
+      function move(t){
+        if (done) return;
+        if (t.parentNode === bank) ans.appendChild(t); else bank.appendChild(t);
+        t.querySelector('.tn').textContent = '';
+        renumber();
+        SOUND.select();
+      }
+      function placed(){
+        return Array.prototype.map.call(ans.querySelectorAll('.tile'), function(t){ return t.getAttribute('data-word'); }).join(' ');
+      }
+      function submit(){
+        if (done || bank.children.length) return;
+        done = true;
+        setKeyHandler(null);
+        stopTimer();
+        Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){ b.disabled = true; });
+        var ok = DC.diff.check(placed(), P.accepted.map(function(a){ return filled(item, a); }).concat([target])).correct;
+        ans.classList.add(ok ? 'done-correct' : 'done-wrong');
+        pr.sentenceEl.textContent = target;
+        conclude(ok ? 'right' : 'wrong');
+      }
+      check.addEventListener('click', submit);
+      renumber();
+      setKeyHandler(function(e){
+        if (done || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'Enter' && !bank.children.length){ e.preventDefault(); submit(); return; }
+        if (e.key === 'Backspace'){
+          var last = ans.lastElementChild;
+          if (last){ e.preventDefault(); move(last); }
+          return;
+        }
+        var n = parseInt(e.key, 10);
+        if (n >= 1 && n <= 9 && bank.children[n - 1]){ e.preventDefault(); move(bank.children[n - 1]); }
+      });
+      startTimer(TIME_PER_BUILD, function(){
+        if (done) return;
+        done = true;
+        setKeyHandler(null);
+        Array.prototype.forEach.call(box.querySelectorAll('button'), function(b){ b.disabled = true; });
+        pr.sentenceEl.textContent = target;
+        conclude('timeout');
+      });
+      var firstTile = bank.querySelector('.tile');
+      if (firstTile) firstTile.focus();
+    }
+
+    setKeyHandler(function(e){
+      if (answered) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      var n = parseInt(e.key, 10);
+      if (n >= 1 && n <= buttons.length){ e.preventDefault(); choose(buttons[n - 1]); }
+    });
+    startTimer(TIME_PER_ITEM, function(){
+      if (answered) return;
+      answered = true;
+      setKeyHandler(null);
+      buttons.forEach(function(b){
+        b.disabled = true;
+        if (norm(b.getAttribute('data-value')) === norm(P.display)) b.classList.add('reveal-correct');
+      });
+      fillBlank(P.display, false);
+      conclude('timeout');
+    });
+    if (buttons[0]) buttons[0].focus();
+  }
+
+  // ---- slots renderer (mode 6): one option group per blank, answered in sequence ----
+  function renderConditional(item){
+    var P = prep(item);
+    var wrap = document.createElement('div');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Opgave');
+    var pr = buildPrompt(item, P, wrap);
+    var opts = document.createElement('div');
+    opts.className = 'options';
+    opts.setAttribute('role', 'group');
+    wrap.appendChild(opts);
+    var slip = document.createElement('div');
+    wrap.appendChild(slip);
+    el.itemHost.innerHTML = '';
+    el.itemHost.appendChild(wrap);
+    var ctx = { item: item, P: P, wrap: wrap, slip: slip, pr: pr };
+    var si = 0, answered = false, buttons = [], n = P.slots.length;
+
+    function fillBlank(i, text, ok){
+      var b = pr.blanks[i];
+      if (!b) return;
+      b.textContent = text;
+      b.removeAttribute('aria-label');
+      b.classList.add(ok ? 'done-correct' : 'done-wrong', 'is-filled', ok ? 'is-ok' : 'is-bad');
+    }
+    function showSlot(){
+      var S = P.slots[si];
+      opts.innerHTML = '';
+      buttons = [];
+      opts.setAttribute('aria-label', n > 1 ? 'Svarmuligheder, felt ' + (si + 1) + ' af ' + n : 'Svarmuligheder');
+      pr.blanks.forEach(function(b, i){ b.style.borderBottomStyle = i === si ? 'dashed' : ''; });
+      shuffle(S.options.slice()).forEach(function(text, i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt';
+        b.setAttribute('data-value', text);
+        b.innerHTML = '<span class="onum" aria-hidden="true">' + (i + 1) + '</span><span class="otxt">' + esc(text) + '</span>';
+        b.addEventListener('click', function(){ choose(b); });
+        buttons.push(b);
+        opts.appendChild(b);
+      });
+      answered = false;
+      setKeyHandler(function(e){
+        if (answered || e.ctrlKey || e.metaKey || e.altKey) return;
+        var k = parseInt(e.key, 10);
+        if (k >= 1 && k <= buttons.length){ e.preventDefault(); choose(buttons[k - 1]); }
+      });
+      if (buttons[0]) buttons[0].focus();
+    }
+    function choose(btn){
+      if (answered) return;
+      answered = true;
+      setKeyHandler(null);
+      var S = P.slots[si];
+      var text = btn.getAttribute('data-value');
+      var ok = S.accepted.some(function(a){ return norm(a) === norm(text); });
+      buttons.forEach(function(b){
+        b.disabled = true;
+        if (b === btn) b.classList.add(ok ? 'chosen-correct' : 'chosen-wrong');
+        else if (!ok && norm(b.getAttribute('data-value')) === norm(S.display)) b.classList.add('reveal-correct');
+      });
+      fillBlank(si, ok ? text : S.display, ok);
+      if (!ok){
+        stopTimer();
+        for (var j = si + 1; j < n; j++) fillBlank(j, P.slots[j].display, false);
+        pr.timeline.activate();
+        concludeItem(ctx, 'wrong');
+      } else if (si < n - 1){
+        si++;
+        advanceTimer = setTimeout(function(){ advanceTimer = null; showSlot(); }, 450);
+      } else {
+        stopTimer();
+        pr.timeline.activate();
+        concludeItem(ctx, 'right');
+      }
+    }
+    showSlot();
+    startTimer(TIME_PER_ITEM + 10 * (n - 1), function(){
+      if (advanceTimer){ clearTimeout(advanceTimer); advanceTimer = null; }
+      answered = true;
+      setKeyHandler(null);
+      buttons.forEach(function(b){ b.disabled = true; });
+      for (var j = si; j < n; j++) fillBlank(j, P.slots[j].display, false);
+      concludeItem(ctx, 'timeout');
+    });
+  }
+
+  ['present_vs_preterite','preterite_vs_perfect','pluperfect','future','modal','infinitive','passive','imperative'].forEach(function(k){ RENDERERS[k] = renderMC; });
+  RENDERERS.conditional = renderConditional;
+  RENDERERS._default = renderMC;
+
+  // ---- summary ----
+  function uniqueItems(list){
+    var seen = {}, out = [];
+    list.forEach(function(it){ var k = effMode(it) + ':' + it.id; if (!seen[k]){ seen[k] = true; out.push(it); } });
+    return out;
+  }
+
+  function renderSummary(){
+    var total = state.round.length;
+    var acc = total ? Math.round((state.correct / total) * 100) : 0;
+    el.sumHost.innerHTML = '';
+
+    var h = document.createElement('h2');
+    h.className = 'sum-head';
+    h.textContent = 'Runden er slut';
+    el.sumHost.appendChild(h);
+
+    var stats = document.createElement('div');
+    stats.className = 'sum-stats';
+    stats.innerHTML = '<div class="stat"><b>' + state.correct + '/' + total + '</b><span>Rigtige</span></div>' +
+      '<div class="stat"><b>' + acc + '%</b><span>Præcision</span></div>' +
+      (state.unanswered.length ? '<div class="stat"><b>' + state.unanswered.length + '</b><span>Ikke nået</span></div>' : '');
+    el.sumHost.appendChild(stats);
+
+    var weak = uniqueItems(state.missed).slice(0, 3);
+    if (weak.length){
+      var wl = document.createElement('div');
+      wl.className = 'group-label';
+      wl.textContent = 'Øv disse igen';
+      el.sumHost.appendChild(wl);
+      var ul = document.createElement('ul');
+      ul.className = 'weak-list';
+      weak.forEach(function(item){
+        var li = document.createElement('li');
+        li.textContent = fullText(item, prep(item));
+        ul.appendChild(li);
+      });
+      el.sumHost.appendChild(ul);
+    }
+
+    var x = CROSS[state.mode] || CROSS_DEFAULT;
+    var a = document.createElement('a');
+    a.className = 'xgame';
+    a.href = x.href;
+    a.textContent = x.text;
+    el.sumHost.appendChild(a);
+
+    var actions = document.createElement('div');
+    actions.className = 'sum-actions';
+    var again = document.createElement('button');
+    again.className = 'primary';
+    again.type = 'button';
+    again.textContent = 'Spil igen';
+    again.addEventListener('click', startRound);
+    actions.appendChild(again);
+
+    var retryItems = uniqueItems(state.missed.concat(state.unanswered));
+    if (retryItems.length){
+      var retry = document.createElement('button');
+      retry.className = 'btn';
+      retry.type = 'button';
+      retry.textContent = 'Gentag fejl';
+      retry.addEventListener('click', function(){
+        state.round = shuffle(retryItems.slice());
+        state.idx = 0; state.correct = 0; state.missed = []; state.unanswered = [];
+        show('play');
+        renderItem();
+      });
+      actions.appendChild(retry);
+    }
+    var home = document.createElement('button');
+    home.className = 'btn';
+    home.type = 'button';
+    home.textContent = 'Til start';
+    home.addEventListener('click', showStart);
+    actions.appendChild(home);
+    el.sumHost.appendChild(actions);
+
+    var S = window.Sjovt;
+    if (S && state.correct > 0 && S.fx && S.fx.celebrate) S.fx.celebrate();
+  }
+
+  buildStartControls();
+  if (window.Sjovt && window.Sjovt.watchScreens) window.Sjovt.watchScreens('#start-screen, #play-screen, #summary-screen');
+})();
+</script>
+<section class="sd-about" aria-labelledby="sd-about-h">
+  <h2 id="sd-about-h">Tidsmaskinen: øv danske tider i sammenhæng</h2>
+  <p>Tidsmaskinen sender dig gennem tidslinjen med gratis øvelser på A2–C1-niveau. I stedet for at bøje verber isoleret vælger du den rigtige tid i en hel sammenhæng: nutid eller datid, førnutid, førdatid og fremtid, samt modalverber som kan, skal og vil. Fordi dansk ikke har én fast fremtidsform, træner du også, hvornår man bruger nutid med et tidsord, skal til planer, og kommer til at til gæt om fremtiden.</p>
+  <h3>Ofte stillede spørgsmål</h3>
+  <details><summary>Hvordan dannes fremtid på dansk?</summary><p>Ofte med nutid og et tidsord (I morgen arbejder jeg), ellers med skal til planer (Jeg skal til Aarhus) eller kommer til at til gæt (Det kommer til at regne).</p></details>
+  <details><summary>Hvornår bruger man datid, og hvornår førnutid?</summary><p>Datid bruges om noget afsluttet på et bestemt tidspunkt (i går, sidste år), mens førnutid bruges, når det stadig har betydning nu, eller det er en oplevelse uden bestemt tidspunkt.</p></details>
+  <details><summary>Hvad er modalverber?</summary><p>Hjælpeverber som kan, skal, vil og må, der ændrer betydningen af hovedverbet og har deres egne bøjningsmønstre.</p></details>
+  <details><summary>Hvilket niveau er Tidsmaskinen til?</summary><p>Spillet spænder fra A2 til C1, fra de grundlæggende tider til de mere avancerede sammenhænge.</p></details>
+  <p class="sd-about-en"><a href="../en/danish-verb-tenses/index.html" hreflang="en" lang="en">Read the guide in English: Danish verb tenses →</a></p>
+</section>
+<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../magiske_verber.html">Magiske Verber – øv bøjning af verber →</a></li><li><a href="../saetningsmaskinen/index.html">Sætningsmaskinen – øv ledsætninger →</a></li></ul></nav>
+</body>
+</html>

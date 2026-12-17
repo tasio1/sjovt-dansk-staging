@@ -1,0 +1,1708 @@
+<!--
+  Danish Sentence Builder: Adverbs & Connectors
+
+  This file implements a complete single‑page learning game for Danish
+  adverbs and conjunctions.  It is completely self‑contained: all of
+  the HTML, CSS and JavaScript live inside this single document.  No
+  external libraries or backend services are required.  Progress is
+  stored in the browser’s localStorage so returning players can pick
+  up where they left off.  A sample dataset is built into the script
+  so the game works immediately; the built-in dataset currently has
+  only 10 entries (it is not the ~500-sentence list of the original
+  plan). Learners can also paste CSV data to load a larger list.
+  Topic zones (Tid, Sted, Måde, Frekvens, Bindeord) are shown on the
+  map only while they have at least one entry in the active dataset.
+
+  CSV import instructions:
+  - Click the “Import Data” button in the header.  Paste your CSV
+    content into the textarea and click “Load Game Data”.  The CSV
+    must include the following columns (order doesn’t matter):
+      word, meaning, sentence_da, sentence_en, category, level, theme
+    Each row should correspond to a single entry in the dataset.  If
+    values contain commas, wrap them in double quotes.
+  - Alternatively, you can copy the entire Excel sheet into the
+    textarea: ensure columns are separated by commas or tabs.
+
+  Progress storage:
+  - Progress (score, streak, level, stats, saved review words and
+    mistakes) is saved in localStorage under the key
+    "danishSentenceBuilderProgress".  Your progress is preserved across
+    sessions (subject to browser privacy settings)【164741182258330†L185-L193】.
+  - To reset all progress, click the “Reset Progress” button in the
+    settings panel.
+  - To export your progress as JSON for backup or analysis, click
+    “Export Progress”.
+
+  Keyboard shortcuts:
+  - Number keys 1–4 select answers in multiple‑choice questions.
+  - Enter submits your selection when available.
+  - R opens Review Mode (practice saved words and mistakes).
+
+  This game is designed for adult learners at the B1–B2 level.  It
+  covers adverbs and connectors in real Danish sentences, emphasising
+  meaning, usage and word order.  The interface is mobile‑friendly
+  with a dark‑mode toggle.
+-->
+<!DOCTYPE html>
+<html lang="da" data-explainer="adverbier-placering,konjunktioner,adverbier-betydning">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adverbier og bindeord på dansk – øvelser | Sjovt Dansk</title>
+  <meta name="description" content="Adverbier på dansk øvelser: byg sætninger med adverbier og bindeord, og lær, hvor ordene skal stå. Gratis grammatikøvelser på B1–B2-niveau i browseren." />
+  <meta property="og:title" content="Adverbier og bindeord på dansk – øvelser | Sjovt Dansk" />
+  <meta property="og:description" content="Adverbier på dansk øvelser: byg sætninger med adverbier og bindeord, og lær, hvor ordene skal stå. Gratis grammatikøvelser på B1–B2-niveau i browseren." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sjovtdansk.dk/adverbs.html" />
+  <meta property="og:locale" content="da_DK" />
+  <link rel="canonical" href="https://sjovtdansk.dk/adverbs.html" />
+<link rel="icon" href="shared/icons/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="shared/icons/favicon-36.png" type="image/png" sizes="36x36" />
+<link rel="apple-touch-icon" href="shared/icons/apple-touch-icon.png" />
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sjovt Dansk: lær dansk ved at spille. Pølle-maskotten i pixelstil." />
+<meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  "name": "Adverbier og bindeord",
+  "description": "Adverbier på dansk øvelser: byg sætninger med adverbier og bindeord, og lær, hvor ordene skal stå. Gratis grammatikøvelser på B1–B2-niveau i browseren.",
+  "url": "https://sjovtdansk.dk/adverbs.html",
+  "author": {
+    "@type": "Organization",
+    "name": "Sjovt Dansk"
+  },
+  "teaches": [
+    "Adverbier",
+    "Konjunktioner",
+    "Dansk grammatik"
+  ],
+  "educationalLevel": [
+    "B1",
+    "B2"
+  ],
+  "inLanguage": "da",
+  "isAccessibleForFree": true,
+  "learningResourceType": [
+    "Spil",
+    "Øvelse"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Hjem",
+      "item": "https://sjovtdansk.dk/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Adverbier",
+      "item": "https://sjovtdansk.dk/adverbs.html"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Hvor i sætningen skal ikke stå?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "I en hovedsætning står ikke lige efter verbet (Jeg spiser ikke kød), men i en ledsætning rykker det foran verbet (fordi jeg ikke spiser kød)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvad er et adverb?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Et adverb beskriver, hvordan, hvornår eller hvor meget noget sker, som ikke, altid, desværre og meget."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvilket niveau er spillet til?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spillet passer til B1–B2-niveau, når du vil gå fra enkle til mere komplekse sætninger."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Hvor kan jeg læse mere om, hvor ikke skal stå?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Der er et blogindlæg, der går i dybden med placeringen af ikke i hoved- og ledsætninger."
+      }
+    }
+  ]
+}
+</script>
+  <style>
+    /* CSS reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    :root {
+      --primary: #004080;
+      --accent: #e07a5f;
+      --bg-light: #ffffff;
+      --text-light: #0a0a0a;
+      --bg-dark: #121212;
+      --text-dark: #f5f5f5;
+    }
+    /* Light mode variables */
+    body:not(.dark) {
+      --bg-color: var(--bg-light);
+      --text-color: var(--text-light);
+      --card-bg: #f7f9fc;
+      --card-border: #dce3ef;
+    }
+    /* Dark mode variables */
+    body.dark {
+      --bg-color: var(--bg-dark);
+      --text-color: var(--text-dark);
+      --card-bg: #1e1e1e;
+      --card-border: #333333;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.8rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-size: 1.2rem;
+      flex: 1;
+    }
+    header .header-buttons button {
+      margin-left: 0.5rem;
+      padding: 0.4rem 0.6rem;
+      border: none;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    header .header-buttons button:hover {
+      opacity: 0.9;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+    #dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    #dashboard .stat {
+      flex: 1 1 48%;
+      min-width: 150px;
+    }
+    #game {
+      flex: 1;
+    }
+    #game h2 {
+      margin-bottom: 0.5rem;
+    }
+    #options button {
+      width: 100%;
+      margin: 0.3rem 0;
+      padding: 0.6rem;
+      font-size: 1rem;
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      background: var(--card-bg);
+      color: var(--text-color);
+      cursor: pointer;
+    }
+    #options button:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    #options button.correct {
+      background: #388e3c;
+      color: #fff;
+    }
+    #options button.wrong {
+      background: #c62828;
+      color: #fff;
+    }
+    #controls {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    #controls button {
+      flex: 1;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 4px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+    }
+    #controls button:hover {
+      opacity: 0.9;
+    }
+    .hidden {
+      display: none !important;
+    }
+    /* Import modal styling */
+    #importModal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    #importModal .modal-content {
+      background: var(--bg-color);
+      color: var(--text-color);
+      padding: 1rem;
+      max-width: 90%;
+      width: 500px;
+      max-height: 90%;
+      overflow-y: auto;
+      border-radius: 6px;
+    }
+    #importModal textarea {
+      width: 100%;
+      height: 200px;
+      margin: 0.5rem 0;
+      padding: 0.5rem;
+    }
+    #importModal button {
+      margin-right: 0.5rem;
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    /* Simple fluency map styling */
+    #map {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    #map button {
+      flex: 1 1 30%;
+      padding: 0.8rem;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    #map button.completed {
+      background: #4caf50;
+      color: #fff;
+    }
+    #map button.locked {
+      background: #9e9e9e;
+      color: #fff;
+      cursor: not-allowed;
+    }
+    /* Word order challenge parts */
+    #reorderParts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 1rem 0;
+    }
+    #reorderParts button {
+      padding: 0.5rem;
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      background: var(--card-bg);
+      cursor: pointer;
+    }
+    #reorderParts button.selected {
+      background: var(--primary);
+      color: #fff;
+    }
+    /* Category quest drop zones */
+    #categoryQuest {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .category-drop {
+      flex: 1 1 45%;
+      min-height: 60px;
+      padding: 0.5rem;
+      border: 2px dashed var(--card-border);
+      border-radius: 4px;
+      text-align: center;
+      font-size: 0.8rem;
+    }
+    .category-drop.over {
+      border-color: var(--primary);
+      background: rgba(0, 64, 128, 0.1);
+    }
+    .dragging {
+      opacity: 0.5;
+    }
+    #categoryOptions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+    #categoryOptions .word-chip {
+      padding: 0.4rem 0.6rem;
+      border: 1px solid var(--card-border);
+      border-radius: 4px;
+      background: var(--card-bg);
+      cursor: pointer;
+    }
+    #feedback {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      min-height: 1.2rem;
+    }
+    /* Review mode styling */
+    #reviewList {
+      margin-top: 0.5rem;
+    }
+    #reviewList li {
+      padding: 0.3rem 0;
+    }
+  </style>
+  <link rel="stylesheet" href="shared/sjovt.css">
+  <script src="shared/sjovt.js"></script>
+  <script src="shared/dansk-speech.js"></script>
+  <script src="shared/dansk-core.js"></script>
+  <link rel="stylesheet" href="shared/themes/adverbs.css">
+  <link rel="stylesheet" href="shared/tts-button.css">
+  <link rel="stylesheet" href="shared/sd-extras.css">
+  <link rel="stylesheet" href="shared/explainer/modal.css">
+  <script src="shared/explainer/modal.js"></script>
+</head>
+<body>
+<nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="index.html">← MENU</a></nav>
+  <header>
+    <h1><span data-sd-sprite="ur" data-scale="3" class="sd-bob" aria-hidden="true"></span> <span>Sætningsbyggeren</span></h1>
+    <div class="header-buttons">
+      <button id="importBtn" title="Importér CSV-data">Importér data</button>
+      <button id="reviewBtn" title="Gennemgå gemte ord (R)">Repetition</button>
+      <button id="settingsBtn" title="Indstillinger">Indstillinger</button>
+    </div>
+  </header>
+  <main>
+    <!-- Dashboard & Map -->
+    <div id="dashboard" class="card"></div>
+    <!-- Fluency Map Zones -->
+    <div id="map" class="card"></div>
+    <!-- Game Area -->
+    <div id="game" class="card"></div>
+  </main>
+
+  <!-- Import Modal -->
+  <div id="importModal" class="hidden">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+      <h2 id="importModalTitle">Importér CSV-data</h2>
+      <p>Indsæt din CSV (kolonner: word, meaning, sentence_da, sentence_en, category, level, theme, og valgfrit note). Adskil værdierne med komma eller tabulator.</p>
+      <textarea id="csvInput" placeholder="Indsæt CSV her …"></textarea>
+      <div>
+        <button id="loadDataBtn">Indlæs data</button>
+        <button id="cancelImportBtn">Annullér</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal (contains reset/export) -->
+  <div id="settingsModal" class="hidden">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <h2 id="settingsModalTitle">Indstillinger</h2>
+      <p>
+        Her kan du styre dine fremskridt. Dine data bliver gemt i browseren og
+        er der næste gang, medmindre du rydder dem eller bruger privat browsing.
+      </p>
+      <button id="exportProgressBtn">Eksportér fremskridt</button>
+      <button id="resetProgressBtn">Nulstil fremskridt</button>
+      <button id="closeSettingsBtn">Luk</button>
+      <div id="exportArea" class="hidden">
+        <p>Kopiér dine fremskridt (JSON) herfra:</p>
+        <textarea id="progressOutput" readonly style="width:100%;height:150px;"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review Modal -->
+  <div id="reviewModal" class="hidden">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+      <h2 id="reviewModalTitle">Repetition</h2>
+      <p>Øv de gemte ord, og besejr fejlmonstrene. Svar rigtigt tre gange på et ord for at slippe af med det.</p>
+      <ul id="reviewList"></ul>
+      <button id="startReviewBtn">Start repetition</button>
+      <button id="endReviewBtn" class="hidden">Afslut repetition</button>
+      <button id="closeReviewBtn">Luk</button>
+    </div>
+  </div>
+
+  <script>
+    /* === Data and Progress Structures === */
+    // Built‑in sample data.  Replace or augment this by importing CSV.
+    let dataset = [
+      {
+        word: "alligevel",
+        meaning: "anyway / nevertheless",
+        sentence_da: "Jeg kom for sent, men jeg nåede alligevel mødet.",
+        sentence_en: "I arrived late, but I still made it to the meeting.",
+        category: "Adverb - Sentence",
+        level: "B1",
+        theme: "Work",
+        alt: ["stadig"],
+        note: "‘Alligevel’ er et sætningsadverbium: det viser, at noget sker på trods af det, der lige er sagt.",
+      },
+      {
+        word: "stadig",
+        meaning: "still",
+        sentence_da: "Hun arbejder stadig på projektet.",
+        sentence_en: "She is still working on the project.",
+        category: "Adverb - Time",
+        level: "A2",
+        theme: "Work",
+        alt: ["endnu", "alligevel"],
+        note: "‘Stadig’ siger, at en handling varer ved. Det er et tidsadverbium, ikke et hyppighedsadverbium.",
+      },
+      {
+        word: "fordi",
+        meaning: "because",
+        sentence_da: "Jeg blev hjemme, fordi jeg var syg.",
+        sentence_en: "I stayed home because I was sick.",
+        category: "Subordinating conjunction",
+        level: "A2",
+        theme: "Health",
+        alt: ["da"],
+        note: "‘Fordi’ er en underordnende konjunktion og angiver årsag. Den indleder en bisætning.",
+      },
+      {
+        word: "derfor",
+        meaning: "therefore / that's why",
+        sentence_da: "Det regnede, derfor blev vi inde.",
+        sentence_en: "It rained, therefore we stayed inside.",
+        category: "Adverb - Cause/Effect",
+        level: "A2",
+        theme: "Weather",
+        note: "‘Derfor’ er et adverbium og viser en følge. Når det står først i sætningen, kommer udsagnsordet lige efter: ‘Derfor blev vi inde.’",
+      },
+      {
+        word: "når",
+        meaning: "when (habitual)",
+        sentence_da: "Når jeg er træt, drikker jeg kaffe.",
+        sentence_en: "When I'm tired, I drink coffee.",
+        category: "Subordinating conjunction",
+        level: "A2",
+        theme: "Daily life",
+        alt: ["da"],
+        note: "‘Når’ bruges om noget, der sker igen og igen eller i fremtiden. Om en enkelt gang i fortiden bruger man ‘da’.",
+      },
+      {
+        word: "da",
+        meaning: "when (past)",
+        sentence_da: "Da jeg var lille, boede jeg i Aarhus.",
+        sentence_en: "When I was little, I lived in Aarhus.",
+        category: "Subordinating conjunction",
+        level: "A2",
+        theme: "Childhood",
+        alt: ["når"],
+        note: "‘Da’ bruges om noget, der skete én gang i fortiden. Om noget, der sker igen og igen, bruger man ‘når’.",
+      },
+      {
+        word: "men",
+        meaning: "but",
+        sentence_da: "Han ville gerne komme, men han kunne ikke.",
+        sentence_en: "He wanted to come, but he couldn't.",
+        category: "Coordinating conjunction",
+        level: "A1",
+        theme: "Social",
+        note: "‘Men’ er en sideordnende konjunktion og udtrykker en modsætning. Ordstillingen ændres ikke efter ‘men’.",
+      },
+      {
+        word: "endnu",
+        meaning: "yet",
+        sentence_da: "Jeg har ikke set filmen endnu.",
+        sentence_en: "I haven't seen the movie yet.",
+        category: "Adverb - Time",
+        level: "A2",
+        theme: "Entertainment",
+        alt: ["stadig", "alligevel"],
+        note: "‘Endnu’ bruges ofte i nægtende sætninger: ‘ikke … endnu’ betyder, at noget stadig mangler.",
+      },
+      {
+        word: "inde",
+        meaning: "inside",
+        sentence_da: "Vi bliver inde, når det er koldt.",
+        sentence_en: "We stay inside when it's cold.",
+        category: "Adverb - Place",
+        level: "A1",
+        theme: "Weather",
+        note: "‘Inde’ bruges, når man er et sted. Ved bevægelse hen imod stedet siger man ‘ind’.",
+      },
+      {
+        word: "ud",
+        meaning: "out",
+        sentence_da: "Han gik ud af huset.",
+        sentence_en: "He went out of the house.",
+        category: "Adverb - Place",
+        level: "A1",
+        theme: "Home",
+        note: "‘Ud’ bruges ved bevægelse væk fra et sted indefra. Når man er udenfor, siger man ‘ude’.",
+      },
+    ];
+
+    // Define categories used in the Fluency Map.
+    // unlockLevel = the level index (see `levels` below) a zone needs; it is set per zone and never derived from the
+    // zone's position, so hiding or adding zones cannot make one unreachable. It is clamped to the top level in populateMap().
+    const zones = [
+      { id: "time", name: "Tid", unlockLevel: 0, filter: (entry) => /Time/.test(entry.category) },
+      { id: "place", name: "Sted", unlockLevel: 1, filter: (entry) => /Place/.test(entry.category) },
+      { id: "manner", name: "Måde", unlockLevel: 2, filter: (entry) => /Manner/.test(entry.category) },
+      { id: "frequency", name: "Frekvens", unlockLevel: 3, filter: (entry) => /Frequency/.test(entry.category) },
+      { id: "connector", name: "Bindeord", unlockLevel: 4, filter: (entry) => /conjunction/i.test(entry.category) },
+      { id: "order", name: "Sætningsbygning", unlockLevel: 4, filter: (entry) => true }, // fallback; unlocks at the top level
+    ];
+
+    // Progress object to track scores, levels, etc.
+    let progress = {
+      score: 0,
+      correct: 0,
+      total: 0,
+      level: 0, // index into levels array
+      streak: 0,
+      longestStreak: 0,
+      accuracy: 0,
+      wordsPracticed: 0,
+      weakestCategory: null,
+      categoryStats: {}, // {categoryName: {correct, total}}
+      savedWords: {}, // {word: count} saved for review; count used to track review completions
+      mistakes: {}, // {word: {count, needed}}; needed indicates times to defeat monster
+    };
+
+    // Level definitions: label, unlock threshold (# correct answers required)
+    const levels = [
+      { id: 0, name: "Opdager", threshold: 0 },
+      { id: 1, name: "Bygger", threshold: 10 },
+      { id: 2, name: "Binder", threshold: 25 },
+      { id: 3, name: "Flydende", threshold: 45 },
+      { id: 4, name: "Mester", threshold: 70 },
+    ];
+
+    // Modes enumeration
+    const MODES = {
+      MEANING: "Find betydningen",
+      GAP: "Udfyld hullet",
+      TRANSLATE: "Oversættelsesbroen",
+      ORDER: "Ordstilling",
+      CATEGORY: "Ordklasse-jagten",
+      CONNECTOR: "Bindeordsduellen",
+      LISTENING: "Lyt og vælg",
+      BOSS: "Bossrunde",
+    };
+
+    // Current game state
+    let currentMode = null;
+    let currentEntry = null;
+    let currentOptions = [];
+    let awaitingAnswer = false;
+    let reorderSelections = [];
+    let reviewQueue = [];
+    let reviewActive = false;
+    let currentZone = null;
+    let zoneModes = [];
+    let zoneStep = 0;
+    let bossActive = false;
+    let bossQueue = [];
+    let bossTotal = 0;
+    let advanceTimer = null;
+    let reorderBtns = [];
+    let userActive = false;
+    // Question types rotated through in every zone; a boss round follows each full rotation
+    const MODE_ROTATION = [
+      MODES.MEANING,
+      MODES.GAP,
+      MODES.TRANSLATE,
+      MODES.ORDER,
+      MODES.CATEGORY,
+      MODES.CONNECTOR,
+      MODES.LISTENING,
+    ];
+
+    /* === Utility Functions === */
+    function catDa(c) {
+      if (!c) return c;
+      const m = { Time: "Tid", Place: "Sted", Manner: "Måde", Frequency: "Hyppighed", "Cause/Effect": "Årsag og følge", Sentence: "sætningsadverbium" };
+      if (/Coordinating/i.test(c)) return "Sideordnende konjunktion";
+      if (/Subordinating/i.test(c)) return "Underordnende konjunktion";
+      if (/Correlative/i.test(c)) return "Parvis konjunktion";
+      const k = Object.keys(m).find((x) => c.indexOf(x) !== -1);
+      return k ? "Biord – " + m[k].toLowerCase() : c;
+    }
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function loadProgress() {
+      let stored = null;
+      try { stored = localStorage.getItem("danishSentenceBuilderProgress"); } catch (e) { stored = null; }
+      if (stored) {
+        try {
+          const obj = JSON.parse(stored);
+          progress = Object.assign(progress, obj);
+        } catch (e) {
+          console.error("Failed to parse saved progress", e);
+        }
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(
+          "danishSentenceBuilderProgress",
+          JSON.stringify(progress)
+        );
+      } catch (e) {}
+    }
+
+    function updateDashboard() {
+      const dash = document.getElementById("dashboard");
+      dash.innerHTML = "";
+      // Compute accuracy
+      progress.accuracy = progress.total
+        ? ((progress.correct / progress.total) * 100).toFixed(1)
+        : 0;
+      // Determine weakest category
+      let weakest = null;
+      let weakestRate = 1;
+      Object.entries(progress.categoryStats).forEach(([cat, stats]) => {
+        const rate = stats.correct / (stats.total || 1);
+        if (rate < weakestRate) {
+          weakestRate = rate;
+          weakest = cat;
+        }
+      });
+      progress.weakestCategory = weakest;
+      // Stats list
+      const stats = [
+        { label: "Point", value: progress.score },
+        { label: "Niveau", value: levels[progress.level].name },
+        { label: "Serie", value: progress.streak },
+        { label: "Træfsikkerhed", value: progress.accuracy + "%" },
+        { label: "Øvede ord", value: progress.wordsPracticed },
+        { label: "Svageste emne", value: catDa(progress.weakestCategory) || "-" },
+        { label: "Gemte ord", value: Object.keys(progress.savedWords).length },
+      ];
+      stats.forEach((item) => {
+        const statDiv = document.createElement("div");
+        statDiv.className = "stat";
+        statDiv.innerHTML = `<strong>${item.label}:</strong> ${item.value}`;
+        dash.appendChild(statDiv);
+      });
+    }
+
+    function populateMap() {
+      const map = document.getElementById("map");
+      map.innerHTML = "";
+      zones.forEach((zone) => {
+        // Never offer a topic without entries; it reappears once the data has some.
+        // (Unlock level is per zone, see `zones`.)
+        if (!dataset.some(zone.filter)) return;
+        const btn = document.createElement("button");
+        btn.textContent = zone.name;
+        btn.dataset.zone = zone.id;
+        // Determine completion or locked status based on level
+        const levelUnlock = Math.min(zone.unlockLevel, levels.length - 1);
+        if (progress.level < levelUnlock) {
+          btn.classList.add("locked");
+          btn.disabled = true;
+        } else if (progress.level > levelUnlock) {
+          btn.classList.add("completed");
+        }
+        btn.addEventListener("click", () => startZone(zone));
+        map.appendChild(btn);
+      });
+    }
+
+    function esc(t) {
+      return String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    }
+
+    function escapeRe(t) {
+      return String(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    // Replace the target word in a sentence with a blank (whole-word, case-insensitive).
+    function blankWord(sentence, word) {
+      const re = new RegExp("(^|[^\\p{L}])(" + escapeRe(word) + ")(?![\\p{L}])", "iu");
+      let out = sentence.replace(re, (m, pre) => pre + "______");
+      if (out === sentence) out = sentence.replace(new RegExp(escapeRe(word), "i"), "______");
+      return out;
+    }
+
+    function sentenceHasWord(sentence, word) {
+      return new RegExp("(^|[^\\p{L}])" + escapeRe(word) + "(?![\\p{L}])", "iu").test(sentence);
+    }
+
+    function altList(e) {
+      const a = e && e.alt;
+      if (Array.isArray(a)) return a.map((x) => String(x).toLowerCase());
+      if (typeof a === "string" && a.trim()) return a.split(/[;|]/).map((x) => x.trim().toLowerCase()).filter(Boolean);
+      return [];
+    }
+
+    // Words listed in the asked entry's "alt" would also be a defensible answer, so they are kept out of the options.
+    function conflicts(e, cur) {
+      return altList(cur).includes(String(e.word).toLowerCase());
+    }
+
+    function distractors(field, n, pool, extraFilter) {
+      const seen = new Set([currentEntry[field]]);
+      const out = [];
+      shuffle((pool || dataset).filter((e) => e.word !== currentEntry.word && !conflicts(e, currentEntry) && (!extraFilter || extraFilter(e)))).forEach((e) => {
+        const v = e[field];
+        if (v && !seen.has(v) && out.length < n) { seen.add(v); out.push(v); }
+      });
+      return out;
+    }
+
+    // Render the blank ("______") as a shared .sd-gap placeholder
+    function appendGapText(p, sentence) {
+      sentence.split("______").forEach((part, i) => {
+        let tail = part;
+        if (i > 0) {
+          const g = document.createElement("span");
+          g.className = "sd-gap";
+          g.setAttribute("role", "img");
+          g.setAttribute("aria-label", "mellemrum");
+          // Keep punctuation that directly follows the blank (e.g. the final ".") on the blank's line
+          const m = /^[^\s\p{L}\p{N}]+/u.exec(part);
+          if (m) {
+            const keep = document.createElement("span");
+            keep.style.whiteSpace = "nowrap";
+            keep.appendChild(g);
+            keep.appendChild(document.createTextNode(m[0]));
+            p.appendChild(keep);
+            tail = part.slice(m[0].length);
+          } else {
+            p.appendChild(g);
+          }
+        }
+        if (tail) p.appendChild(document.createTextNode(tail));
+      });
+    }
+
+    function addTts(container, text, label) {
+      if (!window.DanskCore || !DanskCore.ui || !DanskCore.ui.ttsButton || !container) return null;
+      return DanskCore.ui.ttsButton(text, container, label);
+    }
+
+    function spokenGap(sentence) {
+      return sentence.replace(/_{2,}/g, ",").replace(/\s+/g, " ").replace(/,\s*,/g, ",").trim();
+    }
+
+    function startZone(zone) {
+      clearTimeout(advanceTimer);
+      reviewActive = false;
+      reviewQueue = [];
+      bossActive = false;
+      bossQueue = [];
+      currentZone = zone;
+      zoneModes = shuffle(MODE_ROTATION.slice());
+      zoneStep = 0;
+      loadQuestion(zoneModes[0], zone);
+    }
+
+    function zoneEntries() {
+      return currentZone ? dataset.filter(currentZone.filter) : dataset;
+    }
+
+    function renderEmptyZone() {
+      const game = document.getElementById("game");
+      game.innerHTML = "";
+      const title = document.createElement("h2");
+      title.textContent = currentZone ? currentZone.name : "";
+      game.appendChild(title);
+      const p = document.createElement("p");
+      p.textContent = "Der er endnu ingen ord i dette emne. Vælg et andet emne.";
+      game.appendChild(p);
+      awaitingAnswer = false;
+    }
+
+    function loadQuestion(mode, zone) {
+      if (zone) currentZone = zone;
+      clearTimeout(advanceTimer);
+      awaitingAnswer = false;
+      if (reviewActive) {
+        if (reviewQueue.length === 0) { finishReview(); return; }
+        const next = reviewQueue.shift();
+        currentEntry = next.entry;
+        currentMode = next.mode;
+      } else {
+        if (bossActive && bossQueue.length === 0) {
+          // Boss round finished: start a new rotation in the same zone
+          bossActive = false;
+          zoneModes = shuffle(MODE_ROTATION.slice());
+          zoneStep = 0;
+          mode = zoneModes[0];
+        }
+        if (bossActive) {
+          const next = bossQueue.shift();
+          currentEntry = next.entry;
+          currentMode = next.mode;
+        } else {
+          const entries = zoneEntries();
+          if (entries.length === 0) { renderEmptyZone(); return; }
+          let pick = entries[Math.floor(Math.random() * entries.length)];
+          if (entries.length > 1) {
+            let guard = 0;
+            while (pick === currentEntry && guard++ < 10) pick = entries[Math.floor(Math.random() * entries.length)];
+          }
+          currentEntry = pick;
+          currentMode = mode || zoneModes[zoneStep] || MODES.MEANING;
+        }
+      }
+      // An entry whose category has no button cannot be asked in the category mode.
+      if (currentMode === MODES.CATEGORY && !categoryKey(currentEntry.category)) currentMode = MODES.GAP;
+      reorderSelections = [];
+      reorderBtns = [];
+      renderGame();
+    }
+
+    function renderGame() {
+      const game = document.getElementById("game");
+      game.innerHTML = "";
+      const title = document.createElement("h2");
+      title.textContent = bossActive && !reviewActive
+        ? MODES.BOSS + " " + (bossTotal - bossQueue.length) + "/" + bossTotal + " – " + currentMode
+        : currentMode;
+      game.appendChild(title);
+      const content = document.createElement("div");
+      content.id = "content";
+      game.appendChild(content);
+      const optionsDiv = document.createElement("div");
+      optionsDiv.id = "options";
+      game.appendChild(optionsDiv);
+      const feedback = document.createElement("div");
+      feedback.id = "feedback";
+      feedback.setAttribute("aria-live", "polite");
+      game.appendChild(feedback);
+      // Generate question based on mode
+      switch (currentMode) {
+        case MODES.MEANING:
+          renderMeaningQuestion(content, optionsDiv);
+          break;
+        case MODES.GAP:
+          renderGapQuestion(content, optionsDiv);
+          break;
+        case MODES.TRANSLATE:
+          renderTranslateQuestion(content, optionsDiv);
+          break;
+        case MODES.ORDER:
+          renderOrderQuestion(content);
+          break;
+        case MODES.CATEGORY:
+          renderCategoryQuestion(content, optionsDiv);
+          break;
+        case MODES.CONNECTOR:
+          renderConnectorQuestion(content, optionsDiv);
+          break;
+        case MODES.LISTENING:
+          renderListeningQuestion(content, optionsDiv);
+          break;
+      }
+      awaitingAnswer = true;
+      if (userActive) scrollGameIntoView();
+      focusFirstControl();
+    }
+
+    // Move keyboard focus to the first answer control after a render (only once the learner has interacted,
+    // so the page does not grab focus on load). Never leaves focus on BODY after the old buttons are replaced.
+    // Scroll helpers that respect the sticky MENU bar (measured, not the token: the rendered bar is taller than --sd-bar-h).
+    function stickyBarH() {
+      const b = document.querySelector(".sd-bar");
+      return b ? Math.ceil(b.getBoundingClientRect().height) : 0;
+    }
+    function scrollFeedbackIntoView() {
+      const fb = document.getElementById("feedback");
+      if (!fb) return;
+      const h = stickyBarH() + 12, vh = window.innerHeight;
+      const r = fb.getBoundingClientRect();
+      let d = 0;
+      if (r.bottom > vh - 16) d = r.bottom - (vh - 16);
+      if (r.top - d < h) d = r.top - h;
+      if (Math.abs(d) > 0.5) window.scrollBy(0, d);
+    }
+    function scrollGameIntoView() {
+      const g = document.getElementById("game");
+      if (!g) return;
+      const h = stickyBarH() + 8, r = g.getBoundingClientRect();
+      if (r.top < h) window.scrollBy(0, r.top - h);
+    }
+    function focusFirstControl() {
+      if (!userActive) return;
+      const first = document.querySelector("#options button, #reorderParts button");
+      if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+    }
+
+    // Modal helper: focus the first control, trap Tab, close on Esc, restore focus to the opener.
+    const modalState = {};
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (!modal || modalState[id]) return;
+      const opener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+      modal.classList.remove("hidden");
+      const box = modal.querySelector(".modal-content");
+      // Tab trap over visible controls only (DanskCore.ui.focusTrap also counts the hidden export textarea)
+      const sel = "button:not([disabled]), textarea:not([readonly]), input:not([disabled]), a[href]";
+      const visible = () => Array.from(box.querySelectorAll(sel)).filter((n) => n.offsetParent !== null);
+      const onKey = (e) => {
+        if (e.key !== "Tab") return;
+        const f = visible();
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      };
+      box.addEventListener("keydown", onKey);
+      const release = () => box.removeEventListener("keydown", onKey);
+      const f0 = visible();
+      if (f0.length) f0[0].focus();
+      modalState[id] = { opener: opener, release: release };
+    }
+    function closeModal(id, restore) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add("hidden");
+      const st = modalState[id];
+      if (!st) return;
+      delete modalState[id];
+      st.release();
+      if (restore !== false && st.opener && document.body.contains(st.opener)) {
+        try { st.opener.focus({ preventScroll: true }); } catch (e) { st.opener.focus(); }
+      }
+    }
+    function closeSettingsModal() {
+      closeModal("settingsModal");
+      document.getElementById("exportArea").classList.add("hidden");
+    }
+
+    function addOptionButtons(optionsDiv, opts, isCorrect) {
+      opts.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.addEventListener("click", () => handleAnswer(isCorrect(opt)));
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    /* === Question Renderers === */
+    function renderMeaningQuestion(content, optionsDiv) {
+      const p = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = currentEntry.word;
+      p.appendChild(strong);
+      const row = document.createElement("span");
+      row.className = "tts-row";
+      p.appendChild(row);
+      content.appendChild(p);
+      addTts(row, currentEntry.word, "Lyt til ordet");
+      // Build options: correct meaning + random wrong options
+      currentOptions = shuffle([currentEntry.meaning].concat(distractors("meaning", 3)));
+      addOptionButtons(optionsDiv, currentOptions, (opt) => opt === currentEntry.meaning);
+    }
+
+    function renderGapQuestion(content, optionsDiv) {
+      const gapSentence = blankWord(currentEntry.sentence_da, currentEntry.word);
+      const p = document.createElement("p");
+      appendGapText(p, gapSentence);
+      const row = document.createElement("span");
+      row.className = "tts-row";
+      p.appendChild(row);
+      content.appendChild(p);
+      // The audio skips the blank so it never gives the answer away
+      addTts(row, spokenGap(gapSentence), "Lyt til sætningen");
+      currentOptions = shuffle([currentEntry.word].concat(distractors("word", 3)));
+      addOptionButtons(optionsDiv, currentOptions, (opt) => opt === currentEntry.word);
+    }
+
+    function renderTranslateQuestion(content, optionsDiv) {
+      content.innerHTML = `<p>${esc(currentEntry.sentence_en)}</p>`;
+      currentOptions = shuffle([currentEntry.sentence_da].concat(distractors("sentence_da", 3)));
+      addOptionButtons(optionsDiv, currentOptions, (opt) => opt === currentEntry.sentence_da);
+    }
+
+    function renderOrderQuestion(content) {
+      // Split sentence into parts (simple split on spaces)
+      const parts = currentEntry.sentence_da.split(/\s+/);
+      const scrambled = shuffle(parts.slice());
+      content.innerHTML = `<p>Sæt ordene i den rigtige rækkefølge, så de danner en sætning:</p>`;
+      const reorderDiv = document.createElement("div");
+      reorderDiv.id = "reorderParts";
+      scrambled.forEach((part) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = part;
+        btn.setAttribute("aria-pressed", "false");
+        btn.addEventListener("click", () => selectReorderPart(btn, part));
+        reorderDiv.appendChild(btn);
+      });
+      content.appendChild(reorderDiv);
+      const preview = document.createElement("div");
+      preview.id = "reorderPreview";
+      preview.setAttribute("aria-live", "polite");
+      content.appendChild(preview);
+      updateReorderPreview();
+      const undoBtn = document.createElement("button");
+      undoBtn.type = "button";
+      undoBtn.id = "undoReorderBtn";
+      undoBtn.textContent = "Fortryd sidste ord";
+      undoBtn.addEventListener("click", undoReorder);
+      content.appendChild(undoBtn);
+      const submitBtn = document.createElement("button");
+      submitBtn.type = "button";
+      submitBtn.textContent = "Tjek rækkefølgen";
+      submitBtn.addEventListener("click", () => {
+        const answer = reorderSelections.join(" ");
+        handleAnswer(answer.trim() === currentEntry.sentence_da.trim());
+      });
+      content.appendChild(submitBtn);
+    }
+
+    function updateReorderPreview() {
+      const el = document.getElementById("reorderPreview");
+      if (!el) return;
+      el.textContent = reorderSelections.length
+        ? "Din sætning: " + reorderSelections.join(" ")
+        : "Tryk på ordene i den rigtige rækkefølge. Tryk på et valgt ord for at fjerne det igen.";
+    }
+
+    // Clicking a tile places it; clicking a placed tile removes it again.
+    function selectReorderPart(btn, part) {
+      if (!awaitingAnswer) return;
+      const i = reorderBtns.indexOf(btn);
+      if (i >= 0) {
+        reorderBtns.splice(i, 1);
+        reorderSelections.splice(i, 1);
+        btn.classList.remove("selected");
+        btn.setAttribute("aria-pressed", "false");
+      } else {
+        reorderBtns.push(btn);
+        reorderSelections.push(part);
+        btn.classList.add("selected");
+        btn.setAttribute("aria-pressed", "true");
+      }
+      updateReorderPreview();
+    }
+
+    function undoReorder() {
+      if (!awaitingAnswer || reorderBtns.length === 0) return;
+      const btn = reorderBtns[reorderBtns.length - 1];
+      selectReorderPart(btn, btn.textContent);
+    }
+
+    // Categories offered in Ordklasse-jagten; every entry category must resolve to one of these.
+    const CATEGORY_BUTTONS = [
+      { key: "Time", label: "Tid" },
+      { key: "Place", label: "Sted" },
+      { key: "Manner", label: "Måde" },
+      { key: "Frequency", label: "Hyppighed" },
+      { key: "Cause/Effect", label: "Årsag og følge" },
+      { key: "Sentence", label: "Sætningsadverbium" },
+      { key: "Coordinating conjunction", label: "Sideordnende konjunktion" },
+      { key: "Subordinating conjunction", label: "Underordnende konjunktion" },
+      { key: "Correlative conjunction", label: "Parvis konjunktion" },
+    ];
+
+    function categoryKey(cat) {
+      const c = cat || "";
+      if (/Coordinating/i.test(c)) return "Coordinating conjunction";
+      if (/Subordinating/i.test(c)) return "Subordinating conjunction";
+      if (/Correlative/i.test(c)) return "Correlative conjunction";
+      if (/Cause/i.test(c)) return "Cause/Effect";
+      if (/Sentence/i.test(c)) return "Sentence";
+      if (/Time/i.test(c)) return "Time";
+      if (/Place/i.test(c)) return "Place";
+      if (/Manner/i.test(c)) return "Manner";
+      if (/Frequency/i.test(c)) return "Frequency";
+      return "";
+    }
+
+    function categoryLabel(cat) {
+      const k = categoryKey(cat);
+      const b = CATEGORY_BUTTONS.find((x) => x.key === k);
+      return b ? b.label : cat;
+    }
+
+    function renderCategoryQuestion(content, optionsDiv) {
+      const p = document.createElement("p");
+      p.appendChild(document.createTextNode("Hvilken gruppe hører "));
+      const strong = document.createElement("strong");
+      strong.textContent = currentEntry.word;
+      p.appendChild(strong);
+      p.appendChild(document.createTextNode(" til i?"));
+      const row = document.createElement("span");
+      row.className = "tts-row";
+      p.appendChild(row);
+      content.appendChild(p);
+      addTts(row, currentEntry.word, "Lyt til ordet");
+      const correctCat = categoryKey(currentEntry.category);
+      CATEGORY_BUTTONS.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.textContent = c.label;
+        btn.dataset.cat = c.key;
+        btn.addEventListener("click", () => handleAnswer(c.key === correctCat));
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function renderConnectorQuestion(content, optionsDiv) {
+      // The target word is always blanked so the prompt never contains the answer
+      const gapSentence = blankWord(currentEntry.sentence_da, currentEntry.word);
+      const p = document.createElement("p");
+      appendGapText(p, gapSentence);
+      const row = document.createElement("span");
+      row.className = "tts-row";
+      p.appendChild(row);
+      content.appendChild(p);
+      addTts(row, spokenGap(gapSentence), "Lyt til sætningen");
+      // Options: the target word plus other connectors
+      const conj = dataset.filter((e) => /conjunction/i.test(e.category));
+      currentOptions = shuffle([currentEntry.word].concat(distractors("word", 3, conj)));
+      addOptionButtons(optionsDiv, currentOptions, (opt) => opt === currentEntry.word);
+    }
+
+    function renderListeningQuestion(content, optionsDiv) {
+      const canSpeak = !!(window.DanskCore && DanskCore.tts && DanskCore.tts.isAvailable() && DanskCore.tts.hasDanishVoice());
+      const p = document.createElement("p");
+      p.id = "listenSentence";
+      // The sentence text is never shown; without audio the word is blanked instead
+      p.appendChild(document.createTextNode(canSpeak
+        ? "Lyt til sætningen. Hvilket af ordene hører du?"
+        : "Der er ingen dansk stemme på denne enhed. Vælg det ord, der mangler: " + blankWord(currentEntry.sentence_da, currentEntry.word)));
+      const row = document.createElement("span");
+      row.className = "tts-row";
+      p.appendChild(row);
+      content.appendChild(p);
+      addTts(row, currentEntry.sentence_da, "Lyt til sætningen");
+      // Distractors must not occur in the spoken sentence
+      const inSentence = (e) => !sentenceHasWord(currentEntry.sentence_da, e.word);
+      currentOptions = shuffle([currentEntry.word].concat(distractors("word", 3, dataset, inSentence)));
+      addOptionButtons(optionsDiv, currentOptions, (opt) => opt === currentEntry.word);
+      // Explicit listening prompt: play once, but only after the learner has interacted with the page
+      if (canSpeak && userActive) DanskCore.tts.speak(currentEntry.sentence_da);
+    }
+
+    function startBossRound() {
+      // Five mixed challenges from the active zone
+      const bossModes = [MODES.MEANING, MODES.GAP, MODES.TRANSLATE, MODES.ORDER, MODES.CATEGORY];
+      let entries = zoneEntries();
+      if (entries.length === 0) entries = dataset;
+      bossQueue = bossModes.map((mode) => ({ entry: entries[Math.floor(Math.random() * entries.length)], mode }));
+      bossTotal = bossQueue.length;
+      bossActive = true;
+      loadQuestion();
+    }
+
+    /* === Answer Handling === */
+    function handleAnswer(correct) {
+      if (!awaitingAnswer) return;
+      awaitingAnswer = false;
+      const feedback = document.getElementById("feedback");
+      const options = document.querySelectorAll("#options button");
+      const correctKey = categoryKey(currentEntry.category);
+      options.forEach((btn) => {
+        if (
+          (currentMode === MODES.MEANING && btn.textContent === currentEntry.meaning) ||
+          (currentMode === MODES.GAP && btn.textContent === currentEntry.word) ||
+          (currentMode === MODES.TRANSLATE && btn.textContent === currentEntry.sentence_da) ||
+          (currentMode === MODES.CONNECTOR && btn.textContent === currentEntry.word) ||
+          (currentMode === MODES.LISTENING && btn.textContent === currentEntry.word) ||
+          (currentMode === MODES.CATEGORY && btn.dataset.cat === correctKey)
+        ) {
+          btn.classList.add("correct");
+        }
+      });
+      if (correct) {
+        feedback.textContent = "Rigtigt!";
+        progress.score += 10;
+        progress.correct++;
+        progress.streak++;
+        progress.longestStreak = Math.max(progress.longestStreak, progress.streak);
+        // Bonus points for fast answer: we could measure time but not implemented here
+      } else {
+        feedback.textContent = "Forkert.";
+        progress.streak = 0;
+        // Record mistake for review
+        const w = currentEntry.word;
+        if (!progress.mistakes[w]) progress.mistakes[w] = { count: 0, needed: 3 };
+        progress.mistakes[w].count++;
+        // Add to savedWords if not already
+        if (!progress.savedWords[w]) progress.savedWords[w] = 0;
+      }
+      if (correct && reviewActive) recordReviewSuccess(currentEntry.word);
+      progress.total++;
+      progress.wordsPracticed++;
+      // Update category stats
+      const cat = currentEntry.category;
+      if (!progress.categoryStats[cat]) progress.categoryStats[cat] = { correct: 0, total: 0 };
+      progress.categoryStats[cat].total++;
+      if (correct) progress.categoryStats[cat].correct++;
+      // After feedback, show details
+      showAnswerExplanation(correct);
+      // Update level
+      updateLevel();
+      saveProgress();
+      refreshReviewList();
+    }
+
+    // Generic Danish note used when an entry (for example from an imported CSV) has no note of its own.
+    function fallbackNote(entry) {
+      switch (categoryKey(entry.category)) {
+        case "Time": return "Tidsadverbier fortæller, hvornår noget sker, eller hvor længe det varer.";
+        case "Place": return "Stedsadverbier fortæller, hvor noget sker, eller hvorhen noget går.";
+        case "Manner": return "Måde-adverbier fortæller, hvordan noget sker.";
+        case "Frequency": return "Hyppighedsadverbier fortæller, hvor ofte noget sker.";
+        case "Cause/Effect": return "Adverbier som ‘derfor’ viser en følge af det, der lige er sagt.";
+        case "Sentence": return "Sætningsadverbier kommenterer hele sætningen og står tæt ved udsagnsordet.";
+        case "Coordinating conjunction": return "Sideordnende konjunktioner binder to hovedsætninger sammen uden at ændre ordstillingen.";
+        case "Subordinating conjunction": return "Underordnende konjunktioner indleder en bisætning.";
+        case "Correlative conjunction": return "Parvise konjunktioner består af to ord, der hører sammen.";
+        default: return "";
+      }
+    }
+
+    function correctAnswerText() {
+      switch (currentMode) {
+        case MODES.MEANING: return currentEntry.meaning;
+        case MODES.TRANSLATE:
+        case MODES.ORDER: return currentEntry.sentence_da;
+        case MODES.CATEGORY: return categoryLabel(currentEntry.category);
+        default: return currentEntry.word;
+      }
+    }
+
+    function showAnswerExplanation(correct) {
+      const feedback = document.getElementById("feedback");
+      const explanation = document.createElement("div");
+      explanation.style.marginTop = "0.3rem";
+      if (correct) {
+        explanation.innerHTML = `<em>${esc(currentEntry.word)}:</em> ${esc(currentEntry.meaning)}`;
+      } else {
+        const note = currentEntry.note || fallbackNote(currentEntry);
+        explanation.innerHTML =
+          `<div>Det rigtige svar er <strong>${esc(correctAnswerText())}</strong></div>` +
+          `<div class="fb-sentence">Dansk: ${esc(currentEntry.sentence_da)} <span class="tts-row"></span></div>` +
+          (note ? `<div class="fb-note">${esc(note)}</div>` : "") +
+          (currentEntry.sentence_en ? `<div class="fb-hint"><small>Engelsk hjælp: ${esc(currentEntry.sentence_en)}</small></div>` : "");
+      }
+      feedback.appendChild(explanation);
+      // Replay the correct Danish sentence
+      const row = explanation.querySelector(".tts-row") || (function () {
+        const r = document.createElement("span");
+        r.className = "tts-row";
+        explanation.appendChild(r);
+        return r;
+      })();
+      addTts(row, currentEntry.sentence_da, "Lyt til hele sætningen");
+      clearTimeout(advanceTimer);
+      const advance = () => {
+        clearTimeout(advanceTimer);
+        if (reviewActive) {
+          // If wrong, push the item back to the end of the queue
+          if (!correct) reviewQueue.push({ entry: currentEntry, mode: currentMode });
+          loadQuestion();
+        } else if (bossActive) {
+          loadQuestion();
+        } else {
+          zoneStep++;
+          if (zoneStep >= MODE_ROTATION.length) startBossRound();
+          else loadQuestion(zoneModes[zoneStep], currentZone);
+        }
+        updateDashboard();
+        populateMap();
+      };
+      if (correct) {
+        // A correct answer keeps the short automatic advance.
+        advanceTimer = setTimeout(advance, 2000);
+      } else {
+        // A wrong answer waits for the learner: answer, note and replay stay in view until "Næste".
+        updateDashboard();
+        populateMap();
+        const next = document.createElement("button");
+        next.type = "button";
+        next.id = "nextBtn";
+        next.className = "fb-next";
+        next.textContent = "Næste";
+        next.addEventListener("click", advance);
+        feedback.appendChild(next);
+        try { next.focus({ preventScroll: true }); } catch (e) { next.focus(); }
+        scrollFeedbackIntoView();
+        // The feedback box is styled (padding, icon) by the hook below; it scrolls the box into view afterwards.
+      }
+    }
+
+    function updateLevel() {
+      for (let i = levels.length - 1; i >= 0; i--) {
+        if (progress.correct >= levels[i].threshold) {
+          progress.level = i;
+          break;
+        }
+      }
+    }
+
+    /* === Review Mode === */
+    function reviewRemaining(word) {
+      const m = progress.mistakes[word];
+      if (m) return Math.max(0, (m.needed || 3) - (m.completed || 0));
+      return Math.max(0, 3 - (progress.savedWords[word] || 0));
+    }
+
+    function recordReviewSuccess(word) {
+      const m = progress.mistakes[word];
+      if (m) m.completed = (m.completed || 0) + 1;
+      else progress.savedWords[word] = (progress.savedWords[word] || 0) + 1;
+      if (reviewRemaining(word) === 0) {
+        delete progress.mistakes[word];
+        delete progress.savedWords[word];
+      }
+    }
+
+    function reviewWords() {
+      return Array.from(new Set([...Object.keys(progress.savedWords), ...Object.keys(progress.mistakes)]))
+        .filter((w) => dataset.some((e) => e.word === w));
+    }
+
+    function refreshReviewList() {
+      const list = document.getElementById("reviewList");
+      if (!list) return;
+      list.innerHTML = "";
+      const words = reviewWords();
+      if (words.length === 0) {
+        list.innerHTML = `<li>Ingen gemte ord eller fejl endnu.</li>`;
+      } else {
+        words.forEach((word) => {
+          const li = document.createElement("li");
+          li.dataset.word = word;
+          li.innerHTML = `<strong>${esc(word)}</strong> – mangler ${reviewRemaining(word)} rigtige svar, før det er klaret`;
+          list.appendChild(li);
+        });
+      }
+      const startBtn = document.getElementById("startReviewBtn");
+      const endBtn = document.getElementById("endReviewBtn");
+      if (startBtn) {
+        startBtn.disabled = !reviewActive && words.length === 0;
+        startBtn.textContent = reviewActive ? "Fortsæt repetition" : "Start repetition";
+      }
+      if (endBtn) endBtn.classList.toggle("hidden", !reviewActive);
+    }
+
+    function openReview() {
+      refreshReviewList();
+      openModal("reviewModal");
+      // Prefer the start button as the first control; the trap focuses the first enabled control otherwise
+      const startBtn = document.getElementById("startReviewBtn");
+      if (startBtn && !startBtn.disabled) startBtn.focus();
+      else document.getElementById("closeReviewBtn").focus();
+    }
+
+    function closeReviewModal(restore) {
+      closeModal("reviewModal", restore);
+    }
+
+    function startReview() {
+      if (reviewActive) { closeReviewModal(false); focusFirstControl(); return; }
+      const words = reviewWords();
+      if (words.length === 0) return;
+      clearTimeout(advanceTimer);
+      bossActive = false;
+      bossQueue = [];
+      // Use meaning mode for review; could randomize
+      reviewQueue = words.map((word) => ({ entry: dataset.find((e) => e.word === word), mode: MODES.MEANING }));
+      reviewActive = true;
+      closeReviewModal(false);
+      refreshReviewList();
+      loadQuestion();
+    }
+
+    function endReview() {
+      clearTimeout(advanceTimer);
+      reviewActive = false;
+      reviewQueue = [];
+      closeReviewModal(false);
+      refreshReviewList();
+      startZone(currentZone || zones[0]);
+      updateDashboard();
+      populateMap();
+    }
+
+    function finishReview() {
+      clearTimeout(advanceTimer);
+      reviewActive = false;
+      reviewQueue = [];
+      awaitingAnswer = false;
+      refreshReviewList();
+      updateDashboard();
+      populateMap();
+      const game = document.getElementById("game");
+      game.innerHTML = '<p>Repetitionen er færdig!</p><span data-sd-sprite="pokal" data-scale="6" class="sd-bob" aria-hidden="true"></span>';
+      const back = document.createElement("button");
+      back.type = "button";
+      back.id = "backToPracticeBtn";
+      back.textContent = "← Tilbage";
+      back.title = "Tilbage til øvelserne";
+      back.addEventListener("click", () => startZone(currentZone || zones[0]));
+      game.appendChild(document.createElement("div")).appendChild(back);
+      if (window.Sjovt) { Sjovt.hydrate(); Sjovt.fx.celebrate(); }
+      if (userActive) { try { back.focus({ preventScroll: true }); } catch (e) { back.focus(); } }
+    }
+
+    /* === CSV Import === */
+    function parseCSV(text) {
+      const lines = text.trim().split(/\n|\r\n|\r/);
+      const entries = [];
+      const headers = lines[0].split(/,|\t/).map((h) => h.trim());
+      for (let i = 1; i < lines.length; i++) {
+        const row = lines[i];
+        if (!row.trim()) continue;
+        const values = row.split(/,|\t/).map((v) => v.trim());
+        const entry = {};
+        headers.forEach((h, idx) => {
+          entry[h] = values[idx] || "";
+        });
+        // Only add if word and sentence_da present
+        if (entry.word && entry.sentence_da) entries.push(entry);
+      }
+      return entries;
+    }
+
+    /* === Event Bindings === */
+    document.addEventListener("DOMContentLoaded", () => {
+      // Load progress and update UI
+      loadProgress();
+      updateDashboard();
+      populateMap();
+      // Start with a random zone/mode
+      startZone(zones.find((z) => dataset.some(z.filter)) || zones[0]);
+      // Theme: the shared bar (shared/sjovt.js, sd:theme) owns light/dark (US-040)
+      // Import modal events
+      const importBtn = document.getElementById("importBtn");
+      const importModal = document.getElementById("importModal");
+      importBtn.addEventListener("click", () => {
+        openModal("importModal");
+      });
+      document.getElementById("cancelImportBtn").addEventListener("click", () => {
+        closeModal("importModal");
+      });
+      document.getElementById("loadDataBtn").addEventListener("click", () => {
+        const text = document.getElementById("csvInput").value;
+        const entries = parseCSV(text);
+        if (entries.length > 0) {
+          dataset = entries;
+          progress.correct = 0;
+          progress.total = 0;
+          progress.score = 0;
+          progress.streak = 0;
+          progress.wordsPracticed = 0;
+          progress.categoryStats = {};
+          progress.savedWords = {};
+          progress.mistakes = {};
+          updateLevel();
+          saveProgress();
+          updateDashboard();
+          populateMap();
+          alert(`${entries.length} poster er indlæst.`);
+        } else {
+          alert("Der blev ikke fundet nogen gyldige poster. Tjek din CSV.");
+        }
+        closeModal("importModal");
+      });
+      // Settings modal
+      const settingsModal = document.getElementById("settingsModal");
+      document.getElementById("settingsBtn").addEventListener("click", () => {
+        openModal("settingsModal");
+      });
+      document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsModal);
+      document.getElementById("exportProgressBtn").addEventListener("click", () => {
+        const area = document.getElementById("exportArea");
+        area.classList.toggle("hidden");
+        const output = document.getElementById("progressOutput");
+        output.value = JSON.stringify(progress, null, 2);
+      });
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        if (confirm("Vil du nulstille alle dine fremskridt?")) {
+          try { localStorage.removeItem("danishSentenceBuilderProgress"); } catch (e) {}
+          progress = {
+            score: 0,
+            correct: 0,
+            total: 0,
+            level: 0,
+            streak: 0,
+            longestStreak: 0,
+            accuracy: 0,
+            wordsPracticed: 0,
+            weakestCategory: null,
+            categoryStats: {},
+            savedWords: {},
+            mistakes: {},
+          };
+          saveProgress();
+          updateDashboard();
+          populateMap();
+          alert("Dine fremskridt er nulstillet.");
+        }
+      });
+      // Review mode button
+      document.getElementById("reviewBtn").addEventListener("click", () => {
+        openReview();
+      });
+      document.getElementById("closeReviewBtn").addEventListener("click", () => closeReviewModal());
+      document.getElementById("startReviewBtn").addEventListener("click", startReview);
+      document.getElementById("endReviewBtn").addEventListener("click", endReview);
+      // Global keyboard shortcuts
+      const markActive = () => { userActive = true; };
+      document.addEventListener("pointerdown", markActive, true);
+      document.addEventListener("keydown", markActive, true);
+      // Esc closes the open dialog and returns focus to its opener
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        if (modalState.importModal) { e.preventDefault(); closeModal("importModal"); }
+        else if (modalState.settingsModal) { e.preventDefault(); closeSettingsModal(); }
+        else if (modalState.reviewModal) { e.preventDefault(); closeReviewModal(); }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+        const t = e.target;
+        // Never trigger shortcuts while typing in a field
+        if (t && (t.isContentEditable || (t.closest && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')))) return;
+        // Ignore shortcuts while a dialog is open
+        if (document.querySelector("#importModal:not(.hidden), #settingsModal:not(.hidden), #reviewModal:not(.hidden)")) return;
+        if (e.key.toLowerCase() === "r") {
+          openReview();
+          return;
+        }
+        // Number keys 1–4 map to current options
+        if (!awaitingAnswer) return;
+        const keyNum = parseInt(e.key);
+        if (keyNum >= 1 && keyNum <= 4) {
+          const opts = Array.from(document.querySelectorAll("#options button"));
+          const btn = opts[keyNum - 1];
+          if (btn) btn.click();
+        }
+        if (e.key === "Enter") {
+          // A focused button handles Enter itself
+          if (t && t.closest && t.closest("button, a")) return;
+          // For order questions, submit order
+          const submit = Array.from(document.querySelectorAll("#content button")).find((b) => b.textContent === "Tjek rækkefølgen");
+          if (submit) submit.click();
+        }
+      });
+    });
+  </script>
+  <script>
+    /* Sjovt Dansk fx hooks (additive only; game logic untouched) */
+    (function () {
+      if (!window.Sjovt) return;
+      var S = window.Sjovt, last = null;
+      document.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("#options button, #content button");
+        if (b) last = b;
+      }, true);
+      var origAnswer = window.handleAnswer;
+      window.handleAnswer = function (correct) {
+        var was = awaitingAnswer;
+        origAnswer.apply(this, arguments);
+        if (!was) return;
+        var fb = document.getElementById("feedback");
+        if (fb) fb.className = correct ? "fb-ok" : "fb-bad";
+        if (fb && !correct) { try { scrollFeedbackIntoView(); } catch (e) { /* optional */ } }
+        if (correct) { S.fx.correct(last); }
+        else {
+          S.fx.wrong(last);
+          if (last && last.parentNode && last.parentNode.id === "options" && !last.classList.contains("correct")) last.classList.add("wrong");
+        }
+      };
+      var origRender = window.renderGame;
+      window.renderGame = function () {
+        origRender.apply(this, arguments);
+        var c = document.getElementById("content"); if (c) S.fx.enter(c);
+      };
+      var prev = { score: null, streak: null, level: null };
+      var origDash = window.updateDashboard;
+      window.updateDashboard = function () {
+        origDash.apply(this, arguments);
+        var stats = document.querySelectorAll("#dashboard .stat");
+        if (prev.score !== null && progress.score !== prev.score && stats[0]) S.fx.bump(stats[0]);
+        if (prev.streak !== null && progress.streak !== prev.streak && stats[2]) S.fx.bump(stats[2]);
+        if (prev.level !== null && progress.level > prev.level && stats[1]) {
+          S.fx.bump(stats[1]);
+          var st = S.sprite("stjerne", { scale: 3, cls: "sd-bob" }); st.style.marginLeft = "8px"; stats[1].appendChild(st);
+          S.fx.celebrate();
+        }
+        prev.score = progress.score; prev.streak = progress.streak; prev.level = progress.level;
+      };
+      S.watchScreens("#importModal .modal-content, #settingsModal .modal-content, #reviewModal .modal-content");
+    })();
+  </script>
+<section class="sd-about" aria-labelledby="sd-about-h">
+  <h2 id="sd-about-h">Adverbier og bindeord: byg danske sætninger</h2>
+  <p>Adverbier og bindeord er gratis øvelser på B1–B2-niveau i at bygge en hel dansk sætning, ikke kun vælge det rigtige ord. Du placerer adverbier som ikke, altid og desværre på deres rigtige plads, og forbinder sætninger med de rigtige bindeord. Fordi et adverbs plads afhænger af, om det står i en hoved- eller ledsætning, træner spillet dig i at se hele sætningens opbygning, før du vælger.</p>
+  <h3>Ofte stillede spørgsmål</h3>
+  <details><summary>Hvor i sætningen skal ikke stå?</summary><p>I en hovedsætning står ikke lige efter verbet (Jeg spiser ikke kød), men i en ledsætning rykker det foran verbet (fordi jeg ikke spiser kød).</p></details>
+  <details><summary>Hvad er et adverb?</summary><p>Et adverb beskriver, hvordan, hvornår eller hvor meget noget sker, som ikke, altid, desværre og meget.</p></details>
+  <details><summary>Hvilket niveau er spillet til?</summary><p>Spillet passer til B1–B2-niveau, når du vil gå fra enkle til mere komplekse sætninger.</p></details>
+  <details><summary>Hvor kan jeg læse mere om, hvor ikke skal stå?</summary><p>Der er et blogindlæg, der går i dybden med placeringen af ikke i hoved- og ledsætninger.</p></details>
+</section>
+<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="ordstilling-detektiv/index.html">Ordstillingsdetektiven – øv dansk ordstilling →</a></li><li><a href="konjunktioner/konjunktioner.html">Konjunktion Crush – øv konjunktioner →</a></li></ul></nav>
+</body>
+</html>

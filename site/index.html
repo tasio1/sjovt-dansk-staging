@@ -1,1 +1,355 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Sjovt Dansk staging</title><h1>Sjovt Dansk staging</h1><p>Waiting for the first tested release.</p></html>
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- <meta name="google-site-verification" content="REPLACE_WITH_TOKEN"> -->
+<title>Lær dansk gratis med sjove spil og øvelser | Sjovt Dansk</title>
+<meta name="description" content="Lær dansk gratis online med korte spil: grammatik, ordforråd, verber, præpositioner og vendinger på A1–B2-niveau. Ingen login – vælg et spil og gå i gang." />
+<meta property="og:title" content="Lær dansk gratis med sjove spil og øvelser | Sjovt Dansk" />
+<meta property="og:description" content="Lær dansk gratis online med korte spil: grammatik, ordforråd, verber, præpositioner og vendinger på A1–B2-niveau. Ingen login – vælg et spil og gå i gang." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sjovtdansk.dk/" />
+<meta property="og:locale" content="da_DK" />
+<link rel="canonical" href="https://sjovtdansk.dk/" />
+<link rel="icon" href="shared/icons/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="shared/icons/favicon-36.png" type="image/png" sizes="36x36" />
+<link rel="apple-touch-icon" href="shared/icons/apple-touch-icon.png" />
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Sjovt Dansk: lær dansk ved at spille. Pølle-maskotten i pixelstil." />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="alternate" hreflang="da" href="https://sjovtdansk.dk/" />
+<link rel="alternate" hreflang="en" href="https://sjovtdansk.dk/en/index.html" />
+<link rel="alternate" hreflang="x-default" href="https://sjovtdansk.dk/" />
+<link rel="stylesheet" href="shared/sjovt.css" />
+<script src="shared/sjovt.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Sjovt Dansk",
+  "url": "https://sjovtdansk.dk/",
+  "inLanguage": "da"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Sjovt Dansk",
+  "url": "https://sjovtdansk.dk/",
+  "description": "Interaktive spil til at lære dansk grammatik, ordforråd og vendinger.",
+  "areaServed": {
+    "@type": "Place",
+    "name": "Verden"
+  },
+  "educationalLevel": [
+    "A1",
+    "A2",
+    "B1",
+    "B2"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Hjem",
+      "item": "https://sjovtdansk.dk/"
+    }
+  ]
+}
+</script>
+<style>
+  /* Homepage layout — everything visual comes from shared/sjovt.css tokens */
+  * { box-sizing: border-box; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  /* top bar */
+  .theme-btn { min-width: 48px; min-height: 48px; padding: 0 12px; background: var(--sd-cream); color: #101010; border: 0; font-family: var(--sd-font-display); font-weight: 700; font-size: 16px; cursor: pointer;
+    box-shadow: 0 -4px 0 #101010, 0 4px 0 #101010, -4px 0 0 #101010, 4px 0 0 #101010; margin: 4px; }   /* ink frame, as on .sd-btn */
+  .theme-btn:hover { background: #fff; }
+  .theme-btn:active { transform: translateY(2px); }
+  .hero .theme-btn { position: absolute; top: 24px; right: 28px; z-index: 5; margin: 4px; }
+
+  /* hero */
+  .hero { margin: 32px 4px 16px; background: var(--sd-orange); color: #101010; box-shadow: var(--sd-box), var(--sd-drop); position: relative; overflow: hidden; }
+  .hero-in { padding: 40px 28px; position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px 32px; align-items: center; }
+  .hero h1 { margin: 0 0 24px; font-family: var(--sd-font-logo); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 10vw, 104px); line-height: 1.12; letter-spacing: 0; text-shadow: .06em .06em 0 var(--sd-cream); }
+  .hero h1 span { display: block; }
+  .hero h1 em { font-style: normal; display: inline-block; margin-top: .22em; font-size: .3em; line-height: 1.5; background: var(--sd-ink); color: var(--sd-cream); padding: .3em .6em; text-shadow: none; }
+  .hero p { margin: 0 0 28px; font-size: 19px; max-width: 46ch; font-weight: 700; }
+
+  /* hero visual column — Game Boy illustration + QR scan-tag, stacked and centered */
+  .hero-visual { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .hero-qr { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; margin: 4px 0; background: var(--sd-cream); box-shadow: var(--sd-box), var(--sd-drop); }
+  .hero-qr svg { width: 84px; height: 84px; display: block; shape-rendering: crispEdges; }
+  .hero-qr span { font-family: var(--sd-font-display); font-weight: 700; font-size: 11px; line-height: 1.3; text-transform: uppercase; letter-spacing: .04em; color: #101010; text-align: center; white-space: nowrap; }
+
+  /* pixel Game Boy — body is an SVG on a 64×104 grid, screen is HTML so real sprites can animate inside */
+  .gb-wrap { display: grid; place-items: center; --u: 5px; }
+  .gb { position: relative; width: calc(64 * var(--u)); height: calc(104 * var(--u)); animation: gb-float 2.4s steps(4) infinite; filter: drop-shadow(calc(var(--u) * 2) calc(var(--u) * 2) 0 rgba(16,16,16,.45)); }
+  .gb > svg { position: absolute; inset: 0; width: 100%; height: 100%; shape-rendering: crispEdges; }
+  .gb .btn-a, .gb .btn-b { animation: gb-press 2.4s steps(1) infinite; }
+  .gb .btn-b { animation-delay: 1.2s; }
+  .gb .dpad-r { animation: gb-dpad 2.4s steps(1) infinite; }
+  .gb .led { animation: sd-blink 1.2s steps(1) infinite; }
+  .gb-screen { position: absolute; left: calc(14 * var(--u)); top: calc(14 * var(--u)); width: calc(36 * var(--u)); height: calc(30 * var(--u)); overflow: hidden; background: #8FD3FF; font-family: var(--sd-font-logo); color: #101010; }
+  .gb-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(16,16,16,.10) 0 1px, transparent 1px 3px); }
+  .gb-hud { position: absolute; top: 4px; left: 6px; right: 6px; display: flex; justify-content: space-between; font-size: 8px; z-index: 3; }
+  .gb-cloud { position: absolute; top: 22px; left: 100%; width: 8px; height: 8px; background: #fff; box-shadow: 8px 0 #fff, 16px 0 #fff, 24px 0 #fff, 8px -8px #fff, 16px -8px #fff, 0 8px #fff, 8px 8px #fff, 16px 8px #fff, 24px 8px #fff; animation: gb-cloud 9s linear infinite; }
+  .gb-cloud.c2 { top: 48px; transform: scale(.7); animation-duration: 14s; animation-delay: -6s; }
+  .gb-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 24%; background-color: #3FA34D; border-top: 4px solid #101010;
+    background-image: linear-gradient(90deg, #2d7a38 0 8px, transparent 8px 16px), linear-gradient(#2d7a38 0 4px, transparent 4px); background-size: 32px 100%, 100% 12px; background-position: 0 0, 0 4px; animation: gb-ground .8s steps(4) infinite; }
+  .gb-hero { position: absolute; left: 22%; bottom: calc(24% - 2px); animation: gb-hop 1.2s steps(6) infinite; }
+  .gb-shadow { position: absolute; left: calc(22% + 8px); bottom: calc(24% - 6px); width: 48px; height: 4px; background: rgba(16,16,16,.35); animation: gb-shad 1.2s steps(6) infinite; }
+  .gb-word { position: absolute; left: 46%; bottom: calc(24% + 52px); background: #fff; border: 3px solid #101010; padding: 4px 6px; font-size: 9px; line-height: 1; white-space: nowrap; opacity: 0; animation: gb-word 3.6s steps(1) infinite; z-index: 2; }
+  .gb-word::after { content: ""; position: absolute; left: -9px; bottom: -3px; width: 6px; height: 6px; background: #fff; border-left: 3px solid #101010; border-bottom: 3px solid #101010; }
+  .gb-word:nth-of-type(4) { animation-delay: 1.2s; } .gb-word:nth-of-type(5) { animation-delay: 2.4s; }
+  .gb-start { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 7px; color: #fff; z-index: 3; animation: sd-blink 1s steps(1) infinite; }
+  @keyframes gb-float  { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+  @keyframes gb-hop    { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-28px) } }
+  @keyframes gb-shad   { 0%,100% { transform: scaleX(1) } 50% { transform: scaleX(.6) } }
+  @keyframes gb-ground { to { background-position: -32px 0, 0 4px; } }
+  @keyframes gb-cloud  { from { transform: translateX(0) } to { transform: translateX(-260px) } }
+  @keyframes gb-word   { 0%,32% { opacity: 1 } 33%,100% { opacity: 0 } }
+  @keyframes gb-press  { 0%,40% { transform: translateY(0) } 45%,60% { transform: translateY(1px) } 61%,100% { transform: translateY(0) } }
+  @keyframes gb-dpad   { 0%,70% { opacity: 1 } 75%,85% { opacity: .55 } 86%,100% { opacity: 1 } }
+
+  /* search */
+  .controls { margin: 40px 4px 0; display: flex; gap: 16px; align-items: end; flex-wrap: wrap; }
+  .controls .sd-h2 { margin: 0; }
+  .search { flex: 1 1 280px; max-width: 480px; }
+  .search label { display: block; font-family: var(--sd-font-display); font-weight: 700; font-size: 15px; margin: 0 0 6px 4px; text-transform: uppercase; letter-spacing: .04em; }
+  .count { font-family: var(--sd-font-body); font-weight: 700; font-size: 16px; margin-left: auto; text-transform: uppercase; }
+
+  /* games grid — beige-force style cells: sprite on top, label underneath */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px; margin: 28px 4px 8px; }
+  .card { display: flex; flex-direction: column; gap: 12px; padding: 0; text-decoration: none; color: var(--sd-text); margin: 4px; overflow: hidden; }
+  .card .stage { height: 148px; background-color: var(--gc-l, #E1AD12); display: grid; place-items: center; border-bottom: 4px solid var(--sd-ink);
+    background-image: linear-gradient(rgba(16,16,16,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(16,16,16,.14) 1px, transparent 1px); background-size: 16px 16px; position: relative; }
+  :root[data-theme="dark"] .card .stage { background-color: var(--gc-d, #26200f); border-bottom-color: var(--gc, #E1AD12); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card .stage { background-color: var(--gc-d, #26200f); border-bottom-color: var(--gc, #E1AD12); } }
+  .card .stage .sd-sprite { transition: transform .12s steps(2); }
+  .card:hover .stage .sd-sprite, .card:focus-visible .stage .sd-sprite { animation: sd-hop .5s steps(4) infinite; }
+  .card .lvl { position: absolute; top: 10px; right: 10px; }
+  .card .body { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h3 { margin: 0; font-family: var(--sd-font-display); font-weight: 700; font-size: 21px; line-height: 1.15; text-transform: uppercase; letter-spacing: .02em; overflow-wrap: anywhere; hyphens: auto; }
+  .card .desc { margin: 0; font-size: 15px; line-height: 1.55; flex: 1; color: var(--sd-text-soft); }
+  .card .tags { display: flex; flex-wrap: wrap; }
+  .card .open { align-self: flex-start; margin: 4px 0 0; }
+  .card:hover .open { --_bg: var(--sd-cream); }
+  .empty { text-align: center; padding: 48px 16px; margin: 28px 4px; }
+  .empty .sd-sprite { margin-bottom: 12px; }
+
+  footer.site { margin: 64px 0 0; background: var(--sd-ink); color: var(--sd-cream); border-top: 4px solid var(--sd-orange); padding: 28px 0 36px; font-size: 14px; }
+  footer.site .wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  footer.site b { font-family: var(--sd-font-logo); font-weight: 400; font-size: 12px; }
+  footer.site b i { font-style: normal; color: var(--sd-orange); }
+
+  @media (max-width: 560px) {
+    .hero-in { padding: 24px 18px 32px; }
+    .gb-wrap { --u: 4px; }
+    .hero-qr svg { width: 68px; height: 68px; }
+    .hero-qr { padding: 10px; gap: 6px; }
+    .hero-qr span { font-size: 10px; }
+    .count { margin-left: 4px; }
+  }
+  @media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .card:hover .stage .sd-sprite { animation: none; }
+    .gb, .gb *, .gb-screen * { animation: none !important; }
+    .gb-word:nth-of-type(3) { opacity: 1; }
+  }
+</style>
+</head>
+<body data-sd-home>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="h1">
+      <button class="theme-btn" id="themeBtn" title="Skift mellem lys og mørk" aria-label="Skift mellem lys og mørk tilstand" aria-pressed="false">MØRK</button>
+      <div class="hero-in">
+        <div class="hero-text">
+          <h1 id="h1"><span>Sjovt</span><span>Dansk</span><em>ved at spille</em></h1>
+          <p>Ordforråd, grammatik og vendinger i små, hurtige spil. Vælg et spil, tryk på knappen, og kom i gang på et øjeblik.</p>
+          <a class="sd-btn sd-btn--ink sd-btn--lg" href="#spil" data-sd-nofx>Vælg spil <span class="sd-arr sd-arr--d" aria-hidden="true"></span></a>
+        </div>
+        <div class="hero-visual">
+        <div class="gb-wrap" aria-hidden="true">
+          <div class="gb">
+            <svg viewBox="0 0 64 104" xmlns="http://www.w3.org/2000/svg">
+              <!-- shell -->
+              <polygon fill="#101010" points="0,2 2,2 2,0 62,0 62,2 64,2 64,90 62,90 62,94 60,94 60,98 58,98 58,100 54,100 54,102 50,102 50,104 2,104 2,102 0,102"/>
+              <polygon fill="#D9D9D9" points="2,4 4,4 4,2 60,2 60,4 62,4 62,88 60,88 60,92 58,92 58,96 56,96 56,98 52,98 52,100 48,100 48,102 4,102 4,100 2,100"/>
+              <rect x="2" y="4" width="2" height="96" fill="#F4F4F4"/><rect x="4" y="2" width="56" height="2" fill="#F4F4F4"/>
+              <!-- screen bezel -->
+              <rect x="6" y="8" width="52" height="42" fill="#101010"/>
+              <rect x="8" y="10" width="48" height="38" fill="#5E5E5E"/>
+              <rect x="12" y="12" width="40" height="34" fill="#101010"/>
+              <rect x="10" y="18" width="2" height="22" fill="#F94F37"/><rect x="10" y="22" width="2" height="2" fill="#2B3FD6"/>
+              <rect x="9" y="12" width="2" height="2" class="led" fill="#F94F37"/>
+              <!-- d-pad -->
+              <rect x="6" y="66" width="20" height="8" fill="#101010"/><rect x="12" y="60" width="8" height="20" fill="#101010"/>
+              <rect x="8" y="68" width="16" height="4" fill="#5E5E5E"/><rect x="14" y="62" width="4" height="16" fill="#5E5E5E"/>
+              <rect class="dpad-r" x="20" y="68" width="4" height="4" fill="#8E8E8E"/>
+              <rect x="14" y="68" width="4" height="4" fill="#101010"/>
+              <!-- A / B -->
+              <g class="btn-b"><rect x="34" y="70" width="10" height="10" fill="#101010"/><rect x="32" y="72" width="14" height="6" fill="#101010"/><rect x="35" y="71" width="8" height="8" fill="#D7263D"/><rect x="36" y="72" width="3" height="3" fill="#F94F37"/></g>
+              <g class="btn-a"><rect x="48" y="64" width="10" height="10" fill="#101010"/><rect x="46" y="66" width="14" height="6" fill="#101010"/><rect x="49" y="65" width="8" height="8" fill="#D7263D"/><rect x="50" y="66" width="3" height="3" fill="#F94F37"/></g>
+              <text x="35" y="86" font-family="SD Pixel, monospace" font-size="3" fill="#1B2A9A">B</text>
+              <text x="51" y="80" font-family="SD Pixel, monospace" font-size="3" fill="#1B2A9A">A</text>
+              <!-- select / start -->
+              <rect x="16" y="90" width="9" height="3" fill="#101010"/><rect x="17" y="91" width="7" height="1" fill="#8E8E8E"/>
+              <rect x="29" y="90" width="9" height="3" fill="#101010"/><rect x="30" y="91" width="7" height="1" fill="#8E8E8E"/>
+              <!-- speaker -->
+              <rect x="44" y="90" width="2" height="6" fill="#8E8E8E"/><rect x="48" y="88" width="2" height="8" fill="#8E8E8E"/><rect x="52" y="86" width="2" height="8" fill="#8E8E8E"/>
+            </svg>
+            <div class="gb-screen">
+              <div class="gb-hud"><span>ORD 07</span><span>A1</span></div>
+              <span class="gb-cloud"></span><span class="gb-cloud c2"></span>
+              <span class="gb-word">HEJ!</span><span class="gb-word">TAK!</span><span class="gb-word">GODDAG</span>
+              <span class="gb-shadow"></span>
+              <span class="gb-hero" data-sd-sprite="polle" data-scale="4"></span>
+              <div class="gb-ground"></div>
+              <div class="gb-start">TRYK START</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-qr" aria-hidden="true">
+          <svg viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path fill="#FFC25A" d="M0 0h31v31H0z"/><path stroke="#101010" d="M1 1.5h7m1 0h1m4 0h1m1 0h1m1 0h2m3 0h7M1 2.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m3 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h3m2 0h3m3 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m2 0h1m2 0h1m2 0h2M2 9.5h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h5M1 10.5h1m8 0h1m1 0h3m3 0h3m1 0h1m1 0h1m1 0h2m1 0h1M1 11.5h1m2 0h1m1 0h4m4 0h2m1 0h2m5 0h1m1 0h1m1 0h2M1 12.5h4m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1M1 13.5h1m1 0h6m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h2M2 14.5h2m6 0h1m1 0h1m2 0h1m3 0h1m1 0h4m3 0h2M1 15.5h1m1 0h2m2 0h1m1 0h2m3 0h5m3 0h1m1 0h1m2 0h3M3 16.5h3m4 0h3m2 0h1m1 0h1m4 0h3m4 0h1M1 17.5h1m1 0h2m1 0h3m1 0h5m1 0h1m4 0h2m3 0h1m2 0h1M2 18.5h1m1 0h1m3 0h1m1 0h3m3 0h1m1 0h1m1 0h3m1 0h1m2 0h3M1 19.5h1m4 0h4m3 0h3m4 0h3m1 0h1m3 0h2M2 20.5h4m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m2 0h2M1 21.5h1m4 0h4m1 0h3m1 0h1m1 0h2m1 0h6m2 0h2M9 22.5h2m2 0h1m1 0h1m1 0h2m2 0h1m3 0h1m3 0h1M1 23.5h7m1 0h3m2 0h1m4 0h3m1 0h1m1 0h1m1 0h3M1 24.5h1m5 0h1m2 0h2m4 0h1m1 0h2m1 0h1m3 0h1m2 0h2M1 25.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h6m1 0h1M1 26.5h1m1 0h3m1 0h1m2 0h3m2 0h5m1 0h2m2 0h1M1 27.5h1m1 0h3m1 0h1m1 0h1m1 0h7m2 0h1m3 0h2m1 0h1m1 0h1M1 28.5h1m5 0h1m1 0h2m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m3 0h1M1 29.5h7m5 0h6m2 0h3m1 0h1m2 0h2"/></svg>
+          <span>Scan &amp; spil →</span>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" id="spil" aria-label="Vælg et spil">
+      <h2 class="sd-h2">Vælg en spiltype</h2>
+      <input id="search" class="sd-input" type="search" placeholder="fx verber, præpositioner …" autocomplete="off" style="display: none;" />
+    </section>
+
+    <section aria-label="Spil">
+      <div class="grid" id="games">
+        <!-- Static cards for crawlers without JavaScript; renderGames() replaces them. Keep in sync with the games array (tests/homepage-links.mjs). -->
+        <a class="sd-card card" href="./danish-antonyms-game.html"><div class="body"><h3>Danske Antonymer</h3><div class="tags"><span class="sd-badge">Ordforråd</span> <span class="sd-badge">B1–B2</span></div><p class="desc">Øv modsætningsord med quiz og par-spil.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./danish_flashcards/danish_flashcards_game/index.html"><div class="body"><h3>Verb-glosekort</h3><div class="tags"><span class="sd-badge">Verber</span> <span class="sd-badge">A2–B1</span></div><p class="desc">Vend kortene og lær de danske verbers former.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./magiske_verber.html"><div class="body"><h3>Magiske Verber</h3><div class="tags"><span class="sd-badge">Verber</span> <span class="sd-badge">A2–B1</span></div><p class="desc">Træn verbernes bøjning i alle tider.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./dansk-praepositioner.html"><div class="body"><h3>Præpositionsmester</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">A2–B1</span></div><p class="desc">Få styr på de drilske småord: i, på, til, af …</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./danske-phraser/dansk-mester.html"><div class="body"><h3>Dansk Mester</h3><div class="tags"><span class="sd-badge">Vendinger</span> <span class="sd-badge">A1–A2</span></div><p class="desc">Lær hverdagsvendinger – fra hilsner til småsnak.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./en-og-et/index.html"><div class="body"><h3>En/Et-træner</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">A1–A2</span></div><p class="desc">Hold op med at gætte: lær, hvilke ord der er en-ord, og hvilke der er et-ord.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./konjunktioner/konjunktioner.html"><div class="body"><h3>Konjunktion Crush</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">B1</span></div><p class="desc">Bind sætningerne sammen med de rigtige konjunktioner.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./ordstilling-detektiv/index.html"><div class="body"><h3>Ordstillingsdetektiven</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">B1–B2</span></div><p class="desc">Knæk V2-reglen ved at få rodede sætninger på plads.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./forbindenor/Forbindenor.html"><div class="body"><h3>Forbindeord</h3><div class="tags"><span class="sd-badge">Ordforråd</span> <span class="sd-badge">B1</span></div><p class="desc">Vælg det rigtige forbindeord, og få sætningerne til at hænge sammen.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./idiomjaeger.html"><div class="body"><h3>Idiomjægeren</h3><div class="tags"><span class="sd-badge">Vendinger</span> <span class="sd-badge">B2</span></div><p class="desc">Jagten på danske idiomer – og hvad de egentlig betyder.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./boejningsvaerkstedet/index.html"><div class="body"><h3>Bøjningsværkstedet</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">A1–B2</span></div><p class="desc">Bøj hele navneleddet: flertal, bestemt form, tillægsord og komparation.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./adverbs.html"><div class="body"><h3>Adverbier og bindeord</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">B1–B2</span></div><p class="desc">Byg danske sætninger med adverbier og bindeord.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./pronomenmysteriet/index.html"><div class="body"><h3>Pronomenmysteriet</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">A2–B2</span></div><p class="desc">Opklar sagen: jeg/mig, min/mit/mine, sin eller hans, den/det/de og nogen/nogle/noget.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./tidsmaskinen/index.html"><div class="body"><h3>Tidsmaskinen</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">A2–C1</span></div><p class="desc">Rejs langs tidslinjen: datid, perfektum, fremtid og modalverber i sammenhæng.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./tal-og-tid/index.html"><div class="body"><h3>Tal og tid</h3><div class="tags"><span class="sd-badge">Tal</span> <span class="sd-badge">A1–B1</span></div><p class="desc">Aflæs uret, og skriv tal, årstal, datoer og priser: fra halv ti til halvfjerds.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./laeseforstaaelse/index.html"><div class="body"><h3>Læseforståelse</h3><div class="tags"><span class="sd-badge">Læsning</span> <span class="sd-badge">B1–B2</span></div><p class="desc">Læs danske tekster om Danmark, og find svarene — i samme format som Prøve i Dansk 3.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+      </div>
+      <div class="empty sd-panel" id="empty" hidden>
+        <span data-sd-sprite="hat" data-scale="6"></span>
+        <p class="sd-text">Der er ingen spil, der passer til din søgning. Prøv et andet ord.</p>
+      </div>
+    </section>
+
+    <section class="sd-panel sd-panel--hl" style="margin: 32px 4px; padding: 24px 28px;">
+      <p style="margin: 0; font-size: 16px; line-height: 1.6;">Sjovt Dansk er gratis onlinespil, der hjælper dig med at lære dansk grammatik, ordforråd og vendinger. Hver øvelse er designet til at være sjov, hurtig og effektiv — perfekt til dansk som andetsprog på A1–B2-niveau. Spil på egen hånd eller brug Sjovt Dansk til at supplere din danskundervisning.</p>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6;"><a href="blog/index.html" lang="en" style="color: inherit; font-weight: 700;">Blog: Danish grammar explained simply (in English) →</a></p>
+      <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6;"><a href="en/index.html" lang="en" hreflang="en" style="color: inherit; font-weight: 700;">In English: grammar guides and all games →</a></p>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <span data-sd-sprite="flag" data-scale="2"></span>
+      <b>SJOVT <i>DANSK</i></b>
+      <span>sjovtdansk.dk — øv dig lidt hver dag.</span>
+    </div>
+  </footer>
+
+<script>
+/* ===========================================================================
+   GAME DATA — add / change games here. Links are relative to this file.
+   sprite: one of Sjovt.sprites (polle, snegl, molle, cykel, stjerne, hjerte, pokal, hat, flag)
+   =========================================================================== */
+const games = [
+  { title: "Danske Antonymer", description: "Øv modsætningsord med quiz og par-spil.", level: "B1–B2", type: "Ordforråd",
+    url: "./danish-antonyms-game.html", sprite: "modsat", color: "#FF4D5E", bg: "#FF7481", dark: "#451D21" },
+  { title: "Verb-glosekort", description: "Vend kortene og lær de danske verbers former.", level: "A2–B1", type: "Verber",
+    url: "./danish_flashcards/danish_flashcards_game/index.html", sprite: "kort", color: "#FFDF2E", bg: "#FFE65C", dark: "#453E17" },
+  { title: "Magiske Verber", description: "Træn verbernes bøjning i alle tider.", level: "A2–B1", type: "Verber",
+    url: "./magiske_verber.html", sprite: "tryllestav", color: "#B66BFF", bg: "#C68CFF", dark: "#352445" },
+  { title: "Præpositionsmester", description: "Få styr på de drilske småord: i, på, til, af …", level: "A2–B1", type: "Grammatik",
+    url: "./dansk-praepositioner.html", sprite: "pin", color: "#2ED0EE", bg: "#5CDAF2", dark: "#173A41" },
+  { title: "Dansk Mester", description: "Lær hverdagsvendinger – fra hilsner til småsnak.", level: "A1–A2", type: "Vendinger",
+    url: "./danske-phraser/dansk-mester.html", sprite: "snak", color: "#FF8226", bg: "#FF9E56", dark: "#452915" },
+  { title: "En/Et-træner", description: "Hold op med at gætte: lær, hvilke ord der er en-ord, og hvilke der er et-ord.", level: "A1–A2", type: "Grammatik",
+    url: "./en-og-et/index.html", sprite: "terning", color: "#3FD35F", bg: "#69DD82", dark: "#1A3B21" },
+  { title: "Konjunktion Crush", description: "Bind sætningerne sammen med de rigtige konjunktioner.", level: "A1–B2", type: "Grammatik",
+    url: "./konjunktioner/konjunktioner.html", sprite: "slik", color: "#8E8CFF", bg: "#A7A5FF", dark: "#2C2B45" },
+  { title: "Ordstillingsdetektiven", description: "Knæk V2-reglen ved at få rodede sætninger på plads.", level: "A1–B2", type: "Grammatik",
+    url: "./ordstilling-detektiv/index.html", sprite: "lup", color: "#E65CE6", bg: "#EC80EC", dark: "#3F213F" },
+  { title: "Forbindeord", description: "Vælg det rigtige forbindeord, og få sætningerne til at hænge sammen.", level: "A1–C1", type: "Ordforråd",
+    url: "./forbindenor/Forbindenor.html", sprite: "net", color: "#A8E02E", bg: "#BBE75C", dark: "#313E17" },
+  { title: "Idiomjægeren", description: "Jagten på danske idiomer – og hvad de egentlig betyder.", level: "B2", type: "Vendinger",
+    url: "./idiomjaeger.html", sprite: "kiste", color: "#26D9A6", bg: "#56E1BA", dark: "#153C31" },
+  { title: "Bøjningsværkstedet", description: "Bøj hele navneleddet: flertal, bestemt form, tillægsord og komparation.", level: "A1–B2", type: "Grammatik",
+    url: "./boejningsvaerkstedet/index.html", sprite: "tandhjul", color: "#FF7BC0", bg: "#FF98CE", dark: "#452837" },
+  { title: "Adverbier og bindeord", description: "Byg danske sætninger med adverbier og bindeord.", level: "B1–B2", type: "Grammatik",
+    url: "./adverbs.html", sprite: "ur", color: "#4C93FF", bg: "#73ABFF", dark: "#1D2D45" },
+  { title: "Pronomenmysteriet", description: "Opklar sagen: jeg/mig, min/mit/mine, sin eller hans, den/det/de og nogen/nogle/noget.", level: "A2–B2", type: "Grammatik",
+    url: "./pronomenmysteriet/index.html", sprite: "bog", color: "#D2A94F", bg: "#E0BE72", dark: "#3F3620" },
+  { title: "Tidsmaskinen", description: "Rejs langs tidslinjen: datid, perfektum, fremtid og modalverber i sammenhæng.", level: "A2–C1", type: "Grammatik",
+    url: "./tidsmaskinen/index.html", sprite: "tidsstjerne", color: "#4DB4C8", bg: "#74C5D5", dark: "#17363E" },
+  { title: "Tal og tid", description: "Aflæs uret, og skriv tal, årstal, datoer og priser: fra halv ti til halvfjerds.", level: "A1–B1", type: "Tal",
+    url: "./tal-og-tid/index.html", sprite: "stopur", color: "#FFB11F", bg: "#FFC95C", dark: "#3F2E0A" },
+  { title: "Læseforståelse", description: "Læs danske tekster om Danmark, og find svarene — i samme format som Prøve i Dansk 3.", level: "B1–B2", type: "Læsning",
+    url: "./laeseforstaaelse/index.html", sprite: "lup", color: "#3AA79E", bg: "#62BDB5", dark: "#173A37" }
+];
+
+const $ = (s) => document.querySelector(s);
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+let searchTerm = "";
+
+function cardHTML(g) {
+  return `
+    <a class="sd-card card" style="--gc:${g.color};--gc-l:${g.bg};--gc-d:${g.dark}" href="${g.url}" aria-label="Åbn ${esc(g.title)}">
+      <div class="stage">
+        <span class="sd-badge sd-badge--cream lvl">${esc(g.level)}</span>
+        ${Sjovt.spriteSVG(g.sprite, 7).replace("<svg", '<svg class="spr"')}
+      </div>
+      <div class="body">
+        <h3>${esc(g.title)}</h3>
+        <div class="tags"><span class="sd-badge">${esc(g.type)}</span></div>
+        <p class="desc">${esc(g.description)}</p>
+        <span class="sd-btn sd-btn--sm open">Spil <span class="sd-arr sd-arr--r" aria-hidden="true"></span></span>
+      </div>
+    </a>`;
+}
+function renderGames() {
+  const term = searchTerm.trim().toLowerCase();
+  const list = games.filter(g => !term || (g.title + " " + g.description + " " + g.type).toLowerCase().includes(term));
+  $("#games").innerHTML = list.map(cardHTML).join("");
+  document.querySelectorAll("#games .stage > svg").forEach(s => { const w = document.createElement("span"); w.className = "sd-sprite"; s.replaceWith(w); w.appendChild(s); });
+  $("#empty").hidden = list.length !== 0;
+}
+$("#search").addEventListener("input", (e) => { searchTerm = e.target.value; renderGames(); });
+
+/* Light / dark: follows the OS until the user chooses; the choice is saved (sd:theme) and shared with every game via Sjovt.theme */
+const themeBtn = $("#themeBtn");
+function paintTheme() { const d = Sjovt.theme.isDark(); themeBtn.textContent = d ? "LYS" : "MØRK"; themeBtn.setAttribute("aria-pressed", String(d)); }
+themeBtn.addEventListener("click", () => { Sjovt.theme.toggle(); });
+window.addEventListener("sd:themechange", paintTheme);
+paintTheme();
+renderGames();
+</script>
+</body>
+</html>
