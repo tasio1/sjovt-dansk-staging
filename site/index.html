@@ -73,7 +73,7 @@
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 
   /* top bar */
-  .theme-btn { min-width: 48px; min-height: 48px; padding: 0 12px; background: var(--sd-cream); color: #101010; border: 0; font-family: var(--sd-font-display); font-weight: 700; font-size: 16px; cursor: pointer;
+  .theme-btn { min-width: max(48px, calc(4ch + 26px)); min-height: 48px; padding: 0 12px; background: var(--sd-cream); color: #101010; border: 0; font-family: var(--sd-font-display); font-weight: 700; font-size: 16px; cursor: pointer;
     box-shadow: 0 -4px 0 #101010, 0 4px 0 #101010, -4px 0 0 #101010, 4px 0 0 #101010; margin: 4px; }   /* ink frame, as on .sd-btn */
   .theme-btn:hover { background: #fff; }
   .theme-btn:active { transform: translateY(2px); }
@@ -174,7 +174,7 @@
 <body data-sd-home>
   <main class="wrap" id="main">
     <section class="hero" aria-labelledby="h1">
-      <button class="theme-btn" id="themeBtn" title="Skift mellem lys og mørk" aria-label="Skift mellem lys og mørk tilstand" aria-pressed="false">MØRK</button>
+      <button type="button" class="theme-btn" id="themeBtn" title="Skift til mørk tilstand" aria-label="Skift til mørk tilstand">MØRK</button>
       <div class="hero-in">
         <div class="hero-text">
           <h1 id="h1"><span>Sjovt</span><span>Dansk</span><em>ved at spille</em></h1>
@@ -345,11 +345,7 @@ function renderGames() {
 $("#search").addEventListener("input", (e) => { searchTerm = e.target.value; renderGames(); });
 
 /* Light / dark: follows the OS until the user chooses; the choice is saved (sd:theme) and shared with every game via Sjovt.theme */
-const themeBtn = $("#themeBtn");
-function paintTheme() { const d = Sjovt.theme.isDark(); themeBtn.textContent = d ? "LYS" : "MØRK"; themeBtn.setAttribute("aria-pressed", String(d)); }
-themeBtn.addEventListener("click", () => { Sjovt.theme.toggle(); });
-window.addEventListener("sd:themechange", paintTheme);
-paintTheme();
+Sjovt.theme.bindButton($("#themeBtn"));
 renderGames();
 </script>
 </body>

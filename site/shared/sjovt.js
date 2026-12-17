@@ -27,8 +27,12 @@
   function lsGet(k) { try { return win.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { win.localStorage.setItem(k, v); } catch (e) { /* storage blocked: choice lasts for this page only */ } }
   var osDark = win.matchMedia ? win.matchMedia("(prefers-color-scheme: dark)") : { matches: false };
-  function savedTheme() { var t = lsGet(THEME_KEY); return (t === "dark" || t === "light") ? t : null; }
-  function applyTheme() { var t = savedTheme(); if (t) root.setAttribute("data-theme", t); }
+  function applyTheme() {
+    var t;
+    try { t = win.localStorage.getItem(THEME_KEY); } catch (e) { return; }
+    if (t === "dark" || t === "light") root.setAttribute("data-theme", t);
+    else root.removeAttribute("data-theme");
+  }
   function themeIsDark() {
     var c = root.getAttribute("data-theme");
     return c === "dark" || (c !== "light" && !!osDark.matches);
@@ -43,7 +47,20 @@
       if (mode !== "dark" && mode !== "light") return theme.get();
       root.setAttribute("data-theme", mode); lsSet(THEME_KEY, mode); notify("sd:themechange"); return mode;
     },
-    toggle: function () { return theme.set(themeIsDark() ? "light" : "dark"); }
+    toggle: function () { return theme.set(themeIsDark() ? "light" : "dark"); },
+    bindButton: function (button) {
+      function paintThemeButton() {
+        var dark = themeIsDark();
+        var label = dark ? "Skift til lys tilstand" : "Skift til mørk tilstand";
+        button.textContent = dark ? "LYS" : "MØRK";
+        button.setAttribute("aria-label", label);
+        button.title = label;
+        button.toggleAttribute("data-sd-theme-dark", dark);
+      }
+      button.addEventListener("click", theme.toggle);
+      win.addEventListener("sd:themechange", paintThemeButton);
+      paintThemeButton();
+    }
   };
   function soundOn() { return lsGet(SOUND_KEY) !== "false"; }
   var sound = {
@@ -52,6 +69,13 @@
     toggle: function () { return sound.set(!soundOn()); }
   };
   applyTheme();
+  function syncTheme() { applyTheme(); notify("sd:themechange"); }
+  win.addEventListener("storage", function (e) {
+    // Clear/reset or a change from another page on the same origin.
+    if (e.key === THEME_KEY || e.key === null) syncTheme();
+    if (e.key === SOUND_KEY || e.key === null) notify("sd:soundchange");
+  });
+  win.addEventListener("pageshow", function (e) { if (e.persisted) syncTheme(); });
   if (osDark.addEventListener) osDark.addEventListener("change", function () { notify("sd:themechange"); });
 
   /* ------------------------------------------------------------ sprites */
@@ -1121,7 +1145,7 @@
   function buildBar() {
     if (root.hasAttribute("data-sd-nobar") || doc.body.hasAttribute("data-sd-home")) return;
     var logo = '<span class="sd-bar-logo">' + '<span class="sd-sprite">' + spriteSVG("polle", 2) + '</span><span class="t">SJOVT <b>DANSK</b></span></span>';
-    var controls = '<button type="button" class="sd-bar-btn" id="sd-theme-btn" aria-label="Mørk tilstand" title="Skift mellem lys og mørk tilstand">MØRK</button>' +
+    var controls = '<button type="button" class="sd-bar-btn" id="sd-theme-btn" aria-label="Skift til mørk tilstand" title="Skift til mørk tilstand">MØRK</button>' +
       '<button type="button" class="sd-bar-btn" id="sd-sound-btn" aria-label="Lydeffekter" title="Slå lydeffekter til eller fra (oplæsning med Lyt er upåvirket)">LYD</button>';
     var bar = doc.querySelector(".sd-bar");
     if (bar && bar.hasAttribute("data-sd-static")) {
@@ -1137,15 +1161,13 @@
       doc.body.insertBefore(bar, doc.body.firstChild);
     }
     var tb = bar.querySelector("#sd-theme-btn"), sb = bar.querySelector("#sd-sound-btn");
-    function paint() {
-      tb.setAttribute("aria-pressed", String(themeIsDark()));
+    function paintSound() {
       var on = soundOn(); sb.setAttribute("aria-pressed", String(on)); sb.textContent = on ? "LYD" : "LYD ✗";
     }
-    tb.addEventListener("click", function () { theme.toggle(); });
+    theme.bindButton(tb);
     sb.addEventListener("click", function () { sound.toggle(); });
-    win.addEventListener("sd:themechange", paint); win.addEventListener("sd:soundchange", paint);
-    win.addEventListener("storage", function (e) { if (e.key === THEME_KEY) { applyTheme(); paint(); } else if (e.key === SOUND_KEY) paint(); });
-    paint();
+    win.addEventListener("sd:soundchange", paintSound);
+    paintSound();
     // --sd-bar-h = the rendered bar height (it can grow if the bar wraps on narrow screens)
     function measureBar() { var h = Math.round(bar.getBoundingClientRect().height); if (h > 0) root.style.setProperty("--sd-bar-h", h + "px"); }
     measureBar();
