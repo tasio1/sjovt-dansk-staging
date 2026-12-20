@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="da"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kort og vej: Find vej på dansk | Sjovt Dansk</title>
+<meta name="description" content="Læs en kort vejbeskrivelse på dansk, følg ruten på et bykort, og find det rigtige sted. Tre kort og 18 opgaver for begyndere.">
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta property="og:locale" content="da_DK">
+<link rel="canonical" href="https://sjovtdansk.dk/kort-og-vej/index.html">
+<link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/sjovt.css">
+<link rel="stylesheet" href="game.css">
+<script src="../shared/sjovt.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="game.js"></script>
+<meta name="robots" content="noindex">
+</head><body>
+<nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
+<main class="kv">
+<header><span class="sd-label">Læsning · A1–A2</span><h1 class="sd-h1">Kort og vej</h1></header>
+<section class="sd-panel" id="intro" aria-labelledby="intro-title">
+<h2 id="intro-title" tabindex="-1">Kan du finde vej?</h2>
+<p>Find startstedet på kortet. Læs ruten trin for trin, og vælg, hvor du ender.</p>
+<p class="sd-muted">6 opgaver pr. kort · Ingen tidtagning</p>
+<div id="maps" class="actions"></div>
+<noscript><p>Slå JavaScript til for at spille.</p></noscript>
+</section>
+<section class="sd-panel" id="play" aria-labelledby="question" hidden>
+<p id="counter" class="sd-label"></p><h2 id="question" tabindex="-1">Hvor ender du?</h2>
+<p id="start"></p>
+<ol id="directions"></ol>
+<table aria-describedby="map-tip"><caption id="caption"></caption>
+<thead><tr><th scope="col">Række</th><th scope="col">Vest</th><th scope="col">Midten</th><th scope="col">Øst</th></tr></thead>
+<tbody id="grid"></tbody></table>
+<p id="map-tip" class="sd-muted">Nord er op mod kortets øverste række. Følg felterne ét ad gangen.</p>
+<div class="actions" id="choices" role="group" aria-labelledby="question"></div>
+<details id="help"><summary>Hjælp til ordene</summary><p><strong>Ligeud:</strong> Fortsæt i samme retning. <strong>Til højre / venstre:</strong> Drej fra den retning, du går i, ikke fra kanten af kortet.</p></details>
+<p id="feedback" role="status" aria-atomic="true"></p>
+<div class="actions"><button class="sd-btn" type="button" id="next" hidden>Videre</button><button class="sd-btn sd-btn--ghost" type="button" id="back">Vælg kort</button></div>
+</section>
+<section class="sd-panel" id="result" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">Runden er slut</h2><p id="score"></p>
+<div class="actions"><button class="sd-btn" type="button" id="retry">Øv mine fejl</button><button class="sd-btn sd-btn--ghost" type="button" id="menu">Vælg kort</button></div>
+</section>
+<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../dansk-praepositioner.html">Øv præpositioner</a></li><li><a href="../laeseforstaaelse/index.html">Prøv længere danske tekster</a></li></ul></nav>
+</main></body></html>

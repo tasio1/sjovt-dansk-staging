@@ -1,0 +1,15 @@
+[hidden]{display:none!important}
+.kv{max-width:48rem;margin:auto;padding:1rem}
+.kv h1{margin:.65rem 0 1rem}
+.kv .sd-panel{padding:clamp(.65rem,3vw,1.4rem)}
+.kv h2{margin:.3rem 0 .65rem}
+.kv p,.kv li,.kv th,.kv td{line-height:1.55}
+.kv table{width:100%;border-collapse:collapse;table-layout:fixed;margin-block:.6rem;font-size:clamp(.72rem,2.4vw,.95rem)}
+.kv td,.kv th{border:1px solid currentColor;padding:.35rem .25rem;overflow-wrap:anywhere;vertical-align:middle}
+.kv caption{text-align:start;font-weight:700;margin-bottom:.3rem}
+.kv th:first-child{width:4.2em}
+.kv .actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem}
+.kv .actions button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.kv .actions button[aria-disabled=true]{opacity:.85}
+.kv summary{cursor:pointer;line-height:1.5;padding:.45rem 0}
+.kv :focus-visible{outline:2px solid currentColor;outline-offset:3px}
