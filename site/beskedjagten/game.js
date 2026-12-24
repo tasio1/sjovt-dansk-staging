@@ -1,0 +1,172 @@
+(function (root) {
+  'use strict';
+  const kinds = ['day', 'time', 'place'];
+  const slots = {
+    day: {
+      question: 'Hvilken dag gælder nu?', hint: 'Læs ugedagen i begge beskeder. Se så på den nye besked igen.',
+      label: v => v, explain: (a, b) => `Nu er det ${b}, ikke ${a}.`,
+      valid: v => /^(mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)$/.test(v)
+    },
+    time: {
+      question: 'Hvad tid gælder nu?', hint: 'Find »kl.« og tallet efter i hver besked.',
+      label: v => 'kl. ' + v, explain: (a, b) => `Den nye tid er kl. ${b} i stedet for kl. ${a}.`,
+      valid: v => /^(?:[0-9]|1\d|2[0-3])\.[0-5]\d$/.test(v)
+    },
+    place: {
+      question: 'Hvilket sted gælder nu?', hint: 'Læs, hvor det skal ske, i begge beskeder. Hvad står der i den nye?',
+      label: v => v, explain: (a, b) => `Den nye besked siger »${b}« i stedet for »${a}«.`,
+      valid: v => /^(?:i|ved|på|over|foran|bag) [a-zæøå0-9 ]+$/u.test(v)
+    }
+  };
+  const clean = v => typeof v === 'string' && v === v.normalize('NFC').trim() && v !== ''
+    && !/[\ufffd\u0000-\u001f]/u.test(v);
+  function validate(pack) {
+    if (!Array.isArray(pack) || pack.length !== 24) return false;
+    const ids = new Set(), templates = new Set(), totals = { day:0, time:0, place:0 };
+    for (const row of pack) {
+      if (!row || typeof row.id !== 'string' || !/^BJ\d{2}$/.test(row.id) || ids.has(row.id)
+          || !kinds.includes(row.kind) || !clean(row.template)
+          || row.template.split('{værdi}').length !== 2 || row.template.length > 100
+          || templates.has(row.template) || !clean(row.old) || !clean(row.new)
+          || row.old === row.new || !slots[row.kind].valid(row.old) || !slots[row.kind].valid(row.new)) return false;
+      ids.add(row.id);
+      templates.add(row.template);
+      totals[row.kind]++;
+    }
+    return kinds.every(kind => totals[kind] === 8);
+  }
+  const format = (item, value) => item.template.replace('{værdi}', value);
+  root.BeskedjagtenPack = { validate, format };
+  if (!root.document) return;
+  const $ = id => document.getElementById(id);
+  const screens = ['intro', 'play', 'result', 'error'];
+  const pack = root.BESKEDJAGTEN_DATA;
+  const buttons = [...document.querySelectorAll('.bj-choice')];
+  const count = 6;
+  function show(id, focus) {
+    for (const screen of screens) $(screen).hidden = screen !== id;
+    if (focus) $(focus).focus();
+  }
+  if (!validate(pack)) {
+    show('error', 'error-title');
+    return;
+  }
+  const seen = new Set();
+  let round = null;
+  let final = null;
+  let original = null;
+  function shuffle(list) {
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; --i) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function more() { return kinds.every(k => pack.filter(r => r.kind === k && !seen.has(r.id)).length >= 2); }
+  function newText(defaultText) { return more() ? defaultText : 'Start forfra'; }
+  function start(misses) {
+    if (misses && misses.length === 0) return;
+    if (!misses) {
+      if (!more()) seen.clear();
+      original = null;
+    }
+    const items = misses ? shuffle(misses) : shuffle(kinds.flatMap(k => shuffle(
+      pack.filter(item => item.kind === k && !seen.has(item.id))
+    ).slice(0,2)));
+    const half = Math.floor(items.length / 2);
+    round = {
+      items, misses:[], score:0, index:0, locked:false, review:Boolean(misses),
+      order:shuffle(items.map((_, i) => i < half || (i === half && items.length % 2 === 1 && Math.random() < .5)))
+    };
+    show('play');
+    paint();
+  }
+  function current() { return round.items[round.index]; }
+  function paint() {
+    const row = current(), slot = slots[row.kind];
+    round.locked = false;
+    $('mode-label').textContent = round.review ? 'Øv mine fejl' : 'Find ændringen';
+    $('counter').textContent = `${round.index + 1} / ${round.items.length}`;
+    $('old').textContent = format(row, row.old);
+    $('new').textContent = format(row, row.new);
+    $('question').textContent = slot.question;
+    const order = round.order[round.index] ? [row.new,row.old] : [row.old,row.new];
+    buttons.forEach((button, i) => {
+      button.disabled = false;
+      button.removeAttribute('data-result');
+      button.classList.remove('sd-fx-correct','sd-fx-wrong');
+      button.textContent = slot.label(order[i]);
+    });
+    $('next').hidden = true;
+    $('feedback').textContent = '';
+    $('hint').hidden = false;
+    $('hint').setAttribute('aria-expanded', 'false');
+    $('hint-note').hidden = true;
+    $('hint-note').textContent = slot.hint;
+    // Focus before the two notices so keyboard/screen-reader readers can review them in order.
+    $('question').focus({ preventScroll:true });
+    $('play').scrollIntoView({ block:'start', behavior:'instant' });
+  }
+  function answer(button) {
+    if (!round || round.locked) return;
+    round.locked = true;
+    const row = current(), slot = slots[row.kind];
+    const expected = slot.label(row.new);
+    const correct = button.textContent === expected;
+    if (correct) round.score++;
+    else round.misses.push(row);
+    for (const choice of buttons) {
+      if (choice.textContent === expected) choice.dataset.result = 'correct';
+      else if (choice === button) choice.dataset.result = 'incorrect';
+    }
+    if (correct) root.Sjovt?.fx.correct(button);
+    else root.Sjovt?.fx.wrong(button);
+    $('feedback').textContent = (correct ? '✓ Rigtigt. ' : '✗ Ikke helt. ') + slot.explain(row.old, row.new);
+    $('hint').hidden = true;
+    $('hint-note').hidden = true;
+    $('next').textContent = round.index + 1 === round.items.length ? 'Se resultat' : 'Videre';
+    $('next').hidden = false;
+    $('next').focus();
+    for (const choice of buttons) choice.disabled = true;
+  }
+  function finish() {
+    final = round;
+    round = null;
+    if (!final.review) {
+      for (const item of final.items) seen.add(item.id);
+      original = final.score;
+    }
+    $('result-title').textContent = final.review ? 'Fejltræning færdig' : 'Runden er slut';
+    $('score').textContent = `${final.score} af ${final.items.length}`;
+    $('first-score').hidden = !final.review;
+    $('first-score').textContent = final.review ? `Første runde: ${original} af ${count}` : '';
+    $('misses').hidden = final.misses.length === 0;
+    $('replay').textContent = newText('Spil igen');
+    show('result');
+    $('score').tabIndex = -1;
+    $('score').setAttribute('aria-label', $('result-title').textContent + ': ' + $('score').textContent);
+    $('score').focus();
+  }
+  function menu() {
+    round = null;
+    $('start').textContent = newText('Spil');
+    show('intro','intro-title');
+  }
+  $('start').addEventListener('click', () => start());
+  $('back').addEventListener('click', menu);
+  $('result-menu').addEventListener('click', menu);
+  $('replay').addEventListener('click', () => start());
+  $('misses').addEventListener('click', () => { if (final?.misses.length) start(final.misses); });
+  $('hint').addEventListener('click', () => {
+    $('hint-note').hidden = !$('hint-note').hidden;
+    $('hint').setAttribute('aria-expanded', String(!$('hint-note').hidden));
+  });
+  $('next').addEventListener('click', () => {
+    if (!round?.locked) return;
+    round.index++;
+    if (round.index === round.items.length) finish();
+    else paint();
+  });
+  for (const button of buttons) button.addEventListener('click', () => answer(button));
+})(globalThis);

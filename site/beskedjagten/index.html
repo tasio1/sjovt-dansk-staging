@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="da" class="sd-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beskedjagten: Korte beskeder på dansk | Sjovt Dansk</title>
+  <meta name="description" content="Læs to korte beskeder, og find den nye dag, tid eller det nye mødested. Et gratis dansk læsespil for begyndere.">
+  <link rel="canonical" href="https://sjovtdansk.dk/beskedjagten/index.html">
+  <meta property="og:title" content="Beskedjagten: Korte beskeder på dansk | Sjovt Dansk">
+  <meta property="og:description" content="Læs to korte beskeder, og find den nye dag, tid eller det nye mødested. Et gratis dansk læsespil for begyndere.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:url" content="https://sjovtdansk.dk/beskedjagten/index.html">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/sjovt.css">
+  <link rel="stylesheet" href="game.css">
+  <script src="../shared/sjovt.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="game.js"></script>
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta name="robots" content="noindex">
+</head>
+<body>
+<nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
+  <main class="bj">
+    <header class="bj-head">
+      <span class="sd-label bj-tag">Læsning · A1–A2</span>
+      <h1 class="sd-h1">Beskedjagten</h1>
+    </header>
+    <section class="sd-panel bj-panel" id="intro" aria-labelledby="intro-title">
+      <h2 class="sd-h2" id="intro-title" tabindex="-1">Hvad er ændret?</h2>
+      <p>Læs den gamle og den nye besked. Vælg det, der gælder nu.</p>
+      <p class="sd-muted">6 opgaver · Ingen tidtagning</p>
+      <button type="button" class="sd-btn" id="start">Spil</button>
+    </section>
+    <section class="sd-panel bj-panel" id="play" aria-labelledby="question" hidden>
+      <p class="bj-progress"><span class="sd-label" id="mode-label">Find ændringen</span><span id="counter"></span></p>
+      <h2 id="question" tabindex="-1"></h2>
+      <div class="bj-notices" role="group" aria-label="Beskeder">
+        <section class="bj-notice" aria-labelledby="old-title">
+          <h3 class="sd-label" id="old-title">Gammel besked</h3>
+          <p id="old"></p>
+        </section>
+        <section class="bj-notice bj-new" aria-labelledby="new-title">
+          <h3 class="sd-label" id="new-title">Ny besked</h3>
+          <p id="new"></p>
+        </section>
+      </div>
+      <div class="bj-choices" role="group" aria-labelledby="question">
+        <button type="button" class="sd-btn sd-btn--ghost bj-choice"></button>
+        <button type="button" class="sd-btn sd-btn--ghost bj-choice"></button>
+      </div>
+      <div class="bj-tools">
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="hint" aria-controls="hint-note" aria-expanded="false">Hint</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="back">Menu</button>
+      </div>
+      <p id="hint-note" hidden></p>
+      <div id="feedback" role="status" aria-atomic="true"></div>
+      <button type="button" class="sd-btn" id="next" hidden>Videre</button>
+    </section>
+    <section class="sd-panel bj-panel" id="result" aria-labelledby="result-title" hidden>
+      <h2 class="sd-h2" id="result-title" tabindex="-1">Runden er slut</h2>
+      <p id="score"></p>
+      <p id="first-score" hidden></p>
+      <div class="bj-tools">
+        <button type="button" class="sd-btn" id="misses">Øv mine fejl</button>
+        <button type="button" class="sd-btn sd-btn--ghost" id="replay">Spil igen</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="result-menu">Menu</button>
+      </div>
+    </section>
+    <section class="sd-panel bj-panel" id="error" hidden>
+      <h2 id="error-title" tabindex="-1">Spillet kunne ikke indlæses</h2>
+      <p>Genindlæs siden, eller gå tilbage til de andre spil.</p>
+      <a class="sd-btn" href="../index.html">Tilbage til Sjovt Dansk</a>
+    </section>
+    <noscript><p>Slå JavaScript til for at spille.</p></noscript>
+    <aside class="bj-tip">
+      <h2 class="sd-label">Læsetip</h2>
+      <p>Sammenlign én ting ad gangen: Hvilken dag? Hvad tid? Hvor?</p>
+      <a href="../laeseforstaaelse/index.html">Prøv længere tekster på B1–B2</a>
+    </aside>
+  <nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../butikslisten/index.html">Læs en indkøbsliste</a></li><li><a href="../laeseforstaaelse/index.html">Læs længere tekster</a></li></ul></nav>
+</main>
+</body>
+</html>

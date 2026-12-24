@@ -40,6 +40,14 @@ Every game page states its CEFR level and what it trains. Each English guide giv
 - [Danske Antonymer](https://sjovtdansk.dk/danish-antonyms-game.html): Danish opposites. B1–B2.
 - [Idiomjægeren](https://sjovtdansk.dk/idiomjaeger.html): Danish idioms and what they mean. B2.
 
+- [Kort og vej](https://sjovtdansk.dk/kort-og-vej/index.html): følg vejbeskrivelser på tre kort. A1–A2.
+- [Sammensatte ord](https://sjovtdansk.dk/sammensatte-ord/index.html): Vælg mellem ét eller flere ord, og øv dansk stavning. A2–B1.
+- [Beskedjagten](https://sjovtdansk.dk/beskedjagten/index.html): Læs to korte beskeder, og find den ændrede dag, tid eller det nye mødested. A1–A2.
+- [Faste makkerpar](https://sjovtdansk.dk/faste-makkerpar/index.html): Find udsagnsordet, der passer til en fast ordforbindelse. A2–B1.
+- [Butikslisten](https://sjovtdansk.dk/butikslisten/index.html): Find varen, mængden og enheden på en indkøbsliste. A1–A2.
+- [Vælg et svar](https://sjovtdansk.dk/vaelg-et-svar/index.html): Bed om gentagelse, forklaring eller hjælp i korte danske samtaler. A2.
+- [Nutids-r-værksted](https://sjovtdansk.dk/nutids-r-vaerksted/index.html): Brug spise-prøven til at vælge den rigtige endelse og rette nutids-r. A2–B1.
+
 ## Optional
 
 - [Sitemap](https://sjovtdansk.dk/sitemap.xml): every public page.

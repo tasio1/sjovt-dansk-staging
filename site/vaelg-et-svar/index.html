@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="da" class="sd-page"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vælg et svar: Bliv i samtalen på dansk | Sjovt Dansk</title>
+<meta name="description" content="Øv at bede om gentagelse, forklaring og hjælp på dansk med 18 små samtaler fra hverdagen, undervisningen og arbejdet.">
+<link rel="canonical" href="https://sjovtdansk.dk/vaelg-et-svar/index.html">
+<link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/sjovt.css">
+<link rel="stylesheet" href="game.css">
+<script src="../shared/sjovt.js"></script>
+<script defer src="data.js"></script>
+<script defer src="game.js"></script>
+<meta property="og:title" content="Vælg et svar: Bliv i samtalen på dansk | Sjovt Dansk" />
+<meta property="og:description" content="Øv at bede om gentagelse, forklaring og hjælp på dansk med 18 små samtaler fra hverdagen, undervisningen og arbejdet." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="da_DK" />
+<meta property="og:url" content="https://sjovtdansk.dk/vaelg-et-svar/index.html" />
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta name="robots" content="noindex">
+</head><body>
+<nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
+<main class="vs">
+<header><span class="sd-label">Samtale · A2</span><h1 class="sd-h1">Vælg et svar</h1></header>
+<section class="sd-panel" id="intro" aria-labelledby="intro-title">
+<h2 id="intro-title" tabindex="-1">Bliv i samtalen</h2>
+<p>Hvad kan du sige, når du ikke forstår noget? Vælg et svar, der hjælper dig videre på dansk.</p>
+<p class="sd-muted">6 fiktive samtaler pr. runde · Ingen tidtagning</p>
+<div id="rounds" class="actions"></div>
+<p id="unavailable" hidden>Opgaverne kunne ikke indlæses. Prøv at genindlæse siden.</p>
+<noscript><p>Slå JavaScript til for at spille.</p></noscript>
+</section>
+<section class="sd-panel" id="play" aria-labelledby="question" hidden>
+<p id="counter" class="sd-label"></p><h2 id="question" tabindex="-1" aria-describedby="speaker utterance goal">Hvad siger du?</h2>
+<div class="speech"><p id="speaker" class="speaker"></p><blockquote id="utterance"></blockquote></div>
+<p id="goal" class="goal"></p>
+<div class="choices" id="choices" role="group" aria-labelledby="question"></div>
+<div id="feedback" aria-live="polite" aria-atomic="true"></div>
+<div class="actions"><button class="sd-btn" type="button" id="next" hidden>Videre</button><button class="sd-btn sd-btn--ghost" type="button" id="back">Vælg runde</button></div>
+<details id="help"><summary>Tip til samtalen</summary><p>Vil du høre noget igen? Bed om en gentagelse. Er et ord nyt? Spørg til betydningen. Vil du skrive det korrekt? Bed om stavningen. Du kan også tjekke en bestemt oplysning.</p></details>
+</section>
+<section class="sd-panel" id="result" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">Runden er slut</h2><p id="score"></p>
+<p>Prøv at sige nogle af svarene højt, så du kan bruge dem i en rigtig samtale.</p>
+<div class="actions"><button class="sd-btn" type="button" id="retry">Øv mine fejl</button><button class="sd-btn sd-btn--ghost" type="button" id="menu">Vælg runde</button></div>
+</section>
+<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../danske-phraser/dansk-mester.html">Øv danske vendinger</a></li><li><a href="../beskedjagten/index.html">Læs korte beskeder</a></li></ul></nav>
+</main></body></html>

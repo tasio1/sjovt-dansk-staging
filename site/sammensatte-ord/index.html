@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="da" class="sd-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sammensatte ord på dansk – spil og øvelser | Sjovt Dansk</title>
+  <meta name="description" content="Øv sammensatte ord på dansk. Vælg mellem ét ord og flere ord i korte spil, og få en forklaring på hvert svar. Gratis og uden login.">
+  <link rel="canonical" href="https://sjovtdansk.dk/sammensatte-ord/index.html">
+  <meta property="og:title" content="Sammensatte ord på dansk – spil og øvelser | Sjovt Dansk">
+  <meta property="og:description" content="Øv sammensatte ord på dansk. Vælg mellem ét ord og flere ord i korte spil, og få en forklaring på hvert svar. Gratis og uden login.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="da_DK">
+  <meta property="og:url" content="https://sjovtdansk.dk/sammensatte-ord/index.html">
+  <link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/sjovt.css">
+  <link rel="stylesheet" href="game.css">
+  <script src="../shared/sjovt.js"></script>
+  <script defer src="../shared/dansk-speech.js"></script>
+  <script defer src="../shared/dansk-core.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="pack.js"></script>
+  <script defer src="game.js"></script>
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta name="robots" content="noindex">
+</head>
+<body>
+<nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
+  <main class="ow">
+    <header class="ow-head">
+      <span class="sd-label ow-badge">Ordværkstedet · A2–B1</span>
+      <h1 class="sd-h1">Sammensatte ord</h1>
+    </header>
+    <section class="sd-panel ow-panel" id="menu" aria-labelledby="menu-title">
+      <h2 class="sd-h2" id="menu-title" tabindex="-1">Vælg en runde</h2>
+      <p>Vælg den rigtige stavemåde i seks sætninger. Du spiller uden tid.</p>
+      <fieldset class="ow-modes">
+        <legend class="ow-sr">Spiltype</legend>
+        <label><input type="radio" name="mode" value="build" checked>
+          <span><strong>Byg ordet</strong><small>Find ét sammensat ord.</small></span></label>
+        <label><input type="radio" name="mode" value="mixed">
+          <span><strong>Et ord eller flere?</strong><small>Skeln mellem sammensatte ord og ordgrupper.</small></span></label>
+      </fieldset>
+      <div class="ow-actions"><button type="button" class="sd-btn" id="play">Spil</button></div>
+      <p id="last" hidden></p>
+      <div class="ow-actions" id="saved-actions" hidden>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="saved-misses" hidden>Øv mine fejl fra sidst</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="reset">Nulstil resultat</button>
+      </div>
+    </section>
+    <section class="sd-panel ow-panel" id="round" aria-labelledby="prompt" hidden>
+      <div class="ow-roundbar"><span class="sd-label" id="mode-label"></span><span id="counter"></span></div>
+      <h2 id="prompt" tabindex="-1"></h2>
+      <div class="ow-choices" id="choices" role="group" aria-label="Vælg den rigtige stavemåde">
+        <button type="button" class="sd-btn sd-btn--ghost ow-choice"></button>
+        <button type="button" class="sd-btn sd-btn--ghost ow-choice"></button>
+      </div>
+      <div class="ow-actions">
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="hint" aria-controls="hint-text" aria-expanded="false">Hint</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="listen">Lyt igen</button>
+      </div>
+      <p id="hint-text" hidden></p>
+      <p id="speech-note" hidden>Oplæsning er ikke tilgængelig. Du kan stadig spille.</p>
+      <div class="ow-feedback" id="feedback" role="status" aria-atomic="true"></div>
+      <div class="ow-actions">
+        <button type="button" class="sd-btn" id="next" hidden>Videre</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="menu-round">Menu</button>
+      </div>
+    </section>
+    <section class="sd-panel ow-panel" id="result" aria-labelledby="result-title" hidden>
+      <h2 class="sd-h2" id="result-title" tabindex="-1">Runden er slut</h2>
+      <p id="score" class="ow-score"></p>
+      <div class="ow-actions">
+        <button type="button" class="sd-btn" id="misses">Øv mine fejl</button>
+        <button type="button" class="sd-btn sd-btn--ghost" id="replay">Spil igen</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="menu-result">Menu</button>
+      </div>
+    </section>
+    <section class="sd-panel ow-panel" id="unavailable" hidden>
+      <h2 id="error-title" tabindex="-1">Spillet kunne ikke indlæses</h2>
+      <p>Prøv at genindlæse siden, eller gå tilbage til de andre spil.</p>
+      <a class="sd-btn" href="../index.html">Tilbage til Sjovt Dansk</a>
+    </section>
+    <noscript><p>Slå JavaScript til for at spille.</p></noscript>
+    <aside class="ow-tip">
+      <h2 class="sd-label">Husk reglen</h2>
+      <p><strong>Tepose</strong> er et sammensat ord. I <strong>grøn pose</strong> beskriver <em>grøn</em> posen, så ordene står hver for sig.</p>
+      <a href="../en-og-et/index.html">Øv også en og et</a>
+    </aside>
+  <nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../faste-makkerpar/index.html">Øv faste makkerpar i Ordværkstedet</a></li><li><a href="../en-og-et/index.html">Øv en og et</a></li></ul></nav>
+</main>
+</body>
+</html>

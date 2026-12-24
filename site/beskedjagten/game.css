@@ -1,0 +1,28 @@
+.bj { box-sizing:border-box; width:min(100%, 50rem); margin:0 auto; padding:24px clamp(14px, 4vw, 36px) 48px; }
+.bj [hidden] { display:none !important; }
+.bj-head { margin:0 4px 22px; }
+.bj-head h1 { margin:.3em 0 0; overflow-wrap:anywhere; }
+.bj-tag { display:inline-block; padding:6px 9px; color:#101010; background:var(--sd-cream); box-shadow:var(--sd-box); }
+.bj .bj-panel { padding:clamp(14px, 4vw, 28px); scroll-margin-top:calc(var(--sd-bar-h, 0px) + 10px); }
+.bj-panel h2 { margin:0 0 .45rem; }
+.bj-panel p { margin:.6em 0; }
+.bj-progress { display:flex; justify-content:space-between; gap:8px; align-items:center; }
+.bj-progress #counter { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.bj-notices, .bj-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.bj-notices { margin:14px 0 17px; }
+.bj-notice { border:2px solid currentColor; padding:8px 11px; }
+.bj-notice h3 { margin:0; font-size:.8rem; }
+.bj-notice p { margin:.35em 0 0; overflow-wrap:anywhere; }
+.bj-new { border-inline-start-width:6px; background:var(--sd-panel-2); }
+.bj #question { font:700 clamp(1.05rem,3.8vw,1.42rem)/1.4 var(--sd-font-body); }
+.bj-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:11px 0 4px; }
+.bj .bj-choice { min-width:0; padding:11px 8px; text-transform:none; letter-spacing:0; overflow-wrap:anywhere; font-family:var(--sd-font-body); }
+.bj .bj-choice[data-result="correct"] { --_bg:#d5eed7; --_fg:#172c19; }
+.bj .bj-choice[data-result="incorrect"] { --_bg:#ffe0dc; --_fg:#3f1812; }
+.bj #feedback:not(:empty) { border-inline-start:4px solid currentColor; background:var(--sd-panel-2); padding:7px 10px; margin:12px 0; }
+.bj #score { font:700 2rem/1.2 var(--sd-font-body); }
+.bj-tip { margin:27px 4px 0; }
+.bj-tip h2 { margin:0; }
+.bj-tip a { min-height:44px; display:inline-flex; align-items:center; color:inherit; }
+@media (max-width:520px) { .bj-notices { grid-template-columns:minmax(0,1fr); gap:8px; } }
+@media (max-width:375px) { .bj .bj-choice { font-size:1rem; } }

@@ -1,0 +1,29 @@
+.ow { box-sizing:border-box; width:min(100%, 48rem); margin:0 auto; padding:24px clamp(14px, 4vw, 36px) 48px; }
+.ow [hidden] { display:none !important; }
+.ow-head { margin:0 4px 22px; }
+.ow-head h1 { margin:.3em 0 0; overflow-wrap:anywhere; }
+.ow-badge { display:inline-block; padding:6px 9px; color:#101010; background:var(--sd-cream); box-shadow:var(--sd-box); }
+.ow-panel { padding:clamp(14px, 4vw, 28px); }
+.ow-panel h2 { margin:0 0 .45em; }
+.ow-panel p { margin:.6em 0; }
+.ow-modes, .ow-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.ow-modes { min-width:0; border:0; margin:18px 0; padding:0; }
+.ow-modes label { display:flex; gap:9px; align-items:flex-start; min-height:64px; padding:11px; border:2px solid currentColor; cursor:pointer; }
+.ow-modes label:has(input:checked) { background:var(--sd-panel-2); box-shadow:0 4px 0 var(--sd-text); }
+.ow-modes label:focus-within { outline:3px solid currentColor; outline-offset:3px; }
+.ow-modes input { flex:none; margin:4px 0 0; width:18px; height:18px; }
+.ow-modes small { display:block; margin-top:.3em; font-size:.85em; }
+.ow-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:13px 0 3px; }
+.ow-roundbar { display:flex; justify-content:space-between; gap:8px; align-items:center; margin-bottom:13px; }
+.ow-roundbar #counter { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.ow #prompt { font:700 clamp(1.15rem, 3.5vw, 1.65rem)/1.4 var(--sd-font-body); }
+.ow .ow-choice { min-width:0; text-transform:none; letter-spacing:0; overflow-wrap:anywhere; font-family:var(--sd-font-body); padding:12px 8px; }
+.ow .ow-choice[data-answer="correct"] { --_bg:#d5eed7; --_fg:#172c19; }
+.ow .ow-choice[data-answer="incorrect"] { --_bg:#ffe0dc; --_fg:#3f1812; }
+.ow-feedback:not(:empty) { border-inline-start:4px solid currentColor; background:var(--sd-panel-2); margin:16px 0 0; padding:8px 12px; }
+.ow-score { font:700 2rem/1.2 var(--sd-font-body); }
+.ow-tip { margin:28px 4px 0; }
+.ow-tip h2 { margin:0; }
+.ow-tip a { display:inline-flex; align-items:center; min-height:44px; color:inherit; }
+.ow-sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+@media (max-width:530px) { .ow-modes, .ow-choices { grid-template-columns:minmax(0,1fr); } }

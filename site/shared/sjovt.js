@@ -1190,7 +1190,16 @@
     { t: "Pronomenmysteriet", u: "pronomenmysteriet/index.html" },
     { t: "Sætningsmaskinen", u: "saetningsmaskinen/index.html" },
     { t: "Tidsmaskinen", u: "tidsmaskinen/index.html" },
-    { t: "Verb-glosekort", u: "danish_flashcards/danish_flashcards_game/index.html" }
+    { t: "Verb-glosekort", u: "danish_flashcards/danish_flashcards_game/index.html" },
+    { t: "Tal og tid", u: "tal-og-tid/index.html" },
+    { t: "Læseforståelse", u: "laeseforstaaelse/index.html" },
+    { t: "Kort og vej", u: "kort-og-vej/index.html" },
+    { t: "Sammensatte ord", u: "sammensatte-ord/index.html" },
+    { t: "Beskedjagten", u: "beskedjagten/index.html" },
+    { t: "Faste makkerpar", u: "faste-makkerpar/index.html" },
+    { t: "Butikslisten", u: "butikslisten/index.html" },
+    { t: "Vælg et svar", u: "vaelg-et-svar/index.html" },
+    { t: "Nutids-r-værksted", u: "nutids-r-vaerksted/index.html" }
   ];
 
   function buildDrawer() {

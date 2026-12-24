@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="da" class="sd-page"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Butikslisten: Læs en indkøbsliste på dansk | Sjovt Dansk</title>
+<meta name="description" content="Find varen, mængden og enheden på en dansk indkøbsliste. Øv dig med 18 opgaver for begyndere, helt uden tidtagning.">
+<link rel="canonical" href="https://sjovtdansk.dk/butikslisten/index.html">
+<link rel="icon" href="../shared/icons/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../shared/sjovt.css">
+<link rel="stylesheet" href="game.css">
+<script src="../shared/sjovt.js"></script>
+<script defer src="data.js"></script>
+<script defer src="game.js"></script>
+<meta property="og:title" content="Butikslisten: Læs en indkøbsliste på dansk | Sjovt Dansk" />
+<meta property="og:description" content="Find varen, mængden og enheden på en dansk indkøbsliste. Øv dig med 18 opgaver for begyndere, helt uden tidtagning." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="da_DK" />
+<meta property="og:url" content="https://sjovtdansk.dk/butikslisten/index.html" />
+<meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
+<meta name="robots" content="noindex">
+</head><body>
+<nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
+<main class="bl">
+<header><span class="sd-label">Hverdagsdansk · A1–A2</span><h1 class="sd-h1">Butikslisten</h1></header>
+<section class="sd-panel" id="intro" aria-labelledby="intro-title">
+<h2 id="intro-title" tabindex="-1">Hvad skal i kurven?</h2>
+<p>Læs én linje på listen. Vælg det skilt, der viser samme tal, enhed og vare. Skiltene er fiktive; du skal ikke regne om.</p>
+<p class="sd-muted">6 opgaver pr. afdeling · Ingen tidtagning</p>
+<div id="aisles" class="actions"></div>
+<p id="unavailable" hidden>Opgaverne kunne ikke indlæses. Prøv at genindlæse siden.</p>
+<noscript><p>Slå JavaScript til for at spille.</p></noscript>
+</section>
+<section class="sd-panel" id="play" aria-labelledby="question" hidden>
+<p id="counter" class="sd-label"></p><h2 id="question" tabindex="-1" aria-describedby="shopping">Find det rigtige skilt</h2>
+<p id="shopping" class="list"></p>
+<div class="shelf" id="choices" role="group" aria-labelledby="question"></div>
+<p id="feedback" role="status" aria-atomic="true"></p>
+<div class="actions"><button class="sd-btn" type="button" id="next" hidden>Videre</button><button class="sd-btn sd-btn--ghost" type="button" id="back">Vælg afdeling</button></div>
+<details id="help"><summary>Hjælp til enhederne</summary><p><strong>g</strong> = gram · <strong>kg</strong> = kilo · <strong>L</strong> = liter · <strong>mL</strong> = milliliter. <strong>Poser</strong>, <strong>pakker</strong>, <strong>bakker</strong> og <strong>flasker</strong> fortæller, hvordan varen er pakket.</p></details>
+</section>
+<section class="sd-panel" id="result" aria-labelledby="result-title" hidden>
+<h2 id="result-title" tabindex="-1">Runden er slut</h2><p id="score"></p>
+<div class="actions"><button class="sd-btn" type="button" id="retry">Øv mine fejl</button><button class="sd-btn sd-btn--ghost" type="button" id="menu">Vælg afdeling</button></div>
+</section>
+<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../beskedjagten/index.html">Læs korte beskeder</a></li><li><a href="../tal-og-tid/index.html">Øv tal på dansk</a></li></ul></nav>
+</main></body></html>

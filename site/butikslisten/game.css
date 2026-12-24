@@ -1,0 +1,18 @@
+[hidden]{display:none!important}
+.bl{max-width:48rem;margin:auto;padding:1rem}
+.bl h1{margin:.65rem 0 1rem}
+.bl .sd-panel{padding:clamp(.65rem,3vw,1.4rem)}
+.bl h2{margin:.3rem 0 .65rem}
+.bl p,.bl li,.bl th,.bl td{line-height:1.55}
+.bl .actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem}
+.bl .actions button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.bl .actions button[aria-disabled=true]{opacity:.85}
+.bl summary{cursor:pointer;line-height:1.5;padding:.45rem 0}
+.bl :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.bl .list{font-size:clamp(1.05rem,3vw,1.35rem);border-inline-start:4px solid currentColor;padding:.45rem .7rem}
+.bl .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.bl .shelf button{min-height:54px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.bl .shelf button[aria-disabled=true]{cursor:default}
+.bl .shelf button[data-match=true]{outline:2px solid currentColor;outline-offset:-5px}
+.bl #feedback{min-height:1.55em}

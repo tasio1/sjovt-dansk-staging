@@ -1,0 +1,24 @@
+[hidden]{display:none!important}
+.vs{max-width:48rem;margin:auto;padding:1rem}
+.vs h1{margin:.65rem 0 1rem}
+.vs .sd-panel{padding:clamp(.65rem,3vw,1.4rem)}
+.vs h2{margin:.3rem 0 .65rem}
+.vs p,.vs blockquote,.vs li{line-height:1.55}
+.vs .speech{border:2px solid currentColor;padding:.45rem .7rem;margin-bottom:.6rem;box-shadow:3px 3px 0 currentColor}
+.vs .speech blockquote{margin:.25rem 0 .5rem;font-size:1.1rem;overflow-wrap:anywhere}
+.vs .speaker{font-weight:bold;font-size:.86rem;margin:.25rem 0}
+.vs .goal{padding:.35rem 0;font-weight:bold}
+.vs .actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem}
+.vs .actions button,.vs .choices button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.vs .choices{display:grid;gap:.55rem;grid-template-columns:minmax(0,1fr)}
+.vs .choices button{text-align:start;justify-content:start;padding:.65rem .7rem;line-height:1.45}
+.vs .choices button[aria-disabled=true]{cursor:default}
+.vs .choices button[data-match=true]{outline:2px solid currentColor;outline-offset:-5px}
+.vs .choices button[data-chosen=true]{border-style:dashed}
+.vs #feedback:not(:empty){border-inline-start:4px solid currentColor;padding:.2rem .65rem;margin-top:.7rem;overflow-wrap:anywhere}
+.vs #feedback p{margin:.4rem 0}
+.vs summary{cursor:pointer;line-height:1.5;padding:.45rem 0}
+.vs :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+/* Exercise answers intentionally retain normal Danish letter case. */
+.vs .choices button{font-size:16px;text-transform:none;letter-spacing:0}
+.vs .choices button[aria-disabled=true]{--_fg:#302a22}

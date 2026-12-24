@@ -1,0 +1,18 @@
+[hidden]{display:none!important}
+.nr{max-width:48rem;margin:auto;padding:1rem}
+.nr h1{margin:.65rem 0 1rem;font-size:clamp(24px,6.6vw,48px);overflow-wrap:anywhere}
+.nr .sd-panel{padding:clamp(.65rem,3vw,1.4rem)}
+.nr h2{margin:.3rem 0 .65rem}
+.nr h3{margin:.7rem 0 .25rem;font-size:1.04rem}
+.nr p,.nr li{line-height:1.55}
+.nr .example,.nr .sentence{border:2px solid currentColor;padding:.45rem .7rem;margin-bottom:.6rem;box-shadow:3px 3px 0 currentColor}
+.nr .sentence{font-size:clamp(1rem,3vw,1.3rem);overflow-wrap:anywhere}
+.nr mark{background:var(--sd-cream);color:#101010;border:1px solid currentColor;padding:.06em .14em;font-weight:700}
+.nr .actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-block:.6rem}
+.nr .actions button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.nr #proof button,.nr #edit-choices button{text-transform:none;font-size:16px;letter-spacing:0}
+.nr .actions button[aria-disabled=true]{cursor:default;--_fg:#302a22}
+.nr .actions button[data-match=true]{outline:2px solid currentColor;outline-offset:-5px}
+.nr #proof-feedback:not(:empty),.nr #edit-feedback:not(:empty){border-inline-start:4px solid currentColor;padding:.2rem .65rem;margin-top:.7rem;overflow-wrap:anywhere}
+.nr #edit-feedback p{margin:.4rem 0}
+.nr :focus-visible{outline:2px solid currentColor;outline-offset:3px}

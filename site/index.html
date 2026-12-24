@@ -256,6 +256,12 @@
         <a class="sd-card card" href="./laeseforstaaelse/index.html"><div class="body"><h3>Læseforståelse</h3><div class="tags"><span class="sd-badge">Læsning</span> <span class="sd-badge">B1–B2</span></div><p class="desc">Læs danske tekster om Danmark, og find svarene — i samme format som Prøve i Dansk 3.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
         <a class="sd-card card" href="./saetningsmaskinen/index.html"><div class="body"><h3>Sætningsmaskinen</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">A2–C1</span></div><p class="desc">Byg danske sætninger med ordblokke, og øv ordstilling i hoved- og ledsætninger.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
         <a class="sd-card card" href="./kort-og-vej/index.html"><div class="body"><h3>Kort og vej</h3><div class="tags"><span class="sd-badge">Læsning</span> <span class="sd-badge">A1–A2</span></div><p class="desc">Følg danske vejbeskrivelser, og find det rigtige sted på tre kort.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./sammensatte-ord/index.html"><div class="body"><h3>Sammensatte ord</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">A2–B1</span></div><p class="desc">Vælg mellem ét eller flere ord, og øv dansk stavning.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./beskedjagten/index.html"><div class="body"><h3>Beskedjagten</h3><div class="tags"><span class="sd-badge">Læsning</span> <span class="sd-badge">A1–A2</span></div><p class="desc">Læs to korte beskeder, og find den ændrede dag, tid eller det nye mødested.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./faste-makkerpar/index.html"><div class="body"><h3>Faste makkerpar</h3><div class="tags"><span class="sd-badge">Vendinger</span> <span class="sd-badge">A2–B1</span></div><p class="desc">Find udsagnsordet, der passer til en fast ordforbindelse.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./butikslisten/index.html"><div class="body"><h3>Butikslisten</h3><div class="tags"><span class="sd-badge">Læsning</span> <span class="sd-badge">A1–A2</span></div><p class="desc">Find varen, mængden og enheden på en indkøbsliste.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./vaelg-et-svar/index.html"><div class="body"><h3>Vælg et svar</h3><div class="tags"><span class="sd-badge">Vendinger</span> <span class="sd-badge">A2</span></div><p class="desc">Bed om gentagelse, forklaring eller hjælp i korte danske samtaler.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
+        <a class="sd-card card" href="./nutids-r-vaerksted/index.html"><div class="body"><h3>Nutids-r-værksted</h3><div class="tags"><span class="sd-badge">Grammatik</span> <span class="sd-badge">A2–B1</span></div><p class="desc">Brug spise-prøven til at vælge den rigtige endelse og rette nutids-r.</p><span class="sd-btn sd-btn--sm open">Spil →</span></div></a>
       </div>
       <div class="empty sd-panel" id="empty" hidden>
         <span data-sd-sprite="hat" data-scale="6"></span>
@@ -319,7 +325,19 @@ const games = [
   { title: "Sætningsmaskinen", description: "Byg danske sætninger med ordblokke, og øv ordstilling i hoved- og ledsætninger.", level: "A2–C1", type: "Grammatik",
     url: "./saetningsmaskinen/index.html", sprite: "terning", color: "#3FD35F", bg: "#69DD82", dark: "#1A3B21" },
   { title: "Kort og vej", description: "Følg danske vejbeskrivelser, og find det rigtige sted på tre kort.", level: "A1–A2", type: "Læsning",
-    url: "./kort-og-vej/index.html", sprite: "pin", color: "#2ED0EE", bg: "#5CDAF2", dark: "#173A41" }
+    url: "./kort-og-vej/index.html", sprite: "pin", color: "#2ED0EE", bg: "#5CDAF2", dark: "#173A41" },
+  { title: "Sammensatte ord", description: "Vælg mellem ét eller flere ord, og øv dansk stavning.", level: "A2–B1", type: "Grammatik",
+    url: "./sammensatte-ord/index.html", sprite: "bog", color: "#D2A94F", bg: "#E0BE72", dark: "#3F3620" },
+  { title: "Beskedjagten", description: "Læs to korte beskeder, og find den ændrede dag, tid eller det nye mødested.", level: "A1–A2", type: "Læsning",
+    url: "./beskedjagten/index.html", sprite: "lup", color: "#3AA79E", bg: "#62BDB5", dark: "#173A37" },
+  { title: "Faste makkerpar", description: "Find udsagnsordet, der passer til en fast ordforbindelse.", level: "A2–B1", type: "Vendinger",
+    url: "./faste-makkerpar/index.html", sprite: "snak", color: "#FF8226", bg: "#FF9E56", dark: "#452915" },
+  { title: "Butikslisten", description: "Find varen, mængden og enheden på en indkøbsliste.", level: "A1–A2", type: "Læsning",
+    url: "./butikslisten/index.html", sprite: "net", color: "#A8E02E", bg: "#BBE75C", dark: "#313E17" },
+  { title: "Vælg et svar", description: "Bed om gentagelse, forklaring eller hjælp i korte danske samtaler.", level: "A2", type: "Vendinger",
+    url: "./vaelg-et-svar/index.html", sprite: "snak", color: "#FF7BC0", bg: "#FF98CE", dark: "#452837" },
+  { title: "Nutids-r-værksted", description: "Brug spise-prøven til at vælge den rigtige endelse og rette nutids-r.", level: "A2–B1", type: "Grammatik",
+    url: "./nutids-r-vaerksted/index.html", sprite: "tryllestav", color: "#B66BFF", bg: "#C68CFF", dark: "#352445" }
 ];
 
 const $ = (s) => document.querySelector(s);
