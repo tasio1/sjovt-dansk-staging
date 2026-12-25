@@ -47,6 +47,7 @@ Every game page states its CEFR level and what it trains. Each English guide giv
 - [Butikslisten](https://sjovtdansk.dk/butikslisten/index.html): Find varen, mængden og enheden på en indkøbsliste. A1–A2.
 - [Vælg et svar](https://sjovtdansk.dk/vaelg-et-svar/index.html): Bed om gentagelse, forklaring eller hjælp i korte danske samtaler. A2.
 - [Nutids-r-værksted](https://sjovtdansk.dk/nutids-r-vaerksted/index.html): Brug spise-prøven til at vælge den rigtige endelse og rette nutids-r. A2–B1.
+- [Falske venner](https://sjovtdansk.dk/falske-venner/index.html): Find betydningen af danske ord, der ligner engelske ord. A2–B1.
 
 ## Optional
 

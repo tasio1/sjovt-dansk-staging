@@ -1199,7 +1199,8 @@
     { t: "Faste makkerpar", u: "faste-makkerpar/index.html" },
     { t: "Butikslisten", u: "butikslisten/index.html" },
     { t: "Vælg et svar", u: "vaelg-et-svar/index.html" },
-    { t: "Nutids-r-værksted", u: "nutids-r-vaerksted/index.html" }
+    { t: "Nutids-r-værksted", u: "nutids-r-vaerksted/index.html" },
+    { t: "Falske venner", u: "falske-venner/index.html" }
   ];
 
   function buildDrawer() {
