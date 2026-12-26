@@ -6,6 +6,15 @@
   "use strict";
   document.documentElement.classList.add("blog-js");
 
+  var MESSAGES = {
+    da: { correct: "Rigtigt. ", wrong: "Ikke helt. Svaret er " },
+    uk: { correct: "Правильно. ", wrong: "Не зовсім. Правильна відповідь: " },
+    pl: { correct: "Dobrze. ", wrong: "Nie całkiem. Poprawna odpowiedź: " },
+    en: { correct: "Correct. ", wrong: "Not quite. The answer is " }
+  };
+  var lang = (document.documentElement.lang || "").toLowerCase().split("-")[0];
+  var msg = MESSAGES[lang] || MESSAGES.en;
+
   function setup(quiz) {
     var buttons = quiz.querySelectorAll(".opts button");
     var answer = parseInt(quiz.getAttribute("data-answer"), 10);
@@ -24,7 +33,7 @@
         });
         if (!right) btn.classList.add("is-wrong");
         if (why) why.hidden = false;
-        live.textContent = (right ? "Correct. " : "Not quite. The answer is " + buttons[answer].textContent + ". ") +
+        live.textContent = (right ? msg.correct : msg.wrong + buttons[answer].textContent + ". ") +
           (why ? why.textContent : "");
       });
     });

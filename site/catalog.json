@@ -70,16 +70,16 @@
     "olderEnglishPosts": [
       {
         "url": "https://sjovtdansk.dk/blog/danish-inversion/index.html",
-        "title": "Danish Inversion: Why the Verb Jumps Forward | Sjovt Dansk",
-        "description": "Learn why the verb takes second position in Danish main clauses, even after a phrase like i dag or a whole hvis-clause. Includes examples and a quiz.",
+        "title": "Danish Word Order: The Verb Comes Second | Sjovt Dansk",
+        "description": "Learn why Danish puts the verb second in a statement. See simple examples, practise inversion with three short quizzes, and play a free word-order game.",
         "gameUrls": [
           "https://sjovtdansk.dk/ordstilling-detektiv/index.html"
         ]
       },
       {
         "url": "https://sjovtdansk.dk/blog/og-fordi-derfor/index.html",
-        "title": "og, fordi or derfor? Joining Danish Sentences | Sjovt Dansk",
-        "description": "Danish conjunctions made simple: og keeps normal word order, fordi moves ikke before the verb, and derfor flips the verb forward. Examples and a quiz.",
+        "title": "Og, Fordi or Derfor? Danish Linking Words | Sjovt Dansk",
+        "description": "Learn when to use og, fordi and derfor, see how each changes Danish word order, and check your understanding with three short quizzes.",
         "gameUrls": [
           "https://sjovtdansk.dk/konjunktioner/konjunktioner.html",
           "https://sjovtdansk.dk/forbindenor/Forbindenor.html"
@@ -87,24 +87,24 @@
       },
       {
         "url": "https://sjovtdansk.dk/blog/ikke-in-subordinate-clauses/index.html",
-        "title": "Where Does ikke Go in a Danish Sentence? | Sjovt Dansk",
-        "description": "Where does ikke go in Danish? After the verb in a main clause, but before the verb after fordi, at, hvis or om. One simple rule, clear examples and a quiz.",
+        "title": "Where Does Ikke Go in Danish? Word Order | Sjovt Dansk",
+        "description": "Learn where to put ikke in Danish statements and dependent clauses. See simple examples with fordi, at and hvis, then try three short quizzes.",
         "gameUrls": [
           "https://sjovtdansk.dk/saetningsmaskinen/index.html"
         ]
       },
       {
         "url": "https://sjovtdansk.dk/blog/sin-or-hans/index.html",
-        "title": "sin or hans? Danish Possessives Explained | Sjovt Dansk",
-        "description": "sin or hans in Danish? Use sin, sit, sine for his or her own when the subject is han, hun or a name, and hans or hendes for someone else's. With a quiz.",
+        "title": "Sin, Sit, Sine or Hans? Danish Possessives | Sjovt Dansk",
+        "description": "Learn when to use sin, sit and sine, and when to choose hans or hendes. Clear Danish examples, three short quizzes and a free practice game.",
         "gameUrls": [
           "https://sjovtdansk.dk/pronomenmysteriet/index.html"
         ]
       },
       {
         "url": "https://sjovtdansk.dk/blog/har-or-er-perfect/index.html",
-        "title": "har or er? The Danish Perfect Tense Explained | Sjovt Dansk",
-        "description": "har or er in the Danish perfect? Most verbs take har. Verbs of moving somewhere or changing state take er when the result counts. A simple test and a quiz.",
+        "title": "Har or Er? Danish Perfect Tense Made Simple | Sjovt Dansk",
+        "description": "Learn when Danish uses har and when it uses er to talk about something that has happened. Compare simple examples and try three short quizzes.",
         "gameUrls": [
           "https://sjovtdansk.dk/tidsmaskinen/index.html"
         ]
@@ -334,22 +334,22 @@
         {
           "lang": "da",
           "url": "https://sjovtdansk.dk/da/blog/asking-directions/index.html",
-          "title": "Hvordan finder jeg vej? Dansk til bus, gade og station | Sjovt Dansk"
+          "title": "Spørg om vej på dansk: højre, venstre og ligeud | Sjovt Dansk"
         },
         {
           "lang": "en",
           "url": "https://sjovtdansk.dk/blog/asking-directions/index.html",
-          "title": "Asking for directions in Danish: buses, streets and stations | Sjovt Dansk"
+          "title": "Asking for directions in Danish: right, left and straight ahead | Sjovt Dansk"
         },
         {
           "lang": "uk",
           "url": "https://sjovtdansk.dk/uk/blog/asking-directions/index.html",
-          "title": "Як запитати дорогу данською: автобус, вулиця та станція | Sjovt Dansk"
+          "title": "Як запитати дорогу данською: праворуч, ліворуч і прямо | Sjovt Dansk"
         },
         {
           "lang": "pl",
           "url": "https://sjovtdansk.dk/pl/blog/asking-directions/index.html",
-          "title": "Jak zapytać o drogę po duńsku? Autobus, ulica i dworzec | Sjovt Dansk"
+          "title": "Jak zapytać o drogę po duńsku? W prawo, w lewo i prosto | Sjovt Dansk"
         }
       ]
     },
@@ -424,22 +424,22 @@
         {
           "lang": "da",
           "url": "https://sjovtdansk.dk/da/blog/danish-text-messages/index.html",
-          "title": "Forstå danske beskeder: aftaler, afbud og ændringer | Sjovt Dansk"
+          "title": "Forstå danske SMS-beskeder: tider, steder og ændringer | Sjovt Dansk"
         },
         {
           "lang": "en",
           "url": "https://sjovtdansk.dk/blog/danish-text-messages/index.html",
-          "title": "Understanding Danish text messages: appointments, cancellations and changes | Sjovt Dansk"
+          "title": "Understand Danish text messages: times, places and changes | Sjovt Dansk"
         },
         {
           "lang": "uk",
           "url": "https://sjovtdansk.dk/uk/blog/danish-text-messages/index.html",
-          "title": "Данські повідомлення: домовленості, скасування та зміни | Sjovt Dansk"
+          "title": "Як розуміти SMS данською: час, місце та зміни | Sjovt Dansk"
         },
         {
           "lang": "pl",
           "url": "https://sjovtdansk.dk/pl/blog/danish-text-messages/index.html",
-          "title": "Jak rozumieć duńskie wiadomości: spotkania, odwołania i zmiany | Sjovt Dansk"
+          "title": "Jak rozumieć duńskie SMS-y? Godziny, miejsca i zmiany | Sjovt Dansk"
         }
       ]
     },
@@ -519,12 +519,12 @@
         {
           "lang": "en",
           "url": "https://sjovtdansk.dk/blog/danish-shopping/index.html",
-          "title": "Danish at the supermarket: shopping, quantities and prices | Sjovt Dansk"
+          "title": "Danish at the supermarket: products, quantities and prices | Sjovt Dansk"
         },
         {
           "lang": "uk",
           "url": "https://sjovtdansk.dk/uk/blog/danish-shopping/index.html",
-          "title": "Данська мова в супермаркеті: продукти, кількість і ціни | Sjovt Dansk"
+          "title": "Данська в супермаркеті: продукти, кількість і ціни | Sjovt Dansk"
         },
         {
           "lang": "pl",
@@ -611,22 +611,22 @@
         {
           "lang": "da",
           "url": "https://sjovtdansk.dk/da/blog/telling-the-time/index.html",
-          "title": "Hvad er klokken? Lær dansk tid uden at komme for sent | Sjovt Dansk"
+          "title": "Hvad er klokken på dansk? Halv, kvart over og kvart i | Sjovt Dansk"
         },
         {
           "lang": "en",
           "url": "https://sjovtdansk.dk/blog/telling-the-time/index.html",
-          "title": "Telling the time in Danish: how to avoid arriving late | Sjovt Dansk"
+          "title": "How to tell the time in Danish: halv, kvart over and kvart i | Sjovt Dansk"
         },
         {
           "lang": "uk",
           "url": "https://sjovtdansk.dk/uk/blog/telling-the-time/index.html",
-          "title": "Котра година данською? Вивчіть час і не запізнюйтеся | Sjovt Dansk"
+          "title": "Як сказати час данською? Halv, kvart over і kvart i | Sjovt Dansk"
         },
         {
           "lang": "pl",
           "url": "https://sjovtdansk.dk/pl/blog/telling-the-time/index.html",
-          "title": "Która godzina? Naucz się określać czas po duńsku i nie spóźniaj się | Sjovt Dansk"
+          "title": "Która godzina po duńsku? Halv, kvart over i kvart i | Sjovt Dansk"
         }
       ]
     },
@@ -785,12 +785,12 @@
         {
           "lang": "uk",
           "url": "https://sjovtdansk.dk/uk/blog/conversation-help/index.html",
-          "title": "Що сказати, коли не розумієте данську мову? | Sjovt Dansk"
+          "title": "Що сказати, коли не розумієш данської? | Sjovt Dansk"
         },
         {
           "lang": "pl",
           "url": "https://sjovtdansk.dk/pl/blog/conversation-help/index.html",
-          "title": "Co powiedzieć po duńsku, gdy czegoś nie rozumiesz? | Sjovt Dansk"
+          "title": "Co powiedzieć, gdy nie rozumiesz duńskiego? | Sjovt Dansk"
         }
       ]
     },
@@ -1088,22 +1088,22 @@
         {
           "lang": "da",
           "url": "https://sjovtdansk.dk/da/blog/danish-compound-words/index.html",
-          "title": "Sammensatte ord: hvornår skriver vi ét ord? | Sjovt Dansk"
+          "title": "Sammensatte ord på dansk: ét ord eller to? | Sjovt Dansk"
         },
         {
           "lang": "en",
           "url": "https://sjovtdansk.dk/blog/danish-compound-words/index.html",
-          "title": "Danish compound words: when should two words become one? | Sjovt Dansk"
+          "title": "Danish compound words: one word or two? | Sjovt Dansk"
         },
         {
           "lang": "uk",
           "url": "https://sjovtdansk.dk/uk/blog/danish-compound-words/index.html",
-          "title": "Складні слова в данській мові: коли пишемо разом? | Sjovt Dansk"
+          "title": "Складні слова данською: разом чи окремо? | Sjovt Dansk"
         },
         {
           "lang": "pl",
           "url": "https://sjovtdansk.dk/pl/blog/danish-compound-words/index.html",
-          "title": "Duńskie wyrazy złożone: kiedy pisać łącznie? | Sjovt Dansk"
+          "title": "Duńskie wyrazy złożone: jedno słowo czy dwa? | Sjovt Dansk"
         }
       ]
     },
@@ -1178,22 +1178,22 @@
         {
           "lang": "da",
           "url": "https://sjovtdansk.dk/da/blog/danish-word-combinations/index.html",
-          "title": "Tal mere naturligt dansk med faste ordforbindelser | Sjovt Dansk"
+          "title": "Faste ordforbindelser på dansk: ord, der hører sammen | Sjovt Dansk"
         },
         {
           "lang": "en",
           "url": "https://sjovtdansk.dk/blog/danish-word-combinations/index.html",
-          "title": "Speak Danish more naturally with common word combinations | Sjovt Dansk"
+          "title": "Danish word combinations: words that go together | Sjovt Dansk"
         },
         {
           "lang": "uk",
           "url": "https://sjovtdansk.dk/uk/blog/danish-word-combinations/index.html",
-          "title": "Як говорити данською природніше: сталі словосполучення | Sjovt Dansk"
+          "title": "Сталі сполучення данською: слова, які вживають разом | Sjovt Dansk"
         },
         {
           "lang": "pl",
           "url": "https://sjovtdansk.dk/pl/blog/danish-word-combinations/index.html",
-          "title": "Mów naturalniej po duńsku dzięki stałym połączeniom wyrazowym | Sjovt Dansk"
+          "title": "Stałe połączenia wyrazowe po duńsku: słowa, które do siebie pasują | Sjovt Dansk"
         }
       ]
     },
@@ -1268,22 +1268,22 @@
         {
           "lang": "da",
           "url": "https://sjovtdansk.dk/da/blog/danish-present-tense-r/index.html",
-          "title": "Nutids-r: sådan vælger du mellem -re og -rer | Sjovt Dansk"
+          "title": "Nutids-r på dansk: lære eller lærer? | Sjovt Dansk"
         },
         {
           "lang": "en",
           "url": "https://sjovtdansk.dk/blog/danish-present-tense-r/index.html",
-          "title": "Danish present-tense -r: how to choose between -re and -rer | Sjovt Dansk"
+          "title": "Danish present-tense -r: lære or lærer? | Sjovt Dansk"
         },
         {
           "lang": "uk",
           "url": "https://sjovtdansk.dk/uk/blog/danish-present-tense-r/index.html",
-          "title": "Данське nutids-r: як обрати між -re та -rer | Sjovt Dansk"
+          "title": "Закінчення -r у теперішньому часі: lære чи lærer? | Sjovt Dansk"
         },
         {
           "lang": "pl",
           "url": "https://sjovtdansk.dk/pl/blog/danish-present-tense-r/index.html",
-          "title": "Duńskie nutids-r: jak wybrać między -re a -rer? | Sjovt Dansk"
+          "title": "Duńskie nutids-r: lære czy lærer? | Sjovt Dansk"
         }
       ]
     },
@@ -1361,22 +1361,22 @@
         {
           "lang": "da",
           "url": "https://sjovtdansk.dk/da/blog/danish-english-false-friends/index.html",
-          "title": "Falske venner: danske ord, der snyder på engelsk | Sjovt Dansk"
+          "title": "Falske venner på dansk og engelsk: tre ord, der snyder | Sjovt Dansk"
         },
         {
           "lang": "en",
           "url": "https://sjovtdansk.dk/blog/danish-english-false-friends/index.html",
-          "title": "Danish-English false friends: words that can trick you | Sjovt Dansk"
+          "title": "Danish and English false friends: three words that can trick you | Sjovt Dansk"
         },
         {
           "lang": "uk",
           "url": "https://sjovtdansk.dk/uk/blog/danish-english-false-friends/index.html",
-          "title": "Фальшиві друзі перекладача: данські слова, схожі на англійські | Sjovt Dansk"
+          "title": "Хибні друзі в данській та англійській: три оманливі слова | Sjovt Dansk"
         },
         {
           "lang": "pl",
           "url": "https://sjovtdansk.dk/pl/blog/danish-english-false-friends/index.html",
-          "title": "Fałszywi przyjaciele: duńskie i angielskie słowa, które mogą zmylić | Sjovt Dansk"
+          "title": "Fałszywi przyjaciele w duńskim i angielskim: trzy mylące słowa | Sjovt Dansk"
         }
       ]
     },
@@ -1452,7 +1452,28 @@
         "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
         "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
       },
-      "relatedArticles": []
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/sin-or-hans/index.html",
+          "title": "Sin, sit, sine eller hans? Danske ejestedord | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/sin-or-hans/index.html",
+          "title": "Sin, Sit, Sine or Hans? Danish Possessives | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/sin-or-hans/index.html",
+          "title": "Sin, Sit, Sine чи Hans? Присвійні займенники данською | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/sin-or-hans/index.html",
+          "title": "Sin, sit, sine czy hans? Duńskie zaimki dzierżawcze | Sjovt Dansk"
+        }
+      ]
     },
     {
       "id": "tidsmaskinen",
@@ -1529,7 +1550,28 @@
         "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
         "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
       },
-      "relatedArticles": []
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/har-or-er-perfect/index.html",
+          "title": "Har eller er? Dansk førnutid | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/har-or-er-perfect/index.html",
+          "title": "Har or Er? Danish Perfect Tense Made Simple | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/har-or-er-perfect/index.html",
+          "title": "Har чи Er? Данський перфект простими словами | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/har-or-er-perfect/index.html",
+          "title": "Har czy er? Duński czas førnutid krok po kroku | Sjovt Dansk"
+        }
+      ]
     },
     {
       "id": "saetningsmaskinen",
@@ -1601,7 +1643,28 @@
         "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
         "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
       },
-      "relatedArticles": []
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/ikke-in-subordinate-clauses/index.html",
+          "title": "Hvor skal ikke stå? Dansk ordstilling | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/ikke-in-subordinate-clauses/index.html",
+          "title": "Where Does Ikke Go in Danish? Word Order | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/ikke-in-subordinate-clauses/index.html",
+          "title": "Де ставити Ikke? Порядок слів у данській | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/ikke-in-subordinate-clauses/index.html",
+          "title": "Gdzie wstawić ikke po duńsku? Szyk zdania | Sjovt Dansk"
+        }
+      ]
     },
     {
       "id": "konjunktion-crush",
@@ -1671,7 +1734,28 @@
         "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
         "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
       },
-      "relatedArticles": []
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/og-fordi-derfor/index.html",
+          "title": "Og, fordi eller derfor? Danske bindeord | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/og-fordi-derfor/index.html",
+          "title": "Og, Fordi or Derfor? Danish Linking Words | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/og-fordi-derfor/index.html",
+          "title": "Og, Fordi чи Derfor? Слова-зв’язки данською | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/og-fordi-derfor/index.html",
+          "title": "Og, fordi czy derfor? Duńskie wyrazy łączące | Sjovt Dansk"
+        }
+      ]
     },
     {
       "id": "forbindeord",
@@ -1741,7 +1825,28 @@
         "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
         "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
       },
-      "relatedArticles": []
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/og-fordi-derfor/index.html",
+          "title": "Og, fordi eller derfor? Danske bindeord | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/og-fordi-derfor/index.html",
+          "title": "Og, Fordi or Derfor? Danish Linking Words | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/og-fordi-derfor/index.html",
+          "title": "Og, Fordi чи Derfor? Слова-зв’язки данською | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/og-fordi-derfor/index.html",
+          "title": "Og, fordi czy derfor? Duńskie wyrazy łączące | Sjovt Dansk"
+        }
+      ]
     },
     {
       "id": "danske-antonymer",
@@ -1887,7 +1992,28 @@
         "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
         "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
       },
-      "relatedArticles": []
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/danish-inversion/index.html",
+          "title": "Dansk ordstilling: Verbet på anden plads | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/danish-inversion/index.html",
+          "title": "Danish Word Order: The Verb Comes Second | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/danish-inversion/index.html",
+          "title": "Порядок слів у данській: дієслово на другому місці | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/danish-inversion/index.html",
+          "title": "Duński szyk zdania: czasownik na drugim miejscu | Sjovt Dansk"
+        }
+      ]
     },
     {
       "id": "adverbier-og-bindeord",
@@ -2039,22 +2165,22 @@
         {
           "lang": "da",
           "url": "https://sjovtdansk.dk/da/blog/danish-reading-comprehension/index.html",
-          "title": "Læs dansk smartere: find hovedidéen, detaljerne og meningen | Sjovt Dansk"
+          "title": "Læs dansk: find hovedidéen, detaljerne og meningen | Sjovt Dansk"
         },
         {
           "lang": "en",
           "url": "https://sjovtdansk.dk/blog/danish-reading-comprehension/index.html",
-          "title": "Read Danish with confidence: main ideas, details and implied meaning | Sjovt Dansk"
+          "title": "Reading Danish: find the main idea, details and meaning | Sjovt Dansk"
         },
         {
           "lang": "uk",
           "url": "https://sjovtdansk.dk/uk/blog/danish-reading-comprehension/index.html",
-          "title": "Читання данською: головна думка, деталі й підтекст | Sjovt Dansk"
+          "title": "Читання данською: головна думка, деталі та прихований зміст | Sjovt Dansk"
         },
         {
           "lang": "pl",
           "url": "https://sjovtdansk.dk/pl/blog/danish-reading-comprehension/index.html",
-          "title": "Czytaj po duńsku skuteczniej: znajdź główną myśl, szczegóły i ukryty sens | Sjovt Dansk"
+          "title": "Czytaj po duńsku: główna myśl, szczegóły i ukryty sens | Sjovt Dansk"
         }
       ]
     },
