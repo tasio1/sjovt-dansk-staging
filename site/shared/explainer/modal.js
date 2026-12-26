@@ -118,7 +118,8 @@
   var modalCopy={
     en:{title:"Explanation",close:"Close",closeHelp:"Close explanation",choose:"Choose an explanation",screen:"Screen: ",error:"The explanation could not be loaded. Close and try again, or reload the page.",button:"EXPLANATION",short:"HELP",label:"Help: see an explanation"},
     uk:{title:"Пояснення",close:"Закрити",closeHelp:"Закрити пояснення",choose:"Оберіть пояснення",screen:"Екран: ",error:"Не вдалося завантажити пояснення. Закрийте й спробуйте ще раз або оновіть сторінку.",button:"ПОЯСНЕННЯ",short:"ДОВІДКА",label:"Допомога: переглянути пояснення"},
-    da:{title:"Forklaring",close:"Luk",closeHelp:"Luk forklaring",choose:"Vælg forklaring",screen:"Skærm: ",error:"Forklaringen kunne ikke indlæses. Luk og prøv igen, eller genindlæs siden.",button:"FORKLARING",short:"HJÆLP",label:"Hjælp: se en forklaring"}
+    da:{title:"Forklaring",close:"Luk",closeHelp:"Luk forklaring",choose:"Vælg forklaring",screen:"Skærm: ",error:"Forklaringen kunne ikke indlæses. Luk og prøv igen, eller genindlæs siden.",button:"FORKLARING",short:"HJÆLP",label:"Hjælp: se en forklaring"},
+    pl:{title:"Wyjaśnienie",close:"Zamknij",closeHelp:"Zamknij wyjaśnienie",choose:"Wybierz wyjaśnienie",screen:"Ekran: ",error:"Nie udało się wczytać wyjaśnienia. Zamknij i spróbuj ponownie albo odśwież stronę.",button:"WYJAŚNIENIE",short:"POMOC",label:"Pomoc: zobacz wyjaśnienie"}
   };
   function localeCode(){var c=window.Sjovt&&window.Sjovt.locale&&window.Sjovt.locale.get();return modalCopy[c]?c:"da";}
   function copy(){return modalCopy[localeCode()];}

@@ -1347,7 +1347,7 @@ function screenBadges(){
    BOOT
 ========================================================= */
 render();
-if(DM.ready&&Object.entries(DATA).flatMap(([path,d])=>d.categories.flatMap(c=>c.items.map(it=>path+"|"+it.da))).every(id=>Object.prototype.hasOwnProperty.call(DM.notes,id)))window.Sjovt?.locale?.markReady?.();
+if(DM.ready&&Object.entries(DATA).flatMap(([path,d])=>d.categories.flatMap(c=>c.items.map(it=>path+"|"+it.da))).every(id=>Object.prototype.hasOwnProperty.call(DM.notes,id))){if(DM.plReady)window.Sjovt?.locale?.markReady?.(["da","en","uk","pl"]);else window.Sjovt?.locale?.markReady?.();}
 </script>
 <script>
 /* ---- Sjovt Dansk integration (additive hooks only: fx, sprites, a11y; no game logic) ---- */

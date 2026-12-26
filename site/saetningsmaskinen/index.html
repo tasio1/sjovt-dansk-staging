@@ -272,7 +272,7 @@
 
   // Bind only explicit support nodes; never re-render game state on locale change.
   var catalog=window.SaetningsLocale||{}, bindings=[];
-  function language(){var c=window.Sjovt?.locale?.get()||'da';return catalog[c]&&catalog[c].messages?c:'da';}
+  function language(){var c=window.Sjovt?.locale?.get()||'da';return (c!=='pl'||plCatalogComplete())&&catalog[c]&&catalog[c].messages?c:'da';}
   function message(key,vars,fallback){var code=language(), value=catalog[code]?.messages?.[key]??catalog.da?.messages?.[key]??fallback??key;return String(value).replace(/\{(\w+)\}/g,function(_,k){return String(vars?.[k]??'');});}
   function register(node,paint){if(!node)return;bindings.push({node:node,paint:paint});paint();}
   function bind(node,key,vars,attr){if(!node)return;var fallback=attr?node.getAttribute(attr):node.textContent;register(node,function(){var v=message(key,vars,fallback);if(attr)node.setAttribute(attr,v);else node.textContent=v;if(!attr||!node.lang)node.lang=language();});}
@@ -284,7 +284,7 @@
   function ttsButton(text,container){var b=DC.ui.ttsButton(text,container);if(b){var update=function(){var ok=DC.tts.hasDanishVoice();b.lang=language();b.setAttribute('aria-label',message('listen',null,'Lyt')+(ok?'':' ('+message('noVoice',null,'Ingen dansk stemme fundet på denne enhed')+')'));b.title=message(ok?'listen':'noVoice',null,ok?'Lyt':'Ingen dansk stemme fundet på denne enhed');};register(b,update);}return b;}
   function paintLocale(){bindings=bindings.filter(function(b){return b.node.isConnected;});bindings.forEach(function(b){b.paint();});syncSoundLabel();syncThemeLabel();paintAvailability();}
   function syncThemeLabel(){var b=document.getElementById('btn-dark'),dark=DC.ui.darkMode.init()==='dark';b.textContent=message(dark?'light':'dark',null,dark?'LYS':'MØRK');b.lang=language();b.setAttribute('aria-label',message(dark?'lightLabel':'darkLabel',null,dark?'Skift til lys tilstand':'Skift til mørk tilstand'));b.title=b.getAttribute('aria-label');}
-  function paintAvailability(){var wanted=window.Sjovt?.locale?.get()||'da',notice=document.getElementById('locale-availability');if(!notice)return;notice.hidden=wanted==='da'||language()===wanted;notice.lang=wanted;notice.textContent=wanted==='uk'?'Переклад не завантажено. Пояснення показано данською.':'Translation could not be loaded. Support text is shown in Danish.';}
+  function paintAvailability(){var wanted=window.Sjovt?.locale?.get()||'da',notice=document.getElementById('locale-availability');if(!notice)return;notice.hidden=wanted==='da'||language()===wanted;notice.lang=wanted;notice.textContent=wanted==='pl'?'Nie udało się wczytać tłumaczenia. Wyjaśnienia są po duńsku.':wanted==='uk'?'Переклад не завантажено. Пояснення показано данською.':'Translation could not be loaded. Support text is shown in Danish.';}
   var DC = window.DanskCore;
   var DATA = window.SAETNINGS_DATA || {};
   var GAME_ID = 'saetningsmaskinen';
@@ -1048,7 +1048,8 @@
   bind(document.getElementById('btn-back'),'backStart',null,'aria-label');bind(document.getElementById('btn-back'),'back',null,'title');
   syncThemeLabel();paintAvailability();window.addEventListener('sd:themechange',syncThemeLabel);
   if(catalog.en&&catalog.uk)document.documentElement.setAttribute('data-sd-locale-pilot','');
-  if(catalog.en&&catalog.uk)window.Sjovt?.locale?.markReady?.();
+  function plCatalogComplete(){const check=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>typeof a[k]==='string'?typeof b[k]==='string'&&b[k].trim():check(a[k],b[k]));return !!check(catalog.en,catalog.pl);}
+  if(catalog.en&&catalog.uk)window.Sjovt?.locale?.markReady?.(plCatalogComplete()?['da','en','uk','pl']:['da','en','uk']);
   document.addEventListener('DOMContentLoaded',function(){
     [['#sd-about-h','aboutTitle'],['.sd-about > p','aboutText'],['.sd-about h3','faq'],['.sd-next-h','related'],['.sd-next li:first-child a','related1'],['.sd-next li:last-child a','related2']].forEach(function(pair){bind(document.querySelector(pair[0]),pair[1]);});
     document.querySelectorAll('.sd-about details').forEach(function(d,i){bind(d.querySelector('summary'),'faq'+(i+1)+'q');bind(d.querySelector('p'),'faq'+(i+1)+'a');});bind(document.querySelector('.sd-next'),'related',null,'aria-label');

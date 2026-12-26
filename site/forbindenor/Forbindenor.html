@@ -256,7 +256,7 @@ h1 .o{color:var(--orange);text-shadow:0 0 10px var(--orange-hot)}
 <link rel="stylesheet" href="../shared/sd-extras.css">
 <link rel="stylesheet" href="../shared/explainer/modal.css">
 <script src="../shared/explainer/modal.js"></script>
-<style>.hero h1:lang(en),.hero h1:lang(uk){letter-spacing:.06em;overflow-wrap:anywhere;word-break:normal;}.locale-notice{margin:0 0 12px;text-align:center;color:var(--sd-text);}</style>
+<style>.hero h1:lang(en),.hero h1:lang(uk),.hero h1:lang(pl){letter-spacing:.06em;overflow-wrap:anywhere;word-break:normal;}.locale-notice{margin:0 0 12px;text-align:center;color:var(--sd-text);}</style>
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -703,8 +703,9 @@ const allAnswers = Array.from(new Set(records.map(r=>r.ans)));
 const $ = id => document.getElementById(id);
 // Locale changes repaint support copy only: never re-enter render(), choose(), or saveRun().
 const catalog=window.ForbindeordLocale||{};
-  if(catalog.en&&catalog.uk)window.Sjovt?.locale?.markReady?.();
-function code(){const c=window.Sjovt?.locale?.get()||'da';return catalog[c]?.messages?c:'da';}
+  const FB_PL_READY=!!catalog.pl&&['messages','categories','notes'].every(k=>Object.keys(catalog.da?.[k]||{}).length===Object.keys(catalog.pl[k]||{}).length&&Object.keys(catalog.da[k]).every(id=>catalog.pl[k][id]));
+if(catalog.en&&catalog.uk)window.Sjovt?.locale?.markReady?.(FB_PL_READY?['da','en','uk','pl']:['da','en','uk']);
+function code(){const c=window.Sjovt?.locale?.get()||'da';return catalog[c]?.messages&&(c!=='pl'||FB_PL_READY)?c:'da';}
 function tr(key,vars={},fallback=''){return String(catalog[code()]?.messages?.[key]??catalog.da?.messages?.[key]??fallback).replace(/\{(\w+)\}/g,(_,k)=>String(vars[k]??''));}
 function setText(node,key,vars={},fallback){if(!node)return;node.textContent=tr(key,vars,fallback??node.textContent);node.lang=code();}
 function noteKey(rec){return rec.ans==='så'&&rec.note.includes('her følgen')?'så=>effect':rec.ans;}
@@ -732,7 +733,7 @@ function paintLocale(){
   paintRoundCopy();
   if(lastToast)setText($('toast'),lastToast);
   if(endOutcome!==null)setText($('endMsg'),endOutcome?'win':'lose',{total:records.length,n:state.i+1});
-  if(!catalog.da){const n=$('locale-missing'),c=window.Sjovt?.locale?.get()||'da';if(n){n.hidden=c==='da';n.lang=c;n.textContent=c==='uk'?'Переклад не завантажено; пояснення данською.':'Translation could not load; explanations are in Danish.';}}
+  {const n=$('locale-missing'),c=window.Sjovt?.locale?.get()||'da';if(n){n.hidden=c==='da'||(!!catalog[c]&&(c!=='pl'||FB_PL_READY));n.lang=c;n.textContent=c==='pl'?'Nie udało się wczytać tłumaczenia; objaśnienia są po duńsku.':c==='uk'?'Переклад не завантажено; пояснення данською.':'Translation could not load; explanations are in Danish.';}}
 }
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}

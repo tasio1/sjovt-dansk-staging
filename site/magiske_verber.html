@@ -1200,7 +1200,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- INIT ---------- */
-if(MV){document.documentElement.setAttribute('data-sd-locale-pilot','');if(MV)window.Sjovt?.locale?.markReady?.();window.addEventListener('sd:localechange',()=>MV.paint());document.addEventListener('DOMContentLoaded',()=>MV.paint());}
+if(MV){document.documentElement.setAttribute('data-sd-locale-pilot','');if(MV)window.Sjovt?.locale?.markReady?.(MV.plReady?['da','en','uk','pl']:['da','en','uk']);window.addEventListener('sd:localechange',()=>MV.paint());document.addEventListener('DOMContentLoaded',()=>MV.paint());}
 buildMenu();
 showScreen('menu', true);
 </script>

@@ -47,7 +47,10 @@
   const data = window.MAKKER_DATA?.rounds;
   const validText=v=>typeof v==='string'&&v.trim().length>0;
   const readyIds=Array.isArray(data)?data.flatMap(r=>r.items||[]).map(item=>item.id):[];
-  if(readyIds.length===18 && ['en','uk'].every(l=>Object.keys(DANISH).every(key=>validText(catalog[l]?.[key]))&&readyIds.every(id=>validText(catalog.explanations?.[l]?.[id]))&&readyIds.every(id=>validText(catalog.settings?.[l]?.[id])))&&readyIds.every(id=>validText(catalog.settings?.da?.[id])))support?.markReady?.();
+  const enUkReady=readyIds.length===18 && ['en','uk'].every(l=>Object.keys(DANISH).every(key=>validText(catalog[l]?.[key]))&&readyIds.every(id=>validText(catalog.explanations?.[l]?.[id]))&&readyIds.every(id=>validText(catalog.settings?.[l]?.[id])))&&readyIds.every(id=>validText(catalog.settings?.da?.[id]));
+  const plReady=enUkReady && Object.keys(DANISH).every(key=>validText(catalog.pl?.[key]))&&readyIds.every(id=>validText(catalog.explanations?.pl?.[id]))&&readyIds.every(id=>validText(catalog.settings?.pl?.[id]));
+  if(plReady)support?.markReady?.(["da","en","uk","pl"]);
+  else if(enUkReady)support?.markReady?.();
 
   const nonempty = s => typeof s === 'string' && s.trim() === s && s.length > 0;
   const ids = new Set(), keys = ['id','setting','sentence','correct','wrong1','wrong2','chunk','explanation','complete'];

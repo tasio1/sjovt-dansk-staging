@@ -1036,19 +1036,20 @@ let selectedQuote=quotes[0], feedbackRender=null, endRender=null, mcAskA=true;
 const staticOriginals=new Map();
 const ENET=typeof ENET_LOCALE==="object"&&ENET_LOCALE?ENET_LOCALE:{static:[],strings:{},notes:{},sent:{},syn:{},opp:{}};
 const ENET_READY=typeof ENET_LOCALE==="object"&&Object.keys(ENET.notes||{}).length===229&&Array.isArray(ENET.static);
-if(ENET_READY)window.Sjovt?.locale?.markReady?.();
-function localeCode(){return ENET_READY&&window.Sjovt&&Sjovt.locale?Sjovt.locale.get():"da";}
+const ENET_PL_READY=ENET_READY&&Object.values(ENET.strings).every(x=>x[2])&&Object.values(ENET.notes).every(x=>x[2])&&ENET.static.every(x=>x[4])&&Object.keys(ENET.oppPl||{}).length===100&&Object.keys(ENET.synPl||{}).length===100&&Object.keys(ENET.sentPl||{}).length===36;
+if(ENET_READY)window.Sjovt?.locale?.markReady?.(ENET_PL_READY?['da','en','uk','pl']:['da','en','uk']);
+function localeCode(){const l=ENET_READY&&window.Sjovt&&Sjovt.locale?Sjovt.locale.get():'da';return l==='pl'&&!ENET_PL_READY?'da':l;}
 function tr(key,values={}){
   const pair=ENET.strings[key],loc=localeCode();
-  const str=loc==="da"||!pair?key:pair[loc==="en"?0:1];
+  const str=loc==="da"||!pair?key:pair[loc==="en"?0:loc==="uk"?1:2];
   return str.replace(/\{(\w+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(values,k)?String(values[k]):m);
 }
 function noteOf(item){
   const pair=item&&ENET.notes[item.w],loc=localeCode();
-  return loc==="da"||!pair?item.note:pair[loc==="en"?0:1];
+  return loc==="da"||!pair?item.note:pair[loc==="en"?0:loc==="uk"?1:2];
 }
-function sentenceGloss(item){return localeCode()==="uk"?ENET.sent[item.s]:item.en;}
-function glossLang(){return localeCode()==="uk"?"uk":"en";}
+function sentenceGloss(item){return localeCode()==="pl"?ENET.sentPl[item.s]:localeCode()==="uk"?ENET.sent[item.s]:item.en;}
+function glossLang(){return ["uk","pl"].includes(localeCode())?localeCode():"en";}
 function localizePrompt(){
   if(sections.game.classList.contains("hidden"))return;
   if(style==="mc"){
@@ -1071,10 +1072,10 @@ function localizePrompt(){
 function paintLocale(){
   const loc=localeCode();
   document.querySelectorAll(".book,.sd-about,.sd-next").forEach(e=>e.lang=loc);
-  for(const [selector,da,en,uk] of ENET.static){
+  for(const [selector,da,en,uk,pl] of ENET.static){
     const node=document.querySelector(selector);if(!node)continue;
     if(!staticOriginals.has(node))staticOriginals.set(node,node.innerHTML);
-    node.innerHTML=loc==="da"?(da||staticOriginals.get(node)):loc==="en"?en:uk;
+    node.innerHTML=loc==="da"?(da||staticOriginals.get(node)):loc==="en"?en:loc==="pl"?pl:uk;
   }
   $("quote").textContent=tr(selectedQuote);
   const countStr=tr("{n} navneord · 100 modsætninger · 100 synonymer",{n:'<span id="wordCount">'+WORDS.length+'</span>'});
@@ -1085,7 +1086,7 @@ function paintLocale(){
   // Shared chrome owns its own locale. Game controls and optional glosses carry their correct language.
   document.querySelectorAll(".book .dc-tts-button").forEach(b=>{b.title=tr("Lyt");b.setAttribute("aria-label",tr("Lyt"));b.lang=loc;});
   [transEl,$("flashFrontT"),$("flashBackT")].forEach(e=>e.lang=glossLang());
-  document.querySelector(".sd-about-en a").lang=loc==="uk"?"uk":"en";
+  document.querySelector(".sd-about-en a").lang=["uk","pl"].includes(loc)?loc:"en";
   document.title=tr("En eller et? Øv køn på danske navneord | Sjovt Dansk");
   refreshWeakCard();
   if(sections.game.classList.contains("hidden")){scorePill.textContent=tr("Point: ")+"0 / 0";streakPill.textContent=tr("Serie: ")+"0";timerPill.textContent=tr("Tid: ")+"60";}
@@ -1280,6 +1281,7 @@ function register(ok,answerTxt,full){
 /* ===================== OPPOSITES / SYNONYMS ===================== */
 function pairData(){return category==="opposites"?OPPOSITES:SYNONYMS;}
 function glossOf(p,which){ // english gloss
+  if(localeCode()==="pl"){const k=p.a+"|"+p.b;return category==="synonyms"?ENET.synPl[k]:ENET.oppPl[k][which==="a"?0:1];}
   if(localeCode()==="uk"){
     const k=p.a+"|"+p.b;
     return category==="synonyms"?ENET.syn[k]:ENET.opp[k][which==="a"?0:1];

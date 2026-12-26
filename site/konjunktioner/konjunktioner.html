@@ -1035,7 +1035,7 @@ function paintKK(){
   const badge=$('reviewBadge');if(badge)badge.textContent=kt('reviewBadge','Gennemgang af fejl ('+reviewDeck.length+' sætninger)',{n:reviewDeck.length});
   if(!$('overScreen').classList.contains('hidden'))$('overTitle').textContent=score>=300?kt('master','Sukkermester!'):score>=150?kt('great','Flot spillet!'):kt('over','Slut!');
 }
-if(KK){document.documentElement.setAttribute('data-sd-locale-pilot','');if(KK)window.Sjovt?.locale?.markReady?.();window.addEventListener('sd:localechange',paintKK);document.addEventListener('DOMContentLoaded',paintKK);}
+if(KK){document.documentElement.setAttribute('data-sd-locale-pilot','');if(KK)window.Sjovt?.locale?.markReady?.(Object.values(KK.ui||{}).length===51&&Object.values(KK.ui).every(x=>x[3])&&Object.values(KK.meanings||{}).length===32&&Object.values(KK.meanings).every(x=>x[2])?['da','en','uk','pl']:['da','en','uk']);window.addEventListener('sd:localechange',paintKK);document.addEventListener('DOMContentLoaded',paintKK);}
 // events
 initLvlSelect();
 $('startBtn').onclick=start;

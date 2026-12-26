@@ -5,9 +5,22 @@
   const valid=value=>typeof value==='string'&&value.trim().length>0;
   const interpolate=(value,vars)=>String(value??'').replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g,(token,key)=>own(vars,key)===undefined?token:String(vars[key]));
   function create(catalog={}){
-    if(catalog.en?.messages&&catalog.uk?.messages&&Object.keys(catalog.da?.messages||{}).every(k=>valid(catalog.en.messages[k])&&valid(catalog.uk.messages[k])))root.Sjovt?.locale?.markReady?.();
+    const daKeys=Object.keys(catalog.da?.messages||{});
+    const complete=locale=>Boolean(catalog[locale]?.messages)&&daKeys.length>0&&daKeys.every(k=>valid(catalog[locale].messages[k]));
+    // Cache skew: complete UI messages alone cannot certify exercise support.
+    // Require every support field in the original or the two legacy catalogs.
+    const expectedItems=new Map();
+    for(const locale of ['da','en','uk'])for(const [id,fields] of Object.entries(catalog[locale]?.items||{})){
+      if(!expectedItems.has(id))expectedItems.set(id,new Set());
+      for(const field of Object.keys(fields||{}))expectedItems.get(id).add(field);
+    }
+    const itemsComplete=locale=>[...expectedItems].every(([id,fields])=>[...fields].every(field=>valid(own(own(catalog[locale]?.items,id),field))));
+    if(complete('en')&&complete('uk')){
+      if(complete('pl')&&itemsComplete('pl'))root.Sjovt?.locale?.markReady?.(['da','en','uk','pl']);
+      else root.Sjovt?.locale?.markReady?.();   // legacy contract: da/en/uk only, pl honestly falls back to da
+    }
     const original=new WeakMap();
-    const code=()=>{const v=root.Sjovt?.locale?.get?.();return v==='en'||v==='uk'?v:'da';};
+    const code=()=>{const v=root.Sjovt?.locale?.get?.();return v==='en'||v==='uk'||v==='pl'?v:'da';};
     const field=(locale,table,id,key)=>table==='messages'?own(own(own(catalog,locale),table),id):own(own(own(own(catalog,locale),table),id),key);
     function resolve(table,id,key,daFallback,vars={}){
       const lang=code(), value=field(lang,table,id,key), da=field('da',table,id,key);

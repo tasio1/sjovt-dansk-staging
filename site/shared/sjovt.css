@@ -482,3 +482,32 @@ html[data-sd-ui-locale="uk"] {
 
 /* Keep the flag chooser at the right edge even if the mobile toolbar wraps. */
 @media (max-width:420px){.sd-bar .sd-flags{margin-left:auto}}
+
+/* Verified Polish game captions, retaining pixel typography and original states. */
+html[data-sd-ui-locale="pl"] {
+  --sd-caption-time: "CZAS ";
+  --sd-caption-order: "Wybierz poniżej słowa we właściwej kolejności.";
+  --sd-caption-ok: "✓ POPRAWNIE";
+  --sd-caption-bad: "✗ NIEPOPRAWNIE";
+  --sd-caption-case: "AKTA SPRAWY";
+  --sd-caption-verdict: "WERDYKT";
+  --sd-caption-rule: "ZASADA  ";
+  --sd-caption-ok-plain: " POPRAWNIE";
+  --sd-caption-bad-plain: " NIEPOPRAWNIE";
+  --sd-caption-fix-time: "POPRAW CZAS";
+  --sd-caption-ok-check: "  ✓ POPRAWNIE";
+  --sd-caption-bad-cross: "  ✗ NIEPOPRAWNIE";
+  --sd-caption-selected: "• WYBRANO";
+  --sd-caption-locked-dot: " • ZABLOKOWANE";
+  --sd-caption-play: "Graj →";
+  --sd-caption-off: "WYŁ.";
+  --sd-caption-on: "WŁ.";
+  --sd-caption-locked: "ZABLOKOWANE";
+  --sd-caption-reading-correct: "✓ Poprawnie";
+  --sd-caption-reading-choice: "• Twój wybór";
+  --sd-caption-reading-wrong: "✗ Niepoprawnie";
+  --sd-caption-reading-selected: "• Wybrana luka";
+  --sd-caption-hide-questions: "Ukryj pytania";
+  --sd-caption-ok-lower: "✓ poprawnie";
+  --sd-caption-bad-lower: "✗ niepoprawnie";
+}

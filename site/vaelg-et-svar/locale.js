@@ -488,5 +488,168 @@ window.BatchLocale = {
         "why2": "Ви питаєте про кількість колег, а не про інструкцію."
       }
     }
+  },
+  "pl": {
+    "messages": {
+      "next": "Dalej",
+      "resultNext": "Zobacz wynik",
+      "resultTitle": "Runda zakończona",
+      "retry": "Przećwicz błędne odpowiedzi",
+      "back": "Wybierz rundę",
+      "related": "Ćwicz dalej",
+      "unavailable": "Nie udało się wczytać zadań. Spróbuj odświeżyć stronę.",
+      "counter": "Zadanie {n} z {total}",
+      "score": "Poprawnych odpowiedzi: {n} z {total}.",
+      "right": "Dobrze!",
+      "wrong": "Niezupełnie.",
+      "section": "Rozmowa · A2",
+      "title": "Wybierz odpowiedź",
+      "introTitle": "Zostań w rozmowie",
+      "intro": "Co możesz powiedzieć, gdy czegoś nie rozumiesz? Wybierz odpowiedź, która pomoże ci kontynuować rozmowę po duńsku.",
+      "meta": "6 fikcyjnych rozmów na rundę · Bez limitu czasu",
+      "question": "Co powiesz?",
+      "helpTitle": "Wskazówka do rozmowy",
+      "help": "Chcesz coś usłyszeć jeszcze raz? Poproś o powtórzenie. Słowo jest nowe? Zapytaj, co ono znaczy. Chcesz zapisać je poprawnie? Poproś o przeliterowanie. Możesz też sprawdzić konkretną informację.",
+      "resultNote": "Spróbuj powiedzieć kilka odpowiedzi na głos, żeby móc użyć ich w prawdziwej rozmowie.",
+      "related1": "Ćwicz duńskie zwroty",
+      "related2": "Czytaj krótkie wiadomości",
+      "round0": "Codzienność",
+      "round1": "W grupie",
+      "round2": "W pracy",
+      "speakerSays": "{speaker} mówi:",
+      "goal": "Twoje zadanie: {goal}",
+      "correctReply": "Dobrze! Twoja odpowiedź pomaga kontynuować rozmowę.",
+      "wrongReply": "Niezupełnie. {why}",
+      "suggestion": "Pasująca odpowiedź: {answer}",
+      "followup": "{speaker} mógłby odpowiedzieć: „{line}”"
+    },
+    "items": {
+      "H1": {
+        "setting": "W autobusie",
+        "speaker": "Kierowca",
+        "goal": "Nie udało Ci się usłyszeć ostatniej części. Poproś o powtórzenie całej wiadomości.",
+        "why1": "Pytasz o znaczenie słowa, a nie o powtórzenie wiadomości.",
+        "why2": "Pytasz o imię, a nie o powtórzenie wiadomości."
+      },
+      "H2": {
+        "setting": "Przy szkole, podczas odbierania dziecka",
+        "speaker": "Nauczyciel",
+        "goal": "Nie znasz słowa „madpakke”. Zapytaj, co ono znaczy.",
+        "why1": "Pytasz o tempo mówienia, a nie o znaczenie słowa.",
+        "why2": "Pytasz o porę, a nie o słowo."
+      },
+      "H3": {
+        "setting": "U nowego sąsiada",
+        "speaker": "Sąsiad",
+        "goal": "Musisz znaleźć nazwę ulicy na mapie, ale nie znasz jej pisowni. Poproś o przeliterowanie.",
+        "why1": "Pytasz, jak długo sąsiad tam mieszka.",
+        "why2": "Pytasz o znaczenie, a nie o pisownię."
+      },
+      "H4": {
+        "setting": "W bibliotece",
+        "speaker": "Bibliotekarz",
+        "goal": "Nie wiesz, gdzie stoi automat. Poproś, żeby pokazano Ci, gdzie on jest.",
+        "why1": "Pytasz o nowe wypożyczenie, a nie o miejsce automatu.",
+        "why2": "Prosisz o przeliterowanie innego słowa."
+      },
+      "H5": {
+        "setting": "U piekarza",
+        "speaker": "Sprzedawca",
+        "goal": "Chcesz wybrać samodzielnie, ale najpierw musisz wiedzieć, czym jest „grovbrød”.",
+        "why1": "Pytasz o bułki, a nie o „grovbrød”.",
+        "why2": "Prosisz o powtórzenie innego słowa."
+      },
+      "H6": {
+        "setting": "Na przystanku autobusowym",
+        "speaker": "Przechodzień",
+        "goal": "Tempo wyjaśnień było zbyt szybkie, żeby za nim nadążyć. Poproś osobę o wolniejsze tłumaczenie.",
+        "why1": "Zmieniasz temat na autobus.",
+        "why2": "Prosisz o przeliterowanie zamiast o wolniejsze wyjaśnienie."
+      },
+      "S1": {
+        "setting": "Na lekcji duńskiego",
+        "speaker": "Nauczyciel",
+        "goal": "Nie wiesz, co tutaj znaczy „to og to”. Zapytaj o to wyrażenie.",
+        "why1": "Pytasz o dni wolne, a nie o zadanie.",
+        "why2": "Prosisz o przeliterowanie, a nie o znaczenie wyrażenia."
+      },
+      "S2": {
+        "setting": "Nowy partner do ćwiczeń",
+        "speaker": "Kursant",
+        "goal": "Chcesz poprawnie zapisać imię. Poproś o przeliterowanie.",
+        "why1": "Pytasz o urodziny, a nie o pisownię.",
+        "why2": "Pytasz o znaczenie, a nie o pisownię."
+      },
+      "S3": {
+        "setting": "Przed ćwiczeniem",
+        "speaker": "Nauczyciel",
+        "goal": "Nie udało Ci się usłyszeć numeru strony. Poproś o powtórzenie dokładnie tej informacji.",
+        "why1": "Pytasz o długość książki, a nie o stronę do ćwiczenia.",
+        "why2": "Pytasz o słowo, które już zostało powiedziane."
+      },
+      "S4": {
+        "setting": "Przy tablicy",
+        "speaker": "Nauczyciel",
+        "goal": "Słowo „udsagnsord” jest dla Ciebie nowe. Poproś o wyjaśnienie.",
+        "why1": "Pytasz o kolor, a nie o znaczenie słowa.",
+        "why2": "Prosisz o numer strony, a nie o wyjaśnienie."
+      },
+      "S5": {
+        "setting": "Po pracy w grupach",
+        "speaker": "Uczestnik",
+        "goal": "Słowa były słyszalne, ale cała instrukcja pozostała niejasna. Poproś o kolejne wyjaśnienie prostszymi słowami.",
+        "why1": "Pytasz o torbę, a nie o instrukcję.",
+        "why2": "Prosisz tylko o przeliterowanie jednego słowa."
+      },
+      "S6": {
+        "setting": "Podczas przerwy",
+        "speaker": "Uczestnik",
+        "goal": "Było głośno i nie udało Ci się usłyszeć godziny. Zapytaj ponownie, która jest godzina.",
+        "why1": "Pytasz o adres, a nie o godzinę.",
+        "why2": "Pytasz o znaczenie, a nie o godzinę."
+      },
+      "A1": {
+        "setting": "Na spotkaniu",
+        "speaker": "Kolega",
+        "goal": "Znaczenie słowa „frist” pozostaje niepewne. Zapytaj, co ono znaczy.",
+        "why1": "Pytasz o pomieszczenie, a nie o słowo.",
+        "why2": "Prosisz o przeliterowanie innego słowa."
+      },
+      "A2": {
+        "setting": "W recepcji",
+        "speaker": "Gość",
+        "goal": "Imię zostało usłyszane, ale musi zostać zapisane poprawnie. Poproś o przeliterowanie.",
+        "why1": "Pytasz o cel wizyty, a nie o pisownię imienia.",
+        "why2": "Proponujesz kawę zamiast prosić o przeliterowanie."
+      },
+      "A3": {
+        "setting": "Przy drukarce",
+        "speaker": "Kolega",
+        "goal": "Ostatni przycisk w instrukcji umknął. Zapytaj dokładnie o niego.",
+        "why1": "Pytasz o kolor, a nie o ostatni krok.",
+        "why2": "Pytasz, ile jest drukarek."
+      },
+      "A4": {
+        "setting": "W nowym pomieszczeniu",
+        "speaker": "Kolega",
+        "goal": "Nie znasz słowa „depot”. Zapytaj, co to jest.",
+        "why1": "Pytasz o ilość, a nie o znaczenie.",
+        "why2": "Prosisz o przeliterowanie innego słowa."
+      },
+      "A5": {
+        "setting": "Przed pierwszym dniem pracy",
+        "speaker": "Kolega",
+        "goal": "Trzeba sprawdzić, czy godzina 7.30 została zrozumiana poprawnie. Potwierdź ją.",
+        "why1": "Pytasz o jedzenie, a nie o godzinę.",
+        "why2": "Prosisz o przeliterowanie, a nie o potwierdzenie godziny."
+      },
+      "A6": {
+        "setting": "Podczas praktycznego zadania",
+        "speaker": "Kolega",
+        "goal": "Wyjaśnienie było zbyt szybkie. Poproś osobę o wolniejsze tłumaczenie.",
+        "why1": "Pytasz o pisownię, a nie o tempo.",
+        "why2": "Pytasz, ilu jest kolegów, a nie o instrukcję."
+      }
+    }
   }
 };

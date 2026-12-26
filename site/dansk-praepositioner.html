@@ -1557,7 +1557,10 @@ renderMenu();
 renderMiniStats();
 updateTopBar();
 show("menu");
-if(PP.ready&&ITEMS.length===537&&TRANS.length===40&&ITEMS.every(it=>Object.prototype.hasOwnProperty.call(PP.notes,it.ex))&&TRANS.every(t=>Object.prototype.hasOwnProperty.call(PP.notes,t[3])))window.Sjovt?.locale?.markReady?.();
+if(PP.ready&&ITEMS.length===537&&TRANS.length===40&&ITEMS.every(it=>Object.prototype.hasOwnProperty.call(PP.notes,it.ex))&&TRANS.every(t=>Object.prototype.hasOwnProperty.call(PP.notes,t[3]))){
+  if(PP.plReady)window.Sjovt?.locale?.markReady?.(["da","en","uk","pl"]);
+  else window.Sjovt?.locale?.markReady?.();
+}
 
 /* ---- Sjovt Dansk fx hooks (additive; no game logic touched) ---- */
 if(window.Sjovt){

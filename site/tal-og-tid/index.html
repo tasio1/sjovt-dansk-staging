@@ -220,7 +220,10 @@
 
   var DC = window.DanskCore;
   var L = window.TalOgTidLocale || { t:function(s,v){return s.replace(/\{(\w+)\}/g,function(_,k){return typeof v?.[k]==='function'?v[k]():v?.[k]||'';});},bind:function(n,s,v,a){if(a)n.setAttribute(a,this.t(s,v));else n.textContent=this.t(s,v);return n;},note:function(n,i){n.textContent=i.note;},noteText:function(i){return i.note;},get:function(){return 'da';},paint:function(){}};
-  if(L.notes&&[L.notes.en,L.notes.uk].every(n=>Object.keys(n).length===965&&Object.values(n).every(Boolean)))window.Sjovt?.locale?.markReady?.();
+  if(L.notes&&[L.notes.en,L.notes.uk].every(n=>Object.keys(n).length===965&&Object.values(n).every(Boolean))){
+    if(L.notes.pl&&Object.keys(L.notes.pl).length===965&&Object.values(L.notes.pl).every(Boolean))window.Sjovt?.locale?.markReady?.(['da','en','uk','pl']);
+    else window.Sjovt?.locale?.markReady?.();
+  }
   function t(s,v){return L.t(s,v);}
   function b(n,s,v,a){return L.bind(n,s,v,a);}
   function paintVoiceLabels(){

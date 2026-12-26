@@ -200,15 +200,118 @@
     "Ordstillingsdetektiven — попрактикуйте порядок слів у данській →"
   ]
 });
-  const notes={da:{},en:{},uk:{}};
+  const polishPairs={
+  "Tal og tid": "Liczby i czas",
+  "Klokken, tal, årstal og datoer – på dansk.": "Ucz się mówić o godzinie, liczbach, latach i datach po duńsku.",
+  "Nulstil fremskridt": "Zresetuj postępy",
+  "NULSTIL": "RESETUJ",
+  "Spil": "Graj",
+  "Tilstand": "Tryb",
+  "Emne": "Temat",
+  "Niveau": "Poziom",
+  "Tilbage til start": "Powrót do startu",
+  "Tilbage": "Wstecz",
+  "Klokken": "Podawanie godziny",
+  "Tal": "Liczby",
+  "Årstal og ordenstal": "Lata i liczebniki porządkowe",
+  "Aflæs uret": "Odczytaj zegar",
+  "Find uret": "Znajdź zegar",
+  "Digitalt ur": "Zegar cyfrowy",
+  "Bosskamp 50–99": "Walka z bossem 50–99",
+  "Hundreder": "Setki",
+  "Årstal": "Lata",
+  "Ordenstal": "Liczebniki porządkowe",
+  "Datoer": "Daty",
+  "Priser": "Ceny",
+  "Alle": "Wszystkie",
+  "Usikker på en og et? → En/Et-træner": "Nie jesteś pewny en i et? → En/Et-træner",
+  "Vil du nulstille alle fremskridt? Det kan ikke fortrydes.": "Czy chcesz zresetować wszystkie postępy? Tej czynności nie można cofnąć.",
+  "Fremskridt nulstillet.": "Postępy zresetowane.",
+  "Der er ingen opgaver til dette valg. Vælg et andet emne eller niveau.": "Brak zadań dla tego wyboru. Wybierz inny temat lub poziom.",
+  "← TILBAGE": "← WSTECZ",
+  "Opgave": "Zadanie",
+  "Opgave {n} · {mode}": "Zadanie {n} · {mode}",
+  "Hvad er klokken?": "Która jest godzina?",
+  "Find det rigtige ur.": "Znajdź właściwy zegar.",
+  "Hvilket ord passer til tallet?": "Które słowo pasuje do liczby?",
+  "Skriv tallet med bogstaver.": "Zapisz liczbę słownie.",
+  "Skriv tallet med cifre.": "Zapisz liczbę cyframi.",
+  "Vælg, hvordan årstallet siges.": "Wybierz, jak wymawia się ten rok.",
+  "Skriv årstallet med cifre.": "Zapisz rok cyframi.",
+  "Vælg ordenstallet.": "Wybierz liczebnik porządkowy.",
+  "Vælg det rigtige ordenstal.": "Wybierz właściwy liczebnik porządkowy.",
+  "Vælg, hvordan datoen siges.": "Wybierz, jak wymawia się tę datę.",
+  "Vælg, hvordan prisen siges.": "Wybierz, jak wymawia się tę cenę.",
+  "Skriv prisen med cifre.": "Zapisz cenę cyframi.",
+  "Analogt ur. Opgaven er visuel; vælg Digitalt ur for en tekstversion.": "Zegar analogowy. To zadanie jest wizualne; wybierz Zegar cyfrowy, aby uzyskać wersję tekstową.",
+  "tomt felt": "puste pole",
+  "Lyt til opgaven": "Odsłuchaj zadanie",
+  "Lyt til det rigtige svar": "Odsłuchaj poprawną odpowiedź",
+  "ingen dansk stemme fundet på denne enhed": "Nie znaleziono duńskiego głosu na tym urządzeniu",
+  "Svarmuligheder": "Opcje odpowiedzi",
+  "Svar {n}: ur {time}": "Odpowiedź {n}: zegar {time}",
+  "Rigtigt.": "Poprawnie.",
+  "Forkert. Rigtigt svar: {answer}. {note}": "Niepoprawnie. Poprawna odpowiedź: {answer}. {note}",
+  "Dit svar": "Twoja odpowiedź",
+  "Svar": "Odpowiedz",
+  "Skriv et svar.": "Wpisz odpowiedź.",
+  "Rigtigt svar:": "Poprawna odpowiedź:",
+  "Du skrev: {answer}": "Wpisano: {answer}",
+  "Videre": "Dalej",
+  "Runden er slut": "Runda zakończona",
+  "Rigtige": "Poprawne",
+  "Præcision": "Dokładność",
+  "Øv disse igen": "Przećwicz je ponownie",
+  "Spil igen": "Zagraj ponownie",
+  "Gentag fejl": "Przećwicz błędne odpowiedzi",
+  "Til start": "Do startu",
+  "Øv videre": "Ćwicz dalej",
+  "En/Et-træner – øv en eller et →": "En/Et-træner – ćwicz en lub et →",
+  "Tidsmaskinen – øv tider på dansk →": "Tidsmaskinen – ćwicz czasy w języku duńskim →",
+  "Pronomenmysteriet": "Tajemnica zaimków",
+  "Opklar sagen: hvem peger ordet på?": "Rozwiąż zagadkę: do kogo odnosi się to słowo?",
+  "Subjekt eller objekt": "Podmiot czy dopełnienie",
+  "Min, mit eller mine": "Min, mit czy mine",
+  "Sin eller hans?": "Sin czy hans?",
+  "Den, det eller de?": "Den, det czy de?",
+  "Nogen, nogle eller noget?": "Nogen, nogle czy noget?",
+  "Demonstrativsporet": "Zaimki wskazujące",
+  "Træn sætningsled → Ordstillingsdetektiven": "Przećwicz części zdania → Ordstillingsdetektiven",
+  "Usikker på en- og et-ord? → En/Et-træner": "Nie wiesz, kiedy użyć en lub et? → En/Et-træner",
+  "Træn mængdeord → Bøjningsværkstedet": "Przećwicz wyrażenia ilościowe → Bøjningsværkstedet",
+  "Træn bøjning → Bøjningsværkstedet": "Przećwicz odmianę wyrazów → Bøjningsværkstedet",
+  "Der er ingen opgaver til dette valg. Vælg et andet niveau.": "Dla tego wyboru nie ma zadań. Wybierz inny poziom.",
+  "Hvem ejer hvad": "Do kogo co należy?",
+  "Subjekt": "Podmiot",
+  "Ejer": "Właściciel",
+  "Ejet": "Przedmiot posiadania",
+  "Sag {n} · {mode}": "Sprawa {n} · {mode}",
+  "Sagen er afsluttet": "Sprawa rozwiązana",
+  "Pronomenmysteriet: øv danske pronominer": "Pronomenmysteriet: przećwicz duńskie zaimki",
+  "Pronomenmysteriet gør pronominer til en detektivsag: gratis øvelser på A2–B2-niveau, hvor du opklarer, hvilket ord der passer. Du træner jeg eller mig, min, mit eller mine, og det drilske sin eller hans, hvor kun sammenhængen afslører det rigtige svar. Du øver også den, det eller de, og forskellen på nogen, nogle og noget. Hver opgave er en lille sag, du skal løse ved at læse sætningen omhyggeligt.": "W grze Pronomenmysteriet zaimki stają się detektywistycznymi zagadkami. Dzięki bezpłatnym ćwiczeniom na poziomie A2–B2 dowiesz się, które słowo pasuje do zdania. Przećwiczysz jeg lub mig, min, mit lub mine oraz trudny wybór między sin i hans, gdzie tylko kontekst wskazuje właściwą odpowiedź. Przećwiczysz również den, det i de oraz różnice między nogen, nogle i noget. Każde zadanie to mała sprawa, którą rozwiążesz, uważnie czytając zdanie.",
+  "Ofte stillede spørgsmål": "Najczęściej zadawane pytania",
+  "Hvornår bruger man sin i stedet for hans?": "Kiedy używa się sin zamiast hans?",
+  "Sin bruges, når noget tilhører sætningens eget subjekt, og subjektet er han, hun, den, det eller et navn: Peter vasker sin bil betyder hans egen bil.": "Użyj sin, gdy coś należy do podmiotu tego samego zdania, a podmiotem jest han, hun, den, det lub imię: Peter vasker sin bil oznacza, że Peter myje swój własny samochód.",
+  "Hvad er forskellen på nogen og nogle?": "Jaka jest różnica między nogen a nogle?",
+  "I skrift betyder nogle noget i positive udsagn (Jeg har nogle venner), mens nogen betyder noget i spørgsmål og benægtelser (Har du nogen børn?) eller nogen som person.": "W języku pisanym nogle oznacza nieokreśloną liczbę osób lub rzeczy w zdaniach twierdzących (Jeg har nogle venner), a nogen wyraża nieokreśloną liczbę w pytaniach i przeczeniach (Har du nogen børn?) lub oznacza nieokreśloną osobę.",
+  "Hvornår er det den, og hvornår det?": "Kiedy używa się den, a kiedy det?",
+  "Det følger navneordets køn: den for en-ord (bilen – den) og det for et-ord (huset – det).": "Forma zależy od rodzaju rzeczownika: den dla rzeczowników rodzaju wspólnego en (bilen – den), a det dla rodzaju nijakiego et (huset – det).",
+  "Hvilket niveau er Pronomenmysteriet til?": "Jaki jest poziom gry Pronomenmysteriet?",
+  "Spillet passer til A2–B2-niveau, fra de grundlæggende pronominer til de svære sin/hans-sager.": "Gra jest przeznaczona dla osób na poziomie A2–B2: od podstawowych zaimków po trudniejsze zagadki z sin i hans.",
+  "Read the guide in English: Danish pronouns →": "Przeczytaj po angielsku: przewodnik po duńskich zaimkach →",
+  "Ordstillingsdetektiven – øv dansk ordstilling →": "Ordstillingsdetektiven – przećwicz duński szyk wyrazów →"
+};
+  for(const key of Object.keys(pairs))pairs[key].push(polishPairs[key]);
+  const notes={da:{},en:{},uk:{},pl:{}};
   for(const rows of Object.values(root.PRONOMEN_DATA||{}))for(const item of rows){
     if(!item.note)continue;
     notes.da[item.id]=item.note;
     notes.en[item.id]=(root.PronomenLocaleNotes?.[item.note]||[])[0]??null;
     notes.uk[item.id]=(root.PronomenLocaleNotes?.[item.note]||[])[1]??null;
+    notes.pl[item.id]=(root.PronomenLocaleNotes?.[item.note]||[])[2]??null;
   }
-  function get(){const s=root.Sjovt;const l=s&&s.locale&&s.locale.get();return l==='en'||l==='uk'?l:'da';}
-  function t(s,vars={},lang=get()){return (lang==='da'?s:((pairs[s]||[])[lang==='uk'?1:0]||s)).replace(/\{(\w+)\}/g,(_,k)=>typeof vars[k]==='function'?vars[k]():vars[k]??'');}
+  function get(){const s=root.Sjovt;const l=s&&s.locale&&s.locale.get();return l==='en'||l==='uk'||l==='pl'?l:'da';}
+  function t(s,vars={},lang=get()){return (lang==='da'?s:((pairs[s]||[])[lang==='pl'?2:lang==='uk'?1:0]||s)).replace(/\{(\w+)\}/g,(_,k)=>typeof vars[k]==='function'?vars[k]():vars[k]??'');}
   const bindings=new Map();
   function track(node,attr,fn){if(!bindings.has(node))bindings.set(node,{});bindings.get(node)[attr]=fn;fn();}
   function bind(node,s,vars={},attr='textContent'){track(node,attr,()=>{if(attr==='textContent'){node.textContent=t(s,vars);node.lang=get();}else node.setAttribute(attr,t(s,vars));});return node;}
@@ -219,7 +322,7 @@
   function paint(){for(const [node,attrs] of bindings){if(!node.isConnected){bindings.delete(node);continue;}for(const fn of Object.values(attrs))fn();}}
   if(root.addEventListener)root.addEventListener('sd:localechange',paint);
   function computed(n,fn,a='textContent'){track(n,a,()=>{if(a==='textContent'){n.textContent=fn();n.lang=get();}else n.setAttribute(a,fn());});}
-  function gloss(node,item){track(node,'gloss',()=>{const l=get(),g=root.PronomenLocaleGloss?.[item.id]; const uk=l==='uk'&&g?.source===item.gloss_en&&g.uk; node.textContent=uk||item.gloss_en; node.lang=uk?'uk':'en';});}
+  function gloss(node,item){track(node,'gloss',()=>{const l=get(),g=root.PronomenLocaleGloss?.[item.id]; const translated=(l==='uk'||l==='pl')&&g?.source===item.gloss_en&&g[l]; node.textContent=translated||item.gloss_en; node.lang=translated?l:'en';});}
   function unbind(n,a){const v=bindings.get(n);if(v)delete v[a];}
   root.PronomenLocale={get,t,bind,note,noteText,paint,notes,pairs,unbind,computed,gloss};
 })(typeof window==='undefined'?globalThis:window);

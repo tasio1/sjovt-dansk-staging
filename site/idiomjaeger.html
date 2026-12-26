@@ -666,7 +666,7 @@ function ijMark(node,source){if(window.IdiomLocale)window.IdiomLocale.mark(node,
 function ijAttr(name,s){return 'data-ij-'+name+'="'+esc(s)+'" '+(name==='aria'?'aria-label':'placeholder')+'="'+esc(ijT(s))+'"';}
 function ijEntry(d,f,cls=''){const value=window.IdiomLocale?.field(d,f)??{text:d[f],lang:'en'};return '<span'+(cls?' class="'+esc(cls)+'"':'')+' data-ij-entry="'+esc(d.id+'|'+f)+'" lang="'+value.lang+'"'+(f==='t'&&ijCode()==='da'?' hidden':'')+'>'+esc((f==='t'?'→ ':'')+value.text)+'</span>';}
 function ijOpt(key,label,selected){return '<option value="'+esc(key)+'"'+(selected?' selected':'')+' data-ij-copy="'+esc(label)+'">'+esc(ijT(label))+'</option>';}
-function paintIdiom(){if(window.IdiomLocale)window.IdiomLocale.paint(document,DATA_BY_ID);const w=document.getElementById('ij-locale-warning');if(!w)return;const complete=window.IdiomLocale?.complete?.(DATA_BY_ID);const requested=window.Sjovt?.locale?.get()||'da';w.hidden=!!complete;const fallback='Nogle forklaringer mangler. Spillet kan stadig spilles på dansk og med de oprindelige engelske betydninger.';const msg=window.IdiomLocale?.t(fallback)??(requested==='uk'?'Деякі переклади недоступні. Оригінальні данські завдання й англійські значення залишаються доступними.':requested==='en'?'Some support translations are unavailable. Original Danish exercises and English meanings remain available.':fallback);if(!complete){if(w.textContent!==msg)w.textContent=msg;w.lang=requested;}}
+function paintIdiom(){if(window.IdiomLocale)window.IdiomLocale.paint(document,DATA_BY_ID);const w=document.getElementById('ij-locale-warning');if(!w)return;const requested=window.Sjovt?.locale?.get()||'da';const complete=requested==='pl'?window.IdiomLocale?.completePolish?.(DATA_BY_ID):window.IdiomLocale?.complete?.(DATA_BY_ID);w.hidden=!!complete;const fallback='Nogle forklaringer mangler. Spillet kan stadig spilles på dansk og med de oprindelige engelske betydninger.';const msg=requested==='pl'?'Niektóre objaśnienia są niedostępne. Nadal możesz rozwiązywać oryginalne duńskie zadania i korzystać z angielskich znaczeń.':window.IdiomLocale?.t(fallback)??(requested==='uk'?'Деякі переклади недоступні. Оригінальні данські завдання й англійські значення залишаються доступними.':requested==='en'?'Some support translations are unavailable. Original Danish exercises and English meanings remain available.':requested==='pl'?'Niektóre objaśnienia są niedostępne. Nadal możesz rozwiązywać oryginalne duńskie zadania i korzystać z angielskich znaczeń.':fallback);if(!complete){if(w.textContent!==msg)w.textContent=msg;w.lang=requested;}}
 function lvlBadge(l){return`<span class="lvl-badge sd-badge sd-badge--panel lvl-${l}">${l}</span>`;}
 function gapHTML(t){return esc(t).replace(/_____/g,'<span class="sd-gap" role="img" '+ijAttr('aria','mellemrum')+'></span>');}
 function catTag(c){return`<span class="tag cat">${ij(catDa(c))}</span>`;}
@@ -790,7 +790,7 @@ function applyFilter(){
     if(FILT.lvl!=='all'&&d.l!==FILT.lvl)return false;
     if(FILT.mast==='yes'&&!isMastered(d.id))return false;
     if(FILT.mast==='no'&&isMastered(d.id))return false;
-    if(FILT.q){const s=FILT.q.toLowerCase();if(!([d.d,d.m,window.IdiomSupportData?.[d.id]?.da?.m,window.IdiomSupportData?.[d.id]?.uk?.m].some(v=>typeof v==='string'&&v.toLowerCase().includes(s))))return false;}
+    if(FILT.q){const s=FILT.q.toLowerCase();if(!([d.d,d.m,window.IdiomSupportData?.[d.id]?.da?.m,window.IdiomSupportData?.[d.id]?.uk?.m,window.IdiomSupportData?.[d.id]?.pl?.m].some(v=>typeof v==='string'&&v.toLowerCase().includes(s))))return false;}
     return true;
   });
 }
@@ -1195,7 +1195,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   paintIdiom();
 });
 paintIdiom();
-if(window.IdiomLocale?.complete?.(DATA_BY_ID)&&window.IdiomSupportData)window.Sjovt?.locale?.markReady?.();
+if(window.IdiomLocale?.completePolish?.(DATA_BY_ID))window.Sjovt?.locale?.markReady?.(['da','en','uk','pl']);else if(window.IdiomLocale?.complete?.(DATA_BY_ID,'uk'))window.Sjovt?.locale?.markReady?.();
 </script>
 <script>
 /* ---- Sjovt Dansk integration (additive hooks only: fx, sprites, a11y; no game logic) ---- */

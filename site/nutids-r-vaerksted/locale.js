@@ -350,5 +350,122 @@ window.BatchLocale = {
         "cue": "Тут перед дієсловом стоїть «at». Тому вживається інфінітив."
       }
     }
+  },
+  "pl": {
+    "messages": {
+      "next": "Dalej",
+      "resultNext": "Zobacz wynik",
+      "resultTitle": "Runda zakończona",
+      "retry": "Przećwicz błędne odpowiedzi",
+      "back": "Wybierz rundę",
+      "related": "Ćwicz dalej",
+      "unavailable": "Nie udało się wczytać zadań. Spróbuj odświeżyć stronę.",
+      "counter": "Zadanie {n} z {total}",
+      "score": "Poprawnych odpowiedzi: {n} z {total}.",
+      "right": "Dobrze!",
+      "wrong": "Niezupełnie.",
+      "section": "Ortografia · A2–B1",
+      "title": "Warsztat końcówki -r w czasie teraźniejszym",
+      "introTitle": "Czy potrzebna jest końcówka -r?",
+      "introBefore": "Zastosuj test podstawienia: zastanów się, czy ",
+      "or": " czy ",
+      "introAfter": " pasuje gramatycznie. Pomiń znaczenie. Następnie zdecyduj, czy zmienić zaznaczone słowo.",
+      "meta": "8 zdań na rundę · 2 punkty za zdanie · Bez limitu czasu",
+      "question": "Przeczytaj zdanie",
+      "proofTitle": "1. Które słowo testowe pasuje?",
+      "proofNote": "Skup się tylko na gramatyce.",
+      "editTitle": "2. Poprawić czy zostawić?",
+      "related1": "Ćwicz duńską ortografię",
+      "related2": "Ćwicz czasy czasowników",
+      "round0": "Czas wolny",
+      "round1": "Szkoła",
+      "round2": "Praca",
+      "sentenceCounter": "Zdanie {n} z {total}",
+      "keep": "Zostaw: {word}",
+      "change": "Popraw na: {word}",
+      "proofRight": "Dobrze. Słowo testowe to {word}. {cue}",
+      "proofWrong": "Niezupełnie. Słowo testowe to {word}. {cue}",
+      "editRight": "Dobrze. {note}",
+      "editWrong": "Niezupełnie. {note}",
+      "noteKeep": "Słowo było już zapisane poprawnie.",
+      "notePresent": "Brakuje końcówki -r w czasie teraźniejszym.",
+      "noteInf": "Bezokolicznik nie przyjmuje końcówki -r czasu teraźniejszego.",
+      "points": "Punktów: {n} z {total}.",
+      "perfect": "Obie odpowiedzi poprawne w {n} z {total} zdań."
+    },
+    "items": {
+      "f1": {
+        "cue": "„Vi” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "f2": {
+        "cue": "Po „vil” czasownik stoi w bezokoliczniku."
+      },
+      "f3": {
+        "cue": "„De” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "f4": {
+        "cue": "Po „kan” czasownik stoi w bezokoliczniku."
+      },
+      "f5": {
+        "cue": "„Han” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "f6": {
+        "cue": "Po „skal” czasownik stoi w bezokoliczniku."
+      },
+      "f7": {
+        "cue": "„Hun” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "f8": {
+        "cue": "Tutaj przed czasownikiem stoi „at”. Dlatego używany jest bezokolicznik."
+      },
+      "s1": {
+        "cue": "„Læreren” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "s2": {
+        "cue": "Po „skal” czasownik stoi w bezokoliczniku."
+      },
+      "s3": {
+        "cue": "„De” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "s4": {
+        "cue": "Po „kan” czasownik stoi w bezokoliczniku."
+      },
+      "s5": {
+        "cue": "„Hun” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "s6": {
+        "cue": "Tutaj przed czasownikiem stoi „at”. Dlatego używany jest bezokolicznik."
+      },
+      "s7": {
+        "cue": "„Vi” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "s8": {
+        "cue": "Po „vil” czasownik stoi w bezokoliczniku, nawet gdy między nimi stoi „gerne”."
+      },
+      "a1": {
+        "cue": "„Kollegaen” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "a2": {
+        "cue": "Po „skal” czasownik stoi w bezokoliczniku."
+      },
+      "a3": {
+        "cue": "„Chefen” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "a4": {
+        "cue": "Po „kan” czasownik stoi w bezokoliczniku."
+      },
+      "a5": {
+        "cue": "„Jeg” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "a6": {
+        "cue": "Po „vil” czasownik stoi w bezokoliczniku."
+      },
+      "a7": {
+        "cue": "„De” jest podmiotem. Czasownik stoi w czasie teraźniejszym."
+      },
+      "a8": {
+        "cue": "Tutaj przed czasownikiem stoi „at”. Dlatego używany jest bezokolicznik."
+      }
+    }
   }
 };

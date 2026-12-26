@@ -1,4 +1,4 @@
-// Stable ID support copy; assessed text and answers remain unchanged.
+// Support-language catalog; assessed source remains unchanged.
 window.LaeseLocale = {
   "da": {
     "messages": {
@@ -984,6 +984,335 @@ window.LaeseLocale = {
       },
       "art-gaekkebrev-c8": {
         "note": "Доповнення: наслідок однаковий, якщо відправника не вгадали або вгадали неправильно."
+      }
+    }
+  },
+  "pl": {
+    "messages": {
+      "title": "Czytanie ze zrozumieniem",
+      "menu": "Menu",
+      "small": "Mniejszy tekst",
+      "large": "Większy tekst",
+      "paper": "Papier: {paper}",
+      "changePaper": "Papier: {paper}. Zmień kolor papieru",
+      "light": "Jasny",
+      "sepia": "Sepia",
+      "dark": "Ciemny",
+      "soundOn": "Dźwięk włączony",
+      "soundOff": "Dźwięk wyłączony",
+      "sound": "Włącz lub wyłącz dźwięk",
+      "start": "Start",
+      "play": "Graj",
+      "exercise": "Ćwiczenie",
+      "level": "Poziom",
+      "disclaimer": "Ćwiczenia w formacie Prøve i Dansk 3, nie są oficjalnymi materiałami egzaminacyjnymi.",
+      "reset": "Wyzeruj postępy",
+      "resetConfirm": "Wyzerować wszystkie postępy w czytaniu ze zrozumieniem? Tej czynności nie można cofnąć.",
+      "resetDone": "Postępy zostały wyzerowane.",
+      "related": "Ćwicz dalej",
+      "relatedConj": "Spójniki – ćwicz łączenie zdań →",
+      "relatedAdv": "Przysłówki i spójniki – ćwicz przysłówki →",
+      "text": "Tekst",
+      "questions": "Pytania",
+      "prev": "Poprzednie",
+      "next": "Następne",
+      "prevQ": "Poprzednie pytanie (K)",
+      "nextQ": "Następne pytanie (J)",
+      "prevGap": "Poprzednia luka (K)",
+      "nextGap": "Następna luka (J)",
+      "footer": "Tekst ćwiczeniowy przygotowany do nauki języka. Dane i fakty udokumentowano — zobacz źródła.",
+      "footerSkim": "Godziny, ceny i zasady w ogłoszeniach to wartości ćwiczeniowe, nie prawdziwe informacje.",
+      "sources": "Źródła",
+      "booklet": "Broszura · {theme}",
+      "notices": "Ogłoszenia",
+      "jumpNotice": "Przejdź do ogłoszenia {n}: {heading}",
+      "result": "Wynik",
+      "unused": "Dwa akapity pozostały niewykorzystane.",
+      "score": "Punkty: {n}",
+      "accuracy": "Poprawne: {n}%",
+      "replay": "Zagraj ponownie",
+      "retry": "Przećwicz błędne odpowiedzi",
+      "finished": "Runda zakończona. Poprawne odpowiedzi: {right} z {total}.",
+      "seePara": "Zobacz akapit {n}",
+      "answer": "Poprawna odpowiedź:",
+      "seeResult": "Zobacz wynik",
+      "qHead": "Pytanie {n} z {total}",
+      "correct": "Poprawnie.",
+      "wrongAnswer": "Błędnie. Poprawna odpowiedź: {word}",
+      "seeNotice": "Zobacz ogłoszenie {heading}",
+      "yourAnswer": "Twoja odpowiedź",
+      "submit": "Odpowiedz",
+      "nudge": "Przejdź dalej i wróć do pytania na końcu.",
+      "gap": "Luka {n}",
+      "placed": "✓ wstawiono",
+      "notPlaced": "✗ nie pasuje tutaj",
+      "empty": "puste",
+      "gapFilled": "Luka {n}, uzupełniona",
+      "gapWrong": "Luka {n}, uzupełniona, nie pasuje",
+      "gapEmpty": "Luka {n}, pusta",
+      "insertHead": "Wstaw akapit · wstawiono {done} z {total}",
+      "insertPeek": "Wstaw akapit · {done}/{total}",
+      "insertWrong": "Akapit nie pasuje do luki {n}.",
+      "tryAgain": "Spróbuj ponownie",
+      "insertHint": "Wybierz akapit i wstaw go w lukę. Dwa akapity nie zostaną wykorzystane.",
+      "paragraphBank": "Akapity do wstawienia",
+      "selected": "✓ Wybrano",
+      "selectedPara": "Wybrano akapit {n}. Wybierz lukę w tekście.",
+      "selectedGap": "Wybrano lukę {n}. Wybierz akapit.",
+      "paragraphSelected": "Wybrano akapit. Wybierz lukę w tekście.",
+      "correctGap": "Poprawnie. Luka {n} jest uzupełniona.",
+      "wrongNote": "Błędnie. {note}",
+      "gapWord": "Luka {n}: {word}",
+      "gapOther": "Luka {n}: {word}, wybrano inne słowo",
+      "noWeak": "Nie ma słabych kategorii w tej rundzie.",
+      "weakest": "Najsłabsza kategoria: {types} (błędne: {miss} z {total}).",
+      "and": "i",
+      "kontrast": "kontrast",
+      "konsekvens": "skutek",
+      "praecisering": "doprecyzowanie",
+      "tilfoejelse": "dodanie informacji",
+      "tid": "czas",
+      "word": "Poprawne słowo:",
+      "clozeHead": "Luka {n} z {total} · Które słowo pasuje?",
+      "clozePeek": "Luka {n}/{total} · Które słowo pasuje?",
+      "clozeQuestion": "Które słowo pasuje do luki {n}?",
+      "wordBank": "Słowa do luki {n}",
+      "wrongWord": "Błędnie. Poprawne słowo: {word}. {note}",
+      "emptyLevel": "Brak tekstu na wybranym poziomie.",
+      "mode_skim": "Znajdź informację",
+      "mode_mc": "Przeczytaj i wybierz",
+      "mode_insert": "Wstaw akapit",
+      "mode_cloze": "Brakujące słowo",
+      "part_skim": "Czytanie ze zrozumieniem 1",
+      "part_mc": "Podtest 2A",
+      "part_insert": "Podtest 2B",
+      "part_cloze": "Podtest 3",
+      "listen": "Posłuchaj",
+      "listenAnswer": "Posłuchaj poprawnej odpowiedzi",
+      "listenExplanation": "Posłuchaj wyjaśnienia po duńsku",
+      "listenSentence": "Posłuchaj zdania",
+      "noVoice": "Nie znaleziono duńskiego głosu na tym urządzeniu",
+      "incomplete": "Wyjaśnienia są po duńsku, ponieważ nie udało się wczytać tłumaczenia."
+    },
+    "items": {
+      "art-ulven-q1": {
+        "note": "Liczby wynoszą 57 w 2023 r., 91 w 2024 r. i 239 w 2025 r., więc rosły każdego roku."
+      },
+      "art-ulven-q2": {
+        "note": "Około 35 z co najmniej 36 milionów koron przeznaczono na ogrodzenia; kwota obejmuje tylko odszkodowania i ogrodzenia."
+      },
+      "art-ulven-q3": {
+        "note": "W 2025 r. za nienaruszonymi ogrodzeniami zabito około 80 zwierząt, a państwo finansuje zabezpieczenie ogrodzeń przed wilkami."
+      },
+      "art-dialekter-q1": {
+        "note": "Tekst odróżnia Bornholm od Sønderjylland i Vendsyssel; szkoła w Nexø to miejsce, nie wynik."
+      },
+      "art-dialekter-q2": {
+        "note": "Izolacja jest wymieniona tylko jako fakt dotyczący regionu, nie jako udowodniona przyczyna; utworzenie centrum nie odpowiada na pytanie."
+      },
+      "art-dialekter-q3": {
+        "note": "System trenowano na niespełna 180 000 słów; milion był tylko celem. Wolontariusze opisują projekt, nie możliwości programu."
+      },
+      "art-efterskole-q1": {
+        "note": "30 911 to całkowita liczba uczniów w 2026/27, a 31 018 w 2025/26; 24 804 uczniów było w klasie dziesiątej."
+      },
+      "art-efterskole-q2": {
+        "note": "Wsparcie finansowe zależy od dochodu rodziców; długość pobytu jest prawdziwa, ale nie odpowiada na pytanie o wsparcie."
+      },
+      "art-efterskole-q3": {
+        "note": "Dotacja była uzależniona od wpłat uczniów; obliczenie finansowania na ucznia jest prawdziwe, ale nie było warunkiem."
+      },
+      "haefte-kolonihave-q01": {
+        "note": "W części Velkommen: biuro jest otwarte we wtorki od 17:00 do 18:00."
+      },
+      "haefte-kolonihave-q02": {
+        "note": "W części Vand og vanding: węża można używać tylko po 20:00."
+      },
+      "haefte-kolonihave-q03": {
+        "note": "W części Vand og vanding: krany otwiera się 1 kwietnia i zamyka 1 października."
+      },
+      "haefte-kolonihave-q04": {
+        "note": "W części Hække og beplantning: maksymalnie 1,5 metra od strony wspólnej ścieżki."
+      },
+      "haefte-kolonihave-q05": {
+        "note": "W części Fællesarbejde: pierwszy dzień to sobota, 12 kwietnia."
+      },
+      "haefte-kolonihave-q06": {
+        "note": "W części Fællesarbejde: niezgłoszona nieobecność kosztuje 300 kr."
+      },
+      "haefte-kolonihave-q07": {
+        "note": "W części Fælleshuset: klucz należy odebrać od komitetu domu w czwartek od 16:00 do 17:00."
+      },
+      "haefte-kolonihave-q08": {
+        "note": "W części Fælleshuset: wieczór po 17:00 kosztuje 350 kr."
+      },
+      "haefte-kolonihave-q09": {
+        "note": "W części Affald og storskrald: pierwsza sobota miesiąca od 10:00 do 12:00."
+      },
+      "haefte-kolonihave-q10": {
+        "note": "W części Sommerfesten: zapisz się najpóźniej 10 czerwca."
+      },
+      "haefte-kolonihave-q11": {
+        "note": "W części Venteliste og overdragelse: 150 kr rocznie."
+      },
+      "haefte-kolonihave-q12": {
+        "note": "W części Venteliste og overdragelse: około sześciu lat w Egebakken."
+      },
+      "haefte-kolonihave-q13": {
+        "note": "W części Byggeregler og overnatning: w Egebakken od 15 kwietnia do 15 października."
+      },
+      "haefte-kolonihave-q14": {
+        "note": "W części Byggeregler og overnatning: maksymalnie 60 m² zgodnie z planem miejskim Kopenhagi."
+      },
+      "haefte-kolonihave-q15": {
+        "note": "W części Kolonihaver i Danmark: stowarzyszenie powstało 11 maja 1908 r."
+      },
+      "haefte-rebildfest-q01": {
+        "note": "W części Velkommen og information: namiot jest otwarty od 9:00 do 17:00."
+      },
+      "haefte-rebildfest-q02": {
+        "note": "W części Program torsdag og fredag: wycieczka zaczyna się w piątek o 10:00."
+      },
+      "haefte-rebildfest-q03": {
+        "note": "W części Hovedprogrammet lørdag: otwarcie o 13:30."
+      },
+      "haefte-rebildfest-q04": {
+        "note": "W części Hovedprogrammet lørdag: program główny trwa od 14:00 do 16:30."
+      },
+      "haefte-rebildfest-q05": {
+        "note": "W części Billetter: bilet dla dorosłych przy wejściu kosztuje 120 kr."
+      },
+      "haefte-rebildfest-q06": {
+        "note": "W części Billetter: przedsprzedaż trwa do 25 czerwca włącznie."
+      },
+      "haefte-rebildfest-q07": {
+        "note": "W części Parkering: 60 kr za samochód."
+      },
+      "haefte-rebildfest-q08": {
+        "note": "W części Parkering: parking jest otwarty od 10:00 do 18:00."
+      },
+      "haefte-rebildfest-q09": {
+        "note": "W części Shuttlebus fra Skørping: autobus kursuje co 20 minut."
+      },
+      "haefte-rebildfest-q10": {
+        "note": "W części Mad og drikke: kiełbasa z pieczywem kosztuje 45 kr."
+      },
+      "haefte-rebildfest-q11": {
+        "note": "W części Børn og sport: baseball dla dzieci trwa od 12:00 do 14:00."
+      },
+      "haefte-rebildfest-q12": {
+        "note": "W części Frivillige: termin zgłoszenia przypada 20 czerwca."
+      },
+      "haefte-rebildfest-q13": {
+        "note": "W części Rebildfestens historie: pierwsze obchody w Rebild odbyły się w 1912 r."
+      },
+      "haefte-rebildfest-q14": {
+        "note": "W części Rebildfestens historie: około 80 hektarów przekazano państwu."
+      },
+      "haefte-rebildfest-q15": {
+        "note": "W części Rebildfestens historie: Walt Disney w 1961 r."
+      },
+      "art-samsoe-g1": {
+        "note": "Konkurrencen odnosi się do konkursu w 1997 r., a skiftet na końcu łączy się z kolejnym akapitem."
+      },
+      "art-samsoe-g2": {
+        "note": "Ejerskabet odpowiada na pytanie, kto posiada turbiny; landmøllerne musi wystąpić przed Havmøllerne er en anden sag."
+      },
+      "art-samsoe-g3": {
+        "note": "Po Indtil november 2018 następuje Men netop i november 2018, co łączy punkt w czasie z kontrastem."
+      },
+      "art-samsoe-g4": {
+        "note": "Ud over fjernvarmen nawiązuje do ciepłowni, a Omstillingen do zmiany ogrzewania."
+      },
+      "art-samsoe-g5": {
+        "note": "Poprzedni akapit zapowiada nowy cel; Nu ser øen frem mod 2030 go określa i kończy tekst."
+      },
+      "art-madspild-g1": {
+        "note": "Bevægelsen pojawia się po raz pierwszy na końcu wstępu, a Samme år wymaga podania roku w poprzednim akapicie."
+      },
+      "art-madspild-g2": {
+        "note": "Na pytanie o marnowanie żywności w duńskich domach odpowiadają dane gospodarstw domowych; I mellemtiden wymaga okresu 2011–2017."
+      },
+      "art-madspild-g3": {
+        "note": "Aplikacja pojawia się przed i po luce; end appen wyraża kontrast, który wymaga wcześniejszego opisu aplikacji."
+      },
+      "art-madspild-g4": {
+        "note": "Næsten ti år efter åbningen następuje po lutym 2016 r., a overskudsmad przygotowuje Overskudsvarer er også grundlaget."
+      },
+      "art-madspild-g5": {
+        "note": "Tallene i denne tekst odnosi się do wcześniej wspomnianych liczb; akapit zamyka tekst."
+      },
+      "art-bakken-c1": {
+        "note": "Czas: najpierw Kirsten Piil znajduje źródło, potem mieszkańcy Kopenhagi tam idą."
+      },
+      "art-bakken-c2": {
+        "note": "Doprecyzowanie: nemlig wyjaśnia, dlaczego mieszkańcy Kopenhagi chodzili do źródła — w mieście woda była złej jakości."
+      },
+      "art-bakken-c3": {
+        "note": "Kontrast: park uznaje się za najstarszy na świecie, ale 1583 r. to tylko legendarna data."
+      },
+      "art-bakken-c4": {
+        "note": "Czas: Fryderyk V nastąpił po Chrystianie V, który został królem w 1670 r.; 1746 r. jest późniejszy."
+      },
+      "art-bakken-c5": {
+        "note": "Kontrast: można oczekiwać opłaty za wstęp, ale Bakken informuje, że wejście jest bezpłatne."
+      },
+      "art-bakken-c6": {
+        "note": "Kontrast: nie ma opłaty za wstęp, ale w zamian płaci się za atrakcje."
+      },
+      "art-bakken-c7": {
+        "note": "Dodanie informacji: bezpłatny wstęp obejmuje także koncerty i rozrywkę dla dzieci."
+      },
+      "art-bakken-c8": {
+        "note": "Skutek: nikt nie płaci za wstęp, więc liczby odwiedzających nie można dokładnie policzyć."
+      },
+      "art-cykelsti-c1": {
+        "note": "Czas: wizja dotyczy 2045 r., dlatego 244 km w 2024 r. to tylko etap pośredni."
+      },
+      "art-cykelsti-c2": {
+        "note": "Czas: od otwarcia w 2012 r. powstały kolejne trasy."
+      },
+      "art-cykelsti-c3": {
+        "note": "Dodanie informacji: kolejna informacja z oceny tras."
+      },
+      "art-cykelsti-c4": {
+        "note": "Doprecyzowanie: dwa miejsca dokładnie określają przebieg mostu w Kopenhadze."
+      },
+      "art-cykelsti-c5": {
+        "note": "Kontrast: celem było 50%, ale udział wyniósł 43%."
+      },
+      "art-cykelsti-c6": {
+        "note": "Kontrast: jezdnie i przestrzenie dla pieszych zajmują dużo miejsca, a drogi i pasy rowerowe tylko 6%."
+      },
+      "art-cykelsti-c7": {
+        "note": "Dodanie informacji: 4% jest dodatkiem do 6%, nie częścią tej wartości."
+      },
+      "art-cykelsti-c8": {
+        "note": "Doprecyzowanie: 64 km stanowi część 401 km dróg rowerowych."
+      },
+      "art-gaekkebrev-c1": {
+        "note": "Dodanie informacji: przebiśnieg to obok wiersza kolejny element listu."
+      },
+      "art-gaekkebrev-c2": {
+        "note": "Skutek: list jest anonimowy lub ma kropki, więc odbiorca musi odgadnąć nadawcę."
+      },
+      "art-gaekkebrev-c3": {
+        "note": "Doprecyzowanie: zasadę jednej kropki na literę przedstawiono na przykładzie."
+      },
+      "art-gaekkebrev-c4": {
+        "note": "Czas: bindebrev jest znany od XVII w.; najstarszy znany gækkebrev pochodzi z 1770 r."
+      },
+      "art-gaekkebrev-c5": {
+        "note": "Kontrast: istnieje zwyczaj dotyczący Niedzieli Palmowej, ale nie ma reguły dotyczącej terminu."
+      },
+      "art-gaekkebrev-c6": {
+        "note": "Czas: najpierw odbiorca zgaduje, potem ustala się, kto jest winien jajko."
+      },
+      "art-gaekkebrev-c7": {
+        "note": "Kontrast: jeśli odgadnięto nadawcę, to on jest winien jajko; w przeciwnym razie winien je odbiorca."
+      },
+      "art-gaekkebrev-c8": {
+        "note": "Dodanie informacji: ten sam skutek obowiązuje, gdy nadawcy nie odgadnięto lub odgadnięto go błędnie."
       }
     }
   }

@@ -836,8 +836,9 @@ prog.finalBest=prog.finalBest||0;
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
 const localeCatalog=window.OrdstillingLocale||{};
-  if(localeCatalog.en?.messages&&localeCatalog.uk?.messages)window.Sjovt?.locale?.markReady?.();
-const lang=()=>{const l=window.Sjovt?.locale?.get()||'da';return localeCatalog[l]?.messages?l:'da';};
+  function plCatalogComplete(){const check=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>typeof a[k]==='string'?typeof b[k]==='string'&&b[k].trim():check(a[k],b[k]));return !!check(localeCatalog.en,localeCatalog.pl);}
+  if(localeCatalog.en?.messages&&localeCatalog.uk?.messages)window.Sjovt?.locale?.markReady?.(plCatalogComplete()?['da','en','uk','pl']:['da','en','uk']);
+const lang=()=>{const l=window.Sjovt?.locale?.get()||'da';return (l!=='pl'||plCatalogComplete())&&localeCatalog[l]?.messages?l:'da';};
 const escLocale=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function tr(key,vars={},fallback=''){let str=localeCatalog[lang()]?.messages?.[key]??localeCatalog.da?.messages?.[key]??fallback;return String(str).replace(/\{(\w+)\}/g,(_,k)=>String(vars[k]??''));}
 function ml(key,vars={},fallback=''){return '<span data-od-key="'+escLocale(key)+'" data-od-vars="'+escLocale(JSON.stringify(vars))+'" data-od-da="'+escLocale(fallback)+'" lang="'+lang()+'">'+escLocale(tr(key,vars,fallback))+'</span>';}
@@ -1278,7 +1279,7 @@ function finishSession(){
 
 /* ---------- boot ---------- */
 renderMap();
-function repaint(){paintLocale();const selected=window.Sjovt?.locale?.get()||"da",notice=$("od-locale-unavailable");notice.hidden=selected==="da"||!!localeCatalog[selected]?.messages;notice.lang=selected;notice.textContent=selected==="uk"?"Не вдалося завантажити переклад. Гра відображається данською.":"The translation could not be loaded. The game is shown in Danish.";const ri=rankFor();$("rankBadge").innerHTML=ml("rank",{name:tr("rank"+ri,{},RANKS[ri])},"Rang: {name}");}
+function repaint(){paintLocale();const selected=window.Sjovt?.locale?.get()||"da",notice=$("od-locale-unavailable");notice.hidden=selected==='da'||lang()===selected;notice.lang=selected;notice.textContent=selected==="pl"?"Nie udało się wczytać tłumaczenia. Gra jest wyświetlana po duńsku.":selected==="uk"?"Не вдалося завантажити переклад. Гра відображається данською.":"The translation could not be loaded. The game is shown in Danish.";const ri=rankFor();$("rankBadge").innerHTML=ml("rank",{name:tr("rank"+ri,{},RANKS[ri])},"Rang: {name}");}
 window.addEventListener('sd:localechange',repaint);
 window.addEventListener('DOMContentLoaded',()=>{labelStatic();repaint();});
 Sjovt.watchScreens('#mapScreen, #playScreen');

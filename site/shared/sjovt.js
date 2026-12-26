@@ -27,18 +27,20 @@
   function lsGet(k) { try { return win.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { win.localStorage.setItem(k, v); } catch (e) { /* storage blocked: choice lasts for this page only */ } }
   /* Shared support locale (pilot, independent of exercise language). */
-  var LOCALE_KEY = "sd.locale.v1", localeCodes = ["da", "en", "uk"];
+  var LOCALE_KEY = "sd.locale.v1", localeCodes = ["da", "en", "uk", "pl"];
   function validLocale(value) { return localeCodes.indexOf(value) !== -1 ? value : "da"; }
   var supportLocale = validLocale(lsGet(LOCALE_KEY));
   var chromeText = {
     da: { language:"Støttesprog", pilot:"Danske øvelser · vælg støttesprog", fallback:"Oversættelsen er ikke tilgængelig. Genindlæs siden." },
     en: { language:"Support language", pilot:"Danish exercises · choose support language", fallback:"Translation is unavailable on this page. Reload the page." },
-    uk: { language:"Мова пояснень", pilot:"Завдання данською · оберіть мову пояснень", fallback:"Переклад на цій сторінці недоступний. Оновіть сторінку." }
+    uk: { language:"Мова пояснень", pilot:"Завдання данською · оберіть мову пояснень", fallback:"Переклад на цій сторінці недоступний. Оновіть сторінку." },
+    pl: { language:"Język pomocniczy", pilot:"Ćwiczenia po duńsku · wybierz język pomocniczy", fallback:"Tłumaczenie jest niedostępne na tej stronie. Odśwież stronę." }
   };
   var navText={
     da:{menu:"Menu",openMenu:"Åbn menu",closeMenu:"Luk menu",games:"Spil",more:"Mere",blog:"Blog",english:"English",home:"MENU",homeNotice:""},
-    en:{menu:"Menu",openMenu:"Open menu",closeMenu:"Close menu",games:"Games",more:"More",blog:"Blog",english:"English guides",home:"MENU",homeNotice:"All 25 games have English and Ukrainian support. The exercises remain in Danish.",light:"LIGHT",dark:"DARK",toLight:"Switch to light mode",toDark:"Switch to dark mode",sound:"SOUND",muted:"SOUND ×",soundHelp:"Toggle sound effects (Danish read-aloud is unaffected)"},
-    uk:{menu:"Меню",openMenu:"Відкрити меню",closeMenu:"Закрити меню",games:"Ігри",more:"Більше",blog:"Блог",english:"Посібники англійською",home:"МЕНЮ",homeNotice:"Усі 25 ігор мають англійські й українські пояснення. Завдання залишаються данською.",light:"СВІТЛО",dark:"ТЕМНО",toLight:"Перейти до світлого режиму",toDark:"Перейти до темного режиму",sound:"ЗВУК",muted:"ЗВУК ×",soundHelp:"Увімкнути або вимкнути звукові ефекти (озвучення данською не змінюється)"}
+    en:{menu:"Menu",openMenu:"Open menu",closeMenu:"Close menu",games:"Games",more:"More",blog:"Blog",english:"English guides",home:"MENU",homeNotice:"All 25 games have English, Ukrainian and Polish support. The exercises remain in Danish.",light:"LIGHT",dark:"DARK",toLight:"Switch to light mode",toDark:"Switch to dark mode",sound:"SOUND",muted:"SOUND ×",soundHelp:"Toggle sound effects (Danish read-aloud is unaffected)"},
+    uk:{menu:"Меню",openMenu:"Відкрити меню",closeMenu:"Закрити меню",games:"Ігри",more:"Більше",blog:"Блог",english:"Посібники англійською",home:"МЕНЮ",homeNotice:"Усі 25 ігор мають англійські, українські й польські пояснення. Завдання залишаються данською.",light:"СВІТЛО",dark:"ТЕМНО",toLight:"Перейти до світлого режиму",toDark:"Перейти до темного режиму",sound:"ЗВУК",muted:"ЗВУК ×",soundHelp:"Увімкнути або вимкнути звукові ефекти (озвучення данською не змінюється)"},
+    pl:{menu:"Menu",openMenu:"Otwórz menu",closeMenu:"Zamknij menu",games:"Gry",more:"Więcej",blog:"Blog",english:"Poradniki po angielsku",home:"MENU",homeNotice:"Wszystkie 25 gier ma wsparcie w języku angielskim, ukraińskim i polskim. Ćwiczenia pozostają po duńsku.",light:"JASNY",dark:"CIEMNY",toLight:"Przełącz na jasny motyw",toDark:"Przełącz na ciemny motyw",sound:"DŹWIĘK",muted:"DŹWIĘK ×",soundHelp:"Włącz lub wyłącz efekty dźwiękowe (duńskie odczytywanie na głos pozostaje bez zmian)"}
   };
   function setLocale(code, persist) {
     code = validLocale(code);
@@ -54,7 +56,7 @@
     var select = doc.createElement("select"), notice = doc.createElement("span");
     label.className = "sd-locale";
     select.className = "sd-locale-select";
-    [["da","Dansk"],["en","English"],["uk","Українська"]].forEach(function(pair){
+    [["da","Dansk"],["en","English"],["uk","Українська"],["pl","Polski"]].forEach(function(pair){
       var option=doc.createElement("option");option.value=pair[0];option.textContent=pair[1];option.lang=pair[0];select.appendChild(option);
     });
     notice.className = "sd-locale-notice";
@@ -63,7 +65,7 @@
       var text=chromeText[supportLocale]; caption.textContent=text.language;caption.lang=supportLocale;
       select.value=supportLocale;select.lang=supportLocale;
       notice.lang=supportLocale;
-      notice.textContent=pilot==="home"?navText[supportLocale].homeNotice:(gameRoute()?root.hasAttribute("data-sd-locale-ready")?text.pilot:(supportLocale==="da"?"":text.fallback):pilot?text.pilot:(supportLocale==="da"?"":text.fallback));
+      notice.textContent=(pilot==="home"&&(" "+(root.getAttribute("data-sd-home-localized")||"")+" ").indexOf(" "+supportLocale+" ")!==-1)?navText[supportLocale].homeNotice:(gameRoute()?localeReady(supportLocale)?text.pilot:(supportLocale==="da"?"":text.fallback):pilot===true?text.pilot:(supportLocale==="da"?"":text.fallback));
       notice.hidden=!notice.textContent;
     }
     select.addEventListener("change",function(){setLocale(select.value,true);});
@@ -73,11 +75,12 @@
   /* One visible flag chooser. Flags are local inline SVG, while names retain
      their own language. Without the matching CSS, retain the native selector
      in the drawer (and pilot) rather than expose an unstyled mixed-version bar. */
-  var localeNames={da:"Dansk",uk:"Українська",en:"English"};
+  var localeNames={da:"Dansk",uk:"Українська",en:"English",pl:"Polski"};
   var flagArt={
     da:'<svg viewBox="0 0 37 28"><path fill="#c60c30" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg>',
     uk:'<svg viewBox="0 0 30 20"><path fill="#0057b7" d="M0 0h30v10H0z"/><path fill="#ffd700" d="M0 10h30v10H0z"/></svg>',
-    en:'<svg viewBox="0 0 60 30"><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path fill="#c8102e" d="M0 0l30 15h-4.5L0 2.25zM60 0L30 15v-2.25L55.5 0zM60 30L30 15h4.5L60 27.75zM0 30l30-15v2.25L4.5 30z"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>'
+    en:'<svg viewBox="0 0 60 30"><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path fill="#c8102e" d="M0 0l30 15h-4.5L0 2.25zM60 0L30 15v-2.25L55.5 0zM60 30L30 15h4.5L60 27.75zM0 30l30-15v2.25L4.5 30z"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>',
+    pl:'<svg viewBox="0 0 30 20"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#dc143c" d="M0 10h30v10H0z"/></svg>'
   };
   function flag(code){
     var holder=doc.createElement("span");holder.className="sd-flag-art";
@@ -90,8 +93,8 @@
   }
   function bindLocaleNotice(container,pilot){
     var notice=doc.createElement("p");notice.className="sd-locale-notice sd-locale-inline-notice";container.appendChild(notice);
-    function paint(){var t=chromeText[supportLocale];notice.lang=supportLocale;notice.textContent=pilot?t.pilot:(supportLocale==="da"?"":t.fallback);notice.hidden=!notice.textContent;}
-    win.addEventListener("sd:localechange",paint);paint();
+    function paint(){var t=chromeText[supportLocale];notice.lang=supportLocale;notice.textContent=gameRoute()?localeReady(supportLocale)?t.pilot:(supportLocale==="da"?"":t.fallback):pilot?t.pilot:(supportLocale==="da"?"":t.fallback);notice.hidden=!notice.textContent;}
+    win.addEventListener("sd:localechange",paint);win.addEventListener("sd:localeready",paint);paint();
     return notice;
   }
   function buildLocaleFlags(home) {
@@ -109,7 +112,7 @@
       button.addEventListener("click",function(){setLocale(code,true);if(full){compact.open=false;summary.focus();}});
       buttons.push(button);return button;
     }
-    ["da","uk","en"].forEach(function(code){wide.appendChild(option(code,false));panel.appendChild(option(code,true));});
+    ["da","uk","en","pl"].forEach(function(code){wide.appendChild(option(code,false));panel.appendChild(option(code,true));});
     compact.append(summary,panel);wrap.append(wide,compact);
     function paint(){
       var label=chromeText[supportLocale].language;wide.lang=panel.lang=supportLocale;
@@ -130,7 +133,7 @@
     if(e.key==="Escape"||e.key==="Tab")return;
     if(e.target&&e.target.closest&&e.target.closest(".sd-flags,.sd-locale-select"))e.stopImmediatePropagation();
   },true);
-  var locale = { get:function(){return supportLocale;}, set:function(code){return setLocale(code,true);}, bindSelect:bindLocaleSelect, flagsAvailable:flagsAvailable, bindNotice:bindLocaleNotice, gameTitle:gameTitle, markReady:markLocaleReady };
+  var locale = { get:function(){return supportLocale;}, set:function(code){return setLocale(code,true);}, bindSelect:bindLocaleSelect, flagsAvailable:flagsAvailable, bindNotice:bindLocaleNotice, gameTitle:gameTitle, markReady:markLocaleReady, isReady:function(code){return localeReady(validLocale(code));} };
   win.addEventListener("storage",function(e){if(e.key===LOCALE_KEY||e.key===null)setLocale(lsGet(LOCALE_KEY),false);});
   win.addEventListener("pageshow",function(e){if(e.persisted){var stored=lsGet(LOCALE_KEY);if(stored!==null)setLocale(stored,false);}});
   var osDark = win.matchMedia ? win.matchMedia("(prefers-color-scheme: dark)") : { matches: false };
@@ -1303,31 +1306,31 @@
 
   /* --------------------------------------------------------- site nav drawer */
   var NAV_GAMES = [
-    { t: "Adverbier og bindeord", u: "adverbs.html", en: "Adverbs and Linking Words", uk: "Прислівники й сполучні слова" },
-    { t: "Bøjningsværkstedet", u: "boejningsvaerkstedet/index.html", en: "Word Inflection Workshop", uk: "Майстерня словозміни" },
-    { t: "Dansk Mester", u: "danske-phraser/dansk-mester.html", en: "Danish Master", uk: "Майстер данської" },
-    { t: "Danske Antonymer", u: "danish-antonyms-game.html", en: "Danish Antonyms", uk: "Данські антоніми" },
-    { t: "En/Et-træner", u: "en-og-et/index.html", en: "En/Et Trainer", uk: "Тренажер en/et" },
-    { t: "Forbindeord", u: "forbindenor/Forbindenor.html", en: "Linking Words", uk: "Слова-зв’язки" },
-    { t: "Idiomjægeren", u: "idiomjaeger.html", en: "Idiom Hunter", uk: "Мисливець за ідіомами" },
-    { t: "Konjunktion Crush", u: "konjunktioner/konjunktioner.html", en: "Conjunction Crush", uk: "Сполучники: головоломка" },
-    { t: "Magiske Verber", u: "magiske_verber.html", en: "Magic Verbs", uk: "Чарівні дієслова" },
-    { t: "Ordstillingsdetektiven", u: "ordstilling-detektiv/index.html", en: "Word Order Detective", uk: "Детектив порядку слів" },
-    { t: "Præpositionsmester", u: "dansk-praepositioner.html", en: "Preposition Master", uk: "Майстер прийменників" },
-    { t: "Pronomenmysteriet", u: "pronomenmysteriet/index.html", en: "Pronoun Mystery", uk: "Загадка займенників" },
-    { t: "Sætningsmaskinen", u: "saetningsmaskinen/index.html", en: "Sentence Builder", uk: "Конструктор речень" },
-    { t: "Tidsmaskinen", u: "tidsmaskinen/index.html", en: "Time Machine", uk: "Машина часу" },
-    { t: "Verb-glosekort", u: "danish_flashcards/danish_flashcards_game/index.html", en: "Verb Flashcards", uk: "Картки дієслів" },
-    { t: "Tal og tid", u: "tal-og-tid/index.html", en: "Numbers and Time", uk: "Числа й час" },
-    { t: "Læseforståelse", u: "laeseforstaaelse/index.html", en: "Reading Comprehension", uk: "Розуміння прочитаного" },
-    { t: "Kort og vej", u: "kort-og-vej/index.html", en: "Maps and Directions", uk: "Карти й напрямки" },
-    { t: "Sammensatte ord", u: "sammensatte-ord/index.html", en: "Compound Words", uk: "Складні слова" },
-    { t: "Beskedjagten", u: "beskedjagten/index.html", en: "Message Hunt", uk: "Полювання на повідомлення" },
-    { t: "Faste makkerpar", u: "faste-makkerpar/index.html", en: "Word Partnerships", uk: "Сталі словосполучення" },
-    { t: "Butikslisten", u: "butikslisten/index.html", en: "Shopping List", uk: "Список покупок" },
-    { t: "Vælg et svar", u: "vaelg-et-svar/index.html", en: "Choose a Reply", uk: "Обери відповідь" },
-    { t: "Nutids-r-værksted", u: "nutids-r-vaerksted/index.html", en: "Present-tense -r Workshop", uk: "Майстерня закінчення -r" },
-    { t: "Falske venner", u: "falske-venner/index.html", en: "False Friends", uk: "Хибні друзі перекладача" }
+    { t: "Adverbier og bindeord", u: "adverbs.html", en: "Adverbs and Linking Words", uk: "Прислівники й сполучні слова", pl: "Przysłówki i spójniki" },
+    { t: "Bøjningsværkstedet", u: "boejningsvaerkstedet/index.html", en: "Word Inflection Workshop", uk: "Майстерня словозміни", pl: "Warsztat odmiany wyrazów" },
+    { t: "Dansk Mester", u: "danske-phraser/dansk-mester.html", en: "Danish Master", uk: "Майстер данської", pl: "Mistrz duńskiego" },
+    { t: "Danske Antonymer", u: "danish-antonyms-game.html", en: "Danish Antonyms", uk: "Данські антоніми", pl: "Duńskie antonimy" },
+    { t: "En/Et-træner", u: "en-og-et/index.html", en: "En/Et Trainer", uk: "Тренажер en/et", pl: "Trener en/et" },
+    { t: "Forbindeord", u: "forbindenor/Forbindenor.html", en: "Linking Words", uk: "Слова-зв’язки", pl: "Słowa łączące" },
+    { t: "Idiomjægeren", u: "idiomjaeger.html", en: "Idiom Hunter", uk: "Мисливець за ідіомами", pl: "Łowca idiomów" },
+    { t: "Konjunktion Crush", u: "konjunktioner/konjunktioner.html", en: "Conjunction Crush", uk: "Сполучники: головоломка", pl: "Spójniki: łamigłówka" },
+    { t: "Magiske Verber", u: "magiske_verber.html", en: "Magic Verbs", uk: "Чарівні дієслова", pl: "Magiczne czasowniki" },
+    { t: "Ordstillingsdetektiven", u: "ordstilling-detektiv/index.html", en: "Word Order Detective", uk: "Детектив порядку слів", pl: "Detektyw szyku wyrazów" },
+    { t: "Præpositionsmester", u: "dansk-praepositioner.html", en: "Preposition Master", uk: "Майстер прийменників", pl: "Mistrz przyimków" },
+    { t: "Pronomenmysteriet", u: "pronomenmysteriet/index.html", en: "Pronoun Mystery", uk: "Загадка займенників", pl: "Zagadka zaimków" },
+    { t: "Sætningsmaskinen", u: "saetningsmaskinen/index.html", en: "Sentence Builder", uk: "Конструктор речень", pl: "Konstruktor zdań" },
+    { t: "Tidsmaskinen", u: "tidsmaskinen/index.html", en: "Time Machine", uk: "Машина часу", pl: "Wehikuł czasu" },
+    { t: "Verb-glosekort", u: "danish_flashcards/danish_flashcards_game/index.html", en: "Verb Flashcards", uk: "Картки дієслів", pl: "Fiszki czasowników" },
+    { t: "Tal og tid", u: "tal-og-tid/index.html", en: "Numbers and Time", uk: "Числа й час", pl: "Liczby i czas" },
+    { t: "Læseforståelse", u: "laeseforstaaelse/index.html", en: "Reading Comprehension", uk: "Розуміння прочитаного", pl: "Czytanie ze zrozumieniem" },
+    { t: "Kort og vej", u: "kort-og-vej/index.html", en: "Maps and Directions", uk: "Карти й напрямки", pl: "Mapy i kierunki" },
+    { t: "Sammensatte ord", u: "sammensatte-ord/index.html", en: "Compound Words", uk: "Складні слова", pl: "Wyrazy złożone" },
+    { t: "Beskedjagten", u: "beskedjagten/index.html", en: "Message Hunt", uk: "Полювання на повідомлення", pl: "Polowanie na wiadomości" },
+    { t: "Faste makkerpar", u: "faste-makkerpar/index.html", en: "Word Partnerships", uk: "Сталі словосполучення", pl: "Stałe związki wyrazowe" },
+    { t: "Butikslisten", u: "butikslisten/index.html", en: "Shopping List", uk: "Список покупок", pl: "Lista zakupów" },
+    { t: "Vælg et svar", u: "vaelg-et-svar/index.html", en: "Choose a Reply", uk: "Обери відповідь", pl: "Wybierz odpowiedź" },
+    { t: "Nutids-r-værksted", u: "nutids-r-vaerksted/index.html", en: "Present-tense -r Workshop", uk: "Майстерня закінчення -r", pl: "Warsztat końcówki -r" },
+    { t: "Falske venner", u: "falske-venner/index.html", en: "False Friends", uk: "Хибні друзі перекладача", pl: "Fałszywi przyjaciele" }
   ];
 
   function gameTitle(route, fallback, code) {
@@ -1342,10 +1345,22 @@
     var p=win.location.pathname;
     return NAV_GAMES && NAV_GAMES.some(function(g){return p.endsWith("/"+g.u)||(g.u.endsWith("/index.html")&&p.endsWith("/"+g.u.slice(0,-10)));});
   }
-  function paintLocaleCaption(){root.setAttribute("data-sd-ui-locale",root.hasAttribute("data-sd-locale-ready")?supportLocale:"da");}
-  function markLocaleReady(){
-    if(root.hasAttribute("data-sd-locale-ready"))return;
-    root.setAttribute("data-sd-locale-ready","");
+  /* Readiness contract: a game page calls Sjovt.locale.markReady(list) once its per-game
+     SjovtGameLocale catalog is complete. list=["da","en","uk","pl"] registers every locale in
+     it as ready; the legacy no-argument call (older games, pre-Polish) registers da/en/uk only,
+     so a locale missing from the registered set (e.g. pl on an unmigrated game) correctly falls
+     back to Danish instead of being reported as translated. */
+  var readyLocales = null;
+  function localeReady(code){ return readyLocales ? readyLocales.indexOf(code)!==-1 : code==="da"; }
+  function paintLocaleCaption(){root.setAttribute("data-sd-ui-locale",localeReady(supportLocale)?supportLocale:"da");}
+  function markLocaleReady(locales){
+
+    var list=Array.isArray(locales)&&locales.length?locales.filter(function(c){return localeCodes.indexOf(c)!==-1;}):["da","en","uk"];
+    if(list.indexOf("da")===-1)list.unshift("da");
+    var merged=localeCodes.filter(function(code){return list.indexOf(code)!==-1||(readyLocales&&readyLocales.indexOf(code)!==-1);});
+    if(readyLocales&&merged.join(" ")===readyLocales.join(" "))return;
+    readyLocales=merged;
+    root.setAttribute("data-sd-locale-ready",readyLocales.join(" "));
     paintLocaleCaption();
     notify("sd:localeready");
   }
@@ -1356,7 +1371,7 @@
     if(bar)bar.insertAdjacentElement("afterend",notice);else doc.body.insertBefore(notice,doc.body.firstChild);
     function paint(){
       notice.lang=supportLocale;notice.textContent=chromeText[supportLocale].fallback;
-      notice.hidden=supportLocale==="da"||root.hasAttribute("data-sd-locale-ready");
+      notice.hidden=supportLocale==="da"||localeReady(supportLocale);
     }
     win.addEventListener("sd:localechange",paint);win.addEventListener("sd:localeready",paint);paint();
   }
@@ -1381,7 +1396,8 @@
       "</div>";
     doc.body.appendChild(drawer);
     var localePanel = drawer.querySelector(".sd-drawer-panel");
-    var localeSelect = bindLocaleSelect(localePanel, home&&root.hasAttribute("data-sd-home-localized")?"home":root.hasAttribute("data-sd-locale-pilot"));
+
+    var localeSelect = bindLocaleSelect(localePanel, home?"home":root.hasAttribute("data-sd-locale-pilot"));
     localePanel.insertBefore(localeSelect.closest("label"), localePanel.querySelector(".sd-drawer-section"));
 
     var btn = doc.createElement("button");

@@ -87,6 +87,35 @@ window.MakkerLocale = {
     "round2": "На роботі",
     "gameName": "Сталі словосполучення"
   },
+  "pl": {
+    "section": "Warsztat słówek · A2–B1",
+    "title": "Słowa, które do siebie pasują",
+    "introBefore": "Po duńsku mówimy na przykład ",
+    "introAfter": ". Wybierz czasownik spośród trzech, który najlepiej pasuje do zdania.",
+    "roundMeta": "6 zdań na rundę · Bez limitu czasu",
+    "unavailable": "Nie udało się wczytać zadań. Spróbuj odświeżyć stronę.",
+    "question": "Wybierz słowo",
+    "counter": "Zadanie {n} z {total}",
+    "next": "Dalej",
+    "resultNext": "Zobacz wynik",
+    "back": "Wybierz rundę",
+    "help": "Podpowiedź",
+    "helpBody": "Słowa często łączą się w stałe wyrażenia. Przeczytaj całe zdanie i wypróbuj trzy czasowniki ze słowami wokół luki.",
+    "resultTitle": "Runda zakończona",
+    "score": "{n} z {total} poprawnych.",
+    "resultNote": "Spróbuj użyć niektórych z tych połączeń wyrazowych we własnych zdaniach.",
+    "retry": "Przećwicz błędne odpowiedzi",
+    "related": "Ćwicz dalej",
+    "related1": "Ćwicz wyrazy złożone w Warsztacie słówek",
+    "related2": "Ćwicz duńskie zwroty",
+    "right": "Dobrze!",
+    "wrong": "Niezupełnie. Spróbuj zapamiętać to połączenie wyrazowe.",
+    "pair": "Połączenie wyrazowe: ",
+    "round0": "W domu",
+    "round1": "Na zajęciach",
+    "round2": "W pracy",
+    "gameName": "Stałe połączenia wyrazowe"
+  },
   "explanations": {
     "en": {
       "H1": "You use a toothbrush to brush your teeth.",
@@ -127,6 +156,26 @@ window.MakkerLocale = {
       "A4": "Коли звертаються до кількох людей з особливої нагоди, виголошують промову.",
       "A5": "Скласти план означає визначити, як саме виконуватиметься робота.",
       "A6": "Дотриматися терміну означає завершити роботу вчасно."
+    },
+    "pl": {
+      "H1": "Zęby myje się szczoteczką do zębów.",
+      "H2": "Składając czyste ubrania, składa się je razem, żeby zajmowały mniej miejsca.",
+      "H3": "Wyprane ubrania wiesza się na sznurze do suszenia.",
+      "H4": "Słanie łóżka oznacza porządkowanie go po spaniu.",
+      "H5": "Kanapki na drugie śniadanie można zrobić z chleba żytniego.",
+      "H6": "Zmywanie oznacza mycie talerzy i sztućców.",
+      "S1": "Kiedy chcesz o coś zapytać, zadajesz pytanie.",
+      "S2": "Podnosisz rękę, żeby pokazać, że chcesz coś powiedzieć.",
+      "S3": "Robienie notatek oznacza zapisywanie ważnych informacji.",
+      "S4": "Słowo sprawdza się w słowniku, żeby poznać jego znaczenie.",
+      "S5": "Kiedy nauczyciel ma otrzymać twoje zadanie, oddajesz je.",
+      "S6": "Nauczenie się czegoś na pamięć oznacza zapamiętanie tego bez czytania.",
+      "A1": "Kiedy zespół spotyka się, żeby omówić pracę, odbywa się zebranie.",
+      "A2": "Informujesz kogoś, gdy musi otrzymać ważne informacje.",
+      "A3": "Przejęcie czyjejś zmiany oznacza tutaj pracę za tę osobę.",
+      "A4": "Kiedy zwracasz się do wielu osób z okazji szczególnego wydarzenia, wygłaszasz przemówienie.",
+      "A5": "Ułożenie planu oznacza ustalenie, jak coś zrobisz.",
+      "A6": "Dotrzymujesz terminu, kończąc pracę na czas."
     }
   },
   "settings": {
@@ -189,6 +238,26 @@ window.MakkerLocale = {
       "A4": "Ювілей",
       "A5": "Новий проєкт",
       "A6": "Важливий термін"
+    },
+    "pl": {
+      "H1": "Wieczorem",
+      "H2": "Czyste ubrania",
+      "H3": "Dzień prania",
+      "H4": "Rano",
+      "H5": "Jedzenie do szkoły",
+      "H6": "Po posiłku",
+      "S1": "Nowy temat",
+      "S2": "Na lekcji",
+      "S3": "Na kursie",
+      "S4": "W słowniku",
+      "S5": "Na szkolnym portalu",
+      "S6": "Na przedstawieniu",
+      "A1": "Planowanie",
+      "A2": "Opóźnienie",
+      "A3": "Kolega jest chory",
+      "A4": "Jubileusz",
+      "A5": "Nowy projekt",
+      "A6": "Ważny termin"
     }
   }
 };

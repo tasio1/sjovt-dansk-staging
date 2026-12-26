@@ -157,17 +157,18 @@ const verbs = [
 // Local support locale does not alter dictionary data, card selection or progress.
 const VERB=typeof VERB_LOCALE==='object'&&VERB_LOCALE?VERB_LOCALE:{strings:{},verbs:{},staticRows:[],faq:[]};
 const VERB_READY=typeof VERB_LOCALE==='object'&&verbs.every(v=>{const x=VERB.verbs?.[v.infinitive];return x&&x.noteEn&&x.noteUk&&x.gloss&&x.example;});
-if(VERB_READY)window.Sjovt?.locale?.markReady?.();
-function localeCode(){return VERB_READY&&window.Sjovt&&Sjovt.locale?Sjovt.locale.get():'da';}
-function tr(key,values={}){const pair=VERB.strings[key],loc=localeCode();const t=loc==='da'||!pair?key:pair[loc==='en'?0:1];return t.replace(/\{(\w+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(values,k)?String(values[k]):m);}
+const VERB_PL_READY=VERB_READY&&verbs.every(v=>{const x=VERB.verbs[v.infinitive];return x.glossPl&&x.examplePl&&x.notePl;})&&Object.values(VERB.strings).every(x=>x[2])&&VERB.faq.every(x=>x[3]);
+if(VERB_READY)window.Sjovt?.locale?.markReady?.(VERB_PL_READY?['da','en','uk','pl']:['da','en','uk']);
+function localeCode(){const l=VERB_READY&&window.Sjovt&&Sjovt.locale?Sjovt.locale.get():'da';return l==='pl'&&!VERB_PL_READY?'da':l;}
+function tr(key,values={}){const pair=VERB.strings[key],loc=localeCode();const t=loc==='da'||!pair?key:pair[loc==='en'?0:loc==='uk'?1:2];return t.replace(/\{(\w+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(values,k)?String(values[k]):m);}
 const originals=new Map();
-function glossLang(){return localeCode()==='uk'?'uk':'en';}
+function glossLang(){return ['uk','pl'].includes(localeCode())?localeCode():'en';}
 function paintCardLocale(){
     const card=cardWrapper.querySelector('.flashcard');if(!card)return;
     const verb=verbs[currentIndex],l=localeCode(),data=VERB.verbs[verb.infinitive];
-    const gloss=card.querySelector('.verb-gloss');gloss.textContent=l==='uk'?data.gloss:verb.translation;gloss.lang=glossLang();
-    const example=card.querySelector('.example-en');example.textContent=l==='uk'?data.example:verb.exampleEn;example.lang=glossLang();
-    const note=card.querySelector('.verb-note');if(note){note.textContent=l==='da'?verb.note:l==='en'?data.noteEn:data.noteUk;note.lang=l;}
+    const gloss=card.querySelector('.verb-gloss');gloss.textContent=l==='pl'?data.glossPl:l==='uk'?data.gloss:verb.translation;gloss.lang=glossLang();
+    const example=card.querySelector('.example-en');example.textContent=l==='pl'?data.examplePl:l==='uk'?data.example:verb.exampleEn;example.lang=glossLang();
+    const note=card.querySelector('.verb-note');if(note){note.textContent=l==='da'?verb.note:l==='en'?data.noteEn:l==='pl'?data.notePl:data.noteUk;note.lang=l;}
     card.querySelectorAll('[data-form-label]').forEach(e=>e.textContent=tr(e.dataset.formLabel));
     card.querySelectorAll('.dc-tts-button').forEach(e=>{e.setAttribute('aria-label',tr('Lyt'));e.title=tr('Lyt');e.lang=l;});
     card.setAttribute('aria-label',tr('Vend kortet'));
@@ -183,7 +184,7 @@ function paintScoreText(){
 function paintLocale(){
     const l=localeCode();document.querySelectorAll('.app-container,.sd-about,.sd-next').forEach(e=>e.lang=l);
     VERB.staticRows.forEach(([selector,key])=>{const e=document.querySelector(selector);if(e)e.textContent=tr(key);});
-    VERB.faq.forEach(([selector,en,uk])=>{const e=document.querySelector(selector);if(!e)return;if(!originals.has(e))originals.set(e,e.innerHTML);e.innerHTML=l==='da'?originals.get(e):l==='en'?en:uk;});
+    VERB.faq.forEach(([selector,en,uk,pl])=>{const e=document.querySelector(selector);if(!e)return;if(!originals.has(e))originals.set(e,e.innerHTML);e.innerHTML=l==='da'?originals.get(e):l==='en'?en:l==='pl'?pl:uk;});
     document.querySelector('.sd-next').setAttribute('aria-label',tr('Øv videre'));
     document.title=tr('Danske verber som flashcards – glosekort | Sjovt Dansk');
     const all=document.querySelector('#cefr-filter [data-level="All"]');if(all)all.textContent=tr('Alle');

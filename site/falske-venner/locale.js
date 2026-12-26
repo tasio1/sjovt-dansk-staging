@@ -320,5 +320,112 @@ window.BatchLocale = {
         "explanation": "Тут данське «fast» означає, що ціна не змінюється. Англійське «fast» означає швидкий."
       }
     }
+  },
+  "pl": {
+    "messages": {
+      "next": "Dalej",
+      "resultNext": "Zobacz wynik",
+      "resultTitle": "Runda zakończona",
+      "retry": "Przećwicz błędne odpowiedzi",
+      "back": "Wybierz rundę",
+      "related": "Ćwicz dalej",
+      "unavailable": "Nie udało się wczytać zadań. Spróbuj odświeżyć stronę.",
+      "counter": "Zadanie {n} z {total}",
+      "score": "Poprawnych odpowiedzi: {n} z {total}.",
+      "right": "Dobrze!",
+      "wrong": "Niezupełnie.",
+      "section": "Warsztat słów · A2–B1",
+      "title": "Fałszywi przyjaciele",
+      "introTitle": "Czy słowo wygląda na angielskie?",
+      "intro": "Fałszywi przyjaciele wyglądają jak angielskie słowa, ale po duńsku mają inne znaczenie. Przeczytaj zdanie i wybierz angielskie znaczenie zaznaczonego słowa.",
+      "meta": "Dla osób, które znają trochę angielski · 3 rundy · 6 zadań na rundę",
+      "question": "Co oznacza to słowo?",
+      "goal": "Wybierz znaczenie po angielsku.",
+      "helpTitle": "Wskazówka: przeczytaj kontekst",
+      "help": "Spójrz na słowa wokół zaznaczonego słowa. Czy zdanie dotyczy miejsca, osoby czy czynności? Wybierz znaczenie pasujące do sytuacji.",
+      "resultNote": "Spróbuj użyć zaznaczonych słów we własnych duńskich zdaniach.",
+      "related1": "Ćwicz utarte duńskie połączenia wyrazowe",
+      "related2": "Ćwicz duńskie zwroty",
+      "round0": "Codzienność",
+      "round1": "Praca i czas wolny",
+      "round2": "Powtórka",
+      "correct": "Poprawnie.",
+      "meaning": "Znaczenie tutaj: {meaning}",
+      "trap": "Angielska pułapka: {trap}"
+    },
+    "items": {
+      "h1": {
+        "setting": "W kuchni",
+        "explanation": "Tutaj duńskie „mad” oznacza jedzenie — coś, co się je. Angielskie „mad” oznacza zły, wściekły."
+      },
+      "h2": {
+        "setting": "W parku",
+        "explanation": "Tutaj duńskie „et barn” oznacza dziecko. Angielskie „barn” oznacza stodołę."
+      },
+      "h3": {
+        "setting": "Po sporcie",
+        "explanation": "Ciepła kąpiel, po duńsku „bad”, to mycie się. Angielskie „bad” oznacza zły, niedobry."
+      },
+      "h4": {
+        "setting": "O rodzinie",
+        "explanation": "Duńskie „gift” oznacza tu żonaty lub zamężna. Angielskie słowo „gift” oznacza prezent."
+      },
+      "h5": {
+        "setting": "Przy domu",
+        "explanation": "Duńskie „en have” to ogród, teren z roślinami. Angielski czasownik „have” może oznaczać mieć coś."
+      },
+      "h6": {
+        "setting": "Na zimnie",
+        "explanation": "Tutaj duńskie „kind” oznacza policzek. Angielskie „kind” może oznaczać miły, życzliwy."
+      },
+      "a1": {
+        "setting": "Na boisku",
+        "explanation": "Duńskie „en bold” to piłka, którą można kopnąć w grze. Angielskie „bold” może oznaczać odważny."
+      },
+      "a2": {
+        "setting": "Po sprzątaniu",
+        "explanation": "Tutaj „rent” to forma duńskiego „ren”: bez brudu, czysty. Angielskie „rent” może oznaczać czynsz za wynajem."
+      },
+      "a3": {
+        "setting": "W biurze",
+        "explanation": "Tutaj duńskie „en chef” oznacza kierownika w pracy. Osobę, która gotuje w restauracji, po duńsku nazywa się „en kok”."
+      },
+      "a4": {
+        "setting": "W pracy",
+        "explanation": "Duńskie „en fabrik” to miejsce, gdzie wytwarza się towary. Angielskie „fabric” oznacza tkaninę."
+      },
+      "a5": {
+        "setting": "Zatrudnienie",
+        "explanation": "Tutaj duńskie „fast” oznacza stały, w przeciwieństwie do tymczasowego. Angielskie „fast” oznacza szybki."
+      },
+      "a6": {
+        "setting": "W przyrodzie",
+        "explanation": "Tutaj duńskie „art” odnosi się do gatunku biologicznego motyli. Angielskie „art” oznacza sztukę."
+      },
+      "g1": {
+        "setting": "W supermarkecie",
+        "explanation": "Tutaj duńskie „mad” oznacza jedzenie na wycieczkę. Angielskie „mad” może oznaczać zły, wściekły."
+      },
+      "g2": {
+        "setting": "Przy szkole",
+        "explanation": "Wiek pokazuje, że duńskie „barn” oznacza dziecko. Angielskie „barn” oznacza stodołę."
+      },
+      "g3": {
+        "setting": "Po treningu",
+        "explanation": "Tutaj „et bad” oznacza mycie ciała po sporcie. Angielskie „bad” oznacza zły, niedobry."
+      },
+      "g4": {
+        "setting": "Latem",
+        "explanation": "Tutaj duńskie „have” oznacza ogród, miejsce z roślinami. Angielskie „to have” to czasownik."
+      },
+      "g5": {
+        "setting": "W szpitalu",
+        "explanation": "Duńskie „rent” opisuje ręcznik jako czysty, bez brudu. Angielskie „rent” może oznaczać czynsz za wynajem."
+      },
+      "g6": {
+        "setting": "W sklepie",
+        "explanation": "Tutaj duńskie „fast” oznacza, że cena się nie zmienia. Angielskie „fast” oznacza szybki."
+      }
+    }
   }
 };

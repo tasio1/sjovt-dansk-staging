@@ -315,8 +315,9 @@ try {
   'use strict';
   // Bind only explicit support elements; never re-render exercises on locale change.
   var catalog=window.LaeseLocale||{}, bindings=new Map();
-  if(catalog.en&&catalog.uk)window.Sjovt?.locale?.markReady?.();
-  function code(){var c=window.Sjovt?.locale?.get()||'da';return catalog[c]?.messages?c:'da';}
+  function plCatalogComplete(){const check=(a,b)=>a&&b&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>typeof a[k]==='string'?typeof b[k]==='string'&&b[k].trim():check(a[k],b[k]));return !!check(catalog.en,catalog.pl);}
+  if(catalog.en&&catalog.uk)window.Sjovt?.locale?.markReady?.(plCatalogComplete()?['da','en','uk','pl']:['da','en','uk']);
+  function code(){var c=window.Sjovt?.locale?.get()||'da';return (c!=='pl'||plCatalogComplete())&&catalog[c]?.messages?c:'da';}
   function tr(key,vars,fallback){var v=catalog[code()]?.messages?.[key]??catalog.da?.messages?.[key]??fallback??key;return String(v).replace(/\{(\w+)\}/g,function(_,k){return String(vars?.[k]??'');});}
   var pruneQueued=false;function pruneBindings(){for(var node of bindings.keys())if(!node.isConnected)bindings.delete(node);pruneQueued=false;}
   function bind(node,fn,attr){if(!node)return node;var a=attr||'text',rec=bindings.get(node)||{};rec[a]=fn;bindings.set(node,rec);paintOne(node,a,fn);if(!pruneQueued){pruneQueued=true;queueMicrotask(pruneBindings);}return node;}
@@ -1245,7 +1246,7 @@ try {
   [['.lf-brand','title'],['#screen-start h1','title'],['#btn-menu','menu'],['#btn-play','play'],['#ctl-level .lf-ctl-label','level'],['.lf-disclaimer','disclaimer'],['#btn-reset','reset'],['.sd-next-h','related'],['.sd-next li:first-child a','relatedConj'],['.sd-next li:last-child a','relatedAdv']].forEach(function(p){loc(document.querySelector(p[0]),p[1]);});
   [['#screen-start','start'],['#btn-fs-down','small'],['#btn-fs-up','large'],['#btn-sound','sound'],['#ctl-mode','exercise'],['#ctl-level','level'],['.sd-next','related'],['#lf-reader','text'],['#lf-panel','questions'],['#btn-prev','prevQ'],['#btn-next','nextQ']].forEach(function(p){loc(document.querySelector(p[0]),p[1],null,'aria-label');});
   ['prev','next'].forEach(function(key){var b=$('btn-'+key),span=document.createElement('span');Array.from(b.childNodes).filter(function(n){return n.nodeType===3;}).forEach(function(n){n.remove();});if(key==='prev')b.appendChild(span);else b.insertBefore(span,b.firstChild);loc(span,key,null,null,key==='prev'?' Forrige':'Næste ');});
-  if(!catalog.da){var notice=document.createElement('p');notice.className='lf-msg';document.querySelector('.lf-app').insertBefore(notice,$('screen-start'));function fallbackNotice(){var c=window.Sjovt?.locale?.get()||'da';notice.hidden=c==='da';notice.lang=c;notice.textContent=c==='uk'?'Переклад не завантажено; пояснення данською.':'Translation could not load; explanations are in Danish.';}fallbackNotice();window.addEventListener('sd:localechange',fallbackNotice);}
+  if(!catalog.da){var notice=document.createElement('p');notice.className='lf-msg';document.querySelector('.lf-app').insertBefore(notice,$('screen-start'));function fallbackNotice(){var c=window.Sjovt?.locale?.get()||'da';notice.hidden=c==='da';notice.lang=c;notice.textContent=c==='pl'?'Nie udało się wczytać tłumaczenia. Wyjaśnienia są po duńsku.':c==='uk'?'Переклад не завантажено; пояснення данською.':'Translation could not load; explanations are in Danish.';}fallbackNotice();window.addEventListener('sd:localechange',fallbackNotice);}
   applyReading();buildStart();window.addEventListener('sd:localechange',paint);
 })();
 </script>

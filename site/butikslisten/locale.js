@@ -110,5 +110,42 @@ window.BatchLocale = {
       "wrong2": "Товар не збігається. У списку вказано {target}."
     },
     "items": {}
+  },
+  "pl": {
+    "messages": {
+      "next": "Dalej",
+      "resultNext": "Zobacz wynik",
+      "resultTitle": "Runda zakończona",
+      "retry": "Przećwicz błędne odpowiedzi",
+      "back": "Wybierz dział",
+      "related": "Ćwicz dalej",
+      "unavailable": "Nie udało się wczytać zadań. Spróbuj odświeżyć stronę.",
+      "counter": "Zadanie {n} z {total}",
+      "score": "Poprawnych odpowiedzi: {n} z {total}.",
+      "right": "Dobrze!",
+      "wrong": "Niezupełnie.",
+      "section": "Codzienny duński · A1–A2",
+      "title": "Lista zakupów",
+      "introTitle": "Co włożyć do koszyka?",
+      "intro": "Przeczytaj jedną linijkę listy. Wybierz metkę z taką samą liczbą, jednostką i produktem. Metki są fikcyjne; nie trzeba niczego przeliczać.",
+      "meta": "6 zadań na dział · Bez limitu czasu",
+      "question": "Znajdź pasującą metkę",
+      "helpTitle": "Pomoc z jednostkami",
+      "gram": "gramy",
+      "kilo": "kilogramy",
+      "liter": "litry",
+      "milliliter": "mililitry.",
+      "packExplain": "określają, jak zapakowany jest produkt.",
+      "related1": "Czytaj krótkie wiadomości",
+      "related2": "Ćwicz liczby po duńsku",
+      "aisle0": "Owoce i warzywa",
+      "aisle1": "Produkty chłodzone",
+      "aisle2": "Artykuły spożywcze",
+      "rightTarget": "Poprawnie: {target}.",
+      "wrong0": "Liczba się nie zgadza. Na liście jest {target}.",
+      "wrong1": "Jednostka się nie zgadza. Na liście jest {target}.",
+      "wrong2": "Produkt się nie zgadza. Na liście jest {target}."
+    },
+    "items": {}
   }
 };

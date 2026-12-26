@@ -443,5 +443,153 @@ window.BatchLocale = {
         "explanationDa": "Книжку, у якій можна шукати слова, називають «en ordbog». Напишіть одним словом."
       }
     }
+  },
+  "pl": {
+    "messages": {
+      "next": "Dalej",
+      "resultNext": "Zobacz wynik",
+      "resultTitle": "Runda zakończona",
+      "retry": "Przećwicz błędne odpowiedzi",
+      "back": "Wybierz rundę",
+      "related": "Ćwicz dalej",
+      "unavailable": "Nie udało się wczytać zadań. Spróbuj odświeżyć stronę.",
+      "counter": "Zadanie {n} z {total}",
+      "score": "Poprawnych odpowiedzi: {n} z {total}.",
+      "right": "Dobrze!",
+      "wrong": "Niezupełnie.",
+      "section": "Warsztat słów · A2–B1",
+      "title": "Wyrazy złożone",
+      "menuTitle": "Wybierz rundę",
+      "intro": "Wybierz poprawną pisownię w sześciu zdaniach. Grasz bez limitu czasu.",
+      "modeLegend": "Tryb gry",
+      "modebuild": "Zbuduj słowo",
+      "buildNote": "Znajdź jedno wyrazowe złożenie.",
+      "modemixed": "Jedno słowo czy kilka?",
+      "mixedNote": "Odróżniaj wyrazy złożone od grup wyrazów.",
+      "play": "Graj",
+      "savedMisses": "Przećwicz moje błędy z ostatniego razu",
+      "reset": "Zresetuj wynik",
+      "hint": "Podpowiedź",
+      "listen": "Posłuchaj ponownie",
+      "speechNote": "Odczyt na głos jest niedostępny. Nadal możesz grać.",
+      "menu": "Menu",
+      "replay": "Zagraj ponownie",
+      "errorTitle": "Nie udało się wczytać gry",
+      "error": "Spróbuj odświeżyć stronę lub wróć do innych gier.",
+      "errorBack": "Powrót do Sjovt Dansk",
+      "ruleTitle": "Zapamiętaj zasadę",
+      "rule1": " to jedno wyrazowe złożenie. W ",
+      "rule2": " słowo ",
+      "rule3": " opisuje torbę, więc słowa piszemy osobno.",
+      "ruleLink": "Ćwicz też en i et",
+      "related1": "Ćwicz utarte połączenia wyrazowe w Warsztacie słów",
+      "related2": "Ćwicz en i et",
+      "choose": "Wybierz poprawną pisownię",
+      "last": "Ostatnia runda: {n} z {total} · {mode}",
+      "startOver": "Zacznij od nowa",
+      "rightExplain": "✓ Dobrze. {why}",
+      "wrongExplain": "✗ Niezupełnie. Poprawna odpowiedź to „{answer}”. {why}",
+      "mistakesDone": "Ćwiczenie błędów zakończone",
+      "briefScore": "{n} z {total}",
+      "resetConfirm": "Czy chcesz usunąć zapisany wynik Warsztatu słów?"
+    },
+    "items": {
+      "S001": {
+        "hintDa": "Czy to nazwa pewnego rodzaju filiżanki?",
+        "explanationDa": "Filiżankę do kawy nazywa się „en kaffekop”. Zapisz nazwę jednym słowem."
+      },
+      "S002": {
+        "hintDa": "Czy to konkretny rodzaj regału?",
+        "explanationDa": "Regał na książki nazywa się „en bogreol”. Zapisz nazwę jednym słowem."
+      },
+      "S003": {
+        "hintDa": "Jak nazywa się jedzenie, które zabiera się ze sobą?",
+        "explanationDa": "„Mad” i „pakke” tworzą jedno słowo: „madpakke”."
+      },
+      "S004": {
+        "hintDa": "Czy to nazwa miejsca dla autobusu?",
+        "explanationDa": "Przystanek dla autobusów nazywa się „et busstoppested”. Zapisz to jednym słowem."
+      },
+      "S005": {
+        "hintDa": "Czy to nazwa rodzaju kasku?",
+        "explanationDa": "Kask do jazdy na rowerze nazywa się „en cykelhjelm”. Zapisz to jednym słowem."
+      },
+      "S006": {
+        "hintDa": "Czy to konkretny rodzaj klucza?",
+        "explanationDa": "Klucz do domu nazywa się „en husnøgle”. To jedno słowo."
+      },
+      "S007": {
+        "hintDa": "Jak nazywa się butelka na wodę?",
+        "explanationDa": "„Vand” mówi, do czego służy butelka. „Vandflaske” zapisuje się jednym słowem."
+      },
+      "S008": {
+        "hintDa": "Czy to nazwa stołu, przy którym się je?",
+        "explanationDa": "Stół do posiłków nazywa się „et spisebord”. Zapisz to jednym słowem."
+      },
+      "S009": {
+        "hintDa": "Czy to nazwa lampki do określonego pojazdu?",
+        "explanationDa": "Lampka do roweru nazywa się „en cykellygte”. Zapisz to jednym słowem."
+      },
+      "S010": {
+        "hintDa": "Czy to kurtka na określoną pogodę?",
+        "explanationDa": "Kurtkę przeciwdeszczową nazywa się „en regnjakke”. To jedno słowo."
+      },
+      "S011": {
+        "hintDa": "Jak nazywa się bilet na pociąg?",
+        "explanationDa": "„Tog” i „billet” tworzą jedno słowo: „togbillet”."
+      },
+      "S012": {
+        "hintDa": "Czy to nazwa skrzynki na pocztę?",
+        "explanationDa": "Skrzynkę na pocztę nazywa się „en postkasse”. Zapisz to jednym słowem."
+      },
+      "S013": {
+        "hintDa": "Czy to nazwa rodzaju filiżanki, czy opis temperatury?",
+        "explanationDa": "„Varm” opisuje filiżankę. Dlatego „varm kop” to dwa słowa."
+      },
+      "S014": {
+        "hintDa": "Czy to mówi, do czego służy regał, czy jak duży jest?",
+        "explanationDa": "„Lille” opisuje wielkość regału. Zapisz „lille reol” jako dwa słowa."
+      },
+      "S015": {
+        "hintDa": "Czy to nazwa rodzaju butelki, czy opis temperatury?",
+        "explanationDa": "„Kold” opisuje, jaka jest butelka. Zapisz „kold flaske” jako dwa słowa."
+      },
+      "S016": {
+        "hintDa": "Czy „sort” opisuje kolor kota?",
+        "explanationDa": "„Sort” mówi, jakiego koloru jest kot. Zapisz „sort kat” jako dwa słowa."
+      },
+      "S017": {
+        "hintDa": "Czy długość opisuje stół?",
+        "explanationDa": "„Langt” opisuje stół. Zapisz „langt bord” jako dwa słowa."
+      },
+      "S018": {
+        "hintDa": "Czy grubość opisuje sweter?",
+        "explanationDa": "„Tyk” opisuje, jaki jest sweter. Zapisz „tyk trøje” jako dwa słowa."
+      },
+      "S019": {
+        "hintDa": "Czy to nazwa rodzaju książki?",
+        "explanationDa": "Książkę używaną w szkole można nazwać „en skolebog”. Zapisz to jednym słowem."
+      },
+      "S020": {
+        "hintDa": "Czy to nazwa rodzaju sklepu?",
+        "explanationDa": "Sklep piekarza można nazwać „en bagerbutik”. Zapisz to jednym słowem."
+      },
+      "S021": {
+        "hintDa": "Czy to rachunek od specjalisty określonego rodzaju?",
+        "explanationDa": "Rachunek od dentysty można nazwać „en tandlægeregning”. To jedno słowo."
+      },
+      "S022": {
+        "hintDa": "Czy to nazwa dyscypliny sportowej?",
+        "explanationDa": "Ta dyscyplina nazywa się „fodbold”. „Fod” i „bold” piszemy razem, jednym słowem."
+      },
+      "S023": {
+        "hintDa": "Czy to nazwa torby noszonej na plecach?",
+        "explanationDa": "Worek noszony na plecach nazywa się „en rygsæk”. To jedno słowo."
+      },
+      "S024": {
+        "hintDa": "Czy to nazwa konkretnego rodzaju książki?",
+        "explanationDa": "Książkę, w której można sprawdzać słowa, nazywa się „en ordbog”. Zapisz to jednym słowem."
+      }
+    }
   }
 };

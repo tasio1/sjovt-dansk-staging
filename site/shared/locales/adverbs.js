@@ -1,4 +1,4 @@
-// Built-in support copy; imported CSV and assessed corpus remain unchanged.
+// Support-language catalog; assessed source remains unchanged.
 window.AdverbsLocale = {
   "da": {
     "messages": {
@@ -429,6 +429,150 @@ window.AdverbsLocale = {
       },
       "ud": {
         "note": "Ud вживають для руху зсередини назовні. Коли хтось перебуває зовні, вживають ude."
+      }
+    }
+  },
+  "pl": {
+    "messages": {
+      "title": "Przysłówki i spójniki",
+      "import": "Importuj dane",
+      "importTitle": "Importuj dane CSV",
+      "review": "Powtórka",
+      "reviewTitle": "Powtórz zapisane słowa (R)",
+      "settings": "Ustawienia",
+      "csvInstruction": "Wklej CSV (kolumny: word, meaning, sentence_da, sentence_en, category, level, theme oraz opcjonalnie note). Oddziel wartości przecinkami lub tabulatorami.",
+      "csvPlaceholder": "Wklej tutaj CSV …",
+      "load": "Wczytaj dane",
+      "cancel": "Anuluj",
+      "settingsText": "Zarządzaj swoimi postępami. Dane są zapisywane w przeglądarce i pozostaną dostępne, chyba że je usuniesz lub korzystasz z trybu prywatnego.",
+      "export": "Eksportuj postępy",
+      "reset": "Wyzeruj postępy",
+      "close": "Zamknij",
+      "copyProgress": "Skopiuj swoje postępy (JSON) stąd:",
+      "reviewHelp": "Ćwicz zapisane słowa i pokonaj potwory błędów. Odpowiedz poprawnie trzy razy, aby usunąć słowo z powtórki.",
+      "startReview": "Rozpocznij powtórkę",
+      "resumeReview": "Kontynuuj powtórkę",
+      "endReview": "Zakończ powtórkę",
+      "points": "Punkty",
+      "level": "Poziom",
+      "streak": "Seria",
+      "accuracy": "Skuteczność",
+      "practised": "Przećwiczone słowa",
+      "weak": "Najsłabszy temat",
+      "saved": "Zapisane słowa",
+      "zone_time": "Czas",
+      "zone_place": "Miejsce",
+      "zone_manner": "Sposób",
+      "zone_frequency": "Częstotliwość",
+      "zone_connector": "Spójniki",
+      "zone_order": "Budowanie zdań",
+      "level_0": "Odkrywca",
+      "level_1": "Budowniczy",
+      "level_2": "Łącznik",
+      "level_3": "Biegły",
+      "level_4": "Mistrz",
+      "mode_MEANING": "Znajdź znaczenie",
+      "mode_GAP": "Uzupełnij lukę",
+      "mode_TRANSLATE": "Most tłumaczeniowy",
+      "mode_ORDER": "Szyk zdania",
+      "mode_CATEGORY": "Polowanie na części mowy",
+      "mode_CONNECTOR": "Pojedynek spójników",
+      "mode_LISTENING": "Posłuchaj i wybierz",
+      "mode_BOSS": "Runda z bossem",
+      "emptyZone": "Nie ma jeszcze słów w tej kategorii. Wybierz inny temat.",
+      "blank": "puste pole",
+      "listenWord": "Posłuchaj słowa",
+      "listenSentence": "Posłuchaj zdania",
+      "listenFull": "Posłuchaj całego zdania",
+      "noVoice": "Nie znaleziono duńskiego głosu na tym urządzeniu",
+      "orderInstruction": "Ułóż słowa w poprawnej kolejności, aby utworzyć zdanie:",
+      "undo": "Cofnij ostatnie słowo",
+      "check": "Sprawdź kolejność",
+      "preview": "Twoje zdanie:",
+      "reorderHelp": "Wybieraj słowa w poprawnej kolejności. Kliknij ponownie wybrane słowo, aby je usunąć.",
+      "catPrefix": "Do której grupy należy słowo",
+      "catSuffix": "?",
+      "cat_Time": "Czas",
+      "cat_Place": "Miejsce",
+      "cat_Manner": "Sposób",
+      "cat_Frequency": "Częstotliwość",
+      "cat_Cause/Effect": "Przyczyna i skutek",
+      "cat_Sentence": "Przysłówek zdaniowy",
+      "cat_Coordinating conjunction": "Spójnik współrzędny",
+      "cat_Subordinating conjunction": "Spójnik podrzędny",
+      "cat_Correlative conjunction": "Spójnik korelatywny",
+      "listenPrompt": "Posłuchaj zdania. Jakie słowo słyszysz?",
+      "listenFallback": "Na tym urządzeniu nie ma duńskiego głosu. Wybierz brakujące słowo:",
+      "right": "Poprawnie!",
+      "wrong": "Błędnie.",
+      "correctAnswer": "Poprawna odpowiedź to",
+      "danLabel": "Po duńsku:",
+      "engLabel": "Angielska podpowiedź:",
+      "next": "Dalej",
+      "reviewEmpty": "Brak zapisanych słów i błędów.",
+      "reviewRemaining": "Pozostałe poprawne odpowiedzi do opanowania tego słowa: {n}",
+      "reviewDone": "Powtórka zakończona!",
+      "back": "← Wróć",
+      "backPractice": "Wróć do ćwiczeń",
+      "loaded": "Wczytane wpisy: {n}.",
+      "invalidCSV": "Nie znaleziono poprawnych wpisów. Sprawdź plik CSV.",
+      "resetConfirm": "Czy chcesz wyzerować wszystkie postępy?",
+      "resetDone": "Postępy zostały wyzerowane.",
+      "importedNote": "Zaimportowane wyjaśnienie (język oryginalny):",
+      "aboutTitle": "Przysłówki i spójniki: buduj duńskie zdania",
+      "about": "Przysłówki i spójniki to darmowe ćwiczenia B1–B2, w których budujesz pełne duńskie zdania, nie tylko wybierasz słowo. Umieszczaj przysłówki, takie jak ikke, altid i desværre, w odpowiednich miejscach i łącz zdania za pomocą właściwych spójników. Pozycja przysłówka zależy od tego, czy występuje w zdaniu głównym czy podrzędnym, więc gra pomaga zobaczyć strukturę przed dokonaniem wyboru.",
+      "faq": "Często zadawane pytania",
+      "faq1": "Gdzie w zdaniu powinno znajdować się ikke?",
+      "faq1a": "W zdaniu głównym ikke stoi bezpośrednio po czasowniku (Jeg spiser ikke kød), ale w podrzędnym przed czasownikiem (fordi jeg ikke spiser kød).",
+      "faq2": "Co to jest przysłówek?",
+      "faq2a": "Przysłówek opisuje, jak, kiedy lub w jakim stopniu coś się dzieje. Przykłady to ikke, altid, desværre i meget.",
+      "faq3": "Dla jakiego poziomu jest gra?",
+      "faq3a": "Gra jest odpowiednia dla poziomu B1–B2, gdy przechodzisz od prostych do bardziej złożonych zdań.",
+      "faq4": "Gdzie mogę przeczytać więcej o położeniu ikke?",
+      "faq4a": "Artykuł na blogu szczegółowo wyjaśnia położenie ikke w zdaniach głównych i podrzędnych.",
+      "related": "Ćwicz dalej",
+      "related1": "Detektyw szyku zdania – ćwicz duński szyk →",
+      "related2": "Spójniki – ćwicz łączenie zdań →",
+      "fb_Time": "Przysłówki czasu wskazują, kiedy coś się dzieje lub jak długo trwa.",
+      "fb_Place": "Przysłówki miejsca wskazują, gdzie coś się dzieje lub dokąd się przemieszcza.",
+      "fb_Manner": "Przysłówki sposobu wskazują, w jaki sposób coś się dzieje.",
+      "fb_Frequency": "Przysłówki częstotliwości wskazują, jak często coś się dzieje.",
+      "fb_Cause/Effect": "Przysłówki takie jak derfor wskazują skutek tego, co właśnie zostało powiedziane.",
+      "fb_Sentence": "Przysłówki zdaniowe komentują całe zdanie i stoją blisko czasownika.",
+      "fb_Coordinating conjunction": "Spójniki współrzędne łączą dwa zdania główne bez zmiany szyku.",
+      "fb_Subordinating conjunction": "Spójniki podrzędne wprowadzają zdanie podrzędne.",
+      "fb_Correlative conjunction": "Spójniki korelatywne składają się z dwóch współdziałających słów."
+    },
+    "items": {
+      "alligevel": {
+        "note": "Alligevel to przysłówek zdaniowy: pokazuje, że coś dzieje się pomimo tego, co właśnie powiedziano."
+      },
+      "stadig": {
+        "note": "Stadig oznacza, że czynność nadal trwa. To przysłówek czasu, nie częstotliwości."
+      },
+      "fordi": {
+        "note": "Fordi to spójnik podrzędny wyrażający przyczynę. Wprowadza zdanie podrzędne."
+      },
+      "derfor": {
+        "note": "Derfor to przysłówek wskazujący skutek. Gdy stoi na początku zdania, czasownik następuje bezpośrednio po nim: „Derfor blev vi inde.”"
+      },
+      "når": {
+        "note": "Når stosuje się do czegoś, co dzieje się wielokrotnie lub w przyszłości. Przy jednorazowym wydarzeniu w przeszłości użyj da."
+      },
+      "da": {
+        "note": "Da stosuje się do czegoś, co wydarzyło się raz w przeszłości. Przy powtarzających się zdarzeniach użyj når."
+      },
+      "men": {
+        "note": "Men to spójnik współrzędny wyrażający przeciwstawienie. Szyk po men się nie zmienia."
+      },
+      "endnu": {
+        "note": "Endnu występuje często w przeczeniach: ikke … endnu oznacza, że coś jeszcze się nie wydarzyło."
+      },
+      "inde": {
+        "note": "Inde oznacza przebywanie w jakimś miejscu. Dla ruchu w kierunku miejsca użyj ind."
+      },
+      "ud": {
+        "note": "Ud oznacza ruch na zewnątrz. Gdy ktoś znajduje się na zewnątrz, użyj ude."
       }
     }
   }

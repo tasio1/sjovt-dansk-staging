@@ -113,5 +113,43 @@ window.BatchLocale = {
       "mapScore": "Ви правильно знайшли дорогу в {n} з {total} завдань."
     },
     "items": {}
+  },
+  "pl": {
+    "messages": {
+      "next": "Dalej",
+      "resultNext": "Zobacz wynik",
+      "resultTitle": "Runda zakończona",
+      "retry": "Przećwicz błędne odpowiedzi",
+      "back": "Wybierz mapę",
+      "related": "Ćwicz dalej",
+      "unavailable": "Nie udało się wczytać zadań. Spróbuj odświeżyć stronę.",
+      "counter": "Zadanie {n} z {total}",
+      "score": "Poprawnych odpowiedzi: {n} z {total}.",
+      "right": "Dobrze!",
+      "wrong": "Niezupełnie.",
+      "section": "Czytanie · A1–A2",
+      "title": "Mapy i kierunki",
+      "introTitle": "Czy znajdziesz drogę?",
+      "intro": "Znajdź punkt startowy na mapie. Przeczytaj trasę krok po kroku i wybierz, gdzie się znajdziesz.",
+      "meta": "6 zadań na mapę · Bez limitu czasu",
+      "question": "Gdzie się znajdziesz?",
+      "row": "Rząd",
+      "mapTip": "Północ jest w stronę górnego rzędu mapy. Przechodź pola po jednym.",
+      "helpTitle": "Pomoc z kierunkami",
+      "goStraight": "Idź dalej w tym samym kierunku.",
+      "turn": "Skręcaj względem kierunku, w którym idziesz, a nie względem krawędzi mapy.",
+      "related1": "Ćwicz przyimki",
+      "related2": "Spróbuj dłuższych duńskich tekstów",
+      "map0": "Centrum miasta",
+      "map1": "Przy porcie",
+      "map2": "W dzielnicy",
+      "mapCaption": "Mapa: {map}",
+      "mapCounter": "{n} / {total} · {map}",
+      "loadError": "Nie udało się wczytać map. Spróbuj odświeżyć stronę.",
+      "rightPath": "Dobrze! Kończysz w {target}. Trasa: {path}.",
+      "wrongPath": "Niezupełnie. Kończysz w {target}. Trasa: {path}.",
+      "mapScore": "Poprawną drogę znaleziono w {n} z {total} zadań."
+    },
+    "items": {}
   }
 };

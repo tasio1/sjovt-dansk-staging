@@ -1,4 +1,4 @@
-// Explicit support strings; item IDs do not change the assessed corpus.
+// Support-language catalog; assessed source remains unchanged.
 window.SaetningsLocale = {
   "da": {
     "messages": {
@@ -1098,6 +1098,373 @@ window.SaetningsLocale = {
       },
       "chain-10": {
         "note": "Умова з наслідком у майбутньому."
+      }
+    }
+  },
+  "pl": {
+    "messages": {
+      "title": "Konstruktor zdań",
+      "intro": "Buduj zdania z bloków słów: zdania podrzędne, pytania i nie tylko.",
+      "mode": "Tryb",
+      "level": "Poziom",
+      "play": "Graj",
+      "backStart": "Wróć do początku",
+      "back": "Wróć",
+      "sound": "DŹWIĘK",
+      "soundOff": "DŹWIĘK ✗",
+      "soundLabel": "Włącz lub wyłącz dźwięk",
+      "dark": "CIEMNY",
+      "darkLabel": "Przełącz na tryb ciemny",
+      "soon": "Wkrótce",
+      "m0": "Przesuń przysłówek",
+      "m1": "Zdanie główne w zdanie podrzędne",
+      "m2": "Zbuduj pytanie",
+      "m3": "Pytania pośrednie",
+      "m4": "Warsztat zdań względnych",
+      "m5": "Der czy det?",
+      "m6": "Łańcuch zdań",
+      "empty": "Brak ćwiczeń dla tego wyboru. Wybierz inny poziom.",
+      "right": "Poprawnie.",
+      "wrong": "Błędnie. Poprawna odpowiedź:",
+      "solution": "Poprawna odpowiedź:",
+      "next": "Dalej",
+      "exercise": "Zadanie",
+      "main": "Zdanie główne",
+      "sub": "Zdanie podrzędne",
+      "put": "Wstaw {word} tutaj",
+      "move": "Przesuń ten blok",
+      "block": "Blok {word}",
+      "order": "Ułóż słowa w poprawnej kolejności",
+      "remove": "Usuń {word}",
+      "blank": "puste pole",
+      "select": "Wybierz poprawny blok",
+      "finish": "Zdanie zbudowane",
+      "correct": "Poprawne",
+      "accuracy": "Skuteczność",
+      "review": "Przećwicz ponownie",
+      "again": "Zagraj ponownie",
+      "retry": "Przećwicz błędne odpowiedzi",
+      "home": "Wróć do początku",
+      "cross0": "Ćwicz przysłówki → Przysłówki i spójniki",
+      "cross1": "Ćwicz łączenie zdań → Spójniki",
+      "cross2": "Ćwicz szyk zdania → Detektyw szyku zdania",
+      "listen": "Posłuchaj",
+      "noVoice": "Nie znaleziono duńskiego głosu na tym urządzeniu",
+      "incomplete": "Wyjaśnienia są po duńsku, ponieważ nie udało się wczytać tłumaczenia.",
+      "light": "JASNY",
+      "lightLabel": "Przełącz na tryb jasny",
+      "aboutTitle": "Konstruktor zdań: buduj duńskie zdania z bloków słów",
+      "aboutText": "Konstruktor zdań to darmowe ćwiczenia A2–C1, w których układasz bloki słów, tworząc duńskie zdania. Ćwicz położenie ikke w zdaniach głównych i podrzędnych, przekształcanie zdania głównego w podrzędne oraz rozróżnianie pytań bezpośrednich i pośrednich. Samodzielne przesuwanie słów pomaga lepiej zrozumieć szyk niż samo wybieranie odpowiedzi.",
+      "faq": "Często zadawane pytania",
+      "faq1q": "Czym różni się pytanie bezpośrednie od pośredniego?",
+      "faq1a": "Pytanie bezpośrednie zaczyna się od czasownika (Taler du dansk?), a w pytaniu pośrednim wyraz pytający stoi na początku, po nim zwykły szyk (Jeg ved ikke, om du taler dansk).",
+      "faq2q": "Dlaczego ikke zmienia miejsce w zdaniu podrzędnym?",
+      "faq2a": "W zdaniu podrzędnym wprowadzonym przez fordi, at lub hvis, ikke stoi przed czasownikiem, a nie za nim jak w zdaniu głównym.",
+      "faq3q": "Co oznacza przekształcenie zdania głównego w podrzędne?",
+      "faq3a": "Polega na wprowadzeniu zdania słowem takim jak fordi lub at, co zmienia jego szyk, aby mogło być częścią większego zdania.",
+      "faq4q": "Dla jakiego poziomu jest Konstruktor zdań?",
+      "faq4a": "Gra obejmuje A2–C1, od prostego położenia ikke po bardziej złożone zdania podrzędne.",
+      "related": "Ćwicz dalej",
+      "related1": "Detektyw szyku zdania – ćwicz duński szyk →",
+      "related2": "Spójniki – ćwicz łączenie zdań →"
+    },
+    "items": {
+      "ikke-main-kommer": {
+        "note": "Po czasowniku w zdaniu głównym."
+      },
+      "ikke-sub-kommer": {
+        "note": "Przed odmienionym czasownikiem w zdaniu podrzędnym."
+      },
+      "ikke-main-arbejder": {
+        "note": "Słowo ikke znajduje się po czasowniku w zdaniu głównym."
+      },
+      "ikke-sub-arbejder": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym z fordi."
+      },
+      "ikke-main-spiser": {
+        "note": "Ikke następuje po odmienionym czasowniku."
+      },
+      "ikke-sub-spiser": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym z selvom."
+      },
+      "ikke-main-ringer": {
+        "note": "Po czasowniku w zdaniu głównym."
+      },
+      "ikke-sub-ringer": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym z hvis."
+      },
+      "altid-main": {
+        "note": "Po czasowniku w zdaniu głównym."
+      },
+      "altid-sub": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym z fordi."
+      },
+      "aldrig-main": {
+        "note": "Po czasowniku."
+      },
+      "aldrig-sub": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym."
+      },
+      "ofte-main": {
+        "note": "Po czasowniku."
+      },
+      "ofte-sub": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym z da."
+      },
+      "måske-main": {
+        "note": "Po czasowniku."
+      },
+      "måske-sub": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym z hvis."
+      },
+      "sandsynligvis-main": {
+        "note": "Po czasowniku."
+      },
+      "sandsynligvis-sub": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym z fordi."
+      },
+      "heldigvis-main": {
+        "note": "Po czasowniku."
+      },
+      "heldigvis-sub": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym z da."
+      },
+      "desværre-main": {
+        "note": "Po czasowniku."
+      },
+      "desværre-sub": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym z selvom."
+      },
+      "allerede-main": {
+        "note": "Po odmienionym czasowniku."
+      },
+      "allerede-sub": {
+        "note": "Przed odmienionym czasownikiem w zdaniu podrzędnym z da."
+      },
+      "ikke-har-gjort": {
+        "note": "Pomiędzy czasownikiem posiłkowym a imiesłowem."
+      },
+      "ikke-sub-har-gjort": {
+        "note": "Przed czasownikiem posiłkowym w zdaniu podrzędnym."
+      },
+      "altid-har": {
+        "note": "Po czasowniku posiłkowym."
+      },
+      "aldrig-vil": {
+        "note": "Po czasowniku modalnym."
+      },
+      "ofte-går": {
+        "note": "Po czasowniku, przed okolicznikiem."
+      },
+      "måske-var": {
+        "note": "Po czasowniku."
+      },
+      "sandsynligvis-kan": {
+        "note": "Po czasowniku modalnym."
+      },
+      "heldigvis-kunne": {
+        "note": "Po czasowniku modalnym."
+      },
+      "desværre-kunne": {
+        "note": "Po czasowniku modalnym."
+      },
+      "allerede-kan": {
+        "note": "Po czasowniku modalnym."
+      },
+      "ikke-drikker": {
+        "note": "Po czasowniku."
+      },
+      "ikke-sub-drikker": {
+        "note": "Przed czasownikiem w zdaniu podrzędnym."
+      },
+      "aldrig-lærer": {
+        "note": "Po czasowniku."
+      },
+      "altid-tager": {
+        "note": "Po czasowniku."
+      },
+      "ofte-mødes": {
+        "note": "Po czasowniku."
+      },
+      "ikke-køber": {
+        "note": "Po czasowniku."
+      },
+      "arb-ikke-fordi": {
+        "note": "W zdaniu podrzędnym z at, ikke poprzedza arbejder."
+      },
+      "kommer-i-morgen-at": {
+        "note": "Tutaj zdanie podrzędne z at ma taki sam szyk jak zdanie główne."
+      },
+      "regner-fordi": {
+        "note": "Zachowaj szyk w zdaniu podrzędnym z fordi."
+      },
+      "går-hvis": {
+        "note": "Zastosuj zwykły szyk w zdaniu podrzędnym z hvis."
+      },
+      "snør-når": {
+        "note": "Zastosuj zwykły szyk w zdaniu podrzędnym z når."
+      },
+      "ringede-da": {
+        "note": "Zastosuj zwykły szyk w zdaniu podrzędnym z da."
+      },
+      "snakkede-mens": {
+        "note": "Zastosuj zwykły szyk w zdaniu podrzędnym z mens."
+      },
+      "forlod-før": {
+        "note": "Zastosuj zwykły szyk w zdaniu podrzędnym z før."
+      },
+      "åbnede-efter": {
+        "note": "Zastosuj zwykły szyk w zdaniu podrzędnym z efter at."
+      },
+      "selvom-kender": {
+        "note": "Zastosuj zwykły szyk w zdaniu podrzędnym z selvom."
+      },
+      "q-yes-no-bor": {
+        "note": "Pytanie typu tak/nie zaczyna się od czasownika."
+      },
+      "q-hv-hvor-bor": {
+        "note": "Pytanie szczegółowe: wyraz pytający + czasownik + podmiot."
+      },
+      "q-hvem-står": {
+        "note": "Hvem jako podmiot: hvem + czasownik."
+      },
+      "q-hvad-spiser": {
+        "note": "Hvad: wyraz pytający + czasownik + podmiot."
+      },
+      "q-prep-med-hvem": {
+        "note": "Przyimek stoi na końcu."
+      },
+      "q-hvornår-kommer": {
+        "note": "Hvornår + czasownik + podmiot."
+      },
+      "q-hvorfor-ringer": {
+        "note": "Hvorfor + czasownik + podmiot."
+      },
+      "q-ja-nei-kommer": {
+        "note": "Pytanie typu tak/nie zaczyna się od czasownika."
+      },
+      "q-hvor-ligger": {
+        "note": "Pytanie o miejsce: hvor + czasownik."
+      },
+      "q-hvem-skriver": {
+        "note": "Hvem jako podmiot: wyraz pytający + czasownik + reszta."
+      },
+      "iq-hvem-der-kommer": {
+        "note": "Gdy hvem jest podmiotem, zazwyczaj następuje po nim der."
+      },
+      "iq-om-kommer": {
+        "note": "Wprowadź pośrednie pytanie tak/nie za pomocą om, bez inwersji."
+      },
+      "iq-hvor-bor": {
+        "note": "Wyraz pytający bez der ani inwersji."
+      },
+      "iq-hvad-hedder": {
+        "note": "Hvad jako dopełnienie, bez inwersji."
+      },
+      "iq-hvornår-går": {
+        "note": "Wyraz pytający + zwykły szyk zdania."
+      },
+      "iq-hvorfor-ringer": {
+        "note": "Hvorfor bez inwersji; ikke stoi przed czasownikiem w zdaniu podrzędnym."
+      },
+      "iq-hvem-mødte": {
+        "note": "Hvem jako dopełnienie, bez inwersji."
+      },
+      "iq-om-ved": {
+        "note": "Zdanie podrzędne z om, bez inwersji."
+      },
+      "iq-hvor-mange": {
+        "note": "Gdy wyrażenie pytające jest podmiotem, dodaj der: hvor mange mennesker der kommer."
+      },
+      "iq-hvilken": {
+        "note": "Hvilken bez inwersji."
+      },
+      "rc-som-læser": {
+        "note": "Zaimek względny som można pominąć, gdy jest dopełnieniem."
+      },
+      "rc-der-står": {
+        "note": "Użyj som lub der jako podmiotu w zdaniu względnym."
+      },
+      "rc-hvor-bor": {
+        "note": "Użyj hvor do wskazania miejsca w zdaniu względnym."
+      },
+      "rc-hvis-navn": {
+        "note": "Użyj hvis do wskazania przynależności w zdaniu względnym."
+      },
+      "rc-hvilket": {
+        "note": "Som jest dopełnieniem w zdaniu względnym; hvilket nie może tu odnosić się do pojedynczego rzeczownika."
+      },
+      "rc-hvad-sagde": {
+        "note": "Użyj hvad w rzeczownikowym zdaniu względnym."
+      },
+      "rc-som-arbejder": {
+        "note": "Użyj som lub der jako podmiotu."
+      },
+      "rc-som-mødte": {
+        "note": "Som można pominąć, gdy jest dopełnieniem."
+      },
+      "rc-hvor-ligger": {
+        "note": "Użyj hvor do wskazania miejsca w zdaniu względnym."
+      },
+      "rc-hvis-hus": {
+        "note": "Użyj hvis do wskazania przynależności."
+      },
+      "det-regner": {
+        "note": "Czasowniki pogodowe wymagają bezosobowego det."
+      },
+      "der-står-en-bil": {
+        "note": "Użyj egzystencjalnego der, aby wprowadzić coś lub kogoś."
+      },
+      "det-er-svært": {
+        "note": "Konstrukcja z przesunięciem podmiotu: det + bezokolicznik."
+      },
+      "der-er-mange": {
+        "note": "Egzystencjalne der."
+      },
+      "det-sner": {
+        "note": "Czasowniki pogodowe wymagają bezosobowego det."
+      },
+      "der-ligger-en-bog": {
+        "note": "Użyj prezentującego der, aby wprowadzić przedmiot w danym miejscu."
+      },
+      "det-virker": {
+        "note": "Bezosobowe det z czasownikiem."
+      },
+      "der-dunker-noget": {
+        "note": "Prezentujące der."
+      },
+      "der-synes-at-være": {
+        "note": "Egzystencjalne der z bezokolicznikiem."
+      },
+      "chain-1": {
+        "note": "Złożony łańcuch zdań podrzędnych ze zdaniem względnym."
+      },
+      "chain-2": {
+        "note": "Zdanie okolicznikowe czasu i imiesłów."
+      },
+      "chain-3": {
+        "note": "Zdanie warunkowe z czasownikiem modalnym."
+      },
+      "chain-4": {
+        "note": "Fraza rzeczownikowa ze zdaniem podrzędnym wprowadzonym przez at."
+      },
+      "chain-5": {
+        "note": "Zdanie z selvom stoi pierwsze; w następującym zdaniu głównym czasownik poprzedza podmiot."
+      },
+      "chain-6": {
+        "note": "Podwójne zdanie względne."
+      },
+      "chain-7": {
+        "note": "Połączone zdania przyczynowe."
+      },
+      "chain-8": {
+        "note": "Wyrażenie czasu z wbudowanym zdaniem względnym."
+      },
+      "chain-9": {
+        "note": "Połączone pytania pośrednie."
+      },
+      "chain-10": {
+        "note": "Warunek ze skutkiem w przyszłości."
       }
     }
   }

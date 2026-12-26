@@ -1,4 +1,4 @@
-// Explicit support text. Case IDs are stable; assessed sentences, prompts and alternatives remain in CASES.
+// Support-language catalog; assessed source remains unchanged.
 window.OrdstillingLocale = {
   "da": {
     "messages": {
@@ -522,6 +522,181 @@ window.OrdstillingLocale = {
         "focus": "Складні речення з кількох частин (B2)",
         "story": "Фінальне протистояння. Організатор говорить лише складними реченнями з кількох частин: умови в минулому, ділові звіти, багаторівневе V2. Відновіть кожне речення, щоб заслужити звання майстра-детектива.",
         "grammarTip": "На рівні B2 речення поєднують кілька частин і використовують складені часові форми. Принципи ті самі: якщо підрядне речення перше, у головному відбувається інверсія; допоміжне дієслово друге; інфінітив або дієприкметник стоїть після підмета (і, якщо є, ikke), далі — додаток та інші члени; прислівники стоять перед неособовою формою дієслова."
+      }
+    }
+  },
+  "pl": {
+    "messages": {
+      "title": "Detektyw szyku zdania",
+      "subtitle": "Detektyw szyku zdania — 12 spraw · A1 → B2",
+      "rank": "Ranga: {name}",
+      "rank0": "Kadet detektywistyczny",
+      "rank1": "Młodszy detektyw",
+      "rank2": "Detektyw",
+      "rank3": "Starszy detektyw",
+      "rank4": "Inspektor",
+      "rank5": "Inspektor policji",
+      "rank6": "Mistrz detektywistyki duńskiej gramatyki",
+      "caseFiles": "AKTA SPRAW — POLICYJNY WYDZIAŁ GRAMATYKI",
+      "tier": "{level} · Sprawy {range}",
+      "all": "Wszystkie",
+      "solved": "Rozwiązana",
+      "locked": "ZABLOKOWANA",
+      "best": "najlepszy wynik {pct}%",
+      "final": "FINAŁ",
+      "finalTitle": "Ostatnie śledztwo",
+      "finalDesc": "100 mieszanych pytań · adaptacyjne · na czas · wszystkie tematy",
+      "unlockFinal": "Rozwiąż 12 spraw, aby odblokować finał",
+      "progress": "Rozwiązane sprawy: {n} / 12",
+      "finalUnlocked": "FINAŁ ODBLOKOWANY",
+      "reset": "Wyzeruj wszystkie postępy",
+      "resetConfirm": "Wyzerować wszystkie postępy i pieczęcie?",
+      "weak": "Zdania do powtórki",
+      "back": "← WRÓĆ",
+      "backMap": "Wróć do mapy spraw",
+      "points": "Punkty",
+      "streak": "Seria",
+      "lives": "Życia",
+      "weakBanner": "Zdania do powtórki – tryb ćwiczeń",
+      "prompt": "▸ ZDANIE {i} / {total}",
+      "initialPrompt": "▸ ODTWÓRZ ZDANIE",
+      "assemble": "Ułóż słowa w duńskim szyku:",
+      "clear": "Wyczyść",
+      "check": "Sprawdź",
+      "next": "Dalej ▸",
+      "foot": "Dla osób uczących się duńskiego · klikaj słowa, aby odtworzyć zdanie",
+      "listen": "Posłuchaj zdania",
+      "weakFile": "TRYB ĆWICZEŃ · WSZYSTKIE POZIOMY",
+      "readCase": "Przeczytaj sprawę",
+      "hideCase": "Ukryj sprawę",
+      "weakStory": "Powtórz zdania, które sprawiły trudność. Każda poprawna odpowiedź zmniejsza pulę powtórek.",
+      "pool": "Zdania do powtórki: {n}",
+      "caseFile": "AKTA SPRAWY #{n} · {level}",
+      "focus": "Temat:",
+      "specialFile": "SPRAWA SPECJALNA · WSZYSTKIE POZIOMY",
+      "finalStory": "100 mieszanych zdań ze wszystkich spraw. Trudność rośnie, trudniejsze dla Ciebie tematy pojawiają się częściej, a czas biegnie. Udowodnij, że jesteś mistrzem detektywistyki.",
+      "adaptive": "Adaptacyjne · Na czas · A1 → B2",
+      "combo": "x{n} z rzędu!",
+      "correct": "✓ Logika sprawy się zgadza!",
+      "incorrect": "✗ Niepoprawny szyk zdania.",
+      "correctOrder": "Poprawny szyk zdania znajduje się powyżej.",
+      "result": "Zobacz wynik ▸",
+      "finish": "Zakończ ▸",
+      "practised": "PRZEĆWICZONE",
+      "weakScore": "Ukończone zdania: {n} / {total}",
+      "remaining": "Dobra robota! Liczba spraw do powtórki: {n}. Ćwicz dalej!",
+      "weakGone": "Świetnie! Wszystkie zdania z puli zostały przećwiczone.",
+      "againWeak": "Ćwicz ponownie",
+      "solvedStamp": "ROZWIĄZANA",
+      "reopen": "OTWÓRZ PONOWNIE",
+      "caseScore": "Poprawne: {n} / {total} · {pct}%",
+      "unlockedNext": "Sprawa zamknięta, detektywie. Sprawa {n}:",
+      "nowUnlocked": "jest już odblokowana.",
+      "allCases": "Świetnie — wszystkie sprawy rozwiązane! Czeka na Ciebie ostatnie śledztwo.",
+      "fail": "Skończyły Ci się tropy. Aby uznać sprawę za rozwiązaną, potrzebujesz co najmniej 60% poprawnych odpowiedzi i jednego życia. Spróbuj ponownie — za każdym razem słowa są mieszane.",
+      "againCase": "Spróbuj ponownie rozwiązać sprawę",
+      "master": "MISTRZ DETEKTYWISTYKI",
+      "sharp": "Przenikliwy śledczy",
+      "skilled": "Sprawny detektyw",
+      "continueInvest": "Kontynuuj śledztwo",
+      "masterStamp": "MISTRZ",
+      "caseStamp": "SPRAWA",
+      "time": "Czas:",
+      "pointLabel": "Punkty:",
+      "masterText": "Duński szyk zdania od A1 do B2 jest już przez Ciebie opanowany.",
+      "weakNext": "Tematy, w których zdarzyły się błędy, pojawią się częściej następnym razem.",
+      "againFinal": "Zagraj ponownie",
+      "aboutTitle": "Detektyw szyku zdania: rozgryź zasadę V2",
+      "about": "Detektyw szyku zdania to darmowe ćwiczenia z duńskiego szyku zdania na poziomie B1–B2. Układaj pomieszane słowa zgodnie z zasadą V2: odmieniony czasownik zajmuje drugą pozycję. Jeśli zdanie zaczyna się od innego elementu niż podmiot, np. i dag lub całego zdania podrzędnego, podmiot i czasownik zamieniają się miejscami. Rozwiązuj zdania jak zagadki i poznawaj wzorzec.",
+      "faq": "Często zadawane pytania",
+      "faq1": "Co to jest zasada V2?",
+      "faq1a": "W duńskim zdaniu głównym odmieniony czasownik zajmuje drugą pozycję, niezależnie od tego, co stoi na początku.",
+      "faq2": "Co się dzieje, gdy zdanie nie zaczyna się od podmiotu?",
+      "faq2a": "Podmiot i czasownik zamieniają się miejscami: I dag spiser jeg fisk zamiast Jeg spiser fisk i dag.",
+      "faq3": "Czy zasada V2 obowiązuje też w zdaniach podrzędnych?",
+      "faq3a": "Nie. W zdaniach podrzędnych zaczynających się od fordi, hvis lub når podmiot stoi przed czasownikiem, a ikke przed czasownikiem, nie po nim.",
+      "faq4": "Dla jakiego poziomu jest Detektyw szyku zdania?",
+      "faq4a": "Gra jest odpowiednia dla poziomu B1–B2, gdy umiesz już tworzyć proste zdania i chcesz opanować szyk.",
+      "guide": "Przeczytaj angielski poradnik: duński szyk zdania →",
+      "practiceMore": "Ćwicz dalej",
+      "related1": "Konstruktor zdań – ćwicz zdania podrzędne →",
+      "related2": "Przysłówki i spójniki – buduj zdania →",
+      "poolOne": "Zdania do powtórki: {n}",
+      "remainingOne": "Dobra robota! Została jeszcze jedna sprawa do powtórki. Ćwicz dalej!",
+      "unavailable": "Nie udało się wczytać tłumaczenia. Gra jest wyświetlana po duńsku."
+    },
+    "cases": {
+      "1": {
+        "title": "Zaginiona kawa",
+        "focus": "Podmiot + orzeczenie + dopełnienie",
+        "story": "Kawa z pokoju socjalnego zniknęła, a szef Madsen jest wściekły. Każdy świadek składa proste zeznanie, ale słowa są pomieszane. Odtwórz zdania, aby stołówka mogła zostać ponownie otwarta.",
+        "grammarTip": "W duńskim zdaniu głównym obowiązuje szyk <b>podmiot → orzeczenie → dopełnienie</b>. Czasownik znajduje się na drugiej pozycji, tuż za podmiotem."
+      },
+      "2": {
+        "title": "Zagubiona oś czasu",
+        "focus": "Okolicznik czasu na początku → czasownik na drugiej pozycji",
+        "story": "Zachował się dziennik podejrzanego, ale każda notatka zaczyna się od określenia czasu, a pozostałe słowa są pomieszane. Odtwórz kolejność wydarzeń i ustal, gdzie naprawdę był.",
+        "grammarTip": "Gdy <b>okolicznik czasu stoi na początku</b>, czasownik pozostaje na <b>drugiej pozycji</b> (V2). Podmiot przesuwa się <i>za</i> czasownik: <b lang=\"da\">I går · købte · jeg</b> …"
+      },
+      "3": {
+        "title": "Napad w Kopenhadze",
+        "focus": "Okolicznik miejsca na początku → czasownik na drugiej pozycji",
+        "story": "Zuchwała kradzież w kopenhaskim muzeum. Notatki z obserwacji opisują, gdzie znajdowały się poszczególne osoby, lecz każda linijka zaczyna się od miejsca. Zastosuj V2, aby je zlokalizować.",
+        "grammarTip": "<b>Okolicznik miejsca</b> na początku wywołuje taką samą inwersję jak okolicznik czasu: czasownik drugi, podmiot trzeci: <b lang=\"da\">I København · arbejder · han</b>."
+      },
+      "4": {
+        "title": "Tajny raport",
+        "focus": "Przeczenie z ikke",
+        "story": "Ujawniony raport twierdzi, że niektóre osoby NIE były tam, gdzie mówiły. Każde zeznanie zależy od jednego słowa: <i>ikke</i>. Umieść je właściwie, aby zweryfikować zaprzeczenie.",
+        "grammarTip": "W zdaniu głównym <b>ikke</b> stoi <i>po</i> odmienionym czasowniku: <b lang=\"da\">Jeg kommer ikke</b>. Gdy zdanie zaczyna się od okolicznika czasu lub miejsca, ikke stoi po podmiocie: <b lang=\"da\">I dag arbejder jeg ikke</b>."
+      },
+      "5": {
+        "title": "Zeznania świadków",
+        "focus": "Przysłówki częstotliwości",
+        "story": "Trzech świadków opisuje swoje zwyczaje: co robi ktoś <i>altid</i>, <i>ofte</i> lub <i>aldrig</i>. Przysłówek to trop. Umieść go na właściwym miejscu, aby sprawdzić ich zwyczaje.",
+        "grammarTip": "Przysłówki częstotliwości (<b lang=\"da\">altid, ofte, sjældent, normalt, aldrig</b>) zajmują tę samą pozycję co ikke — <i>po odmienionym czasowniku</i>: <b lang=\"da\">Jeg besøger ofte …</b>. Po wysunięciu innego elementu na początek stoją za podmiotem: <b lang=\"da\">Om morgenen drikker jeg altid …</b>."
+      },
+      "6": {
+        "title": "Zaginiony podejrzany",
+        "focus": "Pytania",
+        "story": "Główny podejrzany zniknął. Musisz przesłuchać wszystkich, ale Twoje pytania są pomieszane. Ułóż je poprawnie i rozwiąż sprawę.",
+        "grammarTip": "Dwa rodzaje pytań: <b>pytania z wyrazem pytającym</b> zaczynają się od niego, a potem stoi czasownik (<b lang=\"da\">Hvor bor du?</b>). <b>Pytania tak/nie</b> zaczynają się od <i>czasownika</i> (<b lang=\"da\">Drikker du kaffe?</b>)."
+      },
+      "7": {
+        "title": "Ukryta wiadomość",
+        "focus": "Czasowniki modalne",
+        "story": "Zaszyfrowana wiadomość zdradza, co podejrzani <i>kan</i>, <i>skal</i> i <i>vil</i>. Czasowniki modalne to klucz: ustaw je na drugiej pozycji, a bezokolicznik po podmiocie.",
+        "grammarTip": "Przy czasowniku modalnym (<b lang=\"da\">kan, skal, vil, må, bør</b>) to on zajmuje drugą pozycję. Bezokolicznik stoi po podmiocie (i ewentualnym <b>ikke</b>), następnie dopełnienie i inne elementy: <b lang=\"da\">Jeg · kan · tale dansk</b>, <b lang=\"da\">Han · kan · ikke · komme</b>."
+      },
+      "8": {
+        "title": "Zamknięte archiwum",
+        "focus": "Czas perfekt (har + imiesłów czasu przeszłego)",
+        "story": "Za zamkniętymi drzwiami archiwum znajdują się zapisy zdarzeń, które już się odbyły. Każdy używa <i>har</i> i imiesłowu czasu przeszłego. Odtwórz historię, aby otworzyć skrzynkę.",
+        "grammarTip": "Czas perfekt = <b>har</b> (na drugiej pozycji) + imiesłów czasu przeszłego. Imiesłów stoi po podmiocie (i ewentualnym <b>ikke</b>/<b>aldrig</b>), a dalej dopełnienie i inne człony: <b lang=\"da\">Jeg · har · købt · en bil</b>, <b lang=\"da\">Jeg · har · ikke · set …</b>."
+      },
+      "9": {
+        "title": "Fałszywe alibi",
+        "focus": "Zdania podrzędne z fordi",
+        "story": "Alibi podejrzanego rozpada się w zdaniu z fordi. Szyk zdań podrzędnych jest inny — właśnie tam ukrywa się kłamstwo. Odtwórz wyjaśnienia, aby je ujawnić.",
+        "grammarTip": "W zdaniu z <b>fordi</b> <i>nie ma</i> inwersji: podmiot pozostaje <b>przed czasownikiem</b>. Przysłówki takie jak <b>ikke</b> stoją <i>przed</i> czasownikiem: <b lang=\"da\">…, fordi jeg ikke er glad</b>."
+      },
+      "10": {
+        "title": "Sieć cieni",
+        "focus": "Więcej spójników (selvom, når, hvis, mens)",
+        "story": "Ukryta sieć porozumiewa się kodem warunkowym: <i>hvis</i> jedno, <i>når</i> drugie, <i>selvom</i> trzecie. Gdy zdanie podrzędne jest pierwsze, w głównym następuje inwersja. Złam kod sieci.",
+        "grammarTip": "Gdy zdanie podrzędne (<b lang=\"da\">selvom, når, hvis, mens</b>) stoi <i>pierwsze</i>, całe zajmuje pierwszą pozycję — po przecinku w zdaniu głównym następuje <b>czasownik przed podmiotem</b>: <b lang=\"da\">Hvis du har tid, kan vi mødes</b>."
+      },
+      "11": {
+        "title": "Podwójny agent",
+        "focus": "Mieszane konstrukcje zdań",
+        "story": "Jeden z detektywów w drużynie jest podwójnym agentem. Raporty mieszają wysunięte elementy, czasowniki modalne, przeczenia i zdania podrzędne. Tylko znawca szyku zauważy sprzeczność.",
+        "grammarTip": "Połącz kilka zasad: element na początku → czasownik na drugiej pozycji → podmiot → <b>przysłówek/ikke</b> → pozostałe czasowniki. Czasownik modalny lub posiłkowy zajmuje drugą pozycję; bezokolicznik/imiesłów stoi po podmiocie (i ewentualnym ikke), następnie dopełnienie i reszta."
+      },
+      "12": {
+        "title": "Mózg operacji",
+        "focus": "Zdania złożone z wielu członów (B2)",
+        "story": "Ostateczne starcie. Organizator posługuje się złożonymi zdaniami: warunki w przeszłości, raporty biznesowe i wielowarstwowe V2. Odtwórz każde zdanie, aby zdobyć tytuł mistrza detektywistyki.",
+        "grammarTip": "Na B2 zdania składają się z kilku członów i czasów złożonych. Zasady pozostają te same: jeśli zdanie podrzędne stoi pierwsze, w głównym jest inwersja; czasownik posiłkowy zajmuje drugą pozycję; bezokolicznik lub imiesłów stoi po podmiocie (i ewentualnym ikke), potem dopełnienie i reszta; przysłówki poprzedzają nieosobową formę czasownika."
       }
     }
   }

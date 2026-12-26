@@ -256,7 +256,10 @@
 
   var DC = window.DanskCore;
   var L = window.PronomenLocale || { t:function(s,v){return s.replace(/\{(\w+)\}/g,function(_,k){return typeof v?.[k]==='function'?v[k]():v?.[k]||'';});},bind:function(n,s,v,a){if(a)n.setAttribute(a,this.t(s,v));else n.textContent=this.t(s,v);return n;},note:function(n,i){n.textContent=i.note;},noteText:function(i){return i.note;},get:function(){return 'da';},paint:function(){},computed:function(n,fn,a){if(a)n.setAttribute(a,fn());else n.textContent=fn();},gloss:function(n,i){n.lang='en';n.textContent=i.gloss_en;}};
-  if(Object.keys(window.PronomenLocaleGloss||{}).length===180&&L.notes&&[L.notes.en,L.notes.uk].every(n=>Object.keys(n).length===760&&Object.values(n).every(Boolean)))window.Sjovt?.locale?.markReady?.();
+  if(Object.keys(window.PronomenLocaleGloss||{}).length===180&&L.notes&&[L.notes.en,L.notes.uk].every(n=>Object.keys(n).length===760&&Object.values(n).every(Boolean))){
+    if(L.notes.pl&&Object.keys(L.notes.pl).length===760&&Object.values(L.notes.pl).every(Boolean)&&Object.values(window.PRONOMEN_DATA||{}).flat().filter(i=>i.gloss_en).length===180&&Object.values(window.PRONOMEN_DATA||{}).flat().filter(i=>i.gloss_en).every(i=>{const g=window.PronomenLocaleGloss[i.id];return g?.source===i.gloss_en&&typeof g.pl==='string'&&g.pl.trim();})&&Object.keys(L.pairs||{}).length===99&&Object.values(L.pairs).every(v=>typeof v[2]==='string'&&v[2].trim()))window.Sjovt?.locale?.markReady?.(['da','en','uk','pl']);
+    else window.Sjovt?.locale?.markReady?.();
+  }
   function t(s,v){return L.t(s,v);}
   function b(n,s,v,a){return L.bind(n,s,v,a);}
   function paintVoiceLabels(){
