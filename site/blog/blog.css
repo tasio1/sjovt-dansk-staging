@@ -105,3 +105,20 @@ html:not(.blog-js) .quiz .opts button { cursor: default; }
 .learner-cta p {margin:0;color:#101010;}
 .learner-cta a {display:inline-flex;align-items:center;min-height:44px;color:#101010;font-weight:700;}
 @media(max-width:420px) { .learner-check,.learner-cta {padding-left:12px;padding-right:12px;} .blog-languages a {padding:6px 9px;} }
+
+/* Public 25-game learner guide. Same local pixel-brand reading layout as the blog. */
+.learner-wiki {overflow-wrap:anywhere;}
+.wiki-jump {display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px;}
+.wiki-jump a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 12px;background:var(--sd-panel);color:var(--sd-text);border:2px solid var(--sd-line);font-weight:700;text-decoration:none;}
+.wiki-jump a:focus-visible,.wiki-game-link:focus-visible {outline:3px solid var(--sd-orange);outline-offset:3px;}
+.wiki-group {margin-top:32px;}
+.wiki-group h2 {scroll-margin-top:calc(var(--sd-bar-h, 56px) + 20px);border-bottom:3px solid var(--sd-line);padding:0 0 10px;}
+.wiki-game {background:var(--sd-panel);color:var(--sd-text);box-shadow:var(--sd-box);margin:0 4px 24px;padding:18px 20px;min-width:0;}
+.wiki-game h3 {font-family:var(--sd-font-display);font-size:clamp(18px,4.2vw,24px);line-height:1.35;margin:0 0 10px;}
+.wiki-game p {margin:8px 0 12px;}
+.wiki-game .wiki-level {font-size:15px;color:var(--sd-text-soft);}
+.wiki-cta {margin:16px 0 0!important;}
+.wiki-game-link.sd-btn {display:inline-flex;min-height:44px;align-items:center;white-space:normal;max-width:100%;text-align:left;background:var(--sd-cream);color:#101010;}
+.wiki-return a {display:inline-flex;align-items:center;min-height:44px;}
+.wiki-separator {border:0;border-top:3px solid var(--sd-line);margin:32px 0 14px;}
+@media(max-width:420px) {.wiki-game{padding:14px 12px;margin-left:4px;margin-right:4px;}}

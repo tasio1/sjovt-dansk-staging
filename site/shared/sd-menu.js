@@ -39,6 +39,8 @@
     pl:{menu:"Menu",open:"Otwórz menu",close:"Zamknij menu",games:"Gry",more:"Więcej",blog:"Blog",guides:"Poradniki po angielsku"}
   }[locale];
   var blogUrl = siteRoot + (locale==="en" ? "blog/index.html" : locale+"/blog/index.html");
+  var wikiUrl = siteRoot + (locale==="da" ? "wiki/index.html" : locale+"/wiki/index.html");
+  var wikiLabel={da:"Spilguide",en:"Game guide",uk:"Посібник з ігор",pl:"Przewodnik po grach"}[locale];
 
   function build() {
     if (doc.documentElement.hasAttribute("data-sd-nobar")) return;
@@ -54,6 +56,7 @@
         '<div class="sd-drawer-section"><h2>Spil</h2>' + gamesHTML + "</div>" +
         '<div class="sd-drawer-section"><h2>Mere</h2>' +
           '<a href="' + blogUrl + '">Blog</a>' +
+          '<a href="' + wikiUrl + '" data-sd-learner-wiki>Spilguide</a>' +
           '<a href="' + siteRoot + 'en/index.html">English</a>' +
         "</div>" +
       "</div>";
@@ -63,7 +66,8 @@
     sections[0].querySelector("h2").textContent=copy.games;
     sections[1].querySelector("h2").textContent=copy.more;
     links[0].textContent=copy.blog;links[0].lang=locale;links[0].hreflang=locale;links[0].setAttribute("data-blog-locale",locale);
-    links[1].textContent=copy.guides;links[1].lang=locale;links[1].hreflang="en";
+    links[1].textContent=wikiLabel;links[1].lang=locale;links[1].hreflang=locale;links[1].setAttribute("data-blog-locale",locale);
+    links[2].textContent=copy.guides;links[2].lang=locale;links[2].hreflang="en";
     drawer.querySelector(".sd-drawer-close").setAttribute("aria-label",copy.close);
 
     var btn = doc.createElement("button");

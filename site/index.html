@@ -277,6 +277,7 @@
 
     <section class="sd-panel sd-panel--hl" style="margin: 32px 4px; padding: 24px 28px;">
       <p style="margin: 0; font-size: 16px; line-height: 1.6;">Sjovt Dansk er gratis onlinespil, der hjælper dig med at lære dansk grammatik, ordforråd og vendinger. Spillene har forskellige sværhedsgrader. Brug niveaumærket på hvert spil til at vælge, hvor du vil begynde. Spil på egen hånd eller brug Sjovt Dansk til at supplere din danskundervisning.</p>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6;"><a data-learner-wiki href="wiki/index.html" lang="da" hreflang="da" style="color: inherit; font-weight: 700;">Spilguide: Find det rigtige spil →</a></p>
       <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6;"><a data-learner-blog href="da/blog/index.html" lang="da" hreflang="da" style="color: inherit; font-weight: 700;">Blog: Lær dansk med praktiske artikler →</a></p>
       <p class="home-blog-locales" style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px;"><a href="da/blog/index.html" lang="da" hreflang="da" style="color: inherit; min-height: 44px; display: inline-flex; align-items: center;">Dansk</a><a href="blog/index.html" lang="en" hreflang="en" style="color: inherit; min-height: 44px; display: inline-flex; align-items: center;">English</a><a href="uk/blog/index.html" lang="uk" hreflang="uk" style="color: inherit; min-height: 44px; display: inline-flex; align-items: center;">Українська</a><a href="pl/blog/index.html" lang="pl" hreflang="pl" style="color: inherit; min-height: 44px; display: inline-flex; align-items: center;">Polski</a></p>
       <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6;"><a href="en/index.html" lang="en" hreflang="en" style="color: inherit; font-weight: 700;">In English: grammar guides and all games →</a></p>
@@ -371,6 +372,8 @@ function paintHome(){
   for(const [key,selector] of Object.entries(homeTextSelectors)){const node=$(selector);node.textContent=homeText(key);node.lang=code;}
   const blogLink=$(homeTextSelectors.blog),blogPaths={da:"da/blog/index.html",en:"blog/index.html",uk:"uk/blog/index.html",pl:"pl/blog/index.html"},blogCopy={da:"Blog: Lær dansk med praktiske artikler →",en:"Blog: Learn Danish with practical articles →",uk:"Блог: вивчайте данську з практичними статтями →",pl:"Blog: Ucz się duńskiego z praktycznymi artykułami →"};
   blogLink.href=blogPaths[code];blogLink.textContent=blogCopy[code];blogLink.lang=code;blogLink.hreflang=code;
+  const wikiLink=$("[data-learner-wiki]"),wikiPaths={da:"wiki/index.html",en:"en/wiki/index.html",uk:"uk/wiki/index.html",pl:"pl/wiki/index.html"},wikiCopy={da:"Spilguide: Find det rigtige spil →",en:"Game guide: Find the right game →",uk:"Посібник: оберіть відповідну гру →",pl:"Przewodnik: Wybierz odpowiednią grę →"};
+  wikiLink.href=wikiPaths[code];wikiLink.textContent=wikiCopy[code];wikiLink.lang=code;wikiLink.hreflang=code;
   if(code==="da") $(homeTextSelectors.guide).lang="en";
   const action=$(".hero-text a");action.firstChild.nodeValue=homeText("choose")+" ";action.lang=code;
   $("#search").placeholder=homeText("search");$("#search").lang=code;

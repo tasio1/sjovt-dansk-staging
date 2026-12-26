@@ -1391,6 +1391,7 @@
         '<div class="sd-drawer-section"><h2>Spil</h2>' + gamesHTML + "</div>" +
         '<div class="sd-drawer-section"><h2>Mere</h2>' +
           '<a href="' + siteRoot + 'blog/index.html">Blog</a>' +
+          '<a href="' + siteRoot + 'wiki/index.html" data-sd-learner-wiki>Spilguide</a>' +
           '<a href="' + siteRoot + 'en/index.html">English</a>' +
         "</div>" +
       "</div>";
@@ -1436,7 +1437,7 @@
       sections[0].querySelector("h2").textContent=copy.games;
       sections[1].querySelector("h2").textContent=copy.more;
       sections[0].querySelectorAll("a").forEach(function(link,index){var g=NAV_GAMES[index]; var title=gameTitle(g.u,g.t,supportLocale);link.textContent=title.text;link.lang=title.lang;});
-      var extra=sections[1].querySelectorAll("a");extra[0].textContent=copy.blog;extra[0].href=siteRoot+(supportLocale==="en"?"blog/index.html":supportLocale+"/blog/index.html");extra[0].lang=supportLocale;extra[0].hreflang=supportLocale;extra[1].textContent=copy.english;extra[1].lang=supportLocale;extra[1].hreflang="en";
+      var extra=sections[1].querySelectorAll("a");extra[0].textContent=copy.blog;extra[0].href=siteRoot+(supportLocale==="en"?"blog/index.html":supportLocale+"/blog/index.html");extra[0].lang=supportLocale;extra[0].hreflang=supportLocale;var wiki=extra[1],wikiLabel={da:"Spilguide",en:"Game guide",uk:"Посібник з ігор",pl:"Przewodnik po grach"};wiki.textContent=wikiLabel[supportLocale];wiki.href=siteRoot+(supportLocale==="da"?"wiki/index.html":supportLocale+"/wiki/index.html");wiki.lang=supportLocale;wiki.hreflang=supportLocale;extra[2].textContent=copy.english;extra[2].lang=supportLocale;extra[2].hreflang="en";
     }
     win.addEventListener("sd:localechange",paintDrawerLocale);paintDrawerLocale();
     var isOpen = false;

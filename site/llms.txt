@@ -19,6 +19,13 @@ Every game page states its CEFR level and what it trains. Each English guide giv
 - [Українська](https://sjovtdansk.dk/uk/blog/index.html)
 - [Polski](https://sjovtdansk.dk/pl/blog/index.html)
 
+## Game guide (all 25 games, recommended levels and practice ideas)
+
+- [Dansk](https://sjovtdansk.dk/wiki/index.html)
+- [English](https://sjovtdansk.dk/en/wiki/index.html)
+- [Українська](https://sjovtdansk.dk/uk/wiki/index.html)
+- [Polski](https://sjovtdansk.dk/pl/wiki/index.html)
+
 ## Older English grammar posts (with quizzes)
 
 - [Danish inversion](https://sjovtdansk.dk/blog/danish-inversion/index.html): why the verb jumps in front of the subject. A2–B1.
