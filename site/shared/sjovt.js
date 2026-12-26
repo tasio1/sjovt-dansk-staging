@@ -26,6 +26,47 @@
   var THEME_KEY = "sd:theme", SOUND_KEY = "dc:sound-enabled";
   function lsGet(k) { try { return win.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { win.localStorage.setItem(k, v); } catch (e) { /* storage blocked: choice lasts for this page only */ } }
+  /* Shared support locale (pilot, independent of exercise language). */
+  var LOCALE_KEY = "sd.locale.v1", localeCodes = ["da", "en", "uk"];
+  function validLocale(value) { return localeCodes.indexOf(value) !== -1 ? value : "da"; }
+  var supportLocale = validLocale(lsGet(LOCALE_KEY));
+  var chromeText = {
+    da: { language:"Støttesprog", pilot:"Danske øvelser · vælg støttesprog", fallback:"Denne side er endnu ikke oversat." },
+    en: { language:"Support language", pilot:"Danish exercises · choose support language", fallback:"This page is not yet translated." },
+    uk: { language:"Мова пояснень", pilot:"Завдання данською · оберіть мову пояснень", fallback:"Цю сторінку ще не перекладено." }
+  };
+  function setLocale(code, persist) {
+    code = validLocale(code);
+    if (persist) lsSet(LOCALE_KEY, code);
+    if (supportLocale === code) return code;
+    supportLocale = code;
+    notify("sd:localechange");
+    return code;
+  }
+  function bindLocaleSelect(container, pilot) {
+    var label = doc.createElement("label"), caption = doc.createElement("span");
+    var select = doc.createElement("select"), notice = doc.createElement("span");
+    label.className = "sd-locale";
+    select.className = "sd-locale-select";
+    [["da","Dansk"],["en","English"],["uk","Українська"]].forEach(function(pair){
+      var option=doc.createElement("option");option.value=pair[0];option.textContent=pair[1];option.lang=pair[0];select.appendChild(option);
+    });
+    notice.className = "sd-locale-notice";
+    label.append(caption, select, notice);container.appendChild(label);
+    function paint(){
+      var text=chromeText[supportLocale]; caption.textContent=text.language;caption.lang=supportLocale;
+      select.value=supportLocale;select.lang=supportLocale;
+      notice.lang=supportLocale;
+      notice.textContent=pilot?text.pilot:(supportLocale==="da"?"":text.fallback);
+      notice.hidden=!notice.textContent;
+    }
+    select.addEventListener("change",function(){setLocale(select.value,true);});
+    win.addEventListener("sd:localechange",paint);paint();
+    return select;
+  }
+  var locale = { get:function(){return supportLocale;}, set:function(code){return setLocale(code,true);}, bindSelect:bindLocaleSelect };
+  win.addEventListener("storage",function(e){if(e.key===LOCALE_KEY||e.key===null)setLocale(lsGet(LOCALE_KEY),false);});
+  win.addEventListener("pageshow",function(e){if(e.persisted){var stored=lsGet(LOCALE_KEY);if(stored!==null)setLocale(stored,false);}});
   var osDark = win.matchMedia ? win.matchMedia("(prefers-color-scheme: dark)") : { matches: false };
   function applyTheme() {
     var t;
@@ -1222,6 +1263,9 @@
         "</div>" +
       "</div>";
     doc.body.appendChild(drawer);
+    var localePanel = drawer.querySelector(".sd-drawer-panel");
+    var localeSelect = bindLocaleSelect(localePanel, root.hasAttribute("data-sd-locale-pilot"));
+    localePanel.insertBefore(localeSelect.closest("label"), localePanel.querySelector(".sd-drawer-section"));
 
     var btn = doc.createElement("button");
     btn.type = "button"; btn.className = "sd-menu-btn" + (home ? " sd-menu-btn--floating" : "");
@@ -1309,7 +1353,7 @@
 
   win.Sjovt = {
     sprite: sprite, spriteSVG: spriteSVG, hydrate: hydrateSprites, sprites: Object.keys(SPR), fx: fx,
-    watchScreens: watchScreens, reduced: reduced, homeUrl: homeUrl, theme: theme, sound: sound,
+    watchScreens: watchScreens, reduced: reduced, homeUrl: homeUrl, theme: theme, sound: sound, locale: locale,
     hold: function (p) { preState.holds.push(Promise.resolve(p).catch(function () {})); },   // keep curtain until p settles
     ready: function () { finishPre(); }
   };

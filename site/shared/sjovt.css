@@ -376,3 +376,10 @@ html[data-sd-motion="off"] .sd-pre.is-out { opacity: 0; }
 html[data-sd-motion="off"] :is(.sd-pre-row span, .sd-bob, .sd-hop, .sd-wig, .sd-blink, .sd-enter, .sd-fx-correct, .sd-fx-wrong, .sd-fx-bump) { animation: none !important; }
 html[data-sd-motion="off"] :is(.sd-conf, .sd-burst) { display: none !important; }
 .sd-pre-note:empty { display: none; }
+
+/* Locale picker: no new font download, Ukrainian glyphs use existing system fallback. */
+.sd-locale{display:grid;gap:.35rem;font-family:var(--sd-font-body);font-size:14px;max-width:100%;margin:.65rem 0;overflow-wrap:anywhere;line-height:1.45}
+.sd-locale-select{width:100%;min-height:44px;border:2px solid currentColor;background:var(--sd-panel);color:var(--sd-text);font:inherit;padding:.45rem;max-width:100%;box-sizing:border-box}
+.sd-locale-notice{font-size:.85em}
+.sd-locale-select:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sd-locale :lang(uk),.fm :lang(uk){font-family:"SD Mono","Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
