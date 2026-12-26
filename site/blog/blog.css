@@ -84,3 +84,24 @@ html:not(.blog-js) .quiz .opts button { cursor: default; }
 
 .blog-foot { margin-top: 48px; padding-top: 16px; border-top: 4px solid var(--sd-line); font-size: 14px; }
 .blog-foot a { color: var(--sd-text); }
+
+/* Four-language learner articles: static locale navigation and native answer reveal. */
+.blog-languages {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px;}
+.blog-languages a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:2px solid var(--sd-line);color:var(--sd-text);background:var(--sd-panel);font-weight:700;text-decoration:none;}
+.blog-languages a[aria-current="page"] {background:var(--sd-cream);color:#101010;border-color:#101010;}
+.blog-languages a:focus-visible,.learner-answers summary:focus-visible {outline:3px solid var(--sd-orange);outline-offset:3px;}
+.learner-article {overflow-wrap:anywhere;}
+.learner-article .learner-examples li {font-family:var(--sd-font-display);font-weight:700;}
+.learner-check {margin:24px 4px 32px;padding:16px 18px 20px;background:var(--sd-panel-2);color:var(--sd-text);box-shadow:var(--sd-box);}
+.learner-questions {margin:0 0 12px;padding-left:1.55em;}
+.learner-questions li {margin:0 0 12px;}
+.learner-question {font-weight:700;}
+.learner-question-help {display:block;color:var(--sd-text-soft);font-size:15px;line-height:1.6;}
+.learner-answers summary {min-height:44px;cursor:pointer;font-weight:700;padding:10px 0;}
+.learner-answers summary:hover {text-decoration:underline;}
+.learner-answers p {margin:12px 0 0;}
+.learner-original-label {border-top:2px solid var(--sd-line);padding-top:12px;}
+.learner-cta {margin:32px 4px 16px;padding:16px 20px;background:var(--sd-cream);color:#101010;box-shadow:var(--sd-box),var(--sd-drop);}
+.learner-cta p {margin:0;color:#101010;}
+.learner-cta a {display:inline-flex;align-items:center;min-height:44px;color:#101010;font-weight:700;}
+@media(max-width:420px) { .learner-check,.learner-cta {padding-left:12px;padding-right:12px;} .blog-languages a {padding:6px 9px;} }

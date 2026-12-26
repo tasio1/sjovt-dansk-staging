@@ -1436,7 +1436,7 @@
       sections[0].querySelector("h2").textContent=copy.games;
       sections[1].querySelector("h2").textContent=copy.more;
       sections[0].querySelectorAll("a").forEach(function(link,index){var g=NAV_GAMES[index]; var title=gameTitle(g.u,g.t,supportLocale);link.textContent=title.text;link.lang=title.lang;});
-      var extra=sections[1].querySelectorAll("a");extra[0].textContent=copy.blog;extra[1].textContent=copy.english;
+      var extra=sections[1].querySelectorAll("a");extra[0].textContent=copy.blog;extra[0].href=siteRoot+(supportLocale==="en"?"blog/index.html":supportLocale+"/blog/index.html");extra[0].lang=supportLocale;extra[0].hreflang=supportLocale;extra[1].textContent=copy.english;extra[1].lang=supportLocale;extra[1].hreflang="en";
     }
     win.addEventListener("sd:localechange",paintDrawerLocale);paintDrawerLocale();
     var isOpen = false;

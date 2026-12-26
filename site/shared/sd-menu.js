@@ -31,10 +31,19 @@
     { t: "Verb-glosekort", u: "danish_flashcards/danish_flashcards_game/index.html" }
   ];
 
+  var locale = ["da","en","uk","pl"].indexOf(doc.documentElement.lang) !== -1 ? doc.documentElement.lang : "da";
+  var copy = {
+    da:{menu:"Menu",open:"Åbn menu",close:"Luk menu",games:"Spil",more:"Mere",blog:"Blog",guides:"Engelske vejledninger"},
+    en:{menu:"Menu",open:"Open menu",close:"Close menu",games:"Games",more:"More",blog:"Blog",guides:"English guides"},
+    uk:{menu:"Меню",open:"Відкрити меню",close:"Закрити меню",games:"Ігри",more:"Більше",blog:"Блог",guides:"Англомовні посібники"},
+    pl:{menu:"Menu",open:"Otwórz menu",close:"Zamknij menu",games:"Gry",more:"Więcej",blog:"Blog",guides:"Poradniki po angielsku"}
+  }[locale];
+  var blogUrl = siteRoot + (locale==="en" ? "blog/index.html" : locale+"/blog/index.html");
+
   function build() {
     if (doc.documentElement.hasAttribute("data-sd-nobar")) return;
     var gamesHTML = NAV_GAMES.map(function (g) {
-      return '<a href="' + siteRoot + g.u + '">' + g.t + "</a>";
+      return '<a href="' + siteRoot + g.u + '" lang="da" data-blog-locale="' + locale + '">' + g.t + "</a>";
     }).join("");
     var drawer = doc.createElement("div");
     drawer.className = "sd-drawer"; drawer.id = "sd-drawer"; drawer.hidden = true;
@@ -44,18 +53,25 @@
         '<button class="sd-drawer-close" type="button" aria-label="Luk menu">✕</button>' +
         '<div class="sd-drawer-section"><h2>Spil</h2>' + gamesHTML + "</div>" +
         '<div class="sd-drawer-section"><h2>Mere</h2>' +
-          '<a href="' + siteRoot + 'blog/index.html">Blog</a>' +
+          '<a href="' + blogUrl + '">Blog</a>' +
           '<a href="' + siteRoot + 'en/index.html">English</a>' +
         "</div>" +
       "</div>";
     doc.body.appendChild(drawer);
+    var sections=drawer.querySelectorAll(".sd-drawer-section"),links=sections[1].querySelectorAll("a");
+    var panel=drawer.querySelector(".sd-drawer-panel");panel.lang=locale;panel.setAttribute("aria-label",copy.menu);
+    sections[0].querySelector("h2").textContent=copy.games;
+    sections[1].querySelector("h2").textContent=copy.more;
+    links[0].textContent=copy.blog;links[0].lang=locale;links[0].hreflang=locale;links[0].setAttribute("data-blog-locale",locale);
+    links[1].textContent=copy.guides;links[1].lang=locale;links[1].hreflang="en";
+    drawer.querySelector(".sd-drawer-close").setAttribute("aria-label",copy.close);
 
     var btn = doc.createElement("button");
     btn.type = "button"; btn.className = "sd-menu-btn";
     btn.setAttribute("aria-haspopup", "dialog");
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-controls", "sd-drawer");
-    btn.setAttribute("aria-label", "Åbn menu");
+    btn.setAttribute("aria-label", copy.open); btn.lang=locale;
     btn.innerHTML = '<span aria-hidden="true">☰</span>';
     var bar = doc.querySelector(".sd-bar");
     if (bar) bar.appendChild(btn); else doc.body.insertBefore(btn, doc.body.firstChild);

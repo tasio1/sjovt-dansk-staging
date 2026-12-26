@@ -1,6 +1,6 @@
 # Sjovt Dansk
 
-> Sjovt Dansk ("Fun Danish", sjovtdansk.dk) is a free collection of short browser games and simple grammar guides for adults learning Danish as a second language, from CEFR level A1 to B2. No login, no ads, nothing to install. The games are in Danish; the guides and blog explain the grammar in English with Danish examples.
+> Sjovt Dansk ("Fun Danish", sjovtdansk.dk) is a free collection of short browser games and simple grammar guides for adults learning Danish as a second language, from CEFR level A1 to B2. No login, no ads, nothing to install. Exercises remain Danish; all 25 games provide learner support in Danish, English, Ukrainian and Polish. The learner blog offers short practical articles in all four languages; older English grammar guides and posts remain available.
 
 Every game page states its CEFR level and what it trains. Each English guide gives a short answer first, then rules with Danish examples, a quick quiz, an FAQ, and a link to the matching game. The Danish homepage (https://sjovtdansk.dk/) and the English homepage (https://sjovtdansk.dk/en/index.html) are language alternates of each other.
 
@@ -12,7 +12,14 @@ Every game page states its CEFR level and what it trains. Each English guide giv
 - [Danish verb tenses](https://sjovtdansk.dk/en/danish-verb-tenses/index.html): four forms per verb, two regular groups, past vs perfect, and the future with skal and kommer til at. A2–B1.
 - [Danish pronouns](https://sjovtdansk.dk/en/danish-pronouns/index.html): jeg or mig, den or det, min/mit/mine, sin or hans, nogen or nogle. A1–B1.
 
-## Blog (one grammar point per post, with quizzes)
+## Learner articles (Danish exercises and explained answers)
+
+- [Dansk](https://sjovtdansk.dk/da/blog/index.html)
+- [English](https://sjovtdansk.dk/blog/index.html)
+- [Українська](https://sjovtdansk.dk/uk/blog/index.html)
+- [Polski](https://sjovtdansk.dk/pl/blog/index.html)
+
+## Older English grammar posts (with quizzes)
 
 - [Danish inversion](https://sjovtdansk.dk/blog/danish-inversion/index.html): why the verb jumps in front of the subject. A2–B1.
 - [og, fordi or derfor?](https://sjovtdansk.dk/blog/og-fordi-derfor/index.html): three ways to join Danish sentences and what each does to word order. B1.

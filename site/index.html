@@ -277,7 +277,8 @@
 
     <section class="sd-panel sd-panel--hl" style="margin: 32px 4px; padding: 24px 28px;">
       <p style="margin: 0; font-size: 16px; line-height: 1.6;">Sjovt Dansk er gratis onlinespil, der hjælper dig med at lære dansk grammatik, ordforråd og vendinger. Spillene har forskellige sværhedsgrader. Brug niveaumærket på hvert spil til at vælge, hvor du vil begynde. Spil på egen hånd eller brug Sjovt Dansk til at supplere din danskundervisning.</p>
-      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6;"><a href="blog/index.html" lang="en" style="color: inherit; font-weight: 700;">Blog: Danish grammar explained simply (in English) →</a></p>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6;"><a data-learner-blog href="da/blog/index.html" lang="da" hreflang="da" style="color: inherit; font-weight: 700;">Blog: Lær dansk med praktiske artikler →</a></p>
+      <p class="home-blog-locales" style="margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px;"><a href="da/blog/index.html" lang="da" hreflang="da" style="color: inherit; min-height: 44px; display: inline-flex; align-items: center;">Dansk</a><a href="blog/index.html" lang="en" hreflang="en" style="color: inherit; min-height: 44px; display: inline-flex; align-items: center;">English</a><a href="uk/blog/index.html" lang="uk" hreflang="uk" style="color: inherit; min-height: 44px; display: inline-flex; align-items: center;">Українська</a><a href="pl/blog/index.html" lang="pl" hreflang="pl" style="color: inherit; min-height: 44px; display: inline-flex; align-items: center;">Polski</a></p>
       <p style="margin: 8px 0 0; font-size: 16px; line-height: 1.6;"><a href="en/index.html" lang="en" hreflang="en" style="color: inherit; font-weight: 700;">In English: grammar guides and all games →</a></p>
     </section>
   </main>
@@ -352,7 +353,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<":
 let searchTerm = "";
 const homeCatalog=window.SjovtHomeLocale||{};
 const homeCode=()=>Sjovt.locale?.get()||"da";
-const homeTextSelectors={heroTag:"#h1 em",heroText:".hero-text p",gameType:"#spil h2",empty:"#empty p",about:".sd-panel--hl p:first-child",blog:'.sd-panel--hl a[href="blog/index.html"]',guide:'.sd-panel--hl a[href="en/index.html"]',footer:"footer.site .wrap span:last-child",scan:".hero-qr span",start:".gb-start"};
+const homeTextSelectors={heroTag:"#h1 em",heroText:".hero-text p",gameType:"#spil h2",empty:"#empty p",about:".sd-panel--hl p:first-child",blog:'.sd-panel--hl [data-learner-blog]',guide:'.sd-panel--hl a[href="en/index.html"]',footer:"footer.site .wrap span:last-child",scan:".hero-qr span",start:".gb-start"};
 const homeDanish={choose:$(".hero-text a").firstChild.nodeValue.trim(),search:$("#search").placeholder,games:$("#games").parentElement.getAttribute("aria-label"),play:"Spil",open:"Åbn",notice:"",pilot:"",legacy:""};
 for(const [key,selector] of Object.entries(homeTextSelectors))homeDanish[key]=$(selector).textContent;
 const homeComplete=code=>code==="da"||Boolean(homeCatalog[code]&&typeof Sjovt.locale?.gameTitle==="function"&&games.every(g=>typeof homeCatalog[code].descriptions?.[g.url]==="string"&&typeof homeCatalog[code].types?.[g.type]==="string"&&Sjovt.locale.gameTitle(g.url,g.title,code)?.lang===code)&&Object.keys(homeDanish).every(key=>typeof homeCatalog[code][key]==="string"));
@@ -368,7 +369,9 @@ function paintHome(){
   const code=uiCode();
   document.documentElement.setAttribute("data-sd-home-localized",["en","uk","pl"].filter(homeComplete).join(" "));
   for(const [key,selector] of Object.entries(homeTextSelectors)){const node=$(selector);node.textContent=homeText(key);node.lang=code;}
-  if(code==="da"){ $(homeTextSelectors.blog).lang="en";$(homeTextSelectors.guide).lang="en"; }
+  const blogLink=$(homeTextSelectors.blog),blogPaths={da:"da/blog/index.html",en:"blog/index.html",uk:"uk/blog/index.html",pl:"pl/blog/index.html"},blogCopy={da:"Blog: Lær dansk med praktiske artikler →",en:"Blog: Learn Danish with practical articles →",uk:"Блог: вивчайте данську з практичними статтями →",pl:"Blog: Ucz się duńskiego z praktycznymi artykułami →"};
+  blogLink.href=blogPaths[code];blogLink.textContent=blogCopy[code];blogLink.lang=code;blogLink.hreflang=code;
+  if(code==="da") $(homeTextSelectors.guide).lang="en";
   const action=$(".hero-text a");action.firstChild.nodeValue=homeText("choose")+" ";action.lang=code;
   $("#search").placeholder=homeText("search");$("#search").lang=code;
   $("#spil").setAttribute("aria-label",homeText("choose"));$("#spil").lang=code;
