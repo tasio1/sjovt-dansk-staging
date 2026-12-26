@@ -19,7 +19,7 @@
   <script defer src="../shared/dansk-core.js"></script>
   <script defer src="data.js"></script>
   <script defer src="pack.js"></script>
-  <script defer src="game.js"></script>
+  <script defer src="../shared/game-locale.js"></script><script defer src="locale.js"></script><script defer src="game.js"></script>
 <meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
 <meta name="robots" content="noindex">
 </head>
@@ -27,66 +27,66 @@
 <nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
   <main class="ow">
     <header class="ow-head">
-      <span class="sd-label ow-badge">Ordværkstedet · A2–B1</span>
-      <h1 class="sd-h1">Sammensatte ord</h1>
+      <span class="sd-label ow-badge" data-i18n="section">Ordværkstedet · A2–B1</span>
+      <h1 class="sd-h1" data-i18n="title">Sammensatte ord</h1>
     </header>
     <section class="sd-panel ow-panel" id="menu" aria-labelledby="menu-title">
-      <h2 class="sd-h2" id="menu-title" tabindex="-1">Vælg en runde</h2>
-      <p>Vælg den rigtige stavemåde i seks sætninger. Du spiller uden tid.</p>
+      <h2 class="sd-h2" id="menu-title" tabindex="-1" data-i18n="menuTitle">Vælg en runde</h2>
+      <p data-i18n="intro">Vælg den rigtige stavemåde i seks sætninger. Du spiller uden tid.</p>
       <fieldset class="ow-modes">
-        <legend class="ow-sr">Spiltype</legend>
+        <legend class="ow-sr" data-i18n="modeLegend">Spiltype</legend>
         <label><input type="radio" name="mode" value="build" checked>
-          <span><strong>Byg ordet</strong><small>Find ét sammensat ord.</small></span></label>
+          <span><strong data-i18n="modebuild">Byg ordet</strong><small data-i18n="buildNote">Find ét sammensat ord.</small></span></label>
         <label><input type="radio" name="mode" value="mixed">
-          <span><strong>Et ord eller flere?</strong><small>Skeln mellem sammensatte ord og ordgrupper.</small></span></label>
+          <span><strong data-i18n="modemixed">Et ord eller flere?</strong><small data-i18n="mixedNote">Skeln mellem sammensatte ord og ordgrupper.</small></span></label>
       </fieldset>
-      <div class="ow-actions"><button type="button" class="sd-btn" id="play">Spil</button></div>
+      <div class="ow-actions"><button type="button" class="sd-btn" id="play" data-i18n="play">Spil</button></div>
       <p id="last" hidden></p>
       <div class="ow-actions" id="saved-actions" hidden>
-        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="saved-misses" hidden>Øv mine fejl fra sidst</button>
-        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="reset">Nulstil resultat</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="saved-misses" hidden data-i18n="savedMisses">Øv mine fejl fra sidst</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="reset" data-i18n="reset">Nulstil resultat</button>
       </div>
     </section>
     <section class="sd-panel ow-panel" id="round" aria-labelledby="prompt" hidden>
       <div class="ow-roundbar"><span class="sd-label" id="mode-label"></span><span id="counter"></span></div>
       <h2 id="prompt" tabindex="-1"></h2>
-      <div class="ow-choices" id="choices" role="group" aria-label="Vælg den rigtige stavemåde">
+      <div class="ow-choices" id="choices" role="group" aria-label="Vælg den rigtige stavemåde" data-i18n-aria-label="choose">
         <button type="button" class="sd-btn sd-btn--ghost ow-choice"></button>
         <button type="button" class="sd-btn sd-btn--ghost ow-choice"></button>
       </div>
       <div class="ow-actions">
-        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="hint" aria-controls="hint-text" aria-expanded="false">Hint</button>
-        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="listen">Lyt igen</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="hint" aria-controls="hint-text" aria-expanded="false" data-i18n="hint">Hint</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="listen" data-i18n="listen">Lyt igen</button>
       </div>
       <p id="hint-text" hidden></p>
-      <p id="speech-note" hidden>Oplæsning er ikke tilgængelig. Du kan stadig spille.</p>
+      <p id="speech-note" hidden data-i18n="speechNote">Oplæsning er ikke tilgængelig. Du kan stadig spille.</p>
       <div class="ow-feedback" id="feedback" role="status" aria-atomic="true"></div>
       <div class="ow-actions">
-        <button type="button" class="sd-btn" id="next" hidden>Videre</button>
-        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="menu-round">Menu</button>
+        <button type="button" class="sd-btn" id="next" hidden data-i18n="next">Videre</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="menu-round" data-i18n="menu">Menu</button>
       </div>
     </section>
     <section class="sd-panel ow-panel" id="result" aria-labelledby="result-title" hidden>
-      <h2 class="sd-h2" id="result-title" tabindex="-1">Runden er slut</h2>
+      <h2 class="sd-h2" id="result-title" tabindex="-1" data-i18n="resultTitle">Runden er slut</h2>
       <p id="score" class="ow-score"></p>
       <div class="ow-actions">
-        <button type="button" class="sd-btn" id="misses">Øv mine fejl</button>
-        <button type="button" class="sd-btn sd-btn--ghost" id="replay">Spil igen</button>
-        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="menu-result">Menu</button>
+        <button type="button" class="sd-btn" id="misses" data-i18n="retry">Øv mine fejl</button>
+        <button type="button" class="sd-btn sd-btn--ghost" id="replay" data-i18n="replay">Spil igen</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="menu-result" data-i18n="menu">Menu</button>
       </div>
     </section>
     <section class="sd-panel ow-panel" id="unavailable" hidden>
-      <h2 id="error-title" tabindex="-1">Spillet kunne ikke indlæses</h2>
-      <p>Prøv at genindlæse siden, eller gå tilbage til de andre spil.</p>
-      <a class="sd-btn" href="../index.html">Tilbage til Sjovt Dansk</a>
+      <h2 id="error-title" tabindex="-1" data-i18n="errorTitle">Spillet kunne ikke indlæses</h2>
+      <p data-i18n="error">Prøv at genindlæse siden, eller gå tilbage til de andre spil.</p>
+      <a class="sd-btn" href="../index.html" data-i18n="errorBack">Tilbage til Sjovt Dansk</a>
     </section>
     <noscript><p>Slå JavaScript til for at spille.</p></noscript>
     <aside class="ow-tip">
-      <h2 class="sd-label">Husk reglen</h2>
-      <p><strong>Tepose</strong> er et sammensat ord. I <strong>grøn pose</strong> beskriver <em>grøn</em> posen, så ordene står hver for sig.</p>
-      <a href="../en-og-et/index.html">Øv også en og et</a>
+      <h2 class="sd-label" data-i18n="ruleTitle">Husk reglen</h2>
+      <p><strong lang="da">Tepose</strong><span data-i18n="rule1"> er et sammensat ord. I </span><strong lang="da">grøn pose</strong><span data-i18n="rule2"> beskriver </span><em lang="da">grøn</em><span data-i18n="rule3"> posen, så ordene står hver for sig.</span></p>
+      <a href="../en-og-et/index.html" data-i18n="ruleLink">Øv også en og et</a>
     </aside>
-  <nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../faste-makkerpar/index.html">Øv faste makkerpar i Ordværkstedet</a></li><li><a href="../en-og-et/index.html">Øv en og et</a></li></ul></nav>
+  <nav class="sd-next" aria-label="Øv videre" data-i18n-aria-label="related"><p class="sd-next-h" data-i18n="related">Øv videre</p><ul><li><a href="../faste-makkerpar/index.html" data-i18n="related1">Øv faste makkerpar i Ordværkstedet</a></li><li><a href="../en-og-et/index.html" data-i18n="related2">Øv en og et</a></li></ul></nav>
 </main>
 </body>
 </html>

@@ -1,5 +1,11 @@
 (() => {
   'use strict';
+  const DA={"next":"Videre","resultNext":"Se resultat","resultTitle":"Runden er slut","retry":"Øv mine fejl","back":"Vælg runde","related":"Øv videre","unavailable":"Opgaverne kunne ikke indlæses. Prøv at genindlæse siden.","counter":"Opgave {n} af {total}","score":"{n} af {total} rigtige.","right":"Rigtigt!","wrong":"Ikke helt.","section":"Ordværkstedet · A2–B1","title":"Falske venner","introTitle":"Ligner ordet engelsk?","intro":"Falske venner ligner engelske ord, men har en anden betydning på dansk. Læs sætningen og vælg, hvad det markerede ord betyder på engelsk.","meta":"For dig, der kan lidt engelsk · 3 runder · 6 opgaver pr. runde","question":"Hvad betyder ordet?","goal":"Vælg betydningen på engelsk.","helpTitle":"Tip: Læs sammenhængen","help":"Se på ordene omkring det markerede ord. Handler sætningen om et sted, en person eller en handling? Vælg betydningen, som passer til situationen.","resultNote":"Prøv at bruge de markerede ord i dine egne danske sætninger.","related1":"Øv faste danske ordpar","related2":"Øv danske vendinger","round0":"Hverdag","round1":"Arbejde og fritid","round2":"Gentagelse","correct":"Korrekt.","meaning":"Betydning her: {meaning}","trap":"Engelsk fælde: {trap}"};
+  const fmt=(v,vars={})=>String(v??'').replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(vars,k)?String(vars[k]):m);
+  const localFallback={get:()=> 'da',t:(k,v={})=>fmt(DA[k],v),set:(n,k,v={})=>{if(n){n.textContent=fmt(DA[k],v);n.lang='da';}},setItem:(n,id,f,d)=>{if(n){n.textContent=d;n.lang='da';}},item:(id,f,d)=>({text:d,lang:'da'}),setParts:(n,k,v={},langs={})=>{if(!n)return;n.lang='da';const pattern=String(DA[k]??''),fragment=n.ownerDocument.createDocumentFragment();let end=0;for(const m of pattern.matchAll(/\{([A-Za-z][A-Za-z0-9_]*)\}/g)){fragment.append(pattern.slice(end,m.index));const value=Object.prototype.hasOwnProperty.call(v,m[1])?v[m[1]]:m[0];if(langs[m[1]]){const span=n.ownerDocument.createElement('span');span.lang=langs[m[1]];span.textContent=String(value);fragment.append(span);}else fragment.append(String(value));end=m.index+m[0].length;}fragment.append(pattern.slice(end));n.replaceChildren(fragment);},paint:()=>{},watch:fn=>{fn();return ()=>{};}};
+  const L=window.SjovtGameLocale?.create({...window.BatchLocale,da:{...window.BatchLocale?.da,messages:DA}})||localFallback;
+  L.paint();
+
   const by = id => document.getElementById(id);
   const el = (tag, text, cls) => {
     const node = document.createElement(tag); node.textContent = text;
@@ -22,7 +28,7 @@
       ids.add(q.id); return true;
     });
   })) { by('unavailable').hidden = false; return; }
-  let round = [], misses = [], cursor = 0, right = 0, locked = false;
+  let round = [], misses = [], cursor = 0, right = 0, locked = false,lastCorrect=null;
   function show(id, focus) {
     for (const section of ['intro', 'play', 'result']) by(section).hidden = section !== id;
     by(focus).focus();
@@ -32,12 +38,12 @@
     render(); show('play', 'question');
   }
   function render() {
-    locked = false; by('feedback').replaceChildren(); by('next').hidden = true; by('help').open = false;
+    locked = false;lastCorrect=null; by('feedback').replaceChildren(); by('next').hidden = true; by('help').open = false;
     const q = round[cursor];
-    by('counter').textContent = 'Opgave '+(cursor+1)+' af '+round.length;
-    by('question').textContent = q.setting;
-    by('utterance').replaceChildren(document.createTextNode(q.before),el('mark',q.target),document.createTextNode(q.after));
-    by('next').textContent = cursor + 1 === round.length ? 'Se resultat' : 'Videre';
+    L.set(by('counter'),'counter',{n:cursor+1,total:round.length});
+    L.setItem(by('question'),q.id,'setting',q.setting);
+    by('utterance').replaceChildren(document.createTextNode(q.before),el('mark',q.target),document.createTextNode(q.after));by('utterance').lang='da';
+    L.set(by('next'),cursor+1===round.length?'resultNext':'next');
     const items = [{text:q.correct,correct:true},{text:q.trap},{text:q.wrong}];
     const rotation = (Number(q.id.slice(1)) + 'hag'.indexOf(q.id[0])) % items.length;
     items.push(...items.splice(0,rotation));
@@ -50,24 +56,22 @@
           if(items[i].correct) nodes[i].dataset.match='true';
           if(i===index) nodes[i].dataset.chosen='true';
         }
-        const meaning = el('p','Betydning her: ');
-        const gloss=el('span',q.correct);gloss.lang='en';meaning.append(gloss);
-        const trap=el('p','Engelsk fælde: ');
-        const falseFriend=el('span',q.trap);falseFriend.lang='en';trap.append(falseFriend);
-        by('feedback').replaceChildren(el('p',item.correct?'Korrekt.':'Ikke helt.'),meaning,trap,el('p',q.explanation));
+        lastCorrect=Boolean(item.correct);paintFeedback();
         by('next').hidden=false;by('next').focus();
       });
       b.lang='en'; return b;
     });
     by('choices').replaceChildren(...nodes);
   }
-  for(const a of data) by('rounds').append(button(a.name,()=>start(a.items)));
+  function paintFeedback(){const q=round[cursor];if(lastCorrect===null||!q)return;const status=el('p',''),meaning=el('p',''),trap=el('p',''),why=el('p','');L.set(status,lastCorrect?'correct':'wrong');L.setParts(meaning,'meaning',{meaning:q.correct},{meaning:'en'});L.setParts(trap,'trap',{trap:q.trap},{trap:'en'});L.setItem(why,q.id,'explanation',q.explanation);by('feedback').replaceChildren(status,meaning,trap,why);}
+  for(const [index,a] of data.entries()){const b=button(a.name,()=>start(a.items));b.dataset.localeRound=index;by('rounds').append(b);}
+  L.watch(()=>{L.paint();for(const b of by('rounds').children)L.set(b,'round'+b.dataset.localeRound);if(!by('play').hidden&&round[cursor]){const q=round[cursor];L.set(by('counter'),'counter',{n:cursor+1,total:round.length});L.setItem(by('question'),q.id,'setting',q.setting);L.set(by('next'),cursor+1===round.length?'resultNext':'next');if(locked)paintFeedback();}if(!by('result').hidden)L.set(by('score'),'score',{n:right,total:round.length});});
   const menu=()=>show('intro','intro-title');
   by('back').addEventListener('click',menu);by('menu').addEventListener('click',menu);
   by('next').addEventListener('click',()=>{
     if(!locked)return;
     if(++cursor<round.length){render();by('question').focus();return;}
-    locked=false;by('score').textContent=right+' af '+round.length+' rigtige.';
+    locked=false;L.set(by('score'),'score',{n:right,total:round.length});
     by('retry').hidden=misses.length===0;show('result','result-title');
   });
   by('retry').addEventListener('click',()=>{if(misses.length)start(misses);});

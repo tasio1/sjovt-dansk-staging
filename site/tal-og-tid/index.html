@@ -113,8 +113,8 @@
   html[data-theme="dark"] .opt.chosen-correct,html[data-theme="dark"] .opt.reveal-correct{color:var(--text)}
   .opt.chosen-correct .otxt::after,.opt.reveal-correct .otxt::after{content:"  ✓";font-weight:700}
   .opt.chosen-wrong .otxt::after{content:"  ✗";font-weight:700}
-  .opt.clockopt.chosen-correct::after,.opt.clockopt.reveal-correct::after{content:"✓ rigtigt";font-weight:700}
-  .opt.clockopt.chosen-wrong::after{content:"✗ forkert";font-weight:700}
+  .opt.clockopt.chosen-correct::after,.opt.clockopt.reveal-correct::after{content:var(--sd-caption-ok-lower,"✓ rigtigt");font-weight:700}
+  .opt.clockopt.chosen-wrong::after{content:var(--sd-caption-bad-lower,"✗ forkert");font-weight:700}
 
   .answer-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-top:.8em}
   .answer-row input{flex:1 1 10em;min-width:0;min-height:56px;padding:6px 14px;font:inherit;font-size:1.4rem;font-weight:700;background:#fff;color:#101010;border:3px solid var(--line);border-radius:0}
@@ -213,11 +213,33 @@
 <script src="../shared/dansk-speech.js"></script>
 <script src="../shared/dansk-core.js"></script>
 <script src="./data.js"></script>
+<script src="./locale.js"></script>
 <script>
 (function(){
   'use strict';
 
   var DC = window.DanskCore;
+  var L = window.TalOgTidLocale || { t:function(s,v){return s.replace(/\{(\w+)\}/g,function(_,k){return typeof v?.[k]==='function'?v[k]():v?.[k]||'';});},bind:function(n,s,v,a){if(a)n.setAttribute(a,this.t(s,v));else n.textContent=this.t(s,v);return n;},note:function(n,i){n.textContent=i.note;},noteText:function(i){return i.note;},get:function(){return 'da';},paint:function(){}};
+  if(L.notes&&[L.notes.en,L.notes.uk].every(n=>Object.keys(n).length===965&&Object.values(n).every(Boolean)))window.Sjovt?.locale?.markReady?.();
+  function t(s,v){return L.t(s,v);}
+  function b(n,s,v,a){return L.bind(n,s,v,a);}
+  function paintVoiceLabels(){
+    document.querySelectorAll('[data-taltid-tts]').forEach(function(button){
+      var label=button.getAttribute('data-taltid-tts'), okay=DC.tts.hasDanishVoice();
+      button.setAttribute('aria-label',t(label)+(okay?'':' ('+t('ingen dansk stemme fundet på denne enhed')+')'));
+      button.title=okay?t(label):t('ingen dansk stemme fundet på denne enhed');
+    });
+  }
+  function bindTTS(text,host,label){
+    var button=DC.ui.ttsButton(text,host,label); if(!button)return;
+    button.setAttribute('data-taltid-tts',label);
+    var okay=DC.tts.hasDanishVoice();button.setAttribute('aria-label',t(label)+(okay?'':' ('+t('ingen dansk stemme fundet på denne enhed')+')'));button.title=okay?t(label):t('ingen dansk stemme fundet på denne enhed');
+    return button;
+  }
+  window.addEventListener('sd:localechange',paintVoiceLabels);
+  try{window.speechSynthesis.addEventListener('voiceschanged',function(){Promise.resolve().then(paintVoiceLabels);});}catch(e){}
+
+  function staticText(sel,key){var n=document.querySelector(sel);if(!n)return; var leaves=Array.from(n.childNodes).filter(x=>x.nodeType===3&&x.textContent.trim()); if(n.children.length&&leaves.length){var span=document.createElement('span');n.insertBefore(span,leaves[0]);leaves[0].remove();b(span,key);} else b(n,key);}
   var DATA = window.TALOGTID_DATA || {};
   var GAME_ID = 'tal-og-tid';
   var ROUND_SIZE = 10;
@@ -307,12 +329,12 @@
   // reset progress: confirm, then clear only this game's SRS record (keeps mode/level/sound prefs)
   document.getElementById('btn-reset').addEventListener('click', function(){
     var ok = true;
-    try { ok = window.confirm('Vil du nulstille alle fremskridt? Det kan ikke fortrydes.'); } catch (e) { ok = false; }
+    try { ok = window.confirm(t('Vil du nulstille alle fremskridt? Det kan ikke fortrydes.')); } catch (e) { ok = false; }
     if (!ok) return;
     srsState.items = {};
     srsState.patterns = {};
     DC.store.remove('srs:' + GAME_ID);
-    DC.ui.announce('Fremskridt nulstillet.');
+    DC.ui.announce(t('Fremskridt nulstillet.'));
   });
   document.getElementById('btn-play').addEventListener('click', startRound);
   document.getElementById('btn-back').addEventListener('click', showStart);
@@ -395,7 +417,7 @@
       var c = document.createElement('button');
       c.type = 'button';
       c.className = 'chip';
-      c.textContent = g.label;
+      b(c,g.label);
       c.setAttribute('aria-pressed', String(state.groups[m.key] === g.key));
       c.addEventListener('click', function(){
         state.groups[m.key] = g.key;
@@ -414,7 +436,7 @@
       btn.type = 'button';
       btn.className = 'mode-btn';
       btn.setAttribute('aria-pressed', String(m.key === state.mode));
-      btn.innerHTML = '<span class="num" aria-hidden="true">' + m.num + '</span><span>' + esc(m.name) + '</span>';
+      btn.innerHTML = '<span class="num" aria-hidden="true">' + m.num + '</span><span></span>'; b(btn.lastElementChild,m.name);
       btn.addEventListener('click', function(){
         state.mode = m.key;
         prefs.set('mode', m.key);
@@ -497,9 +519,9 @@
     el.itemHost.innerHTML = '';
     var box = document.createElement('div');
     box.className = 'empty-state';
-    box.innerHTML = '<p>Der er ingen opgaver til dette valg. Vælg et andet emne eller niveau.</p>';
+    box.innerHTML = '<p></p>'; b(box.firstElementChild,'Der er ingen opgaver til dette valg. Vælg et andet emne eller niveau.');
     var back = document.createElement('button');
-    back.className = 'btn accent'; back.type = 'button'; back.textContent = '← TILBAGE';
+    back.className = 'btn accent'; back.type = 'button'; b(back,'← TILBAGE');
     back.addEventListener('click', showStart);
     box.appendChild(back);
     el.itemHost.appendChild(box);
@@ -543,23 +565,23 @@
     var m = MODE_BY_KEY[item.mode];
     var wrap = document.createElement('div');
     wrap.setAttribute('role', 'group');
-    wrap.setAttribute('aria-label', 'Opgave');
+    b(wrap,'Opgave',{},'aria-label');
 
     var tag = document.createElement('p');
     tag.className = 'case-tag';
-    tag.textContent = 'Opgave ' + (state.idx + 1) + (m ? ' · ' + m.name : '');
+    b(tag,'Opgave {n} · {mode}',{n:state.idx+1,mode:function(){return t(m.name);}});
     wrap.appendChild(tag);
 
     if (item.prompt_da){
       var pr = document.createElement('p');
       pr.className = 'prompt';
-      pr.textContent = item.prompt_da;
+      b(pr,item.prompt_da);
       wrap.appendChild(pr);
     }
     if (item.clock){
       var cw = document.createElement('div');
       cw.className = 'clock-wrap';
-      cw.innerHTML = clockSVG(item.clock, false, 'Analogt ur. Opgaven er visuel; vælg Digitalt ur for en tekstversion.');
+      cw.innerHTML = clockSVG(item.clock, false, 'Analogt ur. Opgaven er visuel; vælg Digitalt ur for en tekstversion.'); var svg=cw.querySelector('svg'); if(svg)b(svg,'Analogt ur. Opgaven er visuel; vælg Digitalt ur for en tekstversion.',{},'aria-label');
       wrap.appendChild(cw);
     }
 
@@ -569,12 +591,12 @@
     if (item.show){
       var s = document.createElement('span');
       s.className = item.sentence_da ? 'hint' : 'bigshow' + (item.kind === 'digital_to_phrase' ? ' digital' : '');
-      s.textContent = item.show;
+      s.textContent = item.show; s.lang='da';
       target.appendChild(s);
     }
     if (item.sentence_da){
       var sent = document.createElement('div');
-      sent.className = 'sentence';
+      sent.className = 'sentence'; sent.lang='da';
       String(item.sentence_da).split(/_{2,}/).forEach(function(seg, i, arr){
         sent.appendChild(document.createTextNode(seg));
         if (i < arr.length - 1){
@@ -582,14 +604,14 @@
           blank.className = 'sd-gap';
           blank.textContent = '?';
           blank.setAttribute('role', 'img');
-          blank.setAttribute('aria-label', 'tomt felt');
+          b(blank,'tomt felt',{},'aria-label');
           sent.appendChild(blank);
         }
       });
       target.appendChild(sent);
     }
     var speak = item.tts_prompt || (item.sentence_da ? String(item.sentence_da).replace(/_{2,}/, ' … ') : '');
-    if (speak) DC.ui.ttsButton(speak, target, 'Lyt til opgaven');
+    if (speak) bindTTS(speak, target, 'Lyt til opgaven');
     if (target.childNodes.length) wrap.appendChild(target);
     return { wrap: wrap, blank: blank };
   }
@@ -597,7 +619,7 @@
   function fillBlank(blank, item, correct){
     if (!blank) return;
     blank.textContent = item.correct;
-    blank.removeAttribute('aria-label');
+    if(L.unbind)L.unbind(blank,'aria-label'); blank.removeAttribute('aria-label');
     blank.removeAttribute('role');
     blank.classList.add('is-filled', correct ? 'is-ok' : 'is-bad');
   }
@@ -616,7 +638,7 @@
     var opts = document.createElement('div');
     opts.className = 'options' + (isClock ? ' clocks' : '');
     opts.setAttribute('role', 'group');
-    opts.setAttribute('aria-label', 'Svarmuligheder');
+    b(opts,'Svarmuligheder',{},'aria-label');
     wrap.appendChild(opts);
     var slip = document.createElement('div');
     wrap.appendChild(slip);
@@ -632,12 +654,12 @@
       b.className = 'opt' + (isClock ? ' clockopt' : '');
       b.setAttribute('data-value', val);
       if (isClock){
-        b.setAttribute('aria-label', 'Svar ' + (i + 1) + ': ur ' + timeLabel(val));
+        L.bind(b,'Svar {n}: ur {time}',{n:i+1,time:timeLabel(val)},'aria-label');
         b.innerHTML = clockSVG(val, true, 'Ur ' + timeLabel(val)).replace('role="img"', 'aria-hidden="true"').replace(/ aria-label="[^"]*"/, '') +
           '<span class="onum" aria-hidden="true">' + (i + 1) + '</span>';
         // keep a text node for the ✓/✗ marker via ::after (clockopt)
       } else {
-        b.innerHTML = '<span class="onum" aria-hidden="true">' + (i + 1) + '</span><span class="otxt">' + esc(val) + '</span>';
+        b.innerHTML = '<span class="onum" aria-hidden="true">' + (i + 1) + '</span><span lang="da" class="otxt">' + esc(val) + '</span>';
       }
       b.addEventListener('click', function(){ choose(b); });
       buttons.push(b);
@@ -662,12 +684,12 @@
       if (correct){
         SOUND.correct();
         if (!DC.ui.motion.isReduced()) wrap.classList.add('press');
-        DC.ui.announce('Rigtigt.');
+        DC.ui.announce(t('Rigtigt.'));
         advanceTimer = setTimeout(advance, 800);
       } else {
         var shown = isClock ? timeLabel(item.correct) : item.correct;
         SOUND.wrong();
-        DC.ui.announce('Forkert. Rigtigt svar: ' + shown + '. ' + (item.note || ''));
+        DC.ui.announce(t('Forkert. Rigtigt svar: {answer}. {note}',{answer:shown,note:L.noteText(item)||''}));
         buildSlip(slip, item, { shown: shown });
       }
     }
@@ -693,7 +715,7 @@
     var lab = document.createElement('label');
     lab.className = 'sr-only';
     lab.setAttribute('for', 'answer-input');
-    lab.textContent = 'Dit svar';
+    b(lab,'Dit svar');
     var input = document.createElement('input');
     input.id = 'answer-input';
     input.type = 'text';
@@ -705,7 +727,7 @@
     var go = document.createElement('button');
     go.type = 'submit';
     go.className = 'btn accent';
-    go.textContent = 'Svar';
+    b(go,'Svar');
     form.appendChild(lab); form.appendChild(input); form.appendChild(go);
     wrap.appendChild(form);
     var slip = document.createElement('div');
@@ -719,7 +741,7 @@
       e.preventDefault();
       if (answered) return;
       var raw = input.value;
-      if (!String(raw).trim()){ DC.ui.announce('Skriv et svar.'); input.focus(); return; }
+      if (!String(raw).trim()){ DC.ui.announce(t('Skriv et svar.')); input.focus(); return; }
       answered = true;
       var correct = checkTyped(item, raw);
       input.disabled = true; go.disabled = true;
@@ -729,11 +751,11 @@
       if (correct){
         SOUND.correct();
         if (!DC.ui.motion.isReduced()) wrap.classList.add('press');
-        DC.ui.announce('Rigtigt.');
+        DC.ui.announce(t('Rigtigt.'));
         advanceTimer = setTimeout(advance, 800);
       } else {
         SOUND.wrong();
-        DC.ui.announce('Forkert. Rigtigt svar: ' + item.correct + '. ' + (item.note || ''));
+        DC.ui.announce(t('Forkert. Rigtigt svar: {answer}. {note}',{answer:item.correct,note:L.noteText(item)||''}));
         buildSlip(slip, item, { shown: item.correct, yours: String(raw).trim() });
       }
     });
@@ -746,27 +768,27 @@
     var slip = document.createElement('div');
     slip.className = 'slip wrong';
     var sol = document.createElement('div');
-    sol.innerHTML = 'Rigtigt svar: <span class="sol">' + esc(info.shown) + '</span>';
+    sol.innerHTML = '<span></span> <span lang="da" class="sol">' + esc(info.shown) + '</span>'; b(sol.firstElementChild,'Rigtigt svar:');
     slip.appendChild(sol);
     if (info.yours){
       var y = document.createElement('div');
       y.className = 'yours';
-      y.textContent = 'Du skrev: ' + info.yours;
+      b(y,'Du skrev: {answer}',{answer:info.yours});
       slip.appendChild(y);
     }
     if (item.note){
       var note = document.createElement('div');
       note.className = 'note';
-      note.textContent = item.note;
+      L.note(note,item);
       slip.appendChild(note);
     }
     var actions = document.createElement('div');
     actions.className = 'actions';
-    DC.ui.ttsButton(spokenAnswer(item), actions, 'Lyt til det rigtige svar');
+    bindTTS(spokenAnswer(item), actions, 'Lyt til det rigtige svar');
     var next = document.createElement('button');
     next.className = 'btn accent';
     next.type = 'button';
-    next.textContent = 'Videre';
+    b(next,'Videre');
     next.addEventListener('click', advance);
     actions.appendChild(next);
     slip.appendChild(actions);
@@ -796,26 +818,26 @@
 
     var h = document.createElement('h2');
     h.className = 'sum-head';
-    h.textContent = 'Runden er slut';
+    b(h,'Runden er slut');
     el.sumHost.appendChild(h);
 
     var stats = document.createElement('div');
     stats.className = 'sum-stats';
     stats.innerHTML = '<div class="stat"><b>' + state.correct + '/' + total + '</b><span>Rigtige</span></div>' +
       '<div class="stat"><b>' + acc + '%</b><span>Præcision</span></div>';
-    el.sumHost.appendChild(stats);
+    b(stats.querySelectorAll('span')[0],'Rigtige'); b(stats.querySelectorAll('span')[1],'Præcision'); el.sumHost.appendChild(stats);
 
     var weak = uniqueMissed().slice(0, 3);
     if (weak.length){
       var wl = document.createElement('div');
       wl.className = 'group-label';
-      wl.textContent = 'Øv disse igen';
+      b(wl,'Øv disse igen');
       el.sumHost.appendChild(wl);
       var ul = document.createElement('ul');
       ul.className = 'weak-list';
       weak.forEach(function(item){
         var li = document.createElement('li');
-        li.textContent = weakText(item);
+        li.textContent = weakText(item); li.lang='da';
         ul.appendChild(li);
       });
       el.sumHost.appendChild(ul);
@@ -826,7 +848,7 @@
       var a = document.createElement('a');
       a.className = 'xgame';
       a.href = x.href;
-      a.textContent = x.text;
+      b(a,x.text);
       el.sumHost.appendChild(a);
     }
 
@@ -835,7 +857,7 @@
     var again = document.createElement('button');
     again.className = 'primary';
     again.type = 'button';
-    again.textContent = 'Spil igen';
+    b(again,'Spil igen');
     again.addEventListener('click', startRound);
     actions.appendChild(again);
 
@@ -843,7 +865,7 @@
       var retry = document.createElement('button');
       retry.className = 'btn';
       retry.type = 'button';
-      retry.textContent = 'Gentag fejl';
+      b(retry,'Gentag fejl');
       retry.addEventListener('click', function(){
         state.round = shuffle(uniqueMissed());
         state.idx = 0; state.correct = 0; state.missed = [];
@@ -855,7 +877,7 @@
     var home = document.createElement('button');
     home.className = 'btn';
     home.type = 'button';
-    home.textContent = 'Til start';
+    b(home,'Til start');
     home.addEventListener('click', showStart);
     actions.appendChild(home);
     el.sumHost.appendChild(actions);
@@ -870,6 +892,21 @@
     if (correct) S.fx.correct(node); else S.fx.wrong(node);
   }
 
+  staticText('.brand','Tal og tid');
+  staticText('h1.title','Tal og tid');
+  staticText('.lede','Klokken, tal, årstal og datoer – på dansk.');
+  staticText('#btn-reset','NULSTIL');
+  b(document.getElementById('btn-reset'),'Nulstil fremskridt',{},'aria-label');
+  b(document.getElementById('btn-reset'),'Nulstil fremskridt',{},'title');
+  staticText('#btn-play','Spil');
+  staticText('#lbl-mode','Tilstand'); staticText('#lbl-group','Emne'); staticText('#lbl-level','Niveau');
+  b(document.getElementById('btn-back'),'Tilbage til start',{},'aria-label');
+  b(document.getElementById('btn-back'),'Tilbage',{},'title');
+  document.addEventListener('DOMContentLoaded',function(){
+    staticText('.sd-next-h','Øv videre');
+    var foot=document.querySelector('.sd-next');
+    if(foot){b(foot,'Øv videre',{},'aria-label');var links=foot.querySelectorAll('a');b(links[0],'En/Et-træner – øv en eller et →');b(links[1],'Tidsmaskinen – øv tider på dansk →');}
+  });
   buildStartControls();
   if (window.Sjovt && window.Sjovt.watchScreens) window.Sjovt.watchScreens('#start-screen, #play-screen, #summary-screen');
 })();

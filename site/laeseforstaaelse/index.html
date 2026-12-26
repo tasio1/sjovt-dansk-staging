@@ -309,9 +309,26 @@ try {
 <script src="data-insert.js"></script>
 <script src="data-cloze.js"></script>
 <script src="data.js"></script>
+<script src="locale.js"></script>
 <script>
 (function () {
   'use strict';
+  // Bind only explicit support elements; never re-render exercises on locale change.
+  var catalog=window.LaeseLocale||{}, bindings=new Map();
+  if(catalog.en&&catalog.uk)window.Sjovt?.locale?.markReady?.();
+  function code(){var c=window.Sjovt?.locale?.get()||'da';return catalog[c]?.messages?c:'da';}
+  function tr(key,vars,fallback){var v=catalog[code()]?.messages?.[key]??catalog.da?.messages?.[key]??fallback??key;return String(v).replace(/\{(\w+)\}/g,function(_,k){return String(vars?.[k]??'');});}
+  var pruneQueued=false;function pruneBindings(){for(var node of bindings.keys())if(!node.isConnected)bindings.delete(node);pruneQueued=false;}
+  function bind(node,fn,attr){if(!node)return node;var a=attr||'text',rec=bindings.get(node)||{};rec[a]=fn;bindings.set(node,rec);paintOne(node,a,fn);if(!pruneQueued){pruneQueued=true;queueMicrotask(pruneBindings);}return node;}
+  function paintOne(node,a,fn){var v=fn();if(a==='text')node.textContent=v;else node.setAttribute(a,v);if(a==='text')node.lang=code();}
+  function loc(node,key,vars,attr,fallback){var original=fallback??(attr?node.getAttribute(attr):node.textContent);return bind(node,function(){return tr(key,typeof vars==='function'?vars():vars,original);},attr);}
+  function noteText(item){return catalog[code()]?.items?.[item.id]?.note||item.note||'';}
+  function noteNode(item){var n=el('span',null,item.note);return bind(n,function(){return noteText(item);});}
+  function locEl(tag,cls,key,vars,fallback){return loc(el(tag,cls,fallback||''),key,vars,null,fallback);}
+  function locBtn(key,cls,click,vars,fallback){fallback=fallback??({seeResult:'Se resultat',next:'Næste'}[key]||'');return loc(btn(fallback,cls,click),key,vars,null,fallback);}
+  function tts(textValue,container,key){return bindListen(DC.ui.ttsButton(textValue,container),key);}
+  function bindListen(b,key){if(b){function repaint(){if(!b.isConnected)return;var ok=DC.tts.hasDanishVoice();var label=tr(key||'listen',null,'Lyt');b.setAttribute('aria-label',ok?label:label+' ('+tr('noVoice',null,'Ingen dansk stemme fundet på denne enhed')+')');b.title=ok?label:tr('noVoice',null,'Ingen dansk stemme fundet på denne enhed');b.lang=code();}bind(b,function(){var ok=DC.tts.hasDanishVoice(), label=tr(key||'listen',null,'Lyt');return ok?label:label+' ('+tr('noVoice',null,'Ingen dansk stemme fundet på denne enhed')+')';},'aria-label');bind(b,function(){return DC.tts.hasDanishVoice()?tr(key||'listen',null,'Lyt'):tr('noVoice',null,'Ingen dansk stemme fundet på denne enhed');},'title');try{window.speechSynthesis.addEventListener('voiceschanged',repaint);}catch(e){}}return b;}
+  function paint(){for(var [node,rec] of bindings){if(!node.isConnected){bindings.delete(node);continue;}for(var [a,fn] of Object.entries(rec))paintOne(node,a,fn);}applyReading();}
   var DC = window.DanskCore;
   var D = window.LAESE_DATA;
   var NS = 'laeseforstaaelse';
@@ -357,11 +374,11 @@ try {
   function applyReading() {
     document.documentElement.setAttribute('data-paper', reading.paper);
     document.documentElement.style.setProperty('--lf-fs', reading.fs + 'px');
-    $('btn-paper').textContent = 'Papir: ' + PAPER_LABEL[reading.paper];
-    $('btn-paper').setAttribute('aria-label', 'Papir: ' + PAPER_LABEL[reading.paper] + '. Skift papir');
+    $('btn-paper').textContent = tr('paper',{paper:tr(reading.paper,null,PAPER_LABEL[reading.paper])},'Papir: '+PAPER_LABEL[reading.paper]);$('btn-paper').lang=code();
+    $('btn-paper').setAttribute('aria-label',tr('changePaper',{paper:tr(reading.paper,null,PAPER_LABEL[reading.paper])},'Papir: '+PAPER_LABEL[reading.paper]+'. Skift papir'));
     $('btn-fs-down').setAttribute('aria-disabled', reading.fs === FS[0] ? 'true' : 'false');
     $('btn-fs-up').setAttribute('aria-disabled', reading.fs === FS[FS.length - 1] ? 'true' : 'false');
-    $('btn-sound').textContent = DC.ui.sound.isEnabled() ? 'Lyd til' : 'Lyd fra';
+    $('btn-sound').textContent = DC.ui.sound.isEnabled()?tr('soundOn',null,'Lyd til'):tr('soundOff',null,'Lyd fra');$('btn-sound').lang=code();
   }
   function saveReading() { store.set('reader', { fs: reading.fs, paper: reading.paper }); }
   function stepFs(d) {
@@ -441,9 +458,9 @@ try {
       });
     }
     var foot = el('footer', 'lf-foot');
-    foot.appendChild(el('p', null, FOOTER));
-    if (text.mode === 'skim') foot.appendChild(el('p', null, FOOTER_SKIM));
-    var det = el('details'); det.appendChild(el('summary', null, 'Kilder'));
+    foot.appendChild(locEl('p',null,'footer',null,FOOTER));
+    if (text.mode === 'skim') foot.appendChild(locEl('p',null,'footerSkim',null,FOOTER_SKIM));
+    var det = el('details'); det.appendChild(locEl('summary',null,'sources',null,'Kilder'));
     var ul = el('ul');
     (text.sources || []).forEach(function (u) {
       var li = el('li'), a = el('a', null, u); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -453,9 +470,9 @@ try {
   }
   /* Hæfte: title, sticky jump-list, one <section> per notice (heading carries the §N margin number). */
   function renderHaefte(text) {
-    textEl.appendChild(el('p', 'lf-kicker', 'Hæfte · ' + text.theme));
+    textEl.appendChild(locEl('p','lf-kicker','booklet',{theme:text.theme},'Hæfte · '+text.theme));
     textEl.appendChild(el('h1', null, text.title));
-    var nav = el('nav', 'lf-jump'); nav.setAttribute('aria-label', 'Opslag'); nav.id = 'lf-jump';
+    var nav = el('nav', 'lf-jump'); nav.setAttribute('aria-label','Opslag');loc(nav,'notices',null,'aria-label'); nav.id = 'lf-jump';
     textEl.appendChild(nav);
     text.notices.forEach(function (n, i) {
       var sec = el('section', 'lf-notice'); sec.setAttribute('data-notice', n.id);
@@ -463,7 +480,7 @@ try {
       String(n.body).split(/\n\s*\n/).forEach(function (para) { sec.appendChild(el('p', null, para)); });
       textEl.appendChild(sec);
       var b = btn(n.heading, 'lf-btn', function () { jumpTo(n.id); });
-      b.setAttribute('data-jump', n.id); b.setAttribute('aria-label', 'Gå til opslag ' + (i + 1) + ': ' + n.heading);
+      b.setAttribute('data-jump', n.id); b.setAttribute('aria-label','Gå til opslag '+(i+1)+': '+n.heading);loc(b,'jumpNotice',{n:i+1,heading:n.heading},'aria-label');
       nav.appendChild(b);
     });
     updateCurrent();
@@ -551,25 +568,28 @@ try {
     if (i >= n) { if (allAnswered()) finishRound(); return; }
     state.qi = i; render();
   }
-  function setHead(num) { qnumEl.textContent = num; }
+  function setHead(num,key,vars) {qnumEl.textContent=num;loc(qnumEl,key,vars,null,num);}
   function finishRound() {
     state.token++; state.summary = true; clearHighlight(); clearNudge();
     var items = D.itemsOf(state.text), right = 0, weak = [];
     items.forEach(function (q, qi) {
       if (state.answered[q.id] && state.answered[q.id].correct) right++;
-      else weak.push({ label: state.mode === 'cloze' ? 'Hul ' + (qi + 1) + ': ' + q.note : (q.q || q.note) });
+      else weak.push({item:q,qi:qi,label:state.mode==='cloze'?'Hul '+(qi+1)+': '+q.note:(q.q||q.note)});
     });
     qHost.innerHTML = ''; fbHost.innerHTML = '';
-    setHead('Resultat'); peekEl.textContent = 'Resultat';
+    setHead('Resultat','result');loc(peekEl,'result',null,null,'Resultat');
     DC.quiz.summary.render({ score: right, accuracy: items.length ? right / items.length * 100 : 0, weakItems: weak.slice(0, 3) },
       qHost, function () { replay(); }, (state.mode === 'skim' || state.mode === 'insert' || state.mode === 'cloze') ? retryErrors : undefined);
+    loc(qHost.querySelector('.dc-summary-score'),'score',{n:right});loc(qHost.querySelector('.dc-summary-accuracy'),'accuracy',{n:items.length?Math.round(right/items.length*100):0});
+    var acts=qHost.querySelectorAll('.dc-summary-actions button');if(acts[0])loc(acts[0],'replay');if(acts[1])loc(acts[1],'retry');
+    qHost.querySelectorAll('.dc-summary-weak li').forEach(function(li,i){var w=weak[i];if(state.mode==='cloze')bind(li,function(){return tr('gap',{n:w.qi+1},'Hul '+(w.qi+1))+': '+noteText(w.item);});else if(!w.item.q)bind(li,function(){return noteText(w.item);});else li.lang='da';});
     if (state.mode === 'insert') {
       store.remove('insert:' + state.text.id);
-      var un = el('p', 'lf-hint', 'To afsnit blev ikke brugt.'); un.id = 'lf-unused'; qHost.appendChild(un);
+      var un = locEl('p','lf-hint','unused',null,'To afsnit blev ikke brugt.'); un.id = 'lf-unused'; qHost.appendChild(un);
     }
     if (state.mode === 'cloze') {
       store.remove('cloze:' + state.text.id); czSyncGaps();
-      var wl = el('p', 'lf-weakest', czWeakest(items)); wl.id = 'lf-weakest'; qHost.appendChild(wl);
+      var wl = el('p','lf-weakest',czWeakest(items));bind(wl,function(){return czWeakest(items);}); wl.id = 'lf-weakest'; qHost.appendChild(wl);
     }
     var sum = qHost.querySelector('.dc-summary');
     if (sum) {
@@ -579,7 +599,7 @@ try {
       fx('bump', sum.querySelector('.dc-summary-score'));
       if (items.length && right / items.length >= 0.6) fx('correct', spr);   // local burst by the sprite, not confetti over the text
     }
-    SOUND.done(); DC.ui.announce('Runden er slut. ' + right + ' af ' + items.length + ' rigtige.');
+    SOUND.done(); DC.ui.announce(tr('finished',{right:right,total:items.length},'Runden er slut. '+right+' af '+items.length+' rigtige.'));
     var again = qHost.querySelector('.dc-summary-actions button'); if (again) again.focus();
   }
   function replay() {
@@ -609,17 +629,17 @@ try {
               clearHighlight: clearHighlight, next: advance, finish: finishRound };
 
   function seeBtn(q) {
-    return btn('Se afsnit ' + (q.evidence + 1), 'lf-btn', function () { highlight(q.evidence); });
+    return locBtn('seePara','lf-btn',function(){highlight(q.evidence);},{n:q.evidence+1},'Se afsnit '+(q.evidence+1));
   }
   function wrongBox(q, withContinue, a) {
     var box = el('div', 'lf-fb-box');
-    var ans = el('p', null, 'Rigtigt svar: '); ans.appendChild(el('strong', null, q.options[q.correct])); box.appendChild(ans);
-    box.appendChild(el('p', null, q.note));
+    var ans=el('p');ans.appendChild(locEl('span',null,'answer',null,'Rigtigt svar:'));ans.appendChild(document.createTextNode(' ')); ans.appendChild(el('strong', null, q.options[q.correct])); box.appendChild(ans);
+    var np=el('p');np.appendChild(noteNode(q));box.appendChild(np);
     var acts = el('div', 'lf-fb-actions'); acts.appendChild(seeBtn(q));
     var cont = null;
     if (withContinue) {
       var last = !D.itemsOf(state.text).some(function (x) { return !state.answered[x.id]; });
-      cont = btn(last ? 'Se resultat' : 'Næste', 'lf-btn lf-btn--primary', function () { a.next(0, state.token); });
+      cont = locBtn(last?'seeResult':'next','lf-btn lf-btn--primary', function () { a.next(0, state.token); });
       cont.id = 'btn-continue'; acts.appendChild(cont);
     }
     box.appendChild(acts); a.fb.appendChild(box);
@@ -630,10 +650,10 @@ try {
     var q = text.questions[state.qi], n = text.questions.length, tok = ++state.token;
     var rec = state.answered[q.id];
     host.innerHTML = ''; a.fb.innerHTML = ''; a.clearHighlight();
-    setHead('Spørgsmål ' + (state.qi + 1) + ' af ' + n);
-    peekEl.textContent = (state.qi + 1) + '/' + n + ' · ' + q.q;
+    setHead('Spørgsmål '+(state.qi+1)+' af '+n,'qHead',{n:state.qi+1,total:n});
+    bindings.delete(peekEl);peekEl.textContent=(state.qi+1)+'/'+n+' · '+q.q;peekEl.lang='da';
     if (rec) {                                   // already answered: static review, no second attempt
-      var pr = el('div', 'dc-quiz-prompt'); pr.appendChild(el('span', null, q.q)); DC.ui.ttsButton(q.q, pr);
+      var pr = el('div', 'dc-quiz-prompt'); pr.appendChild(el('span', null, q.q)); tts(q.q,pr);
       host.appendChild(pr);
       var list = el('div', 'dc-quiz-options'); list.setAttribute('role', 'group');
       q.options.forEach(function (o, i) {
@@ -652,30 +672,31 @@ try {
       if (correct) {
         host.classList.remove('lf-flash'); void host.offsetWidth; host.classList.add('lf-flash');
         fx('correct', host.querySelector('.dc-correct') || host.querySelector('.dc-quiz-option'));
-        DC.ui.announce('Rigtigt.');
+        DC.ui.announce(tr('correct',null,'Rigtigt.'));
       } else {
-        DC.ui.announce('Forkert. Rigtigt svar: ' + q.options[q.correct]);
+        DC.ui.announce(tr('wrongAnswer',{word:q.options[q.correct]},'Forkert. Rigtigt svar: '+q.options[q.correct]));
         a.highlight(q.evidence);
         panelCollapse(false);
         var c = wrongBox(q, true, a);
         if (c) c.focus({ preventScroll: true });
       }
     });
+    bindListen(host.querySelector('.dc-tts-button'),'listen');
   };
 
   /* Skim: one short free-text answer per question, checked with DanskCore.diff.check against `accepted`. */
   function skimWrongBox(q, withContinue, a) {
     var box = el('div', 'lf-fb-box'), notice = null;
     state.text.notices.forEach(function (n) { if (n.id === q.noticeId) notice = n; });
-    var ans = el('p', null, 'Rigtigt svar: '); ans.appendChild(el('strong', null, q.accepted[0]));
-    DC.ui.ttsButton(q.accepted[0], ans, 'Lyt til det rigtige svar'); box.appendChild(ans);
-    box.appendChild(el('p', null, q.note));
+    var ans=el('p');ans.appendChild(locEl('span',null,'answer',null,'Rigtigt svar:'));ans.appendChild(document.createTextNode(' ')); ans.appendChild(el('strong', null, q.accepted[0]));
+    tts(q.accepted[0],ans,'listenAnswer'); box.appendChild(ans);
+    var np=el('p');np.appendChild(noteNode(q));box.appendChild(np);
     var acts = el('div', 'lf-fb-actions');
-    if (notice) acts.appendChild(btn('Se opslag ' + notice.heading, 'lf-btn', function () { highlightNotice(q.noticeId); }));
+    if (notice) acts.appendChild(locBtn('seeNotice','lf-btn',function(){highlightNotice(q.noticeId);},{heading:notice.heading},'Se opslag '+notice.heading));
     var cont = null;
     if (withContinue) {
       var last = !D.itemsOf(state.text).some(function (x) { return !state.answered[x.id]; });
-      cont = btn(last ? 'Se resultat' : 'Næste', 'lf-btn lf-btn--primary', function () { a.next(0, state.token); });
+      cont = locBtn(last?'seeResult':'next','lf-btn lf-btn--primary', function () { a.next(0, state.token); });
       cont.id = 'btn-continue'; acts.appendChild(cont);
     }
     box.appendChild(acts); a.fb.appendChild(box);
@@ -686,17 +707,17 @@ try {
     var q = text.questions[state.qi], n = text.questions.length, tok = ++state.token;
     var rec = state.answered[q.id];
     clearNudge(); host.innerHTML = ''; a.fb.innerHTML = ''; a.clearHighlight();
-    setHead('Spørgsmål ' + (state.qi + 1) + ' af ' + n);
-    peekEl.textContent = (state.qi + 1) + '/' + n + ' · ' + q.q;
+    setHead('Spørgsmål '+(state.qi+1)+' af '+n,'qHead',{n:state.qi+1,total:n});
+    bindings.delete(peekEl);peekEl.textContent=(state.qi+1)+'/'+n+' · '+q.q;peekEl.lang='da';
 
-    var pr = el('div', 'dc-quiz-prompt'); pr.appendChild(el('span', null, q.q)); DC.ui.ttsButton(q.q, pr);
+    var pr = el('div', 'dc-quiz-prompt'); pr.appendChild(el('span', null, q.q)); tts(q.q,pr);
     host.appendChild(pr);
 
     var row = el('div', 'lf-ans');
-    var lab = el('label', null, 'Dit svar'); lab.setAttribute('for', 'lf-input'); row.appendChild(lab);
+    var lab = locEl('label',null,'yourAnswer',null,'Dit svar'); lab.setAttribute('for', 'lf-input'); row.appendChild(lab);
     var input = el('input', 'lf-input'); input.type = 'text'; input.id = 'lf-input';
     input.setAttribute('autocomplete', 'off'); input.setAttribute('autocapitalize', 'off'); input.spellcheck = false;
-    var submit = btn('Svar', 'lf-btn lf-btn--primary', function () { answer(); }); submit.id = 'btn-submit';
+    var submit = locBtn('submit','lf-btn lf-btn--primary',function(){answer();},null,'Svar'); submit.id = 'btn-submit';
     row.appendChild(input); row.appendChild(submit); host.appendChild(row);
 
     if (rec) {                                    // already answered: static review, no second attempt
@@ -713,8 +734,8 @@ try {
     // 30 s nudge: a hint to move on. It never blocks and never advances.
     nudgeTimer = window.setTimeout(function () {
       if (tok !== state.token || state.answered[q.id]) return;
-      var p = el('p', 'lf-nudge', NUDGE); p.id = 'lf-nudge'; host.appendChild(p);
-      DC.ui.announce(NUDGE);
+      var p = locEl('p','lf-nudge','nudge',null,NUDGE); p.id = 'lf-nudge'; host.appendChild(p);
+      DC.ui.announce(tr('nudge',null,NUDGE));
     }, 30000);
 
     function answer() {
@@ -731,9 +752,9 @@ try {
       if (res.correct) {
         host.classList.remove('lf-flash'); void host.offsetWidth; host.classList.add('lf-flash');
         fx('correct', submit);
-        DC.ui.announce('Rigtigt.');
+        DC.ui.announce(tr('correct',null,'Rigtigt.'));
       } else {
-        DC.ui.announce('Forkert. Rigtigt svar: ' + q.accepted[0]);
+        DC.ui.announce(tr('wrongAnswer',{word:q.accepted[0]},'Forkert. Rigtigt svar: '+q.accepted[0]));
         a.highlightNotice(q.noticeId);
         panelCollapse(false);
         var c = skimWrongBox(q, true, a);
@@ -790,15 +811,15 @@ try {
       var no = i + 1;
       b.innerHTML = '';
       b.setAttribute('data-state', st);
-      var tag = el('span', 'lf-gap-tag'); tag.appendChild(el('strong', null, 'Hul ' + no));
-      tag.appendChild(el('span', 'lf-gap-st', st === 'ok' ? '✓ på plads' : st === 'no' ? '✗ passer ikke her' : 'tomt'));
+      var tag = el('span', 'lf-gap-tag'); tag.appendChild(locEl('strong',null,'gap',{n:no},'Hul '+no));
+      tag.appendChild(locEl('span','lf-gap-st',st==='ok'?'placed':st==='no'?'notPlaced':'empty',null,st==='ok'?'✓ på plads':st==='no'?'✗ passer ikke her':'tomt'));
       b.appendChild(tag);
       b.removeAttribute('aria-describedby');
       if (bid) {
         var body = el('span', 'lf-gap-body', insBlock(bid).text); body.id = 'lf-gap-body-' + g.id; b.appendChild(body);
         b.setAttribute('aria-describedby', body.id);
       }
-      b.setAttribute('aria-label', 'Hul ' + no + (st === 'ok' ? ', udfyldt' : st === 'no' ? ', udfyldt, passer ikke' : ', tomt'));
+      b.setAttribute('aria-label','Hul '+no+(st==='ok'?', udfyldt':st==='no'?', udfyldt, passer ikke':', tomt'));loc(b,st==='ok'?'gapFilled':st==='no'?'gapWrong':'gapEmpty',{n:no},'aria-label');
       b.setAttribute('aria-disabled', (st !== 'empty' || ins.pending) ? 'true' : 'false');
       if (g.id === ins.cur && st !== 'ok') b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
@@ -809,29 +830,29 @@ try {
     var ae = document.activeElement, key = ae && ae.getAttribute ? ae.getAttribute('data-block') : null;
     insSyncSlots();
     qHost.innerHTML = ''; fbHost.innerHTML = '';
-    setHead('Sæt afsnittet ind · ' + done + ' af ' + total + ' på plads');
-    peekEl.textContent = 'Sæt afsnittet ind · ' + done + '/' + total;
+    setHead('Sæt afsnittet ind · '+done+' af '+total+' på plads','insertHead',{done:done,total:total});
+    loc(peekEl,'insertPeek',{done:done,total:total},null,'Sæt afsnittet ind · '+done+'/'+total);
     if (ins.pending) {
       var p = ins.pending, box = el('div', 'lf-fb-box'), gap = null;
       gaps.forEach(function (g) { if (g.id === p.gapId) gap = g; });
-      var h = el('p'); h.appendChild(el('strong', null, 'Afsnittet passer ikke i Hul ' + insNo(p.gapId) + '.')); box.appendChild(h);
-      var np = el('p', null, gap.note + ' '); DC.ui.ttsButton(gap.note, np, 'Lyt til forklaringen'); box.appendChild(np);
+      var h = el('p'); h.appendChild(locEl('strong',null,'insertWrong',{n:insNo(p.gapId)},'Afsnittet passer ikke i Hul '+insNo(p.gapId)+'.')); box.appendChild(h);
+      var np=el('p');np.appendChild(noteNode(gap));np.appendChild(document.createTextNode(' '));tts(gap.note,np,'listenExplanation'); box.appendChild(np);
       var acts = el('div', 'lf-fb-actions');
-      var again = btn('Prøv igen', 'lf-btn lf-btn--primary', insRetry); again.id = 'btn-retry'; acts.appendChild(again);
+      var again = locBtn('tryAgain','lf-btn lf-btn--primary',insRetry,null,'Prøv igen'); again.id = 'btn-retry'; acts.appendChild(again);
       box.appendChild(acts); qHost.appendChild(box);
     } else if (full) {
-      qHost.appendChild(el('p', 'lf-hint', 'To afsnit blev ikke brugt.'));
+      qHost.appendChild(locEl('p','lf-hint','unused',null,'To afsnit blev ikke brugt.'));
     } else {
-      qHost.appendChild(el('p', 'lf-hint', 'Vælg et afsnit, og sæt det ind i et hul. To af afsnittene skal ikke bruges.'));
+      qHost.appendChild(locEl('p','lf-hint','insertHint',null,'Vælg et afsnit, og sæt det ind i et hul. To af afsnittene skal ikke bruges.'));
     }
     var bank = insBank();
-    var list = el('div', 'lf-bank'); list.setAttribute('role', 'group'); list.setAttribute('aria-label', 'Afsnit at sætte ind');
+    var list = el('div', 'lf-bank'); list.setAttribute('role', 'group'); list.setAttribute('aria-label','Afsnit at sætte ind');loc(list,'paragraphBank',null,'aria-label');
     bank.forEach(function (b, i) {
       var bb = el('button', 'lf-block'); bb.type = 'button'; bb.setAttribute('data-block', b.id);
       bb.appendChild(el('span', 'lf-block-n', (i + 1) + '.')); bb.appendChild(document.createTextNode(' ' + b.text));
       var on = ins.sel === b.id;
       bb.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (on) bb.appendChild(el('span', 'lf-block-sel', '✓ Valgt'));
+      if (on) bb.appendChild(locEl('span','lf-block-sel','selected',null,'✓ Valgt'));
       if (ins.pending || full) bb.disabled = true;
       bb.addEventListener('click', function () { insOnBlock(b.id); });
       list.appendChild(bb);
@@ -840,10 +861,10 @@ try {
     var selIdx = bank.map(function (b) { return b.id; }).indexOf(ins.sel);
     var msg = ins.sel && selIdx >= 0 ? 'Afsnit ' + (selIdx + 1) + ' er valgt. Vælg et hul i teksten.'
             : ins.armed ? 'Hul ' + insNo(ins.armed) + ' er valgt. Vælg et afsnit.' : '';
-    if (msg) qHost.appendChild(el('p', 'lf-status', msg));
+    if(msg)qHost.appendChild(locEl('p','lf-status',ins.sel&&selIdx>=0?'selectedPara':'selectedGap',{n:ins.sel&&selIdx>=0?selIdx+1:insNo(ins.armed)},msg));
     if (key) { var back = qHost.querySelector('[data-block="' + key + '"]'); if (back && !back.disabled) back.focus({ preventScroll: true }); }
     var op = insOpen().map(function (g) { return g.id; }), oi = op.indexOf(ins.cur);
-    $('btn-prev').setAttribute('aria-label', 'Forrige hul (K)'); $('btn-next').setAttribute('aria-label', 'Næste hul (J)');
+    loc($('btn-prev'),'prevGap',null,'aria-label','Forrige hul (K)');loc($('btn-next'),'nextGap',null,'aria-label','Næste hul (J)');
     $('btn-prev').setAttribute('aria-disabled', (oi <= 0 || ins.pending) ? 'true' : 'false');
     $('btn-next').setAttribute('aria-disabled', (oi < 0 || oi >= op.length - 1 || ins.pending) ? 'true' : 'false');
   }
@@ -852,14 +873,14 @@ try {
     ins.cur = gapId;
     if (ins.sel) { insPlace(gapId, ins.sel); return; }
     ins.armed = gapId; insRender(); insCenter(gapId);
-    DC.ui.announce('Hul ' + insNo(gapId) + ' er valgt. Vælg et afsnit.');
+    DC.ui.announce(tr('selectedGap',{n:insNo(gapId)},'Hul '+insNo(gapId)+' er valgt. Vælg et afsnit.'));
   }
   function insOnBlock(blockId) {
     if (state.summary || ins.pending) return;
     if (ins.armed) { insPlace(ins.armed, blockId); return; }
     ins.sel = ins.sel === blockId ? null : blockId;
     insRender();
-    if (ins.sel) { insCenter(ins.cur); DC.ui.announce('Afsnit valgt. Vælg et hul i teksten.'); }
+    if (ins.sel) { insCenter(ins.cur); DC.ui.announce(tr('paragraphSelected',null,'Afsnit valgt. Vælg et hul i teksten.')); }
   }
   function insEscape() {
     if (state.view !== 'play' || state.mode !== 'insert' || !ins || ins.pending || state.summary) return;
@@ -892,9 +913,9 @@ try {
       var f = qHost.querySelector('.lf-block'); if (f) f.focus({ preventScroll: true });
       var ge = textEl.querySelector('[data-gap="' + gapId + '"]');
       if (ge) { ge.classList.remove('lf-flash'); void ge.offsetWidth; ge.classList.add('lf-flash'); fx('correct', ge); }
-      DC.ui.announce('Rigtigt. Hul ' + insNo(gapId) + ' er fyldt.');
+      DC.ui.announce(tr('correctGap',{n:insNo(gapId)},'Rigtigt. Hul '+insNo(gapId)+' er fyldt.'));
     } else {
-      DC.ui.announce('Forkert. ' + insGaps(state.text).filter(function (g) { return g.id === gapId; })[0].note);
+      var noteItem=insGaps(state.text).find(function(g){return g.id===gapId;});DC.ui.announce(tr('wrongNote',{note:noteText(noteItem)},'Forkert. '+noteItem.note));
       panelCollapse(false); panel.scrollTop = 0;
       var r = $('btn-retry'); if (r) r.focus({ preventScroll: true });
     }
@@ -943,12 +964,12 @@ try {
         b.appendChild(el('span', 'lf-cz-n', String(no)));
         var ic = el('span', 'lf-cz-ic', rec.correct ? '✓' : '✗'); ic.setAttribute('aria-hidden', 'true'); b.appendChild(ic);
         b.appendChild(document.createTextNode(word));
-        b.setAttribute('aria-label', 'Hul ' + no + ': ' + word + (rec.correct ? '' : ', du valgte et andet ord'));
+        loc(b,rec.correct?'gapWord':'gapOther',{n:no,word:word},'aria-label','Hul '+no+': '+word+(rec.correct?'':', du valgte et andet ord'));
       } else if (cur && czPrev) {
         b.appendChild(document.createTextNode(czPrev)); b.setAttribute('data-preview', 'true');
-        b.setAttribute('aria-label', 'Hul ' + no + ', tomt');
+        loc(b,'gapEmpty',{n:no},'aria-label','Hul '+no+', tomt');
       } else {
-        b.appendChild(document.createTextNode('Hul ' + no)); b.setAttribute('aria-label', 'Hul ' + no + ', tomt');
+        b.appendChild(locEl('span',null,'gap',{n:no},'Hul '+no)); loc(b,'gapEmpty',{n:no},'aria-label','Hul '+no+', tomt');
       }
       if (cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
     });
@@ -1006,7 +1027,7 @@ try {
       t.n++; if (!r.correct) t.miss++;
     });
     var list = CZ_ORDER.map(function (t) { return by[t]; }).filter(function (t) { return t && t.miss > 0; });
-    if (!list.length) return 'Ingen svage typer i denne runde.';
+    if(!list.length)return tr('noWeak',null,'Ingen svage typer i denne runde.');
     function hist(t) {
       var p = srs.patterns && srs.patterns['connector:' + t.type], tot = p ? p.correct + p.incorrect : 0;
       return tot ? p.incorrect / tot : 0;
@@ -1014,17 +1035,16 @@ try {
     function cmp(a, b) { return (b.miss - a.miss) || (b.miss / b.n - a.miss / a.n) || (hist(b) - hist(a)); }
     list.sort(cmp);
     var top = list.filter(function (t) { return cmp(list[0], t) === 0; });
-    return 'Svageste type: ' + top.map(function (t) { return CZ_LABEL[t.type]; }).join(' og ') +
-      ' (' + top[0].miss + ' af ' + top[0].n + ' forkert).';
+    return tr('weakest',{types:top.map(function(t){return tr(t.type,null,CZ_LABEL[t.type]);}).join(' '+tr('and',null,'og')+' '),miss:top[0].miss,total:top[0].n},'Svageste type: '+top.map(function(t){return CZ_LABEL[t.type];}).join(' og ')+' ('+top[0].miss+' af '+top[0].n+' forkert).');
   }
   function czNote(g, withContinue, a) {
     var box = el('div', 'lf-fb-box');
-    var ans = el('p', null, 'Rigtigt ord: '); ans.appendChild(el('strong', null, g.options[g.correct])); box.appendChild(ans);
-    var np = el('p', null, g.note + ' '); DC.ui.ttsButton(czSentence(g, true), np, 'Lyt til sætningen'); box.appendChild(np);
+    var ans=el('p');ans.appendChild(locEl('span',null,'word',null,'Rigtigt ord:'));ans.appendChild(document.createTextNode(' ')); ans.appendChild(el('strong', null, g.options[g.correct])); box.appendChild(ans);
+    var np=el('p');np.appendChild(noteNode(g));np.appendChild(document.createTextNode(' '));tts(czSentence(g,true),np,'listenSentence'); box.appendChild(np);
     var cont = null;
     if (withContinue) {
       var acts = el('div', 'lf-fb-actions'), last = !czGaps().some(function (x) { return !state.answered[x.id]; });
-      cont = btn(last ? 'Se resultat' : 'Næste', 'lf-btn lf-btn--primary', function () { czJustWrong = null; a.next(0, state.token); });
+      cont = locBtn(last?'seeResult':'next','lf-btn lf-btn--primary', function () { czJustWrong = null; a.next(0, state.token); });
       cont.id = 'btn-continue'; acts.appendChild(cont); box.appendChild(acts);
     }
     return { box: box, cont: cont };
@@ -1033,18 +1053,18 @@ try {
     var g = text.gaps[state.qi], n = text.gaps.length, tok = ++state.token, no = state.qi + 1;
     var rec = state.answered[g.id];
     host.innerHTML = ''; a.fb.innerHTML = ''; czPrev = null;
-    setHead('Hul ' + no + ' af ' + n + ' · Hvilket ord passer?');
-    peekEl.textContent = 'Hul ' + no + '/' + n + ' · Hvilket ord passer?';
+    setHead('Hul '+no+' af '+n+' · Hvilket ord passer?','clozeHead',{n:no,total:n});
+    loc(peekEl,'clozePeek',{n:no,total:n},null,'Hul '+no+'/'+n+' · Hvilket ord passer?');
     czSyncGaps(); czSave();
 
-    var pr = el('div', 'dc-quiz-prompt'); pr.appendChild(el('span', null, 'Hvilket ord passer i Hul ' + no + '?'));
-    DC.ui.ttsButton(czSentence(g, !rec), pr, 'Lyt til sætningen'); host.appendChild(pr);
+    var pr = el('div', 'dc-quiz-prompt'); pr.appendChild(locEl('span',null,'clozeQuestion',{n:no},'Hvilket ord passer i Hul '+no+'?'));
+    tts(czSentence(g,!rec),pr,'listenSentence'); host.appendChild(pr);
     if (!(rec && !rec.correct)) host.appendChild(el('p', 'lf-sent', czSentence(g, false)));   // a missed gap shows its note instead: keeps "Næste" in view on phones
     var cont = null;
     if (rec && !rec.correct) {                    // note first, above the options: "Næste" stays in view on phones
       var nb = czNote(g, czJustWrong === g.id, a); host.appendChild(nb.box); cont = nb.cont;
     }
-    var list = el('div', 'lf-opts'); list.setAttribute('role', 'group'); list.setAttribute('aria-label', 'Ord til Hul ' + no);
+    var list = el('div', 'lf-opts'); list.setAttribute('role', 'group'); loc(list,'wordBank',{n:no},'aria-label','Ord til Hul '+no);
     g.options.forEach(function (o, i) {
       var b = el('button', 'dc-quiz-option', (i + 1) + '. ' + o); b.type = 'button'; b.setAttribute('data-opt', String(i));
       if (rec) {
@@ -1075,10 +1095,10 @@ try {
         czSyncGaps();
         var ge = textEl.querySelector('[data-gap="' + g.id + '"]');
         if (ge) { ge.classList.remove('lf-flash'); void ge.offsetWidth; ge.classList.add('lf-flash'); fx('correct', ge); }
-        DC.ui.announce('Rigtigt.');
+        DC.ui.announce(tr('correct',null,'Rigtigt.'));
       } else {
         czJustWrong = g.id;
-        DC.ui.announce('Forkert. Rigtigt ord: ' + g.options[g.correct] + '. ' + g.note);
+        DC.ui.announce(tr('wrongWord',{word:g.options[g.correct],note:noteText(g)},'Forkert. Rigtigt ord: '+g.options[g.correct]+'. '+g.note));
         panelCollapse(false); render(); panel.scrollTop = 0;
       }
     }
@@ -1088,7 +1108,7 @@ try {
     var r = MODE_RENDERERS[state.mode];
     if (r) r(state.text, qHost, api);
     if (state.mode === 'insert') return;           // insert sets its own nav state
-    $('btn-prev').setAttribute('aria-label', 'Forrige spørgsmål (K)'); $('btn-next').setAttribute('aria-label', 'Næste spørgsmål (J)');
+    loc($('btn-prev'),'prevQ',null,'aria-label','Forrige spørgsmål (K)');loc($('btn-next'),'nextQ',null,'aria-label','Næste spørgsmål (J)');
     var n = D.itemsOf(state.text).length;
     $('btn-prev').setAttribute('aria-disabled', (state.qi === 0 && !state.summary) ? 'true' : 'false');
     $('btn-next').setAttribute('aria-disabled', (state.qi >= n - 1 && !allAnswered()) ? 'true' : 'false');
@@ -1117,7 +1137,7 @@ try {
     var cm = $('ctl-mode'); cm.innerHTML = '';
     modes.forEach(function (m) {
       var b = btn(m.label, 'lf-btn', function () { state.mode = m.key; savePrefs(); syncStart(); });
-      b.setAttribute('role', 'radio'); b.setAttribute('data-mode', m.key); b.title = m.part; cm.appendChild(b);
+      b.setAttribute('role', 'radio'); b.setAttribute('data-mode', m.key); b.title=m.part;loc(b,'mode_'+m.key,null,null,m.label);loc(b,'part_'+m.key,null,'title',m.part);cm.appendChild(b);
     });
     var cl = $('ctl-level');
     LEVELS.forEach(function (l) {
@@ -1136,7 +1156,7 @@ try {
     Array.prototype.forEach.call($('ctl-level').querySelectorAll('[data-level]'), function (b) {
       b.setAttribute('aria-pressed', state.levels.indexOf(b.getAttribute('data-level')) !== -1 ? 'true' : 'false');
     });
-    $('start-msg').textContent = D.textsFor(state.mode, state.levels).length ? '' : 'Der er endnu ingen tekst på det valgte niveau.';
+    bind($('start-msg'),function(){return D.textsFor(state.mode,state.levels).length?'':tr('emptyLevel',null,'Der er endnu ingen tekst på det valgte niveau.');});
   }
   function showStart() {
     state.view = 'start'; state.token++; clearNudge(); qHost.innerHTML = ''; fbHost.innerHTML = '';
@@ -1187,13 +1207,13 @@ try {
   $('btn-menu').addEventListener('click', showStart);
   $('btn-reset').addEventListener('click', function () {
     var ok = false;
-    try { ok = window.confirm('Vil du nulstille alle fremskridt i Læseforståelse? Det kan ikke fortrydes.'); } catch (err) { ok = false; }
+    try { ok = window.confirm(tr('resetConfirm',null,'Vil du nulstille alle fremskridt i Læseforståelse? Det kan ikke fortrydes.')); } catch (err) { ok = false; }
     if (!ok) return;
     srs.items = {}; srs.patterns = {};
     DC.store.set('srs:' + NS, { items: {}, patterns: {} });
     ['skim', 'mc', 'insert', 'cloze'].forEach(function (m) { D.textsFor(m).forEach(function (t) { store.remove('scroll:' + t.id); store.remove('insert:' + t.id); store.remove('cloze:' + t.id); }); });
     store.remove('prefs'); state.lastId = null;
-    DC.ui.announce('Fremskridt nulstillet.');
+    DC.ui.announce(tr('resetDone',null,'Fremskridt nulstillet.'));
   });
 
   /* ---------- keys: numbers answer (shared quiz), J next / K previous, Escape. Arrow keys are never handled. ---------- */
@@ -1222,8 +1242,11 @@ try {
     else if (k === 'j') { e.preventDefault(); step(1); }
   });
 
-  applyReading();
-  buildStart();
+  [['.lf-brand','title'],['#screen-start h1','title'],['#btn-menu','menu'],['#btn-play','play'],['#ctl-level .lf-ctl-label','level'],['.lf-disclaimer','disclaimer'],['#btn-reset','reset'],['.sd-next-h','related'],['.sd-next li:first-child a','relatedConj'],['.sd-next li:last-child a','relatedAdv']].forEach(function(p){loc(document.querySelector(p[0]),p[1]);});
+  [['#screen-start','start'],['#btn-fs-down','small'],['#btn-fs-up','large'],['#btn-sound','sound'],['#ctl-mode','exercise'],['#ctl-level','level'],['.sd-next','related'],['#lf-reader','text'],['#lf-panel','questions'],['#btn-prev','prevQ'],['#btn-next','nextQ']].forEach(function(p){loc(document.querySelector(p[0]),p[1],null,'aria-label');});
+  ['prev','next'].forEach(function(key){var b=$('btn-'+key),span=document.createElement('span');Array.from(b.childNodes).filter(function(n){return n.nodeType===3;}).forEach(function(n){n.remove();});if(key==='prev')b.appendChild(span);else b.insertBefore(span,b.firstChild);loc(span,key,null,null,key==='prev'?' Forrige':'Næste ');});
+  if(!catalog.da){var notice=document.createElement('p');notice.className='lf-msg';document.querySelector('.lf-app').insertBefore(notice,$('screen-start'));function fallbackNotice(){var c=window.Sjovt?.locale?.get()||'da';notice.hidden=c==='da';notice.lang=c;notice.textContent=c==='uk'?'Переклад не завантажено; пояснення данською.':'Translation could not load; explanations are in Danish.';}fallbackNotice();window.addEventListener('sd:localechange',fallbackNotice);}
+  applyReading();buildStart();window.addEventListener('sd:localechange',paint);
 })();
 </script>
 </body>

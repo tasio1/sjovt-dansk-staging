@@ -116,7 +116,7 @@ html.sd-page .back, html.sd-page .timer {
 }
 html.sd-page .back:hover { background: var(--sd-orange); color: #101010; }
 html.sd-page .timer { font-family: var(--sd-font-body); cursor: default; display: inline-flex; align-items: center; }
-html.sd-page .timer::before { content: "TID "; font-family: var(--sd-font-display); margin-right: 6px; }
+html.sd-page .timer::before { content:var(--sd-caption-time,"TID "); font-family: var(--sd-font-display); margin-right: 6px; }
 html.sd-page .timer.warn { color: var(--sd-orange); animation: none; }
 html.sd-page .hud { gap: 8px; }
 html.sd-page .stat { background: var(--sd-white); color: #101010; border: 0; border-radius: 0; box-shadow: var(--sd-box), 3px 3px 0 0 var(--sd-ink); margin: 4px; min-width: 64px; min-height: 44px; padding: 4px 10px 6px; }
@@ -138,14 +138,14 @@ html.sd-page .answer {
   min-height: 72px; gap: 8px; padding: 12px; border: 0; border-radius: 0; margin: 4px 4px 20px;
   background: var(--sd-panel-2); box-shadow: var(--sd-box), inset 4px 4px 0 rgba(16,16,16,.1);
 }
-html.sd-page .answer.empty::before { content: "Tryk på ordene nedenfor i den rigtige rækkefølge …"; color: var(--sd-text-soft); font-style: normal; font-size: 15px; }
+html.sd-page .answer.empty::before { content:var(--sd-caption-order,"Tryk på ordene nedenfor i den rigtige rækkefølge …"); color: var(--sd-text-soft); font-style: normal; font-size: 15px; }
 html.sd-page .answer.ok { background: #CFF1C9; box-shadow: var(--sd-box-ok); }
 html.sd-page .answer.no { background: #FFD0DE; box-shadow: var(--sd-box-bad); }
 html.sd-page .answer.ok::after, html.sd-page .answer.no::after {
   font-family: var(--sd-font-display); font-weight: 700; font-size: 14px; letter-spacing: .06em; padding: 2px 8px; margin-left: auto; color: #fff; align-self: flex-start;
 }
-html.sd-page .answer.ok::after { content: "✓ RIGTIGT"; background: #148A3C; }
-html.sd-page .answer.no::after { content: "✗ FORKERT"; background: #D4145A; }
+html.sd-page .answer.ok::after { content:var(--sd-caption-ok,"✓ RIGTIGT"); background: #148A3C; }
+html.sd-page .answer.no::after { content:var(--sd-caption-bad,"✗ FORKERT"); background: #D4145A; }
 html.sd-page .pool { gap: 12px; margin: 4px 4px 12px; }
 html.sd-page .tile {
   font-family: var(--sd-font-body); font-weight: 700; font-size: 17px; min-height: 48px; padding: 8px 14px; border: 0; border-radius: 0; margin: 4px;

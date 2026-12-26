@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="game.css">
 <script src="../shared/sjovt.js"></script>
 <script defer src="data.js"></script>
-<script defer src="game.js"></script>
+<script defer src="../shared/game-locale.js"></script><script defer src="locale.js"></script><script defer src="game.js"></script>
 <meta property="og:title" content="Butikslisten: Læs en indkøbsliste på dansk | Sjovt Dansk" />
 <meta property="og:description" content="Find varen, mængden og enheden på en dansk indkøbsliste. Øv dig med 18 opgaver for begyndere, helt uden tidtagning." />
 <meta property="og:type" content="website" />
@@ -20,26 +20,26 @@
 </head><body>
 <nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
 <main class="bl">
-<header><span class="sd-label">Hverdagsdansk · A1–A2</span><h1 class="sd-h1">Butikslisten</h1></header>
+<header><span class="sd-label" data-i18n="section">Hverdagsdansk · A1–A2</span><h1 class="sd-h1" data-i18n="title">Butikslisten</h1></header>
 <section class="sd-panel" id="intro" aria-labelledby="intro-title">
-<h2 id="intro-title" tabindex="-1">Hvad skal i kurven?</h2>
-<p>Læs én linje på listen. Vælg det skilt, der viser samme tal, enhed og vare. Skiltene er fiktive; du skal ikke regne om.</p>
-<p class="sd-muted">6 opgaver pr. afdeling · Ingen tidtagning</p>
+<h2 id="intro-title" tabindex="-1" data-i18n="introTitle">Hvad skal i kurven?</h2>
+<p data-i18n="intro">Læs én linje på listen. Vælg det skilt, der viser samme tal, enhed og vare. Skiltene er fiktive; du skal ikke regne om.</p>
+<p class="sd-muted" data-i18n="meta">6 opgaver pr. afdeling · Ingen tidtagning</p>
 <div id="aisles" class="actions"></div>
-<p id="unavailable" hidden>Opgaverne kunne ikke indlæses. Prøv at genindlæse siden.</p>
+<p id="unavailable" hidden data-i18n="unavailable">Opgaverne kunne ikke indlæses. Prøv at genindlæse siden.</p>
 <noscript><p>Slå JavaScript til for at spille.</p></noscript>
 </section>
 <section class="sd-panel" id="play" aria-labelledby="question" hidden>
-<p id="counter" class="sd-label"></p><h2 id="question" tabindex="-1" aria-describedby="shopping">Find det rigtige skilt</h2>
+<p id="counter" class="sd-label"></p><h2 id="question" tabindex="-1" aria-describedby="shopping" data-i18n="question">Find det rigtige skilt</h2>
 <p id="shopping" class="list"></p>
 <div class="shelf" id="choices" role="group" aria-labelledby="question"></div>
 <p id="feedback" role="status" aria-atomic="true"></p>
-<div class="actions"><button class="sd-btn" type="button" id="next" hidden>Videre</button><button class="sd-btn sd-btn--ghost" type="button" id="back">Vælg afdeling</button></div>
-<details id="help"><summary>Hjælp til enhederne</summary><p><strong>g</strong> = gram · <strong>kg</strong> = kilo · <strong>L</strong> = liter · <strong>mL</strong> = milliliter. <strong>Poser</strong>, <strong>pakker</strong>, <strong>bakker</strong> og <strong>flasker</strong> fortæller, hvordan varen er pakket.</p></details>
+<div class="actions"><button class="sd-btn" type="button" id="next" hidden data-i18n="next">Videre</button><button class="sd-btn sd-btn--ghost" type="button" id="back" data-i18n="back">Vælg afdeling</button></div>
+<details id="help"><summary data-i18n="helpTitle">Hjælp til enhederne</summary><p><strong lang="da">g</strong> = <span data-i18n="gram">gram</span> · <strong lang="da">kg</strong> = <span data-i18n="kilo">kilo</span> · <strong lang="da">L</strong> = <span data-i18n="liter">liter</span> · <strong lang="da">mL</strong> = <span data-i18n="milliliter">milliliter.</span> <strong lang="da">Poser, pakker, bakker, flasker</strong> <span data-i18n="packExplain">fortæller, hvordan varen er pakket.</span></p></details>
 </section>
 <section class="sd-panel" id="result" aria-labelledby="result-title" hidden>
-<h2 id="result-title" tabindex="-1">Runden er slut</h2><p id="score"></p>
-<div class="actions"><button class="sd-btn" type="button" id="retry">Øv mine fejl</button><button class="sd-btn sd-btn--ghost" type="button" id="menu">Vælg afdeling</button></div>
+<h2 id="result-title" tabindex="-1" data-i18n="resultTitle">Runden er slut</h2><p id="score"></p>
+<div class="actions"><button class="sd-btn" type="button" id="retry" data-i18n="retry">Øv mine fejl</button><button class="sd-btn sd-btn--ghost" type="button" id="menu" data-i18n="back">Vælg afdeling</button></div>
 </section>
-<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../beskedjagten/index.html">Læs korte beskeder</a></li><li><a href="../tal-og-tid/index.html">Øv tal på dansk</a></li></ul></nav>
+<nav class="sd-next" aria-label="Øv videre" data-i18n-aria-label="related"><p class="sd-next-h" data-i18n="related">Øv videre</p><ul><li><a href="../beskedjagten/index.html" data-i18n="related1">Læs korte beskeder</a></li><li><a href="../tal-og-tid/index.html" data-i18n="related2">Øv tal på dansk</a></li></ul></nav>
 </main></body></html>

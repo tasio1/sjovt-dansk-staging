@@ -322,41 +322,41 @@ h1{
 <nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="index.html">← MENU</a></nav>
 <div class="wrap">
   <div class="crest"><span class="spark sd-bob" data-sd-sprite="tryllestav" data-scale="6" aria-hidden="true"></span></div>
-  <h1>Magiske Verber</h1>
-  <p class="subtitle">Trylleskolen for danske verber</p>
+  <h1 data-mv-copy="Magiske Verber">Magiske Verber</h1>
+  <p class="subtitle" data-mv-copy="Trylleskolen for danske verber">Trylleskolen for danske verber</p>
 
   <!-- MENU -->
   <div id="screen-menu" class="panel fadein">
     <div class="bar-wrap">
       <div class="bar"><i id="menuBar"></i></div>
-      <div class="bar-meta"><span id="menuBarLabel">Din mestring</span><span id="menuBarPct">0%</span></div>
+      <div class="bar-meta"><span id="menuBarLabel" data-mv-copy="Din mestring">Din mestring</span><span id="menuBarPct">0%</span></div>
     </div>
     <div class="menu-grid" id="menuGrid"></div>
     <div class="row">
-      <button class="btn gold sm" onclick="showStats()">Statistik</button>
-      <button class="btn ghost sm" onclick="startReview()">Gennemse fejl</button>
-      <button class="btn ghost sm" onclick="resetProgress()">Nulstil</button>
+      <button class="btn gold sm" onclick="showStats()" data-mv-copy="Statistik">Statistik</button>
+      <button class="btn ghost sm" onclick="startReview()" data-mv-copy="Gennemse fejl">Gennemse fejl</button>
+      <button class="btn ghost sm" onclick="resetProgress()" data-mv-copy="Nulstil">Nulstil</button>
     </div>
     <p class="foot" id="poolInfo"></p>
   </div>
 
   <!-- DIFFICULTY -->
   <div id="screen-diff" class="panel hidden">
-    <button type="button" class="back-link" onclick="goMenu()">← TILBAGE</button>
+    <button type="button" class="back-link" onclick="goMenu()" data-mv-copy="← TILBAGE">← TILBAGE</button>
     <h2 class="center title" id="diffTitle" style="color:var(--gold2)"></h2>
     <p class="center" style="color:var(--muted);margin:.2em 0 0" id="diffDesc"></p>
     <div class="diff-grid" id="diffGrid"></div>
-    <div class="row"><button class="btn gold" id="diffStart" onclick="beginGame()">Begynd →</button></div>
+    <div class="row"><button class="btn gold" id="diffStart" onclick="beginGame()" data-mv-copy="Begynd →">Begynd →</button></div>
   </div>
 
   <!-- GAME -->
   <div id="screen-game" class="panel hidden">
-    <button type="button" class="back-link" onclick="quitGame()">✕ Forlad spil</button>
+    <button type="button" class="back-link" onclick="quitGame()" data-mv-copy="✕ Forlad spil">✕ Forlad spil</button>
     <div class="hud">
       <span class="chip" id="hudGame"></span>
       <span class="chip" id="hudProgress"></span>
-      <span class="chip streak">Serie <b id="hudStreak">0</b></span>
-      <span class="chip timer-chip hidden" id="hudTimerChip">Tid <b id="hudTimer">60</b>s</span>
+      <span class="chip streak"><span data-mv-copy="Serie">Serie</span> <b id="hudStreak">0</b></span>
+      <span class="chip timer-chip hidden" id="hudTimerChip"><span data-mv-copy="Tid">Tid</span> <b id="hudTimer">60</b>s</span>
     </div>
     <div class="bar-wrap"><div class="bar"><i id="gameBar"></i></div></div>
     <div id="qArea"></div>
@@ -364,56 +364,57 @@ h1{
       <div class="fb-h" id="fbHead"></div>
       <div class="fb-ex" id="fbExplain"></div>
     </div>
-    <div class="row hidden" id="nextRow"><button class="btn gold" id="nextBtn" onclick="nextQuestion()">Næste →</button></div>
+    <div class="row hidden" id="nextRow"><button class="btn gold" id="nextBtn" onclick="nextQuestion()" data-mv-copy="Næste →">Næste →</button></div>
   </div>
 
   <!-- RESULT -->
   <div id="screen-result" class="panel hidden center">
     <div class="crest"><span class="spark sd-hop" data-sd-sprite="pokal" data-scale="8" aria-hidden="true"></span></div>
-    <h2 class="title" style="color:var(--gold2)" id="resTitle">Runde fuldført!</h2>
+    <h2 class="title" style="color:var(--gold2)" id="resTitle" data-mv-copy="Runde fuldført!">Runde fuldført!</h2>
     <div class="stat-grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:14px">
-      <div class="stat"><div class="sv" id="resScore">0</div><div class="sl">Rigtige</div></div>
-      <div class="stat"><div class="sv" id="resAcc">0%</div><div class="sl">Træfsikkerhed</div></div>
-      <div class="stat"><div class="sv" id="resStreak">0</div><div class="sl">Bedste serie</div></div>
+      <div class="stat"><div class="sv" id="resScore">0</div><div class="sl" data-mv-copy="Rigtige">Rigtige</div></div>
+      <div class="stat"><div class="sv" id="resAcc">0%</div><div class="sl" data-mv-copy="Træfsikkerhed">Træfsikkerhed</div></div>
+      <div class="stat"><div class="sv" id="resStreak">0</div><div class="sl" data-mv-copy="Bedste serie">Bedste serie</div></div>
     </div>
     <div id="resBadges" style="margin-top:14px"></div>
     <div class="row">
-      <button class="btn gold" onclick="replaySame()">Spil igen →</button>
-      <button class="btn ghost" onclick="goMenu()">Hovedmenu</button>
-      <button class="btn" onclick="showStats()">Statistik</button>
+      <button class="btn gold" onclick="replaySame()" data-mv-copy="Spil igen →">Spil igen →</button>
+      <button class="btn ghost" onclick="goMenu()" data-mv-copy="Hovedmenu">Hovedmenu</button>
+      <button class="btn" onclick="showStats()" data-mv-copy="Statistik">Statistik</button>
     </div>
   </div>
 
   <!-- STATS -->
   <div id="screen-stats" class="panel hidden">
-    <button type="button" class="back-link" onclick="goMenu()">← TILBAGE</button>
-    <h2 class="center title" style="color:var(--gold2)">Din Tryllebog</h2>
+    <button type="button" class="back-link" onclick="goMenu()" data-mv-copy="← TILBAGE">← TILBAGE</button>
+    <h2 class="center title" style="color:var(--gold2)" data-mv-copy="Din Tryllebog">Din Tryllebog</h2>
     <div class="stat-grid">
-      <div class="stat"><div class="sv" id="stAcc">0%</div><div class="sl">Samlet træfsikkerhed</div></div>
-      <div class="stat"><div class="sv" id="stTotal">0</div><div class="sl">Spørgsmål i alt</div></div>
-      <div class="stat"><div class="sv" id="stStreak">0</div><div class="sl">Bedste serie</div></div>
-      <div class="stat"><div class="sv" id="stGames">0/8</div><div class="sl">Gennemførte spil</div></div>
+      <div class="stat"><div class="sv" id="stAcc">0%</div><div class="sl" data-mv-copy="Samlet træfsikkerhed">Samlet træfsikkerhed</div></div>
+      <div class="stat"><div class="sv" id="stTotal">0</div><div class="sl" data-mv-copy="Spørgsmål i alt">Spørgsmål i alt</div></div>
+      <div class="stat"><div class="sv" id="stStreak">0</div><div class="sl" data-mv-copy="Bedste serie">Bedste serie</div></div>
+      <div class="stat"><div class="sv" id="stGames">0/8</div><div class="sl" data-mv-copy="Gennemførte spil">Gennemførte spil</div></div>
     </div>
 
-    <div class="section-h">Mestring pr. niveau</div>
+    <div class="section-h" data-mv-copy="Mestring pr. niveau">Mestring pr. niveau</div>
     <div id="masteryBox"></div>
 
-    <div class="section-h">Svageste verber</div>
-    <div class="verb-tags" id="weakBox"><span style="color:var(--muted)">Ingen data endnu – spil lidt først.</span></div>
+    <div class="section-h" data-mv-copy="Svageste verber">Svageste verber</div>
+    <div class="verb-tags" id="weakBox"><span style="color:var(--muted)" data-mv-copy="Ingen data endnu – spil lidt først.">Ingen data endnu – spil lidt først.</span></div>
 
-    <div class="section-h">Stærkeste verber</div>
-    <div class="verb-tags" id="strongBox"><span style="color:var(--muted)">Ingen data endnu.</span></div>
+    <div class="section-h" data-mv-copy="Stærkeste verber">Stærkeste verber</div>
+    <div class="verb-tags" id="strongBox"><span style="color:var(--muted)" data-mv-copy="Ingen data endnu.">Ingen data endnu.</span></div>
 
     <div class="row">
-      <button class="btn gold" onclick="startReview()">Gennemse fejl (<span id="missCount">0</span>)</button>
-      <button class="btn ghost" onclick="goMenu()">Hovedmenu</button>
+      <button class="btn gold" onclick="startReview()"><span data-mv-copy="Gennemse fejl">Gennemse fejl</span> (<span id="missCount">0</span>)</button>
+      <button class="btn ghost" onclick="goMenu()" data-mv-copy="Hovedmenu">Hovedmenu</button>
     </div>
   </div>
 
-  <p class="foot">Magiske Verber · Dine fremskridt gemmes på din egen enhed</p>
+  <p class="foot" data-mv-copy="Magiske Verber · Dine fremskridt gemmes på din egen enhed">Magiske Verber · Dine fremskridt gemmes på din egen enhed</p>
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="shared/locales/magic-verbs.js"></script>
 <script>
 /* ============================================================
    MAGISKE VERBER — Danish verb training app
@@ -833,7 +834,12 @@ function showScreen(name, noFocus){
   window.scrollTo({top:0,behavior:'smooth'});
   if(!noFocus) focusScreen(name);
 }
-function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); }
+const MV=window.MagicVerbsLocale;
+const mt=s=>MV?MV.t(s):s;
+const mm=(node,s)=>{if(MV)MV.mark(node,s);else node.textContent=s;};
+const hesc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const trSpan=s=>'<span data-mv-copy="'+hesc(s)+'">'+hesc(mt(s))+'</span>';
+function toast(msg){ const t=$('toast'); mm(t,msg); t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); }
 
 /* ---------- SPEECH SYNTHESIS (Danish) ---------- */
 let voices = [];
@@ -864,7 +870,7 @@ function speakerBtn(text, cls){
   const b = document.createElement('button');
   b.className = 'dc-tts-button ' + (cls||'');
   b.type = 'button';
-  b.setAttribute('aria-label','Lyt');
+  b.setAttribute('aria-label',mt('Lyt'));b.dataset.mvAria='Lyt';
   b.addEventListener('click', e=>{ e.stopPropagation(); speak(text); });
   return b;
 }
@@ -879,11 +885,11 @@ function buildMenu(){
     card.className='game-card sd-surface';
     card.setAttribute('role','button'); card.tabIndex=0;
     card.onclick=()=>openDiff(key);
-    card.innerHTML=`<div class="ico">${spr(GAME_SPR[key],4)}</div><div><div class="gc-t">${g.h||g.n}${done?'<span class="gc-done">'+done+'</span>':''}</div><div class="gc-d">${g.d}</div></div>`;
+    card.innerHTML=`<div class="ico">${spr(GAME_SPR[key],4)}</div><div><div class="gc-t">${trSpan(g.n)}${done?'<span class="gc-done">'+done+'</span>':''}</div><div class="gc-d">${trSpan(g.d)}</div></div>`;
     grid.appendChild(card);
   });
   updateMenuBar();
-  $('poolInfo').textContent = `${QUESTIONS.length} spørgsmål · ${Object.keys(V).length} verber · nutid, datid & førnutid`;
+  mm($('poolInfo'),`${QUESTIONS.length} spørgsmål · ${Object.keys(V).length} verber · nutid, datid & førnutid`);
 }
 function overallMastery(){
   let t=0,c=0; for(const d of ['easy','medium','hard']){ t+=P.perDiff[d].t; c+=P.perDiff[d].c; }
@@ -901,8 +907,8 @@ function openDiff(gameKey){
   pendingGame = gameKey;
   selectedDiff = selectedDiff || 'easy';
   const g = GAMES[gameKey];
-  $('diffTitle').innerHTML = spr(GAME_SPR[gameKey],4)+' <span>'+(g.h||g.n)+'</span>';
-  $('diffDesc').textContent = g.d;
+  $('diffTitle').innerHTML = spr(GAME_SPR[gameKey],4)+' '+trSpan(g.n);
+  mm($('diffDesc'),g.d);
   const grid = $('diffGrid'); grid.innerHTML='';
   Object.keys(DIFFS).forEach(dk=>{
     const d = DIFFS[dk];
@@ -910,7 +916,7 @@ function openDiff(gameKey){
     el.className='diff sd-surface'+(selectedDiff===dk?' active':'');
     el.setAttribute('role','button'); el.tabIndex=0; el.setAttribute('aria-pressed',selectedDiff===dk?'true':'false');
     el.onclick=()=>{ selectedDiff=dk; document.querySelectorAll('.diff').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');}); el.classList.add('active'); el.setAttribute('aria-pressed','true'); };
-    el.innerHTML=`<div class="ds">${stars(dk,4)}</div><div class="dn">${d.n}</div><div class="dl">${d.label}</div>`;
+    el.innerHTML=`<div class="ds">${stars(dk,4)}</div><div class="dn">${trSpan(d.n)}</div><div class="dl">${d.label}</div>`;
     grid.appendChild(el);
   });
   showScreen('diff');
@@ -952,7 +958,7 @@ function startRound(gameKey, diffKey, isReview){
     timeLeft:60, timer:null, locked:false
   };
   $('hudTimerChip').classList.toggle('hidden', !S.speed);
-  $('hudGame').textContent = (isReview?'Gennemse fejl':GAMES[gameKey].n);
+  mm($('hudGame'),isReview?'Gennemse fejl':GAMES[gameKey].n);
   if(S.speed){ startTimer(); }
   showScreen('game');
   renderQuestion();
@@ -990,18 +996,22 @@ function renderQuestion(){
 
   const area = $('qArea');
   area.innerHTML = `
-    <div class="q-instruction">${q.instruction}</div>
+    <div class="q-instruction">${trSpan(q.instruction)}</div>
     <div class="q-prompt-row">
-      <div class="q-prompt">${q.prompt}</div>
+      <div class="q-prompt" lang="da">${q.prompt}</div>
     </div>
     <div class="options" id="opts"></div>`;
+  if(MV){
+    area.querySelectorAll('.q-prompt .pre').forEach(n=>{const txt=n.firstChild;if(txt&&txt.nodeType===3){for(const prefix of ['Nutid:','Forkert:'])if(txt.data.startsWith(prefix)){const tag=document.createElement('span');mm(tag,prefix);txt.data=txt.data.slice(prefix.length);n.insertBefore(tag,txt);break;}}});
+    area.querySelectorAll('.sd-gap').forEach(n=>{n.dataset.mvAria='mellemrum';n.setAttribute('aria-label',mt('mellemrum'));});
+  }
   if(q.speak){
     area.querySelector('.q-prompt-row').appendChild(speakerBtn(q.speak));
   }
   const opts = $('opts');
   q.options.forEach((opt,i)=>{
     const b=document.createElement('div');
-    b.className='opt'; b.textContent=opt; b.setAttribute('role','button'); b.tabIndex=0;
+    b.className='opt'; b.textContent=opt;b.lang='da'; b.setAttribute('role','button'); b.tabIndex=0;
     b.onclick=()=>answer(i,b);
     opts.appendChild(b);
   });
@@ -1036,8 +1046,8 @@ function answer(i, el){
   // feedback
   const fb=$('feedback'); const fbh=$('fbHead'); const fbx=$('fbExplain');
   fb.className='feedback show '+(correct?'ok':'no');
-  fbh.textContent = (correct? '✓ ':'✗ ') + (correct? pick(OK_MSGS) : pick(NO_MSGS));
-  fbx.textContent = q.explanation;
+  const msg=correct?pick(OK_MSGS):pick(NO_MSGS);fbh.replaceChildren(document.createTextNode(correct?'✓ ':'✗ '));const label=document.createElement('span');mm(label,msg);fbh.appendChild(label);
+  mm(fbx,q.explanation);
   if(window.Sjovt){
     if(correct){ Sjovt.fx.correct(opts[q.correct]); Sjovt.fx.bump($('hudStreak')); }
     else { Sjovt.fx.wrong(el); Sjovt.fx.enter(fb); }
@@ -1049,7 +1059,7 @@ function answer(i, el){
   } else {
     $('nextRow').classList.remove('hidden');
     const last = (S.idx >= S.queue.length-1);
-    $('nextBtn').textContent = last ? 'Se resultat →' : 'Næste →';
+    mm($('nextBtn'),last?'Se resultat →':'Næste →');
     /* US-031: focus moves to Næste so Enter advances (also after a mouse click on an option) */
     try{ $('nextBtn').focus({preventScroll:true}); }catch(e){}
     revealNext();
@@ -1113,13 +1123,13 @@ function endRound(){
   $('resScore').textContent = S.correct + (S.speed? '':' / '+S.answered);
   $('resAcc').textContent = acc+'%';
   $('resStreak').textContent = S.bestStreak;
-  $('resTitle').textContent = S.review ? 'Gennemgangen er færdig!' : (S.speed? 'Tiden er gået!':'Runden er færdig!');
+  mm($('resTitle'),S.review?'Gennemgangen er færdig!':S.speed?'Tiden er gået!':'Runden er færdig!');
   // badges
   const badges=[];
-  if(acc===100 && S.answered>=5) badges.push(spr('stjerne',2)+' Perfekt runde');
-  if(S.bestStreak>=8) badges.push(spr('stjerne',2)+' Serie på '+S.bestStreak);
-  if(S.speed) badges.push(spr('stjerne',2)+' '+S.correct+' på 60 sek');
-  if(acc>=80) badges.push(spr('pokal',2)+' Troldmandsniveau');
+  if(acc===100 && S.answered>=5) badges.push(spr('stjerne',2)+' '+trSpan('Perfekt runde'));
+  if(S.bestStreak>=8) badges.push(spr('stjerne',2)+' '+trSpan('Serie på '+S.bestStreak));
+  if(S.speed) badges.push(spr('stjerne',2)+' '+trSpan(S.correct+' på 60 sek'));
+  if(acc>=80) badges.push(spr('pokal',2)+' '+trSpan('Troldmandsniveau'));
   $('resBadges').innerHTML = badges.map(b=>`<span class="sd-badge sd-badge--panel badge">${b}</span>`).join('');
   updateMenuBar();
   showScreen('result');
@@ -1153,7 +1163,7 @@ function showStats(){
   const mb=$('masteryBox'); mb.innerHTML='';
   ['easy','medium','hard'].forEach(dk=>{
     const d=P.perDiff[dk]; const pct=d.t?Math.round(d.c/d.t*100):0;
-    mb.innerHTML+=`<div class="mastery-row"><span class="ml">${stars(dk,2)} ${DIFFS[dk].n}</span><div class="bar"><i style="width:${pct}%"></i></div><span class="mp">${pct}%</span></div>`;
+    mb.innerHTML+=`<div class="mastery-row"><span class="ml">${stars(dk,2)} ${trSpan(DIFFS[dk].n)}</span><div class="bar"><i style="width:${pct}%"></i></div><span class="mp">${pct}%</span></div>`;
   });
   // weakest / strongest verbs
   const arr = Object.keys(P.perVerb).map(k=>{
@@ -1161,21 +1171,22 @@ function showStats(){
   }).filter(x=>x.tot>=2);
   const weak = arr.filter(x=>x.w>0).sort((a,b)=>a.rate-b.rate).slice(0,8);
   const strong = arr.slice().sort((a,b)=>b.rate-a.rate || b.tot-a.tot).slice(0,8);
-  $('weakBox').innerHTML = weak.length? weak.map(x=>`<span class="vtag weak">${x.v} <small>(${Math.round(x.rate*100)}%)</small></span>`).join('') : '<span style="color:var(--muted)">Ingen svage verber endnu – godt gået!</span>';
-  $('strongBox').innerHTML = strong.length? strong.map(x=>`<span class="vtag strong">${x.v} <small>(${Math.round(x.rate*100)}%)</small></span>`).join('') : '<span style="color:var(--muted)">Ingen data endnu.</span>';
+  $('weakBox').innerHTML = weak.length? weak.map(x=>`<span class="vtag weak">${x.v} <small>(${Math.round(x.rate*100)}%)</small></span>`).join('') : '<span style="color:var(--muted)">'+trSpan('Ingen svage verber endnu – godt gået!')+'</span>';
+  $('strongBox').innerHTML = strong.length? strong.map(x=>`<span class="vtag strong">${x.v} <small>(${Math.round(x.rate*100)}%)</small></span>`).join('') : '<span style="color:var(--muted)">'+trSpan('Ingen data endnu.')+'</span>';
   showScreen('stats');
 }
 
 /* ---------- NAV ---------- */
 function goMenu(){ if(S&&S.timer) clearInterval(S.timer); buildMenu(); showScreen('menu'); }
 function resetProgress(){
-  if(confirm('Vil du nulstille alle fremskridt? Det kan ikke fortrydes.')){
+  if(confirm(mt('Vil du nulstille alle fremskridt? Det kan ikke fortrydes.'))){
     P=defaultProgress(); saveProgress(); buildMenu(); toast('Fremskridt nulstillet');
   }
 }
 
 /* ---------- KEYBOARD ---------- */
 document.addEventListener('keydown',e=>{
+  if(e.defaultPrevented || e.target?.closest?.('.sd-flags,.sd-drawer,.xpm,.xpm-btn,.sd-menu-btn')) return;
   /* keyboard-operable custom buttons (cards, options, difficulty) */
   if((e.key==='Enter'||e.key===' ') && e.target && e.target.getAttribute && e.target.getAttribute('role')==='button'){ e.preventDefault(); e.target.click(); return; }
   if(e.target && e.target.tagName==='BUTTON') return;   /* native buttons activate themselves */
@@ -1189,18 +1200,19 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- INIT ---------- */
+if(MV){document.documentElement.setAttribute('data-sd-locale-pilot','');if(MV)window.Sjovt?.locale?.markReady?.();window.addEventListener('sd:localechange',()=>MV.paint());document.addEventListener('DOMContentLoaded',()=>MV.paint());}
 buildMenu();
 showScreen('menu', true);
 </script>
 <section class="sd-about" aria-labelledby="sd-about-h">
-  <h2 id="sd-about-h">Magiske Verber: øv bøjning af danske verber</h2>
-  <p>Magiske Verber er gratis øvelser i verbernes bøjning for dig på A2–B1-niveau. I korte quizzer vælger du den rigtige form af verbet i infinitiv, nutid, datid og førnutid, så du lærer at bruge formerne rigtigt i en sætning, ikke bare udenad. Spillet blander regelmæssige verber, der følger et fast mønster, med de uregelmæssige, hvor formen ændrer sig helt.</p>
-  <h3>Ofte stillede spørgsmål</h3>
-  <details><summary>Hvad er forskellen på datid og førnutid på dansk?</summary><p>Datid bruges om noget, der er afsluttet på et bestemt tidspunkt (Jeg så filmen i går), mens førnutid bruges, når det stadig har betydning nu (Jeg har set filmen).</p></details>
-  <details><summary>Hvordan ved jeg, om et verbum er regelmæssigt?</summary><p>Regelmæssige verber følger et fast mønster i datid, enten -ede eller -te, mens uregelmæssige verber ændrer form, som gå, der bliver til gik.</p></details>
-  <details><summary>Hvilket niveau er Magiske Verber til?</summary><p>Spillet passer til A2–B1-niveau, når du kender de grundlæggende verber og vil træne de rigtige former.</p></details>
-  <details><summary>Kan jeg øve fremtid i spillet?</summary><p>Spillet fokuserer på nutid, datid og førnutid; fremtid og modalverber trænes i Tidsmaskinen.</p></details>
+  <h2 id="sd-about-h" data-mv-copy="Magiske Verber: øv bøjning af danske verber">Magiske Verber: øv bøjning af danske verber</h2>
+  <p data-mv-copy="Magiske Verber er gratis øvelser i verbernes bøjning for dig på A2–B1-niveau. I korte quizzer vælger du den rigtige form af verbet i infinitiv, nutid, datid og førnutid, så du lærer at bruge formerne rigtigt i en sætning, ikke bare udenad. Spillet blander regelmæssige verber, der følger et fast mønster, med de uregelmæssige, hvor formen ændrer sig helt.">Magiske Verber er gratis øvelser i verbernes bøjning for dig på A2–B1-niveau. I korte quizzer vælger du den rigtige form af verbet i infinitiv, nutid, datid og førnutid, så du lærer at bruge formerne rigtigt i en sætning, ikke bare udenad. Spillet blander regelmæssige verber, der følger et fast mønster, med de uregelmæssige, hvor formen ændrer sig helt.</p>
+  <h3 data-mv-copy="Ofte stillede spørgsmål">Ofte stillede spørgsmål</h3>
+  <details><summary data-mv-copy="Hvad er forskellen på datid og førnutid på dansk?">Hvad er forskellen på datid og førnutid på dansk?</summary><p data-mv-copy="Datid bruges om noget, der er afsluttet på et bestemt tidspunkt (Jeg så filmen i går), mens førnutid bruges, når det stadig har betydning nu (Jeg har set filmen).">Datid bruges om noget, der er afsluttet på et bestemt tidspunkt (Jeg så filmen i går), mens førnutid bruges, når det stadig har betydning nu (Jeg har set filmen).</p></details>
+  <details><summary data-mv-copy="Hvordan ved jeg, om et verbum er regelmæssigt?">Hvordan ved jeg, om et verbum er regelmæssigt?</summary><p data-mv-copy="Regelmæssige verber følger et fast mønster i datid, enten -ede eller -te, mens uregelmæssige verber ændrer form, som gå, der bliver til gik.">Regelmæssige verber følger et fast mønster i datid, enten -ede eller -te, mens uregelmæssige verber ændrer form, som gå, der bliver til gik.</p></details>
+  <details><summary data-mv-copy="Hvilket niveau er Magiske Verber til?">Hvilket niveau er Magiske Verber til?</summary><p data-mv-copy="Spillet passer til A2–B1-niveau, når du kender de grundlæggende verber og vil træne de rigtige former.">Spillet passer til A2–B1-niveau, når du kender de grundlæggende verber og vil træne de rigtige former.</p></details>
+  <details><summary data-mv-copy="Kan jeg øve fremtid i spillet?">Kan jeg øve fremtid i spillet?</summary><p data-mv-copy="Spillet fokuserer på nutid, datid og førnutid; fremtid og modalverber trænes i Tidsmaskinen.">Spillet fokuserer på nutid, datid og førnutid; fremtid og modalverber trænes i Tidsmaskinen.</p></details>
 </section>
-<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="danish_flashcards/danish_flashcards_game/index.html">Verb-glosekort – lær verbernes former →</a></li><li><a href="tidsmaskinen/index.html">Tidsmaskinen – øv datid, førnutid og fremtid →</a></li></ul></nav>
+<nav class="sd-next" aria-label="Øv videre" data-mv-aria="Øv videre"><p class="sd-next-h" data-mv-copy="Øv videre">Øv videre</p><ul><li><a href="danish_flashcards/danish_flashcards_game/index.html" data-mv-copy="Verb-glosekort – lær verbernes former →">Verb-glosekort – lær verbernes former →</a></li><li><a href="tidsmaskinen/index.html" data-mv-copy="Tidsmaskinen – øv datid, førnutid og fremtid →">Tidsmaskinen – øv datid, førnutid og fremtid →</a></li></ul></nav>
 </body>
 </html>

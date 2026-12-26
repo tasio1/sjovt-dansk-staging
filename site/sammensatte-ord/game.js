@@ -1,5 +1,11 @@
 (function () {
   'use strict';
+  const DA={"next":"Videre","resultNext":"Se resultat","resultTitle":"Runden er slut","retry":"Øv mine fejl","back":"Vælg runde","related":"Øv videre","unavailable":"Opgaverne kunne ikke indlæses. Prøv at genindlæse siden.","counter":"Opgave {n} af {total}","score":"{n} af {total} rigtige.","right":"Rigtigt!","wrong":"Ikke helt.","section":"Ordværkstedet · A2–B1","title":"Sammensatte ord","menuTitle":"Vælg en runde","intro":"Vælg den rigtige stavemåde i seks sætninger. Du spiller uden tid.","modeLegend":"Spiltype","modebuild":"Byg ordet","buildNote":"Find ét sammensat ord.","modemixed":"Et ord eller flere?","mixedNote":"Skeln mellem sammensatte ord og ordgrupper.","play":"Spil","savedMisses":"Øv mine fejl fra sidst","reset":"Nulstil resultat","hint":"Hint","listen":"Lyt igen","speechNote":"Oplæsning er ikke tilgængelig. Du kan stadig spille.","menu":"Menu","replay":"Spil igen","errorTitle":"Spillet kunne ikke indlæses","error":"Prøv at genindlæse siden, eller gå tilbage til de andre spil.","errorBack":"Tilbage til Sjovt Dansk","ruleTitle":"Husk reglen","rule1":" er et sammensat ord. I ","rule2":" beskriver ","rule3":" posen, så ordene står hver for sig.","ruleLink":"Øv også en og et","related1":"Øv faste makkerpar i Ordværkstedet","related2":"Øv en og et","choose":"Vælg den rigtige stavemåde","last":"Sidste runde: {n} af {total} · {mode}","startOver":"Start forfra","rightExplain":"✓ Rigtigt. {why}","wrongExplain":"✗ Ikke helt. Det rigtige svar er „{answer}“. {why}","mistakesDone":"Fejltræning færdig","briefScore":"{n} af {total}","resetConfirm":"Vil du slette dit gemte resultat for Ordværkstedet?"};
+  const fmt=(v,vars={})=>String(v??'').replace(/\{([A-Za-z][A-Za-z0-9_]*)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(vars,k)?String(vars[k]):m);
+  const localFallback={get:()=> 'da',t:(k,v={})=>fmt(DA[k],v),set:(n,k,v={})=>{if(n){n.textContent=fmt(DA[k],v);n.lang='da';}},setItem:(n,id,f,d)=>{if(n){n.textContent=d;n.lang='da';}},item:(id,f,d)=>({text:d,lang:'da'}),setParts:(n,k,v={},langs={})=>{if(!n)return;n.lang='da';const pattern=String(DA[k]??''),fragment=n.ownerDocument.createDocumentFragment();let end=0;for(const m of pattern.matchAll(/\{([A-Za-z][A-Za-z0-9_]*)\}/g)){fragment.append(pattern.slice(end,m.index));const value=Object.prototype.hasOwnProperty.call(v,m[1])?v[m[1]]:m[0];if(langs[m[1]]){const span=n.ownerDocument.createElement('span');span.lang=langs[m[1]];span.textContent=String(value);fragment.append(span);}else fragment.append(String(value));end=m.index+m[0].length;}fragment.append(pattern.slice(end));n.replaceChildren(fragment);},paint:()=>{},watch:fn=>{fn();return ()=>{};}};
+  const L=window.SjovtGameLocale?.create({...window.BatchLocale,da:{...window.BatchLocale?.da,messages:DA}})||localFallback;
+  L.paint();
+
   const $ = id => document.getElementById(id);
   const screens = ['menu', 'round', 'result', 'unavailable'];
   const modeNames = { build: 'Byg ordet', mixed: 'Et ord eller flere?' };
@@ -45,10 +51,10 @@
   function paintMenu(focus) {
     for (const radio of modes) radio.checked = radio.value === selected;
     $('last').hidden = !last;
-    $('last').textContent = last ? `Sidste runde: ${last.score} af ${count} · ${modeNames[last.mode]}` : '';
+    if(last)L.set($('last'),'last',{n:last.score,total:count,mode:L.t('mode'+last.mode)});else $('last').textContent='';
     $('saved-actions').hidden = !last;
     $('saved-misses').hidden = !last?.missed.length;
-    $('play').textContent = hasFresh(selected) ? 'Spil' : 'Start forfra';
+    L.set($('play'),hasFresh(selected)?'play':'startOver');
     show('menu', focus ? 'menu-title' : null);
   }
 
@@ -98,9 +104,9 @@
   }
   function paintItem() {
     const item = round.queue[round.index];
-    round.locked = false;
+    round.locked=false;round.lastCorrect=null;
     if (!round.practice) used.add(item.id);
-    $('mode-label').textContent = round.practice ? 'Øv mine fejl' : modeNames[round.mode];
+    L.set($('mode-label'),round.practice?'retry':'mode'+round.mode);
     $('counter').textContent = `${round.index + 1} / ${round.queue.length}`;
     const [before, after] = item.context.split('___');
     const blank = document.createElement('span');
@@ -109,21 +115,21 @@
     const spokenBlank = document.createElement('span');
     spokenBlank.className = 'ow-sr';
     spokenBlank.textContent = 'blankt felt';
-    $('prompt').replaceChildren(before, blank, spokenBlank, after);
+    $('prompt').replaceChildren(before, blank, spokenBlank, after);$('prompt').lang='da';
     const correctSide = (round.firstSide + round.index) % 2;
     const alternate = item.choices.find(value => value !== item.correct);
     choices.forEach((button, i) => {
       button.disabled = false;
       button.removeAttribute('data-answer');
       button.classList.remove('sd-fx-correct', 'sd-fx-wrong');
-      button.textContent = i === correctSide ? item.correct : alternate;
+      button.textContent = i === correctSide ? item.correct : alternate;button.lang='da';
     });
     $('next').hidden = true;
     $('feedback').textContent = '';
     $('hint').hidden = false;
     $('hint').setAttribute('aria-expanded', 'false');
     $('hint-text').hidden = true;
-    $('hint-text').textContent = item.hintDa;
+    L.setItem($('hint-text'),item.id,'hintDa',item.hintDa);
     const available = speechAvailable();
     $('listen').hidden = !available;
     $('speech-note').hidden = available;
@@ -146,11 +152,9 @@
     } else {
       effects?.wrong(button);
     }
-    $('feedback').textContent = correct
-      ? `✓ Rigtigt. ${item.explanationDa}`
-      : `✗ Ikke helt. Det rigtige svar er „${item.correct}“. ${item.explanationDa}`;
+    round.lastCorrect=correct;paintFeedback();
     $('next').hidden = false;
-    $('next').textContent = round.index + 1 === round.queue.length ? 'Se resultat' : 'Videre';
+    L.set($('next'),round.index+1===round.queue.length?'resultNext':'next');
     $('next').focus();
     for (const choice of choices) choice.disabled = true;
     $('hint').hidden = true;
@@ -163,10 +167,9 @@
       last = { mode: final.mode, score: final.score, missed: [...final.missed] };
       save();
     }
-    $('result-title').textContent = final.practice ? 'Fejltræning færdig' : 'Runden er slut';
-    $('score').textContent = `${final.score} af ${final.queue.length}`;
+    paintResult();
     $('misses').hidden = final.missed.length === 0;
-    $('replay').textContent = hasFresh(final.mode) ? 'Spil igen' : 'Start forfra';
+    L.set($('replay'),hasFresh(final.mode)?'replay':'startOver');
     show('result');
     $('score').setAttribute('tabindex', '-1');
     $('score').setAttribute('aria-label', $('result-title').textContent + ': ' + $('score').textContent);
@@ -182,7 +185,7 @@
   paintMenu(false);
   for (const radio of modes) radio.addEventListener('change', () => {
     selected = radio.value;
-    $('play').textContent = hasFresh(selected) ? 'Spil' : 'Start forfra';
+    L.set($('play'),hasFresh(selected)?'play':'startOver');
     save();
   });
   for (const choice of choices) choice.addEventListener('click', () => answer(choice));
@@ -213,7 +216,7 @@
   $('menu-round').addEventListener('click', backToMenu);
   $('menu-result').addEventListener('click', backToMenu);
   $('reset').addEventListener('click', () => {
-    if (!window.confirm('Vil du slette dit gemte resultat for Ordværkstedet?')) return;
+    if (!window.confirm(L.t('resetConfirm'))) return;
     store.remove('state');
     selected = 'build';
     last = null;
@@ -228,5 +231,8 @@
     $('speech-note').hidden = available;
   };
   if (core.tts.isAvailable()) window.speechSynthesis?.addEventListener?.('voiceschanged', syncSpeech);
+  function paintFeedback(){if(!round||round.lastCorrect===null)return;const item=round.queue[round.index],why=L.item(item.id,'explanationDa',item.explanationDa);L.setParts($('feedback'),round.lastCorrect?'rightExplain':'wrongExplain',{answer:item.correct,why:why.text},{answer:'da',why:why.lang});}
+  function paintResult(){if(!final)return;L.set($('result-title'),final.practice?'mistakesDone':'resultTitle');L.set($('score'),'briefScore',{n:final.score,total:final.queue.length});L.set($('replay'),hasFresh(final.mode)?'replay':'startOver');$('score').setAttribute('aria-label',$('result-title').textContent+': '+$('score').textContent);}
+  L.watch(()=>{L.paint();if(!$('menu').hidden){if(last)L.set($('last'),'last',{n:last.score,total:count,mode:L.t('mode'+last.mode)});L.set($('play'),hasFresh(selected)?'play':'startOver');}if(round&&!$('round').hidden){const item=round.queue[round.index];L.set($('mode-label'),round.practice?'retry':'mode'+round.mode);L.setItem($('hint-text'),item.id,'hintDa',item.hintDa);L.set($('next'),round.index+1===round.queue.length?'resultNext':'next');if(round.locked)paintFeedback();}if(final&&!$('result').hidden)paintResult();});
   window.Sjovt?.watchScreens('.ow-panel');
 })();

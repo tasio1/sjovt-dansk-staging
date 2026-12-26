@@ -7,6 +7,178 @@
 (function () {
   "use strict";
 
+  // Explicit translations of scene prose; Danish grammar examples remain unchanged.
+  var COPY = {
+    "hvad de betyder": ["What they mean", "Що вони означають"],
+    "alligevel = på trods": ["alligevel = nevertheless", "alligevel = попри це"],
+    "af det, der er sagt": ["despite what was said", "попри сказане"],
+    "stadig = det varer ved": ["stadig = it continues", "stadig = це триває"],
+    "stadig = varer ved": ["stadig = continues", "stadig = триває"],
+    "derfor = en følge": ["derfor = a consequence", "derfor = наслідок"],
+    "stadig: hvor står det?": ["stadig: where does it go?", "stadig: де стоїть?"],
+    "efter verbet": ["after the verb", "після дієслова"],
+    "Hovedsætning:": ["Main clause:", "Головне речення:"],
+    "verbum + stadig": ["verb + stadig", "дієслово + stadig"],
+    "Han bor stadig i Aarhus": ["Han bor stadig i Aarhus", "Han bor stadig i Aarhus"],
+    "Bisætning:": ["Subordinate clause:", "Підрядне речення:"],
+    "stadig + verbum": ["stadig + verb", "stadig + дієслово"],
+    "fordi han stadig bor her": ["fordi han stadig bor her", "fordi han stadig bor her"],
+    "af eller fra?": ["af or fra?", "af чи fra?"],
+    "fra = sted / afsender": ["fra = place / sender", "fra = місце / відправник"],
+    "af = lavet / skrevet af": ["af = made / written by", "af = зроблено / написано кимось"],
+    "lavet af træ": ["lavet af træ", "lavet af træ"],
+    "at + verbum": ["at + verb", "at + дієслово"],
+    "prøve, håbe, begynde": ["prøve, håbe, begynde", "prøve, håbe, begynde"],
+    "+ at + verbum": ["+ at + verb", "+ at + дієслово"],
+    "kan/skal/vil: uden at": ["kan/skal/vil: without at", "kan/skal/vil: без at"],
+    "bilen, huset": ["bilen, huset", "bilen, huset"],
+    "en bil → bilen": ["en bil → bilen", "en bil → bilen"],
+    "et hus → huset": ["et hus → huset", "et hus → huset"],
+    "Endelse = en eller et": ["Ending = en or et", "Закінчення = en або et"],
+    "datid eller førnutid": ["Past or present perfect", "Минулий час чи перфект"],
+    "siden → har boet": ["siden → har boet", "siden → har boet"],
+    "afsluttet → boede": ["finished → boede", "завершено → boede"],
+    "denne, dette, disse": ["denne, dette, disse", "denne, dette, disse"],
+    "en bil → denne bil": ["en bil → denne bil", "en bil → denne bil"],
+    "et hus → dette hus": ["et hus → dette hus", "et hus → dette hus"],
+    "flertal → disse sko": ["plural → disse sko", "множина → disse sko"],
+    "den, det eller de": ["den, det or de", "den, det чи de"],
+    "en-ord → den": ["en noun → den", "іменник з en → den"],
+    "et-ord → det": ["et noun → det", "іменник з et → det"],
+    "flertal → de": ["plural → de", "множина → de"],
+    "en eller et": ["en or et", "en чи et"],
+    "Ordet bestemmer en/et": ["The noun determines en/et", "Іменник визначає en/et"],
+    "flertal": ["Plural", "Множина"],
+    "Ofte -er: bil → biler": ["Often -er: bil → biler", "Часто -er: bil → biler"],
+    "Ofte -e: hus → huse": ["Often -e: hus → huse", "Часто -e: hus → huse"],
+    "Nogle ord: barn → børn": ["Some words: barn → børn", "Деякі слова: barn → børn"],
+    "er + tillægsform": ["er + past participle", "er + дієприкметник минулого часу"],
+    "komme, gå, blive": ["komme, gå, blive", "komme, gå, blive"],
+    "ikke: har kommet": ["not: har kommet", "неправильно: har kommet"],
+    "har + tillægsform": ["har + past participle", "har + дієприкметник минулого часу"],
+    "jeg har spist": ["jeg har spist", "jeg har spist"],
+    "ikke: har spiste": ["not: har spiste", "неправильно: har spiste"],
+    "fremtid: skal": ["Future: skal", "Майбутній час: skal"],
+    "plan: skal + verbum": ["plan: skal + verb", "план: skal + дієслово"],
+    "jeg skal rejse": ["jeg skal rejse", "jeg skal rejse"],
+    "ikke datid: rejste": ["not past tense: rejste", "не минулий час: rejste"],
+    "mere og mest": ["mere and mest", "mere і mest"],
+    "to ting: mere": ["two things: mere", "два предмети: mere"],
+    "flere ting: mest": ["several things: mest", "кілька предметів: mest"],
+    "ikke spændendere": ["not spændendere", "неправильно: spændendere"],
+    "stor, større, størst": ["stor, større, størst", "stor, større, størst"],
+    "stor → større → størst": ["stor → større → størst", "stor → større → størst"],
+    "to ting: -ere": ["two things: -ere", "два предмети: -ere"],
+    "flere ting: -est": ["several things: -est", "кілька предметів: -est"],
+    "hvis + nutid": ["hvis + present tense", "hvis + теперішній час"],
+    "hvis jeg får tid,": ["hvis jeg får tid,", "hvis jeg får tid,"],
+    "ringer jeg": ["ringer jeg", "ringer jeg"],
+    "i eller på?": ["i or på?", "i чи på?"],
+    "oven på": ["on top of", "на поверхні"],
+    "på = oven på": ["på = on top of", "på = на поверхні"],
+    "i = inde i": ["i = inside", "i = усередині"],
+    "Bogen ligger på bordet": ["Bogen ligger på bordet", "Bogen ligger på bordet"],
+    "ikke: hvor står det?": ["ikke: where does it go?", "ikke: де стоїть?"],
+    "verbum + ikke": ["verb + ikke", "дієслово + ikke"],
+    "Jeg spiser ikke kage": ["Jeg spiser ikke kage", "Jeg spiser ikke kage"],
+    "før verbet": ["before the verb", "перед дієсловом"],
+    "ikke + verbum": ["ikke + verb", "ikke + дієслово"],
+    "at jeg ikke spiser kage": ["at jeg ikke spiser kage", "at jeg ikke spiser kage"],
+    "bydeform": ["Imperative", "Наказовий спосіб"],
+    "bydeform: uden -e": ["imperative: without -e", "наказовий спосіб: без -e"],
+    "lukke → luk": ["lukke → luk", "lukke → luk"],
+    "spise → spis": ["spise → spis", "spise → spis"],
+    "derfor: verbum først": ["derfor: verb first", "derfor: дієслово першим"],
+    "derfor / alligevel:": ["derfor / alligevel:", "derfor / alligevel:"],
+    "verbum – subjekt": ["verb – subject", "дієслово – підмет"],
+    "derfor blev han hjemme": ["derfor blev han hjemme", "derfor blev han hjemme"],
+    "derfor blev han": ["derfor blev han", "derfor blev han"],
+    "men han blev": ["men han blev", "men han blev"],
+    "og, men, fordi, så": ["og, men, fordi, så", "og, men, fordi, så"],
+    "og = lægger til": ["og = adds", "og = додає"],
+    "men = modsætning": ["men = contrast", "men = протиставлення"],
+    "fordi = årsag": ["fordi = reason", "fordi = причина"],
+    "så = følge": ["så = consequence", "så = наслідок"],
+    "men eller fordi?": ["men or fordi?", "men чи fordi?"],
+    "og / men / eller / for:": ["og / men / eller / for:", "og / men / eller / for:"],
+    "subjekt – verbum – ikke": ["subject – verb – ikke", "підмет – дієслово – ikke"],
+    "men jeg arbejder ikke": ["men jeg arbejder ikke", "men jeg arbejder ikke"],
+    "fordi / selvom / hvis:": ["fordi / selvom / hvis:", "fordi / selvom / hvis:"],
+    "subjekt – ikke – verbum": ["subject – ikke – verb", "підмет – ikke – дієслово"],
+    "fordi jeg ikke arbejder": ["fordi jeg ikke arbejder", "fordi jeg ikke arbejder"],
+    "men: verbum + ikke": ["men: verb + ikke", "men: дієслово + ikke"],
+    "fordi: ikke + verbum": ["fordi: ikke + verb", "fordi: ikke + дієслово"],
+    "mange eller meget": ["mange or meget", "mange чи meget"],
+    "mange, få → kan tælles": ["mange, få → countable", "mange, få → злічувані"],
+    "meget, lidt → tælles ikke": ["meget, lidt → uncountable", "meget, lidt → незлічувані"],
+    "mange bøger, meget tid": ["mange bøger, meget tid", "mange bøger, meget tid"],
+    "min, mit eller mine": ["min, mit or mine", "min, mit чи mine"],
+    "min + en-ord": ["min + en noun", "min + іменник з en"],
+    "mit + et-ord": ["mit + et noun", "mit + іменник з et"],
+    "mine + flertal": ["mine + plural", "mine + множина"],
+    "kan, skal, vil + verbum": ["kan, skal, vil + verb", "kan, skal, vil + дієслово"],
+    "kan/skal/vil + verbum": ["kan/skal/vil + verb", "kan/skal/vil + дієслово"],
+    "jeg kan svømme": ["jeg kan svømme", "jeg kan svømme"],
+    "ikke: kan at svømme": ["not: kan at svømme", "неправильно: kan at svømme"],
+    "navneord: former": ["Noun forms", "Форми іменників"],
+    "flertal: biler, bilerne": ["plural: biler, bilerne", "множина: biler, bilerne"],
+    "et hus → huset, huse": ["et hus → huset, huse", "et hus → huset, huse"],
+    "nogen, nogle, noget": ["nogen, nogle, noget", "nogen, nogle, noget"],
+    "ikke + en-ord: nogen": ["ikke + en noun: nogen", "ikke + іменник з en: nogen"],
+    "ikke + et-ord: noget": ["ikke + et noun: noget", "ikke + іменник з et: noget"],
+    "positivt flertal: nogle": ["affirmative plural: nogle", "ствердна множина: nogle"],
+    "passiv: -s": ["Passive: -s", "Пасив: -s"],
+    "passiv: verbum + -s": ["passive: verb + -s", "пасив: дієслово + -s"],
+    "maden serveres": ["maden serveres", "maden serveres"],
+    "ikke: maden serverer": ["not: maden serverer", "неправильно: maden serverer"],
+    "pluskvamperfektum": ["Past perfect", "Давноминулий час"],
+    "havde + participium": ["havde + past participle", "havde + дієприкметник минулого часу"],
+    "først sket → havde": ["happened first → havde", "сталося раніше → havde"],
+    "før en anden datid": ["before another past action", "перед іншою дією в минулому"],
+    "sin eller hans": ["sin or hans", "sin чи hans"],
+    "sin = subjektets eget": ["sin = the subject's own", "sin = належить підмету"],
+    "hans, hendes = andre": ["hans, hendes = someone else's", "hans, hendes = належить іншому"],
+    "sit (et), sine (flere)": ["sit (et), sine (plural)", "sit (et), sine (множина)"],
+    "han eller ham": ["han or ham", "han чи ham"],
+    "subjekt: han, hun, jeg": ["subject: han, hun, jeg", "підмет: han, hun, jeg"],
+    "objekt: ham, hende, mig": ["object: ham, hende, mig", "додаток: ham, hende, mig"],
+    "vi → os, de → dem": ["vi → os, de → dem", "vi → os, de → dem"],
+    "nutid og datid": ["Present and past", "Теперішній і минулий час"],
+    "i går → datid": ["i går → past tense", "i går → минулий час"],
+    "i dag → nutid": ["i dag → present tense", "i dag → теперішній час"],
+    "spiser → spiste": ["spiser → spiste", "spiser → spiste"],
+    "til: hvorhen?": ["til: where to?", "til: куди?"],
+    "hen til": ["towards", "у напрямку до"],
+    "til = hen til et mål": ["til = towards a destination", "til = рух до мети"],
+    "i = hvor man er": ["i = where you are", "i = місце перебування"],
+    "Jeg skal til lægen": ["Jeg skal til lægen", "Jeg skal til lægen"],
+    "stor, stort, store": ["stor, stort, store", "stor, stort, store"],
+    "en bil → stor": ["en bil → stor", "en bil → stor"],
+    "et hus → stort": ["et hus → stort", "et hus → stort"],
+    "flertal → store": ["plural → store", "множина → store"],
+    "Verbum nr. 2": ["Verb in position 2", "Дієслово на другому місці"],
+    "✗ verbum nr. 3": ["✗ verb in position 3", "✗ дієслово на третьому місці"],
+    "verbum er nr. 2": ["verb in position 2", "дієслово на другому місці"],
+    "I dag spiser jeg en kage": ["I dag spiser jeg en kage", "I dag spiser jeg en kage"],
+    "1. noget som helst": ["1. any element", "1. будь-який член речення"],
+    "2. verbum": ["2. verb", "2. дієслово"],
+    "3. subjekt: vi": ["3. subject: vi", "3. підмет: vi"],
+    "Skal tjekkes": ["Needs review", "Потребує перевірки"],
+    "Tryk Afspil eller Næste trin": ["Press Play or Next step", "Натисніть Відтворити або Наступний крок"],
+    "Styring af forklaring": ["Explanation controls", "Керування поясненням"],
+    "Afspil": ["Play", "Відтворити"],
+    "Pause": ["Pause", "Пауза"],
+    "Næste trin": ["Next step", "Наступний крок"],
+    "Forfra": ["Restart", "Спочатку"],
+    "Lyd til": ["Sound on", "Звук увімкнено"],
+    "Lyd fra": ["Sound off", "Звук вимкнено"],
+    "tomt felt": ["empty field", "порожнє поле"],
+    "Forkert: ": ["Incorrect: ", "Неправильно: "],
+    "Regel": ["Rule", "Правило"]
+  };
+  function code(){var c=window.Sjovt && window.Sjovt.locale && window.Sjovt.locale.get();return c==="en"||c==="uk"?c:"da";}
+  function tr(s){var c=code(), row=COPY[s];return row && c!=="da"?row[c==="en"?0:1]:s;}
+  function translated(node, source){node.setAttribute("data-xp-copy",source);node.textContent=tr(source);node.setAttribute("lang",tr(source)===source?"da":code());return node;}
   var PAL = { K: "#101010", W: "#FFFFFF", O: "#F94F37", Y: "#E1AD12", C: "#FFC25A", A: "#FD9E4F",
               B: "#8A4A1C", R: "#D7263D", T: "#EDB366", G: "#148A3C", L: "#2B3FD6", P: "#FFE9B0", S: "#8E8E8E" };
 
@@ -98,23 +270,23 @@
     root.classList.add("xp");
     root.innerHTML = "";
     var bar = h("div", "xp-bar");
-    var barTitle = h("span", "xp-bar-title", scene.title || "");
+    var barTitle = translated(h("span", "xp-bar-title"), scene.title || "");
     var barRight = h("span", "xp-bar-right");
     if (scene.level) barRight.appendChild(h("span", "xp-badge", scene.level));
-    if (scene.verify && devMode()) { var vb = h("span", "xp-badge xp-badge-verify", "Skal tjekkes"); barRight.appendChild(vb); }
+    if (scene.verify && devMode()) { var vb = translated(h("span", "xp-badge xp-badge-verify"), "Skal tjekkes"); barRight.appendChild(vb); }
     var counter = h("span", "xp-count", "");
     barRight.appendChild(counter);
     bar.appendChild(barTitle); bar.appendChild(barRight);
 
     var stage = h("div", "xp-stage");
-    var sentEl = h("div", "xp-sent");
+    var sentEl = h("div", "xp-sent"); sentEl.lang="da";
     var svgNS = "http://www.w3.org/2000/svg";
     var arrows = document.createElementNS(svgNS, "svg");
     arrows.setAttribute("class", "xp-arrows");
     arrows.setAttribute("aria-hidden", "true");
-    var layer = h("div", "xp-layer");
+    var layer = h("div", "xp-layer"); layer.lang="da";
     var ruleEl = h("div", "xp-rule"); ruleEl.hidden = true;
-    var idle = h("div", "xp-idle", "Tryk Afspil eller Næste trin");
+    var idle = translated(h("div", "xp-idle"), "Tryk Afspil eller Næste trin");
     var sr = h("div", "xp-sr"); sr.setAttribute("aria-live", "polite");
     stage.appendChild(sentEl); stage.appendChild(arrows); stage.appendChild(layer);
     stage.appendChild(ruleEl); stage.appendChild(idle); stage.appendChild(sr);
@@ -125,12 +297,13 @@
     ctrl.classList.add("xp-controls");
     ctrl.innerHTML = "";
     ctrl.setAttribute("role", "group");
-    ctrl.setAttribute("aria-label", "Styring af forklaring");
+    ctrl.setAttribute("aria-label", tr("Styring af forklaring"));
     function mkBtn(cls, icon, label) {
       var b = h("button", "xp-btn " + cls);
       b.type = "button";
-      b.innerHTML = pix(icon) + '<span class="xp-lbl">' + label + "</span>";
-      b.setAttribute("aria-label", label);
+      b.innerHTML = pix(icon) + '<span class="xp-lbl"></span>';
+      translated(b.querySelector(".xp-lbl"),label);
+      b.setAttribute("aria-label", tr(label)); b.lang=code();
       ctrl.appendChild(b);
       return b;
     }
@@ -146,8 +319,9 @@
 
     function ui() {
       var lbl = playing ? "Pause" : "Afspil";
-      bPlay.innerHTML = pix(playing ? "pause" : "play") + '<span class="xp-lbl">' + lbl + "</span>";
-      bPlay.setAttribute("aria-label", lbl);
+      bPlay.innerHTML = pix(playing ? "pause" : "play") + '<span class="xp-lbl"></span>';
+      translated(bPlay.querySelector(".xp-lbl"),lbl); bPlay.lang=code();
+      bPlay.setAttribute("aria-label", tr(lbl));
       bPlay.setAttribute("aria-pressed", playing ? "true" : "false");
       counter.textContent = Math.min(idx, steps.length) + "/" + steps.length;
       var dots = prog.children;
@@ -201,8 +375,14 @@
       });
     }
 
-    function say(text) {
-      sr.textContent = text;
+    var lastSr=null;
+    function paintSr(){
+      if(!lastSr)return;
+      sr.textContent=lastSr.support?lastSr.support():lastSr.text;
+      sr.lang=lastSr.support?code():"da";
+    }
+    function say(text, support) {
+      lastSr={text:text,support:support};paintSr();
       if (!ttsOn || !window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
       try {
         window.speechSynthesis.cancel();
@@ -228,7 +408,7 @@
           it.slot = m[1]; it.answer = ans; it.text = "";
           el.classList.add("is-gap");
           el.style.minWidth = "calc(" + Math.max(ans.length, sd.none ? 4 : 2) + "ch + 1.3em)";
-          el.setAttribute("aria-label", "tomt felt");
+          el.setAttribute("aria-label", tr("tomt felt")); el.lang=code();
         } else el.appendChild(h("span", "xp-t", w));
         sentEl.appendChild(el); items.push(it);
       });
@@ -271,7 +451,7 @@
         it.locked = true; it.text = word;
         it.el.classList.remove("is-gap"); it.el.classList.add("is-ok");
         it.el.style.minWidth = "";
-        it.el.removeAttribute("aria-label");
+        it.el.removeAttribute("aria-label"); it.el.lang="da";
         it.el.insertBefore(h("span", "xp-t", word), it.el.firstChild);
         badge(it.el, "ok");
       }, 300);
@@ -291,7 +471,7 @@
       if (!motion) {                                   // reduced motion: show end state directly
         if (ok) { f.parentNode.removeChild(f); return lock(it, word).then(function () { say(plain()); }); }
         f.classList.add("is-bad"); badge(f, "bad"); transient.push(f);
-        say("Forkert: " + word);
+        say("Forkert: " + word,function(){return tr("Forkert: ") + word;});
         return Promise.resolve();
       }
       var dx = sx - tx, dy = sy - ty;
@@ -306,7 +486,7 @@
             return anim(it.el, [{ transform: "scale(1)" }, { transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: 260, easing: "steps(4, end)" });
           });
         }
-        f.classList.add("is-bad"); badge(f, "bad"); say("Forkert: " + word);
+        f.classList.add("is-bad"); badge(f, "bad"); say("Forkert: " + word,function(){return tr("Forkert: ") + word;});
         return anim(f, [{ transform: "translateX(0)" }, { transform: "translateX(-7px)" }, { transform: "translateX(7px)" },
                         { transform: "translateX(-5px)" }, { transform: "translateX(5px)" }, { transform: "translateX(0)" }],
                     { duration: 450, easing: "linear" })
@@ -347,12 +527,12 @@
       g.appendChild(p); g.appendChild(head);
       if (s.label) {
         var t = document.createElementNS(svgNS, "text");
-        t.textContent = s.label; t.setAttribute("class", "xp-arrow-label");
+        translated(t,s.label); t.setAttribute("class", "xp-arrow-label");
         t.setAttribute("x", (ax + bx) / 2); t.setAttribute("y", lift - 5); t.setAttribute("text-anchor", "middle");
         g.appendChild(t);
       }
       arrows.appendChild(g);
-      if (s.label) say(s.label);
+      if (s.label) say(s.label,function(){return tr(s.label);});
       return Promise.all([anim(p, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 650, easing: "steps(10, end)" }),
                           anim(head, [{ opacity: 0 }, { opacity: 0, offset: .7 }, { opacity: 1 }], { duration: 650 })]);
     }
@@ -388,14 +568,14 @@
         sentEl.innerHTML = ""; items = [];
         stage.classList.add("is-rule");
         ruleEl.hidden = false; ruleEl.innerHTML = "";
-        ruleEl.appendChild(h("div", "xp-rule-head", "Regel"));
+        ruleEl.appendChild(translated(h("div", "xp-rule-head"), "Regel"));
         var lines = (s.lines || []).slice(0, 3), ps = [anim(stage, [{ opacity: 0 }, { opacity: 1 }], { duration: 1 })];
         lines.forEach(function (ln, k) {
-          var l = h("div", "xp-rule-line", ln); ruleEl.appendChild(l);
+          var l = translated(h("div", "xp-rule-line"), ln); ruleEl.appendChild(l);
           ps.push(anim(l, [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }],
                        { duration: 300, delay: 250 + k * 400, easing: "steps(5, end)" }));
         });
-        say(lines.join(". "));
+        say(lines.join(". "),function(){return lines.map(tr).join(". ");});
         return Promise.all(ps);
       });
     }
@@ -422,7 +602,7 @@
       clearTransient(); clearArrows();
       sentEl.innerHTML = ""; items = [];
       ruleEl.hidden = true; ruleEl.innerHTML = ""; stage.classList.remove("is-rule");
-      idle.hidden = false; sr.textContent = "";
+      idle.hidden = false; sr.textContent = ""; lastSr=null;
       idx = 0; ui();
     }
 
@@ -497,7 +677,7 @@
       },
       destroy: function () {
         destroyed = true; playing = false; tok++; finishAll();
-        document.removeEventListener("keydown", onKey);
+        document.removeEventListener("keydown", onKey); window.removeEventListener("sd:localechange",paintLocale);
         try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* ignore */ }
         if (active === api) active = null;
       }
@@ -509,8 +689,8 @@
     if (bTts) bTts.addEventListener("click", function () {
       ttsOn = !ttsOn;
       bTts.setAttribute("aria-pressed", ttsOn ? "true" : "false");
-      bTts.querySelector(".xp-lbl").textContent = ttsOn ? "Lyd til" : "Lyd fra";
-      bTts.setAttribute("aria-label", ttsOn ? "Lyd til" : "Lyd fra");
+      var label=ttsOn ? "Lyd til" : "Lyd fra"; translated(bTts.querySelector(".xp-lbl"),label);
+      bTts.setAttribute("aria-label", tr(label));
       if (!ttsOn && window.speechSynthesis) window.speechSynthesis.cancel();
     });
 
@@ -526,11 +706,19 @@
     }
     document.addEventListener("keydown", onKey);
 
+    function paintLocale(){
+      root.querySelectorAll("[data-xp-copy]").forEach(function(n){translated(n,n.getAttribute("data-xp-copy"));});
+      ctrl.querySelectorAll("button").forEach(function(b){var n=b.querySelector(".xp-lbl"); if(n){translated(n,n.getAttribute("data-xp-copy"));b.setAttribute("aria-label",n.textContent);b.lang=code();}});
+      ctrl.setAttribute("aria-label",tr("Styring af forklaring"));ctrl.lang=code();
+      items.forEach(function(it){if(it.slot!=null&&!it.locked){it.el.setAttribute("aria-label",tr("tomt felt"));it.el.lang=code();}});
+      paintSr();
+    }
+    window.addEventListener("sd:localechange",paintLocale);
     active = api;
-    ui();
+    ui();paintLocale();
     if (autoplay) { playing = true; tok++; ui(); runLoop(tok); }
     return api;
   }
 
-  window.Explainer = { mount: mount };
+  window.Explainer = { mount: mount, translate:tr, localeCode:code, hasTranslation:function(s){return Object.prototype.hasOwnProperty.call(COPY,s);} };
 })();

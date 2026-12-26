@@ -1,4 +1,4 @@
-// Curated pilot support text; exercise data and answer keys are not translated.
+// Curated support text; exercise data and answer keys are not translated.
 window.MakkerLocale = {
   "da": {
     "section": "Ordværkstedet · A2–B1",
@@ -26,7 +26,8 @@ window.MakkerLocale = {
     "pair": "Makkerpar: ",
     "round0": "Hjemme",
     "round1": "I undervisningen",
-    "round2": "På arbejdet"
+    "round2": "På arbejdet",
+    "gameName": "Faste makkerpar"
   },
   "en": {
     "section": "Word workshop · A2–B1",
@@ -54,7 +55,8 @@ window.MakkerLocale = {
     "pair": "Word combination: ",
     "round0": "At home",
     "round1": "In class",
-    "round2": "At work"
+    "round2": "At work",
+    "gameName": "Common word combinations"
   },
   "uk": {
     "section": "Майстерня слів · A2–B1",
@@ -82,7 +84,8 @@ window.MakkerLocale = {
     "pair": "Словосполучення: ",
     "round0": "Вдома",
     "round1": "На занятті",
-    "round2": "На роботі"
+    "round2": "На роботі",
+    "gameName": "Сталі словосполучення"
   },
   "explanations": {
     "en": {
@@ -124,6 +127,68 @@ window.MakkerLocale = {
       "A4": "Коли звертаються до кількох людей з особливої нагоди, виголошують промову.",
       "A5": "Скласти план означає визначити, як саме виконуватиметься робота.",
       "A6": "Дотриматися терміну означає завершити роботу вчасно."
+    }
+  },
+  "settings": {
+    "da": {
+      "H1": "Om aftenen",
+      "H2": "Rent tøj",
+      "H3": "Vaskedag",
+      "H4": "Om morgenen",
+      "H5": "Mad til skolen",
+      "H6": "Efter maden",
+      "S1": "Et nyt emne",
+      "S2": "I klassen",
+      "S3": "På kurset",
+      "S4": "I ordbogen",
+      "S5": "På skolens portal",
+      "S6": "Til forestillingen",
+      "A1": "Planlægning",
+      "A2": "Forsinkelse",
+      "A3": "En kollega er syg",
+      "A4": "Jubilæum",
+      "A5": "Nyt projekt",
+      "A6": "En vigtig deadline"
+    },
+    "en": {
+      "H1": "In the evening",
+      "H2": "Clean clothes",
+      "H3": "Laundry day",
+      "H4": "In the morning",
+      "H5": "Food for school",
+      "H6": "After the meal",
+      "S1": "A new topic",
+      "S2": "In class",
+      "S3": "On the course",
+      "S4": "In the dictionary",
+      "S5": "On the school portal",
+      "S6": "At the performance",
+      "A1": "Planning",
+      "A2": "Delay",
+      "A3": "A colleague is ill",
+      "A4": "Anniversary",
+      "A5": "A new project",
+      "A6": "An important deadline"
+    },
+    "uk": {
+      "H1": "Увечері",
+      "H2": "Чистий одяг",
+      "H3": "День прання",
+      "H4": "Уранці",
+      "H5": "Їжа до школи",
+      "H6": "Після їжі",
+      "S1": "Нова тема",
+      "S2": "На занятті",
+      "S3": "На курсі",
+      "S4": "У словнику",
+      "S5": "На шкільному порталі",
+      "S6": "На виставі",
+      "A1": "Планування",
+      "A2": "Запізнення",
+      "A3": "Колега захворів",
+      "A4": "Ювілей",
+      "A5": "Новий проєкт",
+      "A6": "Важливий термін"
     }
   }
 };

@@ -84,8 +84,8 @@ html.sd-page .opt.correct { background: #CFF1C9; color: #0b3d1a; box-shadow: var
 html.sd-page .opt.correct::before { color: var(--sd-ok); }
 html.sd-page .opt.wrong { background: #FFD0DE; color: #5a0a26; box-shadow: var(--sd-box-bad), 4px 4px 0 0 var(--sd-bad); animation: none; }
 html.sd-page .opt.wrong::before { color: var(--sd-bad); }
-html.sd-page .opt.correct::after { content: " RIGTIGT"; font-family: var(--sd-font-display); font-size: 14px; letter-spacing: .04em; margin-left: 8px; }
-html.sd-page .opt.wrong::after { content: " FORKERT"; font-family: var(--sd-font-display); font-size: 14px; letter-spacing: .04em; margin-left: 8px; }
+html.sd-page .opt.correct::after { content:var(--sd-caption-ok-plain," RIGTIGT"); font-family: var(--sd-font-display); font-size: 14px; letter-spacing: .04em; margin-left: 8px; }
+html.sd-page .opt.wrong::after { content:var(--sd-caption-bad-plain," FORKERT"); font-family: var(--sd-font-display); font-size: 14px; letter-spacing: .04em; margin-left: 8px; }
 html.sd-page .opt.sd-fx-correct { animation: sd-pop .32s steps(4); }
 html.sd-page .opt.sd-fx-wrong { animation: sd-shake .36s steps(6); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .opt.wrong::before { color: #D4145A; } }

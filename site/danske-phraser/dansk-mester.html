@@ -379,6 +379,7 @@ body{
 </style>
 <link rel="stylesheet" href="../shared/sjovt.css">
 <script src="../shared/sjovt.js"></script>
+<script src="../shared/locales/dansk-mester-support.js"></script>
 <link rel="stylesheet" href="../shared/themes/dansk-mester.css">
 <link rel="stylesheet" href="../shared/tts-button.css">
 <link rel="stylesheet" href="../shared/sd-extras.css">
@@ -740,7 +741,8 @@ const $=s=>document.querySelector(s);
 const app=$("#app");
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function esc(s){return (s+"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200);}
+const DM=window.DanskMesterSupport||{ui:esc,note:(path,it)=>esc(it.note),text:s=>String(s),mark:(n,s)=>{n.textContent=s;n.lang='da';},node:s=>{const n=document.createElement('span');n.textContent=s;n.lang='da';return n;},attr:(k,s)=>k+'="'+esc(s)+'"',markAttr:(n,k,s)=>n.setAttribute(k,s),day:n=>["S","M","T","O","T","F","L"][n],paint:()=>{}};
+function toast(msg){const t=$("#toast");DM.mark(t,msg);t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200);}
 function burst(x,y,color){
   const colors=color?[color]:["#33d17a","#ffcf4a","#4aa3ff","#9b7dff"];
   for(let i=0;i<14;i++){
@@ -794,7 +796,7 @@ function speakerBtn(text,cls){
   const b=document.createElement("button");
   b.className="dc-tts-button "+(cls||"");
   b.type="button";
-  b.setAttribute("aria-label","Lyt");
+  DM.markAttr(b,"aria-label","Lyt");
   b.addEventListener("click", e=>{ e.stopPropagation(); speak(text); });
   return b;
 }
@@ -813,14 +815,14 @@ function filterItems(items){
 
 function topbar(){
   return `<div class="topbar">
-    <h1 class="brand"><span data-sd-sprite="snak" data-scale="3" aria-hidden="true"></span> Dansk Mester</h1>
+    <h1 class="brand"><span data-sd-sprite="snak" data-scale="3" aria-hidden="true"></span> ${DM.ui("Dansk Mester")}</h1>
     <div class="spacer"></div>
     <div class="stat-chip xp" role="img" aria-label="XP: ${P.xp}"><span class="ico" data-sd-sprite="stjerne" data-scale="2" aria-hidden="true"></span><span aria-hidden="true">${P.xp}</span></div>
-    <div class="stat-chip streak" role="img" aria-label="Dage i træk: ${P.currentStreak}"><span class="ico" data-sd-sprite="molle" data-scale="2" aria-hidden="true"></span><span aria-hidden="true">${P.currentStreak}</span></div>
+    <div class="stat-chip streak" role="img" ${DM.attr("aria-label","Dage i træk: "+P.currentStreak)}><span class="ico" data-sd-sprite="molle" data-scale="2" aria-hidden="true"></span><span aria-hidden="true">${P.currentStreak}</span></div>
   </div>`;
 }
 function bottomnav(active){
-  const b=(n,ico,lbl)=>`<button class="navbtn ${active===n?'active':''}" onclick="go('${n}')"><span class="nico" data-sd-sprite="${ico}" data-scale="2" aria-hidden="true"></span>${lbl}</button>`;
+  const b=(n,ico,lbl)=>`<button class="navbtn ${active===n?'active':''}" onclick="go('${n}')"><span class="nico" data-sd-sprite="${ico}" data-scale="2" aria-hidden="true"></span>${DM.ui(lbl)}</button>`;
   return `<div class="bottomnav">${b('home','polle','Hjem')}${b('stats','pokal','Statistik')}${b('badges','stjerne','Emblemer')}</div>`;
 }
 
@@ -846,12 +848,12 @@ function screenHome(){
     return `<div class="path-card ${key}" onclick="go('path',{path:'${key}'})">
       <div class="glow"></div>
       <div class="pico" data-sd-sprite="${key==='verbs'?'kort':'snak'}" data-scale="5" aria-hidden="true"></div>
-      <h3>${d.label}</h3>
-      <p>${d.blurb} • ${tot} udtryk</p>
+      <h3>${DM.ui(d.label)}</h3>
+      <p>${DM.ui(d.blurb)} • ${tot} ${DM.ui("udtryk")}</p>
       <div style="display:flex;align-items:center;gap:10px;margin-top:16px">
         ${bar(m)}<span class="pct">${m}%</span>
       </div>
-      <p style="margin-top:8px;font-size:.82rem">${learned}/${tot} mestret</p>
+      <p style="margin-top:8px;font-size:.82rem">${learned}/${tot} ${DM.ui("mestret")}</p>
     </div>`;
   };
   let cont="";
@@ -860,20 +862,20 @@ function screenHome(){
     cont=`<div class="card" style="margin-bottom:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <div data-sd-sprite="snak" data-scale="3" aria-hidden="true"></div>
       <div style="flex:1;min-width:140px">
-        <div style="font-weight:900">Fortsæt, hvor du slap</div>
-        <div class="muted" style="font-size:.9rem">${d.label} — ${c?c.name:''}</div>
+        <div style="font-weight:900">${DM.ui("Fortsæt, hvor du slap")}</div>
+        <div class="muted" style="font-size:.9rem">${DM.ui(d.label)} — ${DM.ui(c?c.name:'')}</div>
       </div>
-      <button class="btn small" onclick="go('modes',{path:'${P.last.path}',ci:${P.last.cat}})">Fortsæt →</button>
+      <button class="btn small" onclick="go('modes',{path:'${P.last.path}',ci:${P.last.cat}})">${DM.ui("Fortsæt →")}</button>
     </div>`;
   }
-  return `<div class="dm-welcome"><span data-sd-sprite="snak" data-scale="6" class="sd-bob" aria-hidden="true"></span><div class="h1">Hej! Er du klar til at lære dansk?</div></div>
-    <p class="sub">Lær verber med præposition og hverdagsvendinger, som danskerne bruger dem. Vælg et forløb for at komme i gang.</p>
+  return `<div class="dm-welcome"><span data-sd-sprite="snak" data-scale="6" class="sd-bob" aria-hidden="true"></span><div class="h1">${DM.ui("Hej! Er du klar til at lære dansk?")}</div></div>
+    <p class="sub">${DM.ui("Lær verber med præposition og hverdagsvendinger, som danskerne bruger dem. Vælg et forløb for at komme i gang.")}</p>
     ${cont}
     <div class="path-grid">${pc('verbs')}${pc('phrases')}</div>
-    <div class="section-title">Hurtig øvelse</div>
+    <div class="section-title">${DM.ui("Hurtig øvelse")}</div>
     <div class="btn-row">
-      <button class="btn secondary small" onclick="quickMixed()">🎲 Blandet repetition (alt)</button>
-      <button class="btn secondary small" onclick="quickWeak()">🩹 Svage ord</button>
+      <button class="btn secondary small" onclick="quickMixed()">🎲 ${DM.ui("Blandet repetition (alt)")}</button>
+      <button class="btn secondary small" onclick="quickWeak()">🩹 ${DM.ui("Svage ord")}</button>
     </div>`;
 }
 function quickMixed(){
@@ -896,24 +898,24 @@ function screenPath(path){
     return `<div class="cat ${unlocked?'':'locked'}" onclick="${unlocked?`go('modes',{path:'${path}',ci:${ci}})`:`toast('Få 80 % i den forrige kategori for at låse op')`}">
       <div class="num">${unlocked?(ci+1):'🔒'}</div>
       <div class="cbody">
-        <div class="cname">${c.icon} ${c.name} ${done?'<span class="badge-done">KLARET</span>':''}</div>
-        <div class="cmeta">${c.items.length} udtryk ${bar(m)} <span class="pct">${m}%</span></div>
+        <div class="cname">${c.icon} ${DM.ui(c.name)} ${done?'<span class="badge-done">'+DM.ui("KLARET")+'</span>':''}</div>
+        <div class="cmeta">${c.items.length} ${DM.ui("udtryk")} ${bar(m)} <span class="pct">${m}%</span></div>
       </div>
       <div class="chev">›</div>
     </div>`;
   }).join("");
-  const cefrOpts=["all","A1","A2","B1","B2","C1"].map(v=>`<option value="${v}" ${cefrFilter===v?"selected":""}>${v==="all"?"Alle niveauer":v}</option>`).join("");
-  return `<div class="back" onclick="go('home')">← Tilbage</div>
-    <div class="h1">${d.icon} ${d.label}</div>
-    <p class="sub">Samlet beherskelse: ${pathMastery(path)} % – nye kategorier låses op ved 80 %.</p>
+  const cefrOpts=["all","A1","A2","B1","B2","C1"].map(v=>`<option value="${v}" ${cefrFilter===v?"selected":""} ${v==="all"?'data-dm-loc="Alle niveauer"':""}>${v==="all"?DM.text("Alle niveauer"):v}</option>`).join("");
+  return `<div class="back" onclick="go('home')">${DM.ui("← Tilbage")}</div>
+    <div class="h1">${d.icon} ${DM.ui(d.label)}</div>
+    <p class="sub">${DM.ui("Samlet beherskelse: "+pathMastery(path)+" % – nye kategorier låses op ved 80 %.")}</p>
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
-      <label style="font-weight:800;font-size:.9rem;color:var(--muted)">CEFR-niveau:</label>
-      <select class="sd-select" aria-label="CEFR-niveau" onchange="setCefrFilter(this.value)">${cefrOpts}</select>
-      ${cefrFilter!=="all"?`<span style="font-size:.82rem;color:var(--muted);font-weight:600">Viser kun niveau ${cefrFilter}</span>`:""}
+      <label style="font-weight:800;font-size:.9rem;color:var(--muted)">${DM.ui("CEFR-niveau:")}</label>
+      <select class="sd-select" ${DM.attr("aria-label","CEFR-niveau")} onchange="setCefrFilter(this.value)">${cefrOpts}</select>
+      ${cefrFilter!=="all"?`<span style="font-size:.82rem;color:var(--muted);font-weight:600">${DM.ui("Viser kun niveau "+cefrFilter)}</span>`:""}
     </div>
     <div class="btn-row" style="margin-bottom:16px">
-      <button class="btn small" onclick="go('modes',{path:'${path}',ci:0})">Start med kategori 1</button>
-      <button class="btn secondary small" onclick="go('quiz',{cfg:{mode:'mc',pool:shuffle(filteredItems('${path}')).slice(0,15),title:'${d.label} — blandet',isMixed:true,ret:{name:'path',path:'${path}'}}})">🎲 Blandet repetition</button>
+      <button class="btn small" onclick="go('modes',{path:'${path}',ci:0})">${DM.ui("Start med kategori 1")}</button>
+      <button class="btn secondary small" onclick="go('quiz',{cfg:{mode:'mc',pool:shuffle(filteredItems('${path}')).slice(0,15),title:'${d.label} — blandet',isMixed:true,ret:{name:'path',path:'${path}'}}})">🎲 ${DM.ui("Blandet repetition")}</button>
     </div>
     ${cats}`;
 }
@@ -935,11 +937,11 @@ function screenModes(path,ci){
     {id:"weak", ico:"🩹", name:"Svage ord", desc:"Ret op på de svage punkter"},
   ];
   const cells=modes.map(m=>`<div class="mode" onclick="launchMode('${path}',${ci},'${m.id}')">
-      <div class="mico" data-sd-sprite="${MODE_SPR[m.id]||'stjerne'}" data-scale="4" aria-hidden="true"></div><div class="mname">${m.name}</div><div class="mdesc">${m.desc}</div>
+      <div class="mico" data-sd-sprite="${MODE_SPR[m.id]||'stjerne'}" data-scale="4" aria-hidden="true"></div><div class="mname">${DM.ui(m.name)}</div><div class="mdesc">${DM.ui(m.desc)}</div>
     </div>`).join("");
-  return `<div class="back" onclick="go('path',{path:'${path}'})">← Tilbage</div>
-    <div class="h1">${c.icon} ${c.name}</div>
-    <p class="sub">${c.items.length} udtryk • fremgang ${catProgress(path,ci)} % • vælg en spiltype</p>
+  return `<div class="back" onclick="go('path',{path:'${path}'})">${DM.ui("← Tilbage")}</div>
+    <div class="h1">${c.icon} ${DM.ui(c.name)}</div>
+    <p class="sub">${DM.ui(c.items.length+" udtryk • fremgang "+catProgress(path,ci)+" % • vælg en spiltype")}</p>
     <div class="mode-grid">${cells}</div>`;
 }
 
@@ -986,7 +988,7 @@ function startGame(cfg){
 }
 function gameHead(extra){
   const prog=Math.round(G.idx/ (G.cfg.pool.length||1) *100);
-  return `<div class="back" onclick="quitGame()">✕ Afslut</div>
+  return `<div class="back" onclick="quitGame()">${DM.ui("✕ Afslut")}</div>
     <div class="quiz-head">
       ${bar(prog)}
       ${extra||''}
@@ -1014,9 +1016,9 @@ function nextQuestion(){
   const wrap=$("#gamewrap");
   wrap.innerHTML = gameHead(`<span class="muted" style="font-weight:800">${G.idx+1}/${cfg.pool.length}</span>${timerHtml}`)+
     `<div class="prompt">
-      <div class="lbl">${cfg.title}</div>
-      <div class="word" id="promptWord">${esc(promptText)}</div>
-      <div class="dir-tag">${ask==='da2en'?'Dansk → engelsk':'Engelsk → dansk'}</div>
+      <div class="lbl">${DM.ui(cfg.title)}</div>
+      <div class="word" id="promptWord" lang="${ask==='da2en'?'da':'en'}">${esc(promptText)}</div>
+      <div class="dir-tag">${DM.ui(ask==='da2en'?'Dansk → engelsk':'Engelsk → dansk')}</div>
     </div>
     <div class="options" id="opts"></div>
     <div class="feedback" id="fb"></div>`;
@@ -1026,7 +1028,7 @@ function nextQuestion(){
   opts.forEach(o=>{
     const btn=document.createElement("button");
     btn.className="opt";
-    btn.textContent=o;
+    btn.textContent=o;btn.lang=ask==='da2en'?'en':'da';
     btn.addEventListener("click",()=>answerMC(btn,o));
     optsEl.appendChild(btn);
   });
@@ -1072,12 +1074,12 @@ function finishAnswer(correct,msg){
   const fb=$("#fb");
   fb.className="feedback "+(correct?"good":"bad");
   if(msg){
-    fb.textContent=msg;
+    fb.replaceChildren(DM.node(msg));
   } else if(correct){
-    fb.textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+    fb.replaceChildren(DM.node(PRAISE[Math.floor(Math.random()*PRAISE.length)]));
   } else {
     const noteText=G._q&&G._q.it&&G._q.it.note ? G._q.it.note : "";
-    fb.innerHTML=`<div>${RETRY[Math.floor(Math.random()*RETRY.length)]} → <strong>${esc(G._answer)}</strong></div>${noteText?`<div style="font-size:.82rem;font-weight:600;color:var(--muted);margin-top:6px;line-height:1.4">${esc(noteText)}</div>`:""}`;
+    fb.innerHTML=`<div>${DM.ui(RETRY[Math.floor(Math.random()*RETRY.length)])} → <strong lang="${G._ask==='da2en'?'en':'da'}">${esc(G._answer)}</strong></div>${noteText?`<div style="font-size:.82rem;font-weight:600;color:var(--muted);margin-top:6px;line-height:1.4">${DM.note(G._q.path,G._q.it)}</div>`:""}`;
   }
   if(G._ask==='en2da') fb.appendChild(speakerBtn(G._answer));
   G.idx++;
@@ -1086,7 +1088,7 @@ function finishAnswer(correct,msg){
     const cb=document.createElement("button");
     cb.type="button"; cb.className="btn"; cb.id="btn-continue-q";
     cb.style.cssText="display:block;margin:10px auto 0;scroll-margin-bottom:16px";
-    cb.textContent="Fortsæt →";
+    DM.mark(cb,"Fortsæt →");
     cb.addEventListener("click",()=>{ if(G&&$("#gamewrap")) nextQuestion(); });
     fb.appendChild(cb);
     try{cb.focus({preventScroll:true});}catch(e){}
@@ -1105,14 +1107,14 @@ function renderFlash(){
   G._q=q; G._flipped=false;
   const wrap=$("#gamewrap");
   wrap.innerHTML=gameHead(`<span class="muted" style="font-weight:800">${G.idx+1}/${cfg.pool.length}</span>`)+
-    `<div class="prompt" style="padding:14px"><div class="lbl">${cfg.title} • tryk på kortet for at vende det</div></div>
+    `<div class="prompt" style="padding:14px"><div class="lbl">${DM.ui(cfg.title)} • ${DM.ui("tryk på kortet for at vende det")}</div></div>
      <div class="flash-wrap"><div class="flash" id="flash" onclick="flipCard()">
-        <div class="face front"><div class="lbl">Dansk</div><div class="ftext">${esc(q.it.da)}</div><div class="hint">tryk for at se svaret</div></div>
-        <div class="face back"><div class="lbl">Engelsk</div><div class="ftext">${esc(q.it.en)}</div><div class="hint">vidste du det?</div></div>
+        <div class="face front"><div class="lbl">${DM.ui("Dansk")}</div><div class="ftext" lang="da">${esc(q.it.da)}</div><div class="hint">${DM.ui("tryk for at se svaret")}</div></div>
+        <div class="face back"><div class="lbl">${DM.ui("Engelsk")}</div><div class="ftext" lang="en">${esc(q.it.en)}</div><div class="hint">${DM.ui("vidste du det?")}</div></div>
      </div></div>
      <div class="btn-row" style="justify-content:center" id="flashbtns" style="opacity:.4">
-       <button class="btn secondary" onclick="gradeFlash(false)">Jeg øver stadig</button>
-       <button class="btn" onclick="gradeFlash(true)">Det vidste jeg</button>
+       <button class="btn secondary" onclick="gradeFlash(false)">${DM.ui("Jeg øver stadig")}</button>
+       <button class="btn" onclick="gradeFlash(true)">${DM.ui("Det vidste jeg")}</button>
      </div>`;
   const frontFace=$("#flash .face.front");
   if(frontFace){
@@ -1140,11 +1142,11 @@ function renderMatch(){
   G._matchTotal=round.length; G._matched=0; G._sel=null;
   const left=shuffle(round.map(x=>({txt:x.it.da,key:x.it.da,x})));
   const right=shuffle(round.map(x=>({txt:x.it.en,key:x.it.da,x})));
-  const cell=(item,side)=>`<button class="match-cell" data-key="${esc(item.key)}" data-side="${side}" onclick="pickMatch(this)">${esc(item.txt)}</button>`;
+  const cell=(item,side)=>`<button class="match-cell" data-key="${esc(item.key)}" data-side="${side}" lang="${side}" onclick="pickMatch(this)">${esc(item.txt)}</button>`;
   const wrap=$("#gamewrap");
-  wrap.innerHTML=`<div class="back" onclick="quitGame()">✕ Afslut</div>
-    <div class="h1" style="font-size:1.3rem">🧲 Find par</div>
-    <p class="sub">${cfg.title} – tryk på et dansk udtryk og derefter på den engelske betydning.</p>
+  wrap.innerHTML=`<div class="back" onclick="quitGame()">${DM.ui("✕ Afslut")}</div>
+    <div class="h1" style="font-size:1.3rem">🧲 ${DM.ui("Find par")}</div>
+    <p class="sub">${DM.ui(cfg.title)} – ${DM.ui("tryk på et dansk udtryk og derefter på den engelske betydning.")}</p>
     <div class="match-grid">
       <div id="matchLeft">${left.map(i=>cell(i,'da')).join("")}</div>
       <div>${right.map(i=>cell(i,'en')).join("")}</div>
@@ -1181,7 +1183,7 @@ function pickMatch(btn){
     G._matched++; G._sel=null;
     { const fbc=$("#fb"); if(fbc){ fbc.className="feedback"; fbc.textContent=""; } }
     if(G._matched>=G._matchTotal){
-      const fb=$("#fb");fb.className="feedback good";fb.textContent="Fremragende! Alle par er fundet!";
+      const fb=$("#fb");fb.className="feedback good";fb.replaceChildren(DM.node("Fremragende! Alle par er fundet!"));
       G._adv=setTimeout(()=>{ // advance to next round or finish
         G._adv=null; if(!G||!$("#gamewrap"))return;
         G.idx+=6;
@@ -1197,7 +1199,7 @@ function pickMatch(btn){
     const fbm=$("#fb");
     if(fbm&&daItem){
       fbm.className="feedback bad";
-      fbm.innerHTML=`<div>Rigtigt par: <strong>${esc(daItem.it.da)}</strong> = <strong>${esc(daItem.it.en)}</strong></div>`;
+      fbm.innerHTML=`<div>${DM.ui("Rigtigt par:")} <strong lang="da">${esc(daItem.it.da)}</strong> = <strong lang="en">${esc(daItem.it.en)}</strong></div>`;
       fbm.appendChild(speakerBtn(daItem.it.da));
     }
     if(G._miss)clearTimeout(G._miss);
@@ -1209,13 +1211,13 @@ function finishMatch(){
   const acc=overallAccuracy();
   $("#gamewrap").innerHTML=`<div class="card result">
     <div class="big"><span data-sd-sprite="stjerne" data-scale="8" class="sd-hop" aria-hidden="true"></span><span data-sd-sprite="snak" data-scale="6" class="sd-bob" aria-hidden="true"></span></div>
-    <h2 style="margin:0 0 6px">Alle par er fundet!</h2>
-    <p class="muted">Flot husket i »${esc(G.cfg.title)}«.</p>
+    <h2 style="margin:0 0 6px">${DM.ui("Alle par er fundet!")}</h2>
+    <p class="muted">${DM.ui("Flot husket i »"+G.cfg.title+"«.")}</p>
     <div class="btn-row" style="justify-content:center;margin-top:18px" id="matchContinueRow"></div></div>`;
   // Build Continue button with closure over ret (avoids JSON.stringify in inline onclick)
   const matchContinueBtn=document.createElement("button");
   matchContinueBtn.className="btn";
-  matchContinueBtn.textContent="Fortsæt →";
+  DM.mark(matchContinueBtn,"Fortsæt →");
   const matchRet=G.cfg.ret;
   matchContinueBtn.addEventListener("click",()=>go(matchRet.name,matchRet));
   document.getElementById("matchContinueRow").appendChild(matchContinueBtn);
@@ -1247,27 +1249,27 @@ function finishGame(){
   wrap.innerHTML=`<div class="card result">
     <div class="dm-hero"><span data-sd-sprite="${pct>=80?'pokal':'snak'}" data-scale="6" class="${pct>=80?'sd-hop':'sd-bob'}" aria-hidden="true"></span></div>
     ${ringSVG(pct,color)}
-    <h2 style="margin:2px 0 4px">${headline}</h2>
-    <p class="muted">${esc(G.cfg.title)}</p>
+    <h2 style="margin:2px 0 4px">${DM.ui(headline)}</h2>
+    <p class="muted">${DM.ui(G.cfg.title)}</p>
     <div style="max-width:340px;margin:16px auto 0;text-align:left">
-      <div class="kv"><span class="k">Rigtige</span><span class="v">${G.correct}/${G.total}</span></div>
-      <div class="kv"><span class="k">Træfsikkerhed</span><span class="v">${pct}%</span></div>
-      <div class="kv"><span class="k">Optjent XP</span><span class="v" style="color:var(--gold)">+${xpEarned}</span></div>
-      <div class="kv"><span class="k">Dage i træk</span><span class="v" style="color:#ff8f5e">${STREAK_ICO} ${P.currentStreak}</span></div>
+      <div class="kv"><span class="k">${DM.ui("Rigtige")}</span><span class="v">${G.correct}/${G.total}</span></div>
+      <div class="kv"><span class="k">${DM.ui("Træfsikkerhed")}</span><span class="v">${pct}%</span></div>
+      <div class="kv"><span class="k">${DM.ui("Optjent XP")}</span><span class="v" style="color:var(--gold)">+${xpEarned}</span></div>
+      <div class="kv"><span class="k">${DM.ui("Dage i træk")}</span><span class="v" style="color:#ff8f5e">${STREAK_ICO} ${P.currentStreak}</span></div>
     </div>
-    ${nextUnlocked?`<div style="margin-top:16px;background:rgba(51,209,122,.12);border:1px solid var(--accent);border-radius:14px;padding:12px;font-weight:800">Låst op: ${esc(nextName)}</div>`:''}
+    ${nextUnlocked?`<div style="margin-top:16px;background:rgba(51,209,122,.12);border:1px solid var(--accent);border-radius:14px;padding:12px;font-weight:800">${DM.ui("Låst op: "+nextName)}</div>`:''}
     <div class="btn-row" style="justify-content:center;margin-top:18px" id="finishBtnRow"></div>
   </div>`;
   // Build result buttons with proper event listeners (avoids JSON.stringify in inline onclick)
   const finishRow=document.getElementById("finishBtnRow");
   const retryBtn=document.createElement("button");
   retryBtn.className="btn";
-  retryBtn.textContent="↻ Spil igen";
+  DM.mark(retryBtn,"↻ Spil igen");
   retryBtn.addEventListener("click",()=>retryGame());
   finishRow.appendChild(retryBtn);
   const contBtn=document.createElement("button");
   contBtn.className="btn secondary";
-  contBtn.textContent="Fortsæt →";
+  DM.mark(contBtn,"Fortsæt →");
   const finishRet=G.cfg.ret;
   contBtn.addEventListener("click",()=>go(finishRet.name,finishRet));
   finishRow.appendChild(contBtn);
@@ -1298,34 +1300,34 @@ function screenStats(){
   const spark=days.map(d=>{
     const k=d.toISOString().slice(0,10);const v=P.daily[k]?P.daily[k].answered:0;
     const h=Math.round(v/maxd*72);
-    return `<div class="col"><div class="colbar" style="height:${h}px" title="${v} svar"></div><div class="colday">${["S","M","T","O","T","F","L"][d.getDay()]}</div></div>`;
+    return `<div class="col"><div class="colbar" style="height:${h}px" ${DM.attr("title",v+" svar")}></div><div class="colday">${DM.day(d.getDay())}</div></div>`;
   }).join("");
 
   const li=(x)=>{
     const a=Math.round(x.acc*100);
-    return `<div class="list-item"><div><div class="da">${esc(x.it.da)}</div><div class="en">${esc(x.it.en)}</div></div>
+    return `<div class="list-item"><div><div class="da" lang="da">${esc(x.it.da)}</div><div class="en" lang="en">${esc(x.it.en)}</div></div>
       <span class="acc-tag ${a>=70?'acc-good':'acc-bad'}">${a}%</span></div>`;
   };
-  return `<div class="h1">📊 Din statistik</div>
-    <p class="sub">${P.sessions} runder spillet</p>
+  return `<div class="h1">📊 ${DM.ui("Din statistik")}</div>
+    <p class="sub">${P.sessions} ${DM.ui("runder spillet")}</p>
     <div class="stat-grid">
-      <div class="stat-box"><div class="num" style="color:var(--accent)">${learned}</div><div class="lbl">Lært i alt</div></div>
-      <div class="stat-box"><div class="num" style="color:var(--blue)">${acc}%</div><div class="lbl">Træfsikkerhed</div></div>
-      <div class="stat-box"><div class="num" style="color:#ff8f5e">${STREAK_ICO} ${P.bestStreak}</div><div class="lbl">Bedste serie</div></div>
-      <div class="stat-box"><div class="num" style="color:var(--gold)">${P.xp}</div><div class="lbl">XP i alt</div></div>
-      <div class="stat-box"><div class="num">${catsDone}/${catsTot}</div><div class="lbl">Kategorier klaret</div></div>
-      <div class="stat-box"><div class="num">${Math.round(learned/totItems*100)}%</div><div class="lbl">Samlet beherskelse</div></div>
+      <div class="stat-box"><div class="num" style="color:var(--accent)">${learned}</div><div class="lbl">${DM.ui("Lært i alt")}</div></div>
+      <div class="stat-box"><div class="num" style="color:var(--blue)">${acc}%</div><div class="lbl">${DM.ui("Træfsikkerhed")}</div></div>
+      <div class="stat-box"><div class="num" style="color:#ff8f5e">${STREAK_ICO} ${P.bestStreak}</div><div class="lbl">${DM.ui("Bedste serie")}</div></div>
+      <div class="stat-box"><div class="num" style="color:var(--gold)">${P.xp}</div><div class="lbl">${DM.ui("XP i alt")}</div></div>
+      <div class="stat-box"><div class="num">${catsDone}/${catsTot}</div><div class="lbl">${DM.ui("Kategorier klaret")}</div></div>
+      <div class="stat-box"><div class="num">${Math.round(learned/totItems*100)}%</div><div class="lbl">${DM.ui("Samlet beherskelse")}</div></div>
     </div>
-    <div class="section-title">📅 Daglig fremgang (svar pr. dag)</div>
+    <div class="section-title">📅 ${DM.ui("Daglig fremgang (svar pr. dag)")}</div>
     <div class="card"><div class="spark">${spark}</div></div>
-    <div class="section-title">🩹 Dine svageste udtryk</div>
-    <div class="card">${weakest.length?weakest.map(li).join(""):'<p class="muted center" style="margin:6px">Spil et par runder for at se, hvor du skal øve dig mere.</p>'}</div>
-    <div class="section-title">💪 Dine stærkeste udtryk</div>
-    <div class="card">${strongest.length?strongest.map(li).join(""):'<p class="muted center" style="margin:6px">Ingen data endnu – kom i gang med at øve!</p>'}</div>
-    <div class="section-title">⚙️ Data</div>
-    <button class="btn ghost small" onclick="resetAll()">Nulstil alle fremskridt</button>`;
+    <div class="section-title">🩹 ${DM.ui("Dine svageste udtryk")}</div>
+    <div class="card">${weakest.length?weakest.map(li).join(""):'<p class="muted center" style="margin:6px">'+DM.ui("Spil et par runder for at se, hvor du skal øve dig mere.")+'</p>'}</div>
+    <div class="section-title">💪 ${DM.ui("Dine stærkeste udtryk")}</div>
+    <div class="card">${strongest.length?strongest.map(li).join(""):'<p class="muted center" style="margin:6px">'+DM.ui("Ingen data endnu – kom i gang med at øve!")+'</p>'}</div>
+    <div class="section-title">⚙️ ${DM.ui("Data")}</div>
+    <button class="btn ghost small" onclick="resetAll()">${DM.ui("Nulstil alle fremskridt")}</button>`;
 }
-function resetAll(){ if(confirm("Vil du nulstille alle fremskridt, al XP og alle dage i træk?")){P=blankProgress();save();toast("Fremskridt nulstillet");go('home');} }
+function resetAll(){ if(confirm(DM.text("Vil du nulstille alle fremskridt, al XP og alle dage i træk?"))){P=blankProgress();save();toast("Fremskridt nulstillet");go('home');} }
 
 /* =========================================================
    BADGES
@@ -1333,10 +1335,10 @@ function resetAll(){ if(confirm("Vil du nulstille alle fremskridt, al XP og alle
 const BADGE_SPR=['pokal','stjerne'];
 function screenBadges(){
   const cells=ACHS.map(a=>{const un=P.badges.includes(a.id);
-    return `<div class="ach ${un?'un':''}"><div class="aico" data-sd-sprite="${BADGE_SPR[ACHS.indexOf(a)%BADGE_SPR.length]}" data-scale="4" aria-hidden="true"></div><div class="aname">${a.name}</div></div>`;}).join("");
+    return `<div class="ach ${un?'un':''}"><div class="aico" data-sd-sprite="${BADGE_SPR[ACHS.indexOf(a)%BADGE_SPR.length]}" data-scale="4" aria-hidden="true"></div><div class="aname">${DM.ui(a.name)}</div></div>`;}).join("");
   const got=P.badges.length;
-  return `<div class="h1">🏅 Emblemer</div>
-    <p class="sub">${got}/${ACHS.length} emblemer optjent</p>
+  return `<div class="h1">🏅 ${DM.ui("Emblemer")}</div>
+    <p class="sub">${DM.ui(got+"/"+ACHS.length+" emblemer optjent")}</p>
     <div class="card" style="margin-bottom:18px">${bar(Math.round(got/ACHS.length*100))}</div>
     <div class="badge-grid">${cells}</div>`;
 }
@@ -1345,6 +1347,7 @@ function screenBadges(){
    BOOT
 ========================================================= */
 render();
+if(DM.ready&&Object.entries(DATA).flatMap(([path,d])=>d.categories.flatMap(c=>c.items.map(it=>path+"|"+it.da))).every(id=>Object.prototype.hasOwnProperty.call(DM.notes,id)))window.Sjovt?.locale?.markReady?.();
 </script>
 <script>
 /* ---- Sjovt Dansk integration (additive hooks only: fx, sprites, a11y; no game logic) ---- */
@@ -1371,11 +1374,11 @@ render();
   function polish(){
     SD.hydrate(app);
     app.querySelectorAll('.h1,.section-title,.cname,.mname,.btn:not(.opt),.timer-pill').forEach(stripLead);
-    app.querySelectorAll('.cat.locked .num').forEach(function(n){ if(n.textContent.trim()!=='LÅST') n.textContent='LÅST'; });
+    app.querySelectorAll('.cat.locked .num').forEach(function(n){ if(n.textContent.trim()!==DM.text('LÅST')) DM.mark(n,'LÅST'); });
     app.querySelectorAll('.path-card,.cat,.mode,.back:not(.face),#flash').forEach(function(el){
       if(!el.hasAttribute('tabindex')){ el.setAttribute('tabindex','0'); el.setAttribute('role','button'); }
       if(el.classList.contains('locked')) el.setAttribute('aria-disabled','true');
-      if(el.id==='flash') el.setAttribute('aria-label','Vendekort: tryk på Enter for at vende kortet');
+      if(el.id==='flash') DM.markAttr(el,'aria-label','Vendekort: tryk på Enter for at vende kortet');
     });
     var scr=app.querySelector('.screen'); if(scr&&scr!==lastScreen){ lastScreen=scr; SD.fx.enter(scr); }
     var w=document.getElementById('promptWord'), pr=app.querySelector('.prompt'), ft=app.querySelector('#flash .face.front .ftext');
@@ -1391,14 +1394,14 @@ render();
 })();
 </script>
 <section class="sd-about" aria-labelledby="sd-about-h">
-  <h2 id="sd-about-h">Dansk Mester: lær danske hverdagsvendinger</h2>
-  <p>Dansk Mester er gratis øvelser i danske hverdagsvendinger for dig, der er ny til sproget på A1–A2-niveau. Du træner de faste udtryk, du bruger hver dag: hilsner, småsnak, og verber, der altid følges af en bestemt præposition, som at glæde sig til eller at være bange for. I stedet for at lære ordene enkeltvis øver du hele vendingen på én gang, så den sidder fast, når du skal bruge den i en rigtig samtale.</p>
-  <h3>Ofte stillede spørgsmål</h3>
-  <details><summary>Hvorfor er det vigtigt at lære hele vendinger og ikke bare enkeltord?</summary><p>Mange danske udtryk giver ikke mening ord for ord, og verber med fast præposition (som vente på eller tænke på) skal læres som én enhed for at blive brugt rigtigt.</p></details>
-  <details><summary>Hvilket niveau er Dansk Mester til?</summary><p>Spillet er lavet til begyndere på A1–A2-niveau, der vil kunne klare en almindelig samtale.</p></details>
-  <details><summary>Kan jeg bruge spillet, hvis jeg lige er startet med at lære dansk?</summary><p>Ja. Dansk Mester starter med de mest grundlæggende hilsner og vendinger, så det er et godt sted at begynde.</p></details>
-  <details><summary>Hvad er forskellen på Dansk Mester og Idiomjægeren?</summary><p>Dansk Mester træner hverdagssprog til begyndere, mens Idiomjægeren er for viderekomne og handler om idiomer og talemåder, der ikke skal forstås bogstaveligt.</p></details>
+  <h2 id="sd-about-h" data-dm-loc="Dansk Mester: lær danske hverdagsvendinger">Dansk Mester: lær danske hverdagsvendinger</h2>
+  <p data-dm-loc="Dansk Mester er gratis øvelser i danske hverdagsvendinger for dig, der er ny til sproget på A1–A2-niveau. Du træner de faste udtryk, du bruger hver dag: hilsner, småsnak, og verber, der altid følges af en bestemt præposition, som at glæde sig til eller at være bange for. I stedet for at lære ordene enkeltvis øver du hele vendingen på én gang, så den sidder fast, når du skal bruge den i en rigtig samtale.">Dansk Mester er gratis øvelser i danske hverdagsvendinger for dig, der er ny til sproget på A1–A2-niveau. Du træner de faste udtryk, du bruger hver dag: hilsner, småsnak, og verber, der altid følges af en bestemt præposition, som at glæde sig til eller at være bange for. I stedet for at lære ordene enkeltvis øver du hele vendingen på én gang, så den sidder fast, når du skal bruge den i en rigtig samtale.</p>
+  <h3 data-dm-loc="Ofte stillede spørgsmål">Ofte stillede spørgsmål</h3>
+  <details><summary data-dm-loc="Hvorfor er det vigtigt at lære hele vendinger og ikke bare enkeltord?">Hvorfor er det vigtigt at lære hele vendinger og ikke bare enkeltord?</summary><p data-dm-loc="Mange danske udtryk giver ikke mening ord for ord, og verber med fast præposition (som vente på eller tænke på) skal læres som én enhed for at blive brugt rigtigt.">Mange danske udtryk giver ikke mening ord for ord, og verber med fast præposition (som vente på eller tænke på) skal læres som én enhed for at blive brugt rigtigt.</p></details>
+  <details><summary data-dm-loc="Hvilket niveau er Dansk Mester til?">Hvilket niveau er Dansk Mester til?</summary><p data-dm-loc="Spillet er lavet til begyndere på A1–A2-niveau, der vil kunne klare en almindelig samtale.">Spillet er lavet til begyndere på A1–A2-niveau, der vil kunne klare en almindelig samtale.</p></details>
+  <details><summary data-dm-loc="Kan jeg bruge spillet, hvis jeg lige er startet med at lære dansk?">Kan jeg bruge spillet, hvis jeg lige er startet med at lære dansk?</summary><p data-dm-loc="Ja. Dansk Mester starter med de mest grundlæggende hilsner og vendinger, så det er et godt sted at begynde.">Ja. Dansk Mester starter med de mest grundlæggende hilsner og vendinger, så det er et godt sted at begynde.</p></details>
+  <details><summary data-dm-loc="Hvad er forskellen på Dansk Mester og Idiomjægeren?">Hvad er forskellen på Dansk Mester og Idiomjægeren?</summary><p data-dm-loc="Dansk Mester træner hverdagssprog til begyndere, mens Idiomjægeren er for viderekomne og handler om idiomer og talemåder, der ikke skal forstås bogstaveligt.">Dansk Mester træner hverdagssprog til begyndere, mens Idiomjægeren er for viderekomne og handler om idiomer og talemåder, der ikke skal forstås bogstaveligt.</p></details>
 </section>
-<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../dansk-praepositioner.html">Præpositionsmester – øv i, på, til og af →</a></li><li><a href="../idiomjaeger.html">Idiomjægeren – danske talemåder og idiomer →</a></li></ul></nav>
+<nav class="sd-next" aria-label="Øv videre" data-dm-aria-label="Øv videre"><p class="sd-next-h" data-dm-loc="Øv videre">Øv videre</p><ul><li><a href="../dansk-praepositioner.html" data-dm-loc="Præpositionsmester – øv i, på, til og af →">Præpositionsmester – øv i, på, til og af →</a></li><li><a href="../idiomjaeger.html" data-dm-loc="Idiomjægeren – danske talemåder og idiomer →">Idiomjægeren – danske talemåder og idiomer →</a></li></ul></nav>
 </body>
 </html>

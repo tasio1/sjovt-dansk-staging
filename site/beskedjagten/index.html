@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="game.css">
   <script src="../shared/sjovt.js"></script>
   <script defer src="data.js"></script>
-  <script defer src="game.js"></script>
+  <script defer src="../shared/game-locale.js"></script><script defer src="locale.js"></script><script defer src="game.js"></script>
 <meta property="og:image" content="https://sjovtdansk.dk/shared/icons/og-image.png" />
 <meta name="robots" content="noindex">
 </head>
@@ -24,62 +24,62 @@
 <nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
   <main class="bj">
     <header class="bj-head">
-      <span class="sd-label bj-tag">Læsning · A1–A2</span>
-      <h1 class="sd-h1">Beskedjagten</h1>
+      <span class="sd-label bj-tag" data-i18n="section">Læsning · A1–A2</span>
+      <h1 class="sd-h1" data-i18n="title">Beskedjagten</h1>
     </header>
     <section class="sd-panel bj-panel" id="intro" aria-labelledby="intro-title">
-      <h2 class="sd-h2" id="intro-title" tabindex="-1">Hvad er ændret?</h2>
-      <p>Læs den gamle og den nye besked. Vælg det, der gælder nu.</p>
-      <p class="sd-muted">6 opgaver · Ingen tidtagning</p>
-      <button type="button" class="sd-btn" id="start">Spil</button>
+      <h2 class="sd-h2" id="intro-title" tabindex="-1" data-i18n="introTitle">Hvad er ændret?</h2>
+      <p data-i18n="intro">Læs den gamle og den nye besked. Vælg det, der gælder nu.</p>
+      <p class="sd-muted" data-i18n="meta">6 opgaver · Ingen tidtagning</p>
+      <button type="button" class="sd-btn" id="start" data-i18n="start">Spil</button>
     </section>
     <section class="sd-panel bj-panel" id="play" aria-labelledby="question" hidden>
-      <p class="bj-progress"><span class="sd-label" id="mode-label">Find ændringen</span><span id="counter"></span></p>
+      <p class="bj-progress"><span class="sd-label" id="mode-label" data-i18n="mode">Find ændringen</span><span id="counter"></span></p>
       <h2 id="question" tabindex="-1"></h2>
-      <div class="bj-notices" role="group" aria-label="Beskeder">
+      <div class="bj-notices" role="group" aria-label="Beskeder" data-i18n-aria-label="notices">
         <section class="bj-notice" aria-labelledby="old-title">
-          <h3 class="sd-label" id="old-title">Gammel besked</h3>
-          <p id="old"></p>
+          <h3 class="sd-label" id="old-title" data-i18n="old">Gammel besked</h3>
+          <p id="old" lang="da"></p>
         </section>
         <section class="bj-notice bj-new" aria-labelledby="new-title">
-          <h3 class="sd-label" id="new-title">Ny besked</h3>
-          <p id="new"></p>
+          <h3 class="sd-label" id="new-title" data-i18n="new">Ny besked</h3>
+          <p id="new" lang="da"></p>
         </section>
       </div>
       <div class="bj-choices" role="group" aria-labelledby="question">
-        <button type="button" class="sd-btn sd-btn--ghost bj-choice"></button>
-        <button type="button" class="sd-btn sd-btn--ghost bj-choice"></button>
+        <button type="button" class="sd-btn sd-btn--ghost bj-choice" lang="da"></button>
+        <button type="button" class="sd-btn sd-btn--ghost bj-choice" lang="da"></button>
       </div>
       <div class="bj-tools">
-        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="hint" aria-controls="hint-note" aria-expanded="false">Hint</button>
-        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="back">Menu</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="hint" aria-controls="hint-note" aria-expanded="false" data-i18n="hint">Hint</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="back" data-i18n="menu">Menu</button>
       </div>
       <p id="hint-note" hidden></p>
       <div id="feedback" role="status" aria-atomic="true"></div>
-      <button type="button" class="sd-btn" id="next" hidden>Videre</button>
+      <button type="button" class="sd-btn" id="next" hidden data-i18n="next">Videre</button>
     </section>
     <section class="sd-panel bj-panel" id="result" aria-labelledby="result-title" hidden>
-      <h2 class="sd-h2" id="result-title" tabindex="-1">Runden er slut</h2>
+      <h2 class="sd-h2" id="result-title" tabindex="-1" data-i18n="resultTitle">Runden er slut</h2>
       <p id="score"></p>
       <p id="first-score" hidden></p>
       <div class="bj-tools">
-        <button type="button" class="sd-btn" id="misses">Øv mine fejl</button>
-        <button type="button" class="sd-btn sd-btn--ghost" id="replay">Spil igen</button>
-        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="result-menu">Menu</button>
+        <button type="button" class="sd-btn" id="misses" data-i18n="retry">Øv mine fejl</button>
+        <button type="button" class="sd-btn sd-btn--ghost" id="replay" data-i18n="replay">Spil igen</button>
+        <button type="button" class="sd-btn sd-btn--ghost sd-btn--sm" id="result-menu" data-i18n="menu">Menu</button>
       </div>
     </section>
     <section class="sd-panel bj-panel" id="error" hidden>
-      <h2 id="error-title" tabindex="-1">Spillet kunne ikke indlæses</h2>
-      <p>Genindlæs siden, eller gå tilbage til de andre spil.</p>
-      <a class="sd-btn" href="../index.html">Tilbage til Sjovt Dansk</a>
+      <h2 id="error-title" tabindex="-1" data-i18n="errorTitle">Spillet kunne ikke indlæses</h2>
+      <p data-i18n="errorBody">Genindlæs siden, eller gå tilbage til de andre spil.</p>
+      <a class="sd-btn" href="../index.html" data-i18n="errorBack">Tilbage til Sjovt Dansk</a>
     </section>
     <noscript><p>Slå JavaScript til for at spille.</p></noscript>
     <aside class="bj-tip">
-      <h2 class="sd-label">Læsetip</h2>
-      <p>Sammenlign én ting ad gangen: Hvilken dag? Hvad tid? Hvor?</p>
-      <a href="../laeseforstaaelse/index.html">Prøv længere tekster på B1–B2</a>
+      <h2 class="sd-label" data-i18n="readingTip">Læsetip</h2>
+      <p data-i18n="tipBody">Sammenlign én ting ad gangen: Hvilken dag? Hvad tid? Hvor?</p>
+      <a href="../laeseforstaaelse/index.html" data-i18n="tipLink">Prøv længere tekster på B1–B2</a>
     </aside>
-  <nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../butikslisten/index.html">Læs en indkøbsliste</a></li><li><a href="../laeseforstaaelse/index.html">Læs længere tekster</a></li></ul></nav>
+  <nav class="sd-next" aria-label="Øv videre" data-i18n-aria-label="related"><p class="sd-next-h" data-i18n="related">Øv videre</p><ul><li><a href="../butikslisten/index.html" data-i18n="related1">Læs en indkøbsliste</a></li><li><a href="../laeseforstaaelse/index.html" data-i18n="related2">Læs længere tekster</a></li></ul></nav>
 </main>
 </body>
 </html>

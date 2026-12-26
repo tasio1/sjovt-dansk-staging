@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="da">
+<html lang="da" data-sd-locale-pilot>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -129,14 +129,14 @@
         <!-- Sidebar showing the list of verbs -->
         <aside class="sidebar">
             <h2>Verber</h2>
-            <ul id="verb-list">
+            <ul id="verb-list" lang="da">
                 <!-- Verb items will be populated here dynamically -->
             </ul>
         </aside>
 
         <!-- Main content showing the card and controls -->
         <section class="main-content">
-            <h1 class="wl-title"><span data-sd-sprite="kort" data-scale="4" class="sd-bob" aria-hidden="true"></span> Verb-glosekort</h1>
+            <h1 class="wl-title"><span data-sd-sprite="kort" data-scale="4" class="sd-bob" aria-hidden="true"></span> <span id="game-title">Verb-glosekort</span></h1>
             <div class="scoreboard">
                 <div class="progress-bar-container">
                     <div id="progress-bar" class="progress-bar"></div>
@@ -185,6 +185,7 @@
     </div>
 
     <script src="../../shared/dansk-speech.js"></script>
+<script src="locale.js"></script>
 <script src="script.js"></script>
 <section class="sd-about" aria-labelledby="sd-about-h">
   <h2 id="sd-about-h">Verb-glosekort: lær danske verbers former</h2>

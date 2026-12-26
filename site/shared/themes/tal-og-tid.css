@@ -156,13 +156,13 @@ html.sd-page .answer-row input.bad { background: var(--sd-bad-bg); color: var(--
 
 /* ---- feedback slip: calm correction, rule note up front */
 html.sd-page .slip { position: relative; margin: var(--sd-5) var(--sd-bw) var(--sd-bw); padding: var(--sd-4); border: 0; border-radius: 0; background: var(--sd-bad-bg); box-shadow: var(--sd-box-bad); font-family: var(--sd-font-body); font-size: 18px; color: var(--sd-text); }
-html.sd-page .slip::before { content: "RET TIDEN"; position: absolute; top: -4px; left: 12px; transform: translateY(-100%); padding: 2px 10px; background: var(--sd-bad); color: #FFFFFF; font-family: var(--sd-font-display); font-weight: 700; font-size: 14px; letter-spacing: .1em; }
+html.sd-page .slip::before { content:var(--sd-caption-fix-time,"RET TIDEN"); position: absolute; top: -4px; left: 12px; transform: translateY(-100%); padding: 2px 10px; background: var(--sd-bad); color: #FFFFFF; font-family: var(--sd-font-display); font-weight: 700; font-size: 14px; letter-spacing: .1em; }
 html.sd-page:root[data-theme="dark"] .slip::before { color: #101010; }
 @media (prefers-color-scheme: dark) { html.sd-page:root:not([data-theme="light"]) .slip::before { color: #101010; } }
 html.sd-page .slip .sol { background: #FFF7DF; color: #101010; font-weight: 700; font-size: 20px; padding: 0 8px; box-shadow: var(--sd-box); }
 html.sd-page .slip .note { margin-top: var(--sd-3); padding: var(--sd-3); background: var(--sd-panel); color: var(--sd-text); box-shadow: inset 0 0 0 4px var(--sd-ink); font-size: 18px; line-height: 1.55; border: 0; }
 html.sd-page:root[data-theme="dark"] .slip .note { box-shadow: inset 0 0 0 4px var(--sd-line); }
-html.sd-page .slip .note::before { content: "REGEL  "; font-family: var(--sd-font-display); font-weight: 700; font-size: 14px; letter-spacing: .08em; }
+html.sd-page .slip .note::before { content:var(--sd-caption-rule,"REGEL  "); font-family: var(--sd-font-display); font-weight: 700; font-size: 14px; letter-spacing: .08em; }
 html.sd-page .slip .yours { font-size: 16px; }
 html.sd-page .slip .actions { gap: var(--sd-3); margin-top: var(--sd-4); }
 

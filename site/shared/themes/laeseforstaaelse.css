@@ -151,8 +151,8 @@ html.sd-page #lf-q button.dc-quiz-option:hover:not(:disabled) { background: var(
 html.sd-page #lf-q .dc-quiz-option:disabled { color: var(--lf-ink); opacity: 1; box-shadow: var(--lf-box-soft); transform: none; background: var(--lf-paper); }
 html.sd-page #lf-q .dc-quiz-option.dc-correct { background: var(--lf-ok-bg); color: var(--lf-ink); box-shadow: var(--lf-box-ok), 4px 4px 0 0 var(--lf-ok); }
 html.sd-page #lf-q .dc-quiz-option.dc-wrong { background: var(--lf-no-bg); color: var(--lf-ink); box-shadow: var(--lf-box-no), 4px 4px 0 0 var(--lf-no); }
-html.sd-page #lf-q .dc-quiz-option.dc-correct::after { content: "\00a0\2713 Rigtigt"; font-weight: 700; color: var(--lf-ok); white-space: nowrap; }
-html.sd-page #lf-q .dc-quiz-option.dc-wrong::after { content: "\00a0\2717 Dit valg"; font-weight: 700; color: var(--lf-no); white-space: nowrap; }
+html.sd-page #lf-q .dc-quiz-option.dc-correct::after { content:var(--sd-caption-reading-correct,"\00a0\2713 Rigtigt"); font-weight: 700; color: var(--lf-ok); white-space: nowrap; }
+html.sd-page #lf-q .dc-quiz-option.dc-wrong::after { content:var(--sd-caption-reading-choice,"\00a0\2717 Dit valg"); font-weight: 700; color: var(--lf-no); white-space: nowrap; }
 html.sd-page .lf-opts .dc-quiz-option { min-height: 48px; }
 html.sd-page .lf-ans label { color: var(--lf-ink); font: 700 14px/1.4 var(--lf-disp); text-transform: uppercase; }
 html.sd-page .lf-input { margin: 4px; min-height: 48px; border: 0; border-radius: 0; background: var(--lf-paper); color: var(--lf-ink);
@@ -168,7 +168,7 @@ html.sd-page .lf-nav { padding: 0 4px 8px; gap: 8px; }
 /* wrong feedback: calm, icon + tag + text */
 html.sd-page .lf-fb-box { position: relative; margin: 14px 8px 8px 4px; padding: 14px 14px 10px; border: 0; background: var(--lf-no-bg); color: var(--lf-ink);
   box-shadow: var(--lf-box-no); font: 400 16px/1.5 var(--lf-mono); }
-html.sd-page .lf-fb-box::before { content: "\2717  Ikke rigtigt"; display: block; margin: -2px 0 8px; font: 700 14px/1.4 var(--lf-disp); text-transform: uppercase; letter-spacing: .02em; color: var(--lf-no); }
+html.sd-page .lf-fb-box::before { content:var(--sd-caption-reading-wrong,"\2717  Ikke rigtigt"); display: block; margin: -2px 0 8px; font: 700 14px/1.4 var(--lf-disp); text-transform: uppercase; letter-spacing: .02em; color: var(--lf-no); }
 html.sd-page .lf-fb-actions { gap: 4px; }
 
 /* ---------------------------------------------------------------- insert + cloze gaps */
@@ -181,7 +181,7 @@ html.sd-page .lf-gap[data-state="ok"] .lf-gap-st { color: var(--lf-ok); }
 html.sd-page .lf-gap[data-state="no"] { border: 0; box-shadow: var(--lf-box-no); margin: 4px 4px 1em; width: calc(100% - 8px); background: var(--lf-no-bg); }
 html.sd-page .lf-gap[data-state="no"] .lf-gap-st { color: var(--lf-no); }
 html.sd-page .lf-gap[aria-current="true"]:not([data-state="ok"]):not([data-state="no"]) { border: 0; margin: 4px 4px 1em; width: calc(100% - 8px); box-shadow: var(--lf-box-cur), 4px 4px 0 0 var(--lf-accent); }
-html.sd-page .lf-gap[aria-current="true"] .lf-gap-tag::after { content: "\25A0 Valgt hul"; font-weight: 700; color: var(--lf-accent); }
+html.sd-page .lf-gap[aria-current="true"] .lf-gap-tag::after { content:var(--sd-caption-reading-selected,"\25A0 Valgt hul"); font-weight: 700; color: var(--lf-accent); }
 html.sd-page .lf-gap[data-state="no"][aria-current="true"] .lf-gap-tag::after { content: ""; }
 html.sd-page .lf-gap[data-state="ok"] .lf-gap-tag::after { content: ""; }
 /* cloze: inline gap = sd-gap look (dashed underline), number + icon + word */
@@ -248,7 +248,7 @@ html.sd-page .dc-tts-button.dc-tts-button { opacity: 1 !important; color: var(--
    collapsed: the peek (number + question) is the visible label. */
 @media (max-width: 1023px) and (orientation: portrait), (max-width: 639px) {
   html.sd-page #btn-panel[aria-expanded="true"] .lf-peek { position: absolute; width: 1px; height: 1px; flex: none; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  html.sd-page #btn-panel[aria-expanded="true"]::before { content: "Skjul spørgsmål"; flex: 1; text-align: left; font-family: var(--lf-disp); text-transform: uppercase; }
+  html.sd-page #btn-panel[aria-expanded="true"]::before { content:var(--sd-caption-hide-questions,"Skjul spørgsmål"); flex: 1; text-align: left; font-family: var(--lf-disp); text-transform: uppercase; }
   /* wrong-answer box first (the learner sees it and "Næste" without scrolling the panel); DOM order is unchanged */
   html.sd-page .lf-panel-body { display: flex; flex-direction: column; }
   html.sd-page #lf-fb { order: -1; }

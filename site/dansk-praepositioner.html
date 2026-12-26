@@ -308,6 +308,7 @@ footer{text-align:center;color:rgba(255,255,255,.85);font-size:.72rem;margin-top
 </style>
 <link rel="stylesheet" href="shared/sjovt.css">
 <script src="shared/sjovt.js"></script>
+<script src="shared/locales/praepositioner-support.js"></script>
 <link rel="stylesheet" href="shared/themes/praepositioner.css">
 <link rel="stylesheet" href="shared/tts-button.css">
 <link rel="stylesheet" href="shared/sd-extras.css">
@@ -321,34 +322,34 @@ footer{text-align:center;color:rgba(255,255,255,.85);font-size:.72rem;margin-top
   <div class="dex">
     <span class="dexlight sd-bob" data-sd-sprite="pin" data-scale="5" aria-hidden="true"></span>
     <div>
-      <h1>Præpositions&shy;mester</h1>
-      <p>Bliv god til de danske småord!</p>
+      <h1 data-pp-loc="Præpositions&shy;mester">Præpositions&shy;mester</h1>
+      <p data-pp-loc="Bliv god til de danske småord!">Bliv god til de danske småord!</p>
     </div>
     <div class="minidots"><span class="r"></span><span class="y"></span><span class="g"></span></div>
   </div>
 
   <div class="pbar-wrap">
-    <div class="pbar-top"><span id="lvlText">Niveau 1 · Nybegynder</span><span id="xpText">0 XP</span></div>
+    <div class="pbar-top"><span id="lvlText" data-pp-loc="Niveau 1 · Nybegynder">Niveau 1 · Nybegynder</span><span id="xpText">0 XP</span></div>
     <div class="pbar"><div class="pbar-fill" id="pbarFill"></div></div>
   </div>
 
   <!-- MENU -->
   <div id="menu">
     <div class="card">
-      <div class="section-title" style="color:var(--ink);margin-top:0">Vælg en øvelse</div>
+      <div class="section-title" style="color:var(--ink);margin-top:0" data-pp-loc="Vælg en øvelse">Vælg en øvelse</div>
       <div style="margin-bottom:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <label for="lvlSel" style="font-weight:bold;font-size:.9rem;color:var(--ink-soft)">CEFR-niveau:</label>
+        <label for="lvlSel" style="font-weight:bold;font-size:.9rem;color:var(--ink-soft)" data-pp-loc="CEFR-niveau:">CEFR-niveau:</label>
         <select id="lvlSel" class="sd-select">
-          <option value="">Alle niveauer</option>
-          <option value="A1">A1 – Begynder</option>
-          <option value="A2">A2 – Grundlæggende</option>
-          <option value="B1">B1 – Selvstændig</option>
-          <option value="B2">B2 – Avanceret</option>
+          <option value="" data-pp-loc="Alle niveauer">Alle niveauer</option>
+          <option value="A1" data-pp-loc="A1 – Begynder">A1 – Begynder</option>
+          <option value="A2" data-pp-loc="A2 – Grundlæggende">A2 – Grundlæggende</option>
+          <option value="B1" data-pp-loc="B1 – Selvstændig">B1 – Selvstændig</option>
+          <option value="B2" data-pp-loc="B2 – Avanceret">B2 – Avanceret</option>
         </select>
       </div>
       <div class="menu-grid" id="menuGrid"></div>
     </div>
-    <div class="section-title">Din fremgang</div>
+    <div class="section-title" data-pp-loc="Din fremgang">Din fremgang</div>
     <div class="card" style="margin-top:8px" id="miniStats"></div>
   </div>
 
@@ -362,6 +363,8 @@ footer{text-align:center;color:rgba(255,255,255,.85);font-size:.72rem;margin-top
 
 <script>
 "use strict";
+const ppEsc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PP=window.PraepositionSupport||{ui:ppEsc,note:ppEsc,text:s=>String(s),mark:(n,s)=>{if(n){n.textContent=s;n.lang='da';}},attr:(k,s)=>k+'="'+ppEsc(s)+'"',markAttr:(n,k,s)=>n.setAttribute(k,s),paint:()=>{}};
 
 /* ============================================================
    PRÆPOSITIONER + DATA
@@ -924,7 +927,7 @@ function speakerBtn(text, cls){
   const b = document.createElement("button");
   b.className = "dc-tts-button" + (cls==="sm" ? " dc-tts-button--sm" : "");
   b.type = "button";
-  b.setAttribute("aria-label","Lyt til sætningen");
+  PP.markAttr(b,"aria-label","Lyt til sætningen");
   b.addEventListener("click", e=>{ e.stopPropagation(); speak(text); });
   return b;
 }
@@ -940,7 +943,7 @@ function burst(x,y){
   }
 }
 function streakPop(n){
-  const d=document.createElement("div");d.className="streakpop";d.textContent="★ "+n+" i træk!";
+  const d=document.createElement("div");d.className="streakpop";PP.mark(d,"★ "+n+" i træk!");
   document.body.appendChild(d);
   d.addEventListener("animationend",()=>d.remove());
 }
@@ -962,7 +965,7 @@ function levelInfo(){
 }
 function updateTopBar(){
   const li=levelInfo();
-  document.getElementById("lvlText").textContent="Niveau "+li.num+" · "+li.name;
+  PP.mark(document.getElementById("lvlText"),"Niveau "+li.num+" · "+li.name);
   const xe=document.getElementById("xpText"), nx=prog.xp+" XP";
   if(xe.textContent!==nx){ const first=xe.textContent==="0 XP"&&prog.xp===0; xe.textContent=nx; if(!first && window.Sjovt) Sjovt.fx.bump(xe); }
   document.getElementById("pbarFill").style.width=li.pct+"%";
@@ -1003,7 +1006,7 @@ function renderMenu(){
     b.className="mode-btn sd-surface "+m.c;
     let extra="";
     if(m.id==="review"){ extra=' <span style="font-size:.7rem;background:rgba(0,0,0,.18);padding:1px 7px;border-radius:10px">'+prog.reviewQ.length+'</span>'; }
-    b.innerHTML='<span class="emoji">'+spr(MODE_SPR[m.id],m.id==="stats"?2:4)+'</span><span class="t">'+m.t+extra+'</span><span class="d">'+m.d+'</span>';
+    b.innerHTML='<span class="emoji">'+spr(MODE_SPR[m.id],m.id==="stats"?2:4)+'</span><span class="t">'+PP.ui(m.t)+extra+'</span><span class="d">'+PP.ui(m.d)+'</span>';
     b.onclick=()=>{ if(m.id==="stats") openStats(); else startMode(m.id); };
     g.appendChild(b);
   });
@@ -1012,10 +1015,10 @@ function renderMiniStats(){
   const acc=prog.total?Math.round(prog.correct/prog.total*100):0;
   document.getElementById("miniStats").innerHTML=
     '<div class="statgrid">'+
-    '<div class="stat"><div class="n">'+acc+'%</div><div class="l">Nøjagtighed</div></div>'+
-    '<div class="stat"><div class="n">'+prog.streak+'</div><div class="l">Nuværende serie</div></div>'+
-    '<div class="stat"><div class="n">'+prog.best+'</div><div class="l">Bedste serie</div></div>'+
-    '<div class="stat"><div class="n">'+prog.total+'</div><div class="l">Spørgsmål i alt</div></div>'+
+    '<div class="stat"><div class="n">'+acc+'%</div><div class="l">'+PP.ui("Nøjagtighed")+'</div></div>'+
+    '<div class="stat"><div class="n">'+prog.streak+'</div><div class="l">'+PP.ui("Nuværende serie")+'</div></div>'+
+    '<div class="stat"><div class="n">'+prog.best+'</div><div class="l">'+PP.ui("Bedste serie")+'</div></div>'+
+    '<div class="stat"><div class="n">'+prog.total+'</div><div class="l">'+PP.ui("Spørgsmål i alt")+'</div></div>'+
     '</div>';
 }
 
@@ -1027,12 +1030,12 @@ function exShell(modeLabel, theme, bodyHtml){
   elEx.innerHTML=
     '<div class="card">'+
       '<div class="backrow">'+
-        '<button class="topbtn" onclick="goMenu()">← Tilbage</button>'+
-        '<span class="qcount">Spørgsmål '+session.n+'</span>'+
+        '<button class="topbtn" onclick="goMenu()">'+PP.ui("← Tilbage")+'</button>'+
+        '<span class="qcount">'+PP.ui('Spørgsmål '+session.n)+'</span>'+
       '</div>'+
       '<div class="exhead" style="margin-top:12px">'+
-        '<span class="sd-badge sd-badge--panel">'+noEmoji(modeLabel)+'</span>'+
-        (theme?'<span class="sd-badge sd-badge--panel">'+theme+'</span>':'')+
+        '<span class="sd-badge sd-badge--panel">'+PP.ui(noEmoji(modeLabel))+'</span>'+
+        (theme?'<span class="sd-badge sd-badge--panel">'+PP.ui(theme)+'</span>':'')+
       '</div>'+
       bodyHtml+
       '<div class="fb" id="fb"></div>'+
@@ -1043,9 +1046,9 @@ function goMenu(){ if(speedTimer){clearInterval(speedTimer);speedTimer=null;} re
 function showFB(ok, item, correctText){
   const fb=document.getElementById("fb");
   fb.className="fb show "+(ok?"good":"bad");
-  let html='<span class="big">'+(ok?"✓ "+goodMsg():"✗ "+badMsg())+'</span>';
-  if(!ok && correctText){ html+='<div>Rigtigt svar: <span class="corr">'+correctText+'</span></div>'; }
-  if(item && item.ex){ html+='<div style="margin-top:6px"><b class="tipk">TIP</b> '+item.ex+'</div>'; }
+  let html='<span class="big">'+PP.ui(ok?"✓ "+goodMsg():"✗ "+badMsg())+'</span>';
+  if(!ok && correctText){ html+='<div>'+PP.ui('Rigtigt svar:')+' <span class="corr" lang="da">'+correctText+'</span></div>'; }
+  if(item && item.ex){ html+='<div style="margin-top:6px"><b class="tipk">'+PP.ui('TIP')+'</b> '+PP.note(item.ex)+'</div>'; }
   fb.innerHTML=html;
 }
 
@@ -1092,11 +1095,11 @@ function nextFill(item){
   item = item || randItem();
   const html = blankSentence(item).replace("@@@",'<span class="sd-gap"></span>');
   exShell("✏️ Udfyld hullet", item.theme,
-    '<p class="prompt">Skriv den præposition, der mangler:</p>'+
-    '<div class="sentwrap"><div class="sentence">'+html+'</div></div>'+
-    '<input class="tinput" id="fillIn" placeholder="fx i, på, til ..." autocomplete="off" autocapitalize="none">'+
-    '<div class="btnrow"><button class="btn" id="fillCheck">Tjek svar</button>'+
-    '<button class="btn grey" id="fillNext">Spring over</button></div>');
+    '<p class="prompt">'+PP.ui("Skriv den præposition, der mangler:")+'</p>'+
+    '<div class="sentwrap"><div class="sentence" lang="da">'+html+'</div></div>'+
+    '<input class="tinput" id="fillIn" '+PP.attr('placeholder',"fx i, på, til ...")+' lang="da" autocomplete="off" autocapitalize="none">'+
+    '<div class="btnrow"><button class="btn" id="fillCheck">'+PP.ui("Tjek svar")+'</button>'+
+    '<button class="btn grey" id="fillNext">'+PP.ui("Spring over")+'</button></div>');
   document.querySelector(".sentwrap").appendChild(speakerBtn(item.text));
   const inp=document.getElementById("fillIn"); inp.focus();
   function check(){
@@ -1108,7 +1111,7 @@ function nextFill(item){
     if(ok){ const r=inp.getBoundingClientRect(); burst(r.left+r.width/2,r.top); if(prog.streak%5===0&&prog.streak)streakPop(prog.streak);}
     else addReview(item);
     showFB(ok,item, item.a);
-    document.getElementById("fillCheck").textContent="Næste →";
+    PP.mark(document.getElementById("fillCheck"),"Næste →");
     document.getElementById("fillCheck").onclick=()=>nextFill();
     inp.disabled=true;
     document.getElementById("fillNext").classList.add("hide");
@@ -1126,14 +1129,14 @@ function nextMC(item){
   const opts=shuffle([item.a].concat(distractorsFor(item.a,3,item)));
   const html=blankSentence(item).replace("@@@",'<span class="sd-gap" id="mcBlank"></span>');
   exShell("🎯 Flervalg", item.theme,
-    '<p class="prompt">Vælg den rigtige præposition:</p>'+
-    '<div class="sentwrap"><div class="sentence">'+html+'</div></div>'+
+    '<p class="prompt">'+PP.ui("Vælg den rigtige præposition:")+'</p>'+
+    '<div class="sentwrap"><div class="sentence" lang="da">'+html+'</div></div>'+
     '<div class="opts" id="mcOpts"></div>');
   document.querySelector(".sentwrap").appendChild(speakerBtn(item.text));
   const box=document.getElementById("mcOpts");
   opts.forEach((o,i)=>{
     const b=document.createElement("button");b.className="opt";
-    b.textContent=String.fromCharCode(65+i)+") "+o;
+    b.textContent=String.fromCharCode(65+i)+") "+o;b.lang="da";
     b.onclick=(e)=>{
       const ok=o===item.a;
       document.querySelectorAll("#mcOpts .opt").forEach(x=>{x.classList.add("dim");x.onclick=null;});
@@ -1144,7 +1147,7 @@ function nextMC(item){
       record(item.a,ok);
       if(ok){ burst(e.clientX,e.clientY); if(prog.streak%5===0&&prog.streak)streakPop(prog.streak); }
       showFB(ok,item,item.a);
-      const nb=document.createElement("button");nb.className="btn full";nb.textContent="Næste →";nb.onclick=()=>nextMC();
+      const nb=document.createElement("button");nb.className="btn full";PP.mark(nb,"Næste →");nb.onclick=()=>nextMC();
       document.getElementById("fb").after(nb); revealFeedback(nb);
     };
     box.appendChild(b);
@@ -1156,12 +1159,12 @@ function nextDrag(item){
   session.n++;
   item=item||randItem();
   const chips=shuffle([item.a].concat(distractorsFor(item.a,3,item)));
-  const html=blankSentence(item).replace("@@@",'<span class="drop" id="dropZone">slip her</span>');
+  const html=blankSentence(item).replace("@@@",'<span class="drop" id="dropZone">'+PP.ui('slip her')+'</span>');
   exShell("🧲 Træk & slip", item.theme,
-    '<p class="prompt">Træk den rigtige præposition ind i sætningen:</p>'+
-    '<div class="sentwrap"><div class="sentence">'+html+'</div></div>'+
+    '<p class="prompt">'+PP.ui("Træk den rigtige præposition ind i sætningen:")+'</p>'+
+    '<div class="sentwrap"><div class="sentence" lang="da">'+html+'</div></div>'+
     '<div class="dragzone" id="chips"></div>'+
-    '<div class="hint">På mobil: tryk på en brik for at placere den.</div>');
+    '<div class="hint">'+PP.ui("På mobil: tryk på en brik for at placere den.")+'</div>');
   document.querySelector(".sentwrap").appendChild(speakerBtn(item.text));
   const drop=document.getElementById("dropZone");
   const cbox=document.getElementById("chips");
@@ -1170,18 +1173,18 @@ function nextDrag(item){
     if(answered) return;
     answered=true;
     const ok=val===item.a;
-    drop.textContent=val;
+    drop.textContent=val;drop.lang="da";
     drop.classList.add("filled");
     if(!ok) drop.style.background="var(--red)",drop.style.borderColor="var(--red-d)";
     record(item.a,ok);
     if(ok){ burst(x||window.innerWidth/2,y||200); if(prog.streak%5===0&&prog.streak)streakPop(prog.streak);} else addReview(item);
     showFB(ok,item,item.a);
     document.querySelectorAll(".chip").forEach(c=>c.classList.add("used"));
-    const nb=document.createElement("button");nb.className="btn full";nb.textContent="Næste →";nb.onclick=()=>nextDrag();
+    const nb=document.createElement("button");nb.className="btn full";PP.mark(nb,"Næste →");nb.onclick=()=>nextDrag();
     document.getElementById("fb").after(nb); revealFeedback(nb);
   }
   chips.forEach(val=>{
-    const c=document.createElement("button");c.className="chip";c.textContent=val;c.draggable=true;
+    const c=document.createElement("button");c.className="chip";c.textContent=val;c.lang="da";c.draggable=true;
     c.addEventListener("dragstart",e=>{ e.dataTransfer.setData("text",val); });
     c.addEventListener("click",e=>place(val,c,e.clientX,e.clientY)); // tap support
     cbox.appendChild(c);
@@ -1211,8 +1214,8 @@ function nextMistake(item){
     return w;
   });
   exShell("🔍 Find fejlen", item.theme,
-    '<p class="prompt">Én præposition er forkert. Tryk på det forkerte ord:</p>'+
-    '<div class="sentwrap"><div class="sentence" id="msSent"></div></div>');
+    '<p class="prompt">'+PP.ui("Én præposition er forkert. Tryk på det forkerte ord:")+'</p>'+
+    '<div class="sentwrap"><div class="sentence" lang="da" id="msSent"></div></div>');
   document.querySelector(".sentwrap").appendChild(speakerBtn(item.text));
   const sent=document.getElementById("msSent");
   let answered=false;
@@ -1230,11 +1233,11 @@ function nextMistake(item){
         if(!ok) addReview(item);
         const fb=document.getElementById("fb");
         fb.className="fb show "+(ok?"good":"bad");
-        fb.innerHTML='<span class="big">'+(ok?"✓ "+goodMsg():"✗ "+badMsg())+'</span>'+
-          '<div>Fejlen: <span class="corr">'+item.err+' → '+item.a+'</span></div>'+
-          '<div style="margin-top:6px">Korrekt: <b>'+item.text+'</b></div>'+
-          '<div style="margin-top:6px"><b class="tipk">TIP</b> '+item.ex+'</div>';
-        const nb=document.createElement("button");nb.className="btn full";nb.textContent="Næste →";nb.onclick=()=>nextMistake();
+        fb.innerHTML='<span class="big">'+PP.ui(ok?"✓ "+goodMsg():"✗ "+badMsg())+'</span>'+
+          '<div>'+PP.ui('Fejlen:')+' <span class="corr" lang="da">'+item.err+' → '+item.a+'</span></div>'+
+          '<div style="margin-top:6px">'+PP.ui('Korrekt:')+' <b lang="da">'+item.text+'</b></div>'+
+          '<div style="margin-top:6px"><b class="tipk">'+PP.ui('TIP')+'</b> '+PP.note(item.ex)+'</div>';
+        const nb=document.createElement("button");nb.className="btn full";PP.mark(nb,"Næste →");nb.onclick=()=>nextMistake();
         fb.after(nb); revealFeedback(nb);
       };
       sent.appendChild(span);
@@ -1250,12 +1253,12 @@ function nextCorrect(item){
   item=item||randItem(hasSafeErr);
   const wrongText = item.text.replace(new RegExp("(^|[\\s])"+item.a+"([\\s.,!?])"), "$1"+item.err+"$2");
   exShell("📝 Ret sætningen", item.theme,
-    '<p class="prompt">Denne sætning har en forkert præposition. Skriv den korrekt:</p>'+
-    '<div class="sentwrap"><div class="sentence" style="color:var(--red-d)">'+wrongText+'</div></div>'+
-    '<input class="tinput" id="corrIn" placeholder="Skriv hele den rettede sætning ...">'+
-    '<div class="hint">Tip: du kan også bare skrive den rigtige præposition.</div>'+
-    '<div class="btnrow"><button class="btn" id="corrCheck">Tjek svar</button>'+
-    '<button class="btn grey" id="corrShow">Vis svar</button></div>');
+    '<p class="prompt">'+PP.ui("Denne sætning har en forkert præposition. Skriv den korrekt:")+'</p>'+
+    '<div class="sentwrap"><div class="sentence" lang="da" style="color:var(--red-d)">'+wrongText+'</div></div>'+
+    '<input class="tinput" id="corrIn" '+PP.attr('placeholder',"Skriv hele den rettede sætning ...")+' lang="da">'+
+    '<div class="hint">'+PP.ui("Tip: du kan også bare skrive den rigtige præposition.")+'</div>'+
+    '<div class="btnrow"><button class="btn" id="corrCheck">'+PP.ui("Tjek svar")+'</button>'+
+    '<button class="btn grey" id="corrShow">'+PP.ui("Vis svar")+'</button></div>');
   document.querySelector(".sentwrap").appendChild(speakerBtn(item.text));
   const inp=document.getElementById("corrIn");inp.focus();
   function norm(s){ return s.toLowerCase().replace(/[.,!?]/g,"").replace(/\s+/g," ").trim(); }
@@ -1263,10 +1266,10 @@ function nextCorrect(item){
     record(item.a,ok); if(!ok) addReview(item);
     const fb=document.getElementById("fb");
     fb.className="fb show "+(ok?"good":"bad");
-    fb.innerHTML='<span class="big">'+(ok?"✓ "+goodMsg():"✗ "+badMsg())+'</span>'+
-      '<div>Korrekt: <span class="corr">'+item.text+'</span></div>'+
-      '<div style="margin-top:6px"><b class="tipk">TIP</b> '+item.ex+'</div>';
-    document.getElementById("corrCheck").textContent="Næste →";
+    fb.innerHTML='<span class="big">'+PP.ui(ok?"✓ "+goodMsg():"✗ "+badMsg())+'</span>'+
+      '<div>'+PP.ui('Korrekt:')+' <span class="corr" lang="da">'+item.text+'</span></div>'+
+      '<div style="margin-top:6px"><b class="tipk">'+PP.ui('TIP')+'</b> '+PP.note(item.ex)+'</div>';
+    PP.mark(document.getElementById("corrCheck"),"Næste →");
     document.getElementById("corrCheck").onclick=()=>nextCorrect();
     document.getElementById("corrShow").classList.add("hide");
     inp.disabled=true;
@@ -1288,22 +1291,22 @@ function nextTrans(){
   const t=pick(TRANS); // [en, da, prep, ex]
   const item={text:t[1],a:t[2],ex:t[3],theme:"Oversættelse",err:null};
   exShell("🌍 Oversættelse", "Engelsk → dansk",
-    '<p class="prompt">Oversæt til dansk:</p>'+
-    '<div class="sentence" style="font-style:italic;color:var(--blue-d)">"'+t[0]+'"</div>'+
-    '<input class="tinput" id="trIn" placeholder="Skriv på dansk ...">'+
-    '<div class="btnrow"><button class="btn" id="trCheck">Tjek svar</button>'+
-    '<button class="btn grey" id="trShow">Vis svar</button></div>');
+    '<p class="prompt">'+PP.ui("Oversæt til dansk:")+'</p>'+
+    '<div class="sentence" lang="en" style="font-style:italic;color:var(--blue-d)">"'+t[0]+'"</div>'+
+    '<input class="tinput" id="trIn" '+PP.attr('placeholder',"Skriv på dansk ...")+' lang="da">'+
+    '<div class="btnrow"><button class="btn" id="trCheck">'+PP.ui("Tjek svar")+'</button>'+
+    '<button class="btn grey" id="trShow">'+PP.ui("Vis svar")+'</button></div>');
   const inp=document.getElementById("trIn");inp.focus();
   function norm(s){ return s.toLowerCase().replace(/[.,!?"]/g,"").replace(/\s+/g," ").trim(); }
   function finish(ok){
     record(t[2],ok); if(!ok) addReview(item);
     const fb=document.getElementById("fb");
     fb.className="fb show "+(ok?"good":"bad");
-    fb.innerHTML='<span class="big">'+(ok?"✓ "+goodMsg():"✗ "+badMsg())+'</span>'+
-      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">Korrekt: <span class="corr">'+t[1]+'</span></div>'+
-      '<div style="margin-top:6px"><b class="tipk">TIP</b> '+t[3]+'</div>';
+    fb.innerHTML='<span class="big">'+PP.ui(ok?"✓ "+goodMsg():"✗ "+badMsg())+'</span>'+
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+PP.ui('Korrekt:')+' <span class="corr" lang="da">'+t[1]+'</span></div>'+
+      '<div style="margin-top:6px"><b class="tipk">'+PP.ui('TIP')+'</b> '+PP.note(t[3])+'</div>';
     fb.querySelector(".corr").after(speakerBtn(t[1],"sm"));
-    document.getElementById("trCheck").textContent="Næste →";
+    PP.mark(document.getElementById("trCheck"),"Næste →");
     document.getElementById("trCheck").onclick=()=>nextTrans();
     document.getElementById("trShow").classList.add("hide");
     inp.disabled=true;
@@ -1324,15 +1327,15 @@ function nextTrans(){
 let curPair=null;
 function startPairs(){
   // choose a pair group
-  elEx.innerHTML='<div class="card"><div class="backrow"><button class="topbtn" onclick="goMenu()">← Tilbage</button>'+
-    '<span class="qcount">Forvekslingspar</span></div>'+
-    '<p class="prompt" style="margin-top:14px">Vælg et par, du vil træne:</p>'+
+  elEx.innerHTML='<div class="card"><div class="backrow"><button class="topbtn" onclick="goMenu()">'+PP.ui("← Tilbage")+'</button>'+
+    '<span class="qcount">'+PP.ui("Forvekslingspar")+'</span></div>'+
+    '<p class="prompt" style="margin-top:14px">'+PP.ui("Vælg et par, du vil træne:")+'</p>'+
     '<div class="menu-grid" id="pairGrid" style="margin-top:8px"></div></div>';
   const g=document.getElementById("pairGrid");
   const cols=["c-red","c-blue","c-green","c-yellow","c-purple","c-orange"];
   PAIR_GROUPS.forEach((p,i)=>{
     const b=document.createElement("button");b.className="mode-btn "+cols[i%cols.length];
-    b.innerHTML='<span class="emoji">'+spr("hjerte",4)+'</span><span class="t">'+p.label+'</span>';
+    b.innerHTML='<span class="emoji">'+spr("hjerte",4)+'</span><span class="t">'+PP.ui(p.label)+'</span>';
     b.onclick=()=>{ curPair=p; session.n=0; nextPair(); };
     g.appendChild(b);
   });
@@ -1346,13 +1349,13 @@ function nextPair(){
   const opts=shuffle([p.a,p.b]);
   const html=blankSentence(item).replace("@@@",'<span class="sd-gap" id="prBlank"></span>');
   exShell("⚖️ "+p.label, item.theme,
-    '<p class="prompt">Hvilken passer her?</p>'+
-    '<div class="sentwrap"><div class="sentence">'+html+'</div></div>'+
+    '<p class="prompt">'+PP.ui("Hvilken passer her?")+'</p>'+
+    '<div class="sentwrap"><div class="sentence" lang="da">'+html+'</div></div>'+
     '<div class="opts" id="prOpts" style="grid-template-columns:repeat(2,1fr)"></div>');
   document.querySelector(".sentwrap").appendChild(speakerBtn(item.text));
   const box=document.getElementById("prOpts");
   opts.forEach(o=>{
-    const b=document.createElement("button");b.className="opt";b.textContent=o;
+    const b=document.createElement("button");b.className="opt";b.textContent=o;b.lang="da";
     b.onclick=(e)=>{
       const ok=o===item.a;
       document.querySelectorAll("#prOpts .opt").forEach(x=>{x.classList.add("dim");x.onclick=null;});
@@ -1362,7 +1365,7 @@ function nextPair(){
       record(item.a,ok);
       if(ok){ burst(e.clientX,e.clientY); if(prog.streak%5===0&&prog.streak)streakPop(prog.streak); }
       showFB(ok,item,item.a);
-      const nb=document.createElement("button");nb.className="btn full";nb.textContent="Næste →";nb.onclick=()=>nextPair();
+      const nb=document.createElement("button");nb.className="btn full";PP.mark(nb,"Næste →");nb.onclick=()=>nextPair();
       document.getElementById("fb").after(nb); revealFeedback(nb);
     };
     box.appendChild(b);
@@ -1402,17 +1405,17 @@ function speedTick(first){
   const html=blankSentence(item).replace("@@@",'<span class="sd-gap"></span>');
   elEx.innerHTML=
     '<div class="card">'+
-    '<div class="backrow"><button class="topbtn" onclick="goMenu()">← Tilbage</button>'+
-    '<span class="qcount">Lynrunde</span></div>'+
+    '<div class="backrow"><button class="topbtn" onclick="goMenu()">'+PP.ui("← Tilbage")+'</button>'+
+    '<span class="qcount">'+PP.ui("Lynrunde")+'</span></div>'+
     '<div class="timer'+(speedLeft<=10?' warn':'')+'" id="spTimer">'+speedLeft+'s</div>'+
-    '<div class="scoreline">Point: '+speedScore+' &nbsp;·&nbsp; ✓ '+speedHits+' &nbsp; ✗ '+speedMiss+'</div>'+
-    '<div class="sentwrap" style="justify-content:center"><div class="sentence" style="text-align:center">'+html+'</div></div>'+
+    '<div class="scoreline">'+PP.ui('Point:')+' '+speedScore+' &nbsp;·&nbsp; ✓ '+speedHits+' &nbsp; ✗ '+speedMiss+'</div>'+
+    '<div class="sentwrap" style="justify-content:center"><div class="sentence" lang="da" style="text-align:center">'+html+'</div></div>'+
     '<div class="opts" id="spOpts"></div>'+
     '</div>';
   document.querySelector(".sentwrap").appendChild(speakerBtn(item.text,"sm"));
   const box=document.getElementById("spOpts");
   opts.forEach(o=>{
-    const b=document.createElement("button");b.className="opt";b.textContent=o;
+    const b=document.createElement("button");b.className="opt";b.textContent=o;b.lang="da";
     b.onclick=(e)=>{
       const ok=o===item.a;
       if(ok){ speedScore+=10; speedHits++;b.classList.add("correct"); burst(e.clientX,e.clientY); }
@@ -1436,15 +1439,15 @@ function endSpeed(){
   elEx.innerHTML=
     '<div class="card" style="text-align:center">'+
     '<div>'+spr("pokal",8,"sd-hop")+'</div>'+
-    '<h2 style="margin:6px 0">Tiden er gået!</h2>'+
+    '<h2 style="margin:6px 0">'+PP.ui("Tiden er gået!")+'</h2>'+
     '<div class="statgrid" style="margin-top:10px">'+
-    '<div class="stat"><div class="n">'+speedScore+'</div><div class="l">Point</div></div>'+
-    '<div class="stat"><div class="n">'+Math.max(speedScore,best)+'</div><div class="l">Rekord</div></div>'+
-    '<div class="stat"><div class="n">'+speedHits+'</div><div class="l">Rigtige</div></div>'+
-    '<div class="stat"><div class="n">'+acc+'%</div><div class="l">Nøjagtighed</div></div>'+
+    '<div class="stat"><div class="n">'+speedScore+'</div><div class="l">'+PP.ui("Point")+'</div></div>'+
+    '<div class="stat"><div class="n">'+Math.max(speedScore,best)+'</div><div class="l">'+PP.ui("Rekord")+'</div></div>'+
+    '<div class="stat"><div class="n">'+speedHits+'</div><div class="l">'+PP.ui("Rigtige")+'</div></div>'+
+    '<div class="stat"><div class="n">'+acc+'%</div><div class="l">'+PP.ui("Nøjagtighed")+'</div></div>'+
     '</div>'+
-    '<div class="btnrow"><button class="btn" onclick="startSpeed()">Spil igen</button>'+
-    '<button class="btn blue" onclick="goMenu()">Menu</button></div>'+
+    '<div class="btnrow"><button class="btn" onclick="startSpeed()">'+PP.ui("Spil igen")+'</button>'+
+    '<button class="btn blue" onclick="goMenu()">'+PP.ui("Menu")+'</button></div>'+
     '</div>';
 }
 
@@ -1453,9 +1456,9 @@ function nextReview(){
   if(prog.reviewQ.length===0){
     elEx.innerHTML='<div class="card" style="text-align:center">'+
       '<div>'+spr("stjerne",8,"sd-hop")+'</div>'+
-      '<h2>Ingen fejl at gentage!</h2>'+
-      '<p style="color:var(--ink-soft)">Når du laver fejl, samles de her, så du kan øve dem igen.</p>'+
-      '<button class="btn full" onclick="goMenu()">Tilbage til menu</button></div>';
+      '<h2>'+PP.ui("Ingen fejl at gentage!")+'</h2>'+
+      '<p style="color:var(--ink-soft)">'+PP.ui("Når du laver fejl, samles de her, så du kan øve dem igen.")+'</p>'+
+      '<button class="btn full" onclick="goMenu()">'+PP.ui("Tilbage til menu")+'</button></div>';
     return;
   }
   session.n++;
@@ -1463,13 +1466,13 @@ function nextReview(){
   const opts=shuffle([item.a].concat(distractorsFor(item.a,3,item)));
   const html=blankSentence(item).replace("@@@",'<span class="sd-gap" id="rvBlank"></span>');
   exShell("🔁 Gentag fejl", item.theme,
-    '<p class="prompt">Du svarede forkert sidst – prøv igen ('+prog.reviewQ.length+' tilbage):</p>'+
-    '<div class="sentwrap"><div class="sentence">'+html+'</div></div>'+
+    '<p class="prompt">'+PP.ui('Du svarede forkert sidst – prøv igen ('+prog.reviewQ.length+' tilbage):')+'</p>'+
+    '<div class="sentwrap"><div class="sentence" lang="da">'+html+'</div></div>'+
     '<div class="opts" id="rvOpts"></div>');
   document.querySelector(".sentwrap").appendChild(speakerBtn(item.text));
   const box=document.getElementById("rvOpts");
   opts.forEach(o=>{
-    const b=document.createElement("button");b.className="opt";b.textContent=o;
+    const b=document.createElement("button");b.className="opt";b.textContent=o;b.lang="da";
     b.onclick=(e)=>{
       const ok=o===item.a;
       document.querySelectorAll("#rvOpts .opt").forEach(x=>{x.classList.add("dim");x.onclick=null;});
@@ -1480,7 +1483,7 @@ function nextReview(){
       if(ok){ clearReviewItem(item.text); burst(e.clientX,e.clientY); }
       else { prog.reviewQ.push(prog.reviewQ.shift()); saveProg(); } // move to back, try later
       showFB(ok,item,item.a);
-      const nb=document.createElement("button");nb.className="btn full";nb.textContent= prog.reviewQ.length?"Næste →":"Færdig ✓";
+      const nb=document.createElement("button");nb.className="btn full";PP.mark(nb,prog.reviewQ.length?"Næste →":"Færdig ✓");
       nb.onclick=()=>nextReview();
       document.getElementById("fb").after(nb); revealFeedback(nb);
     };
@@ -1509,37 +1512,37 @@ function renderStats(){
   rows.forEach(r=>{
     const pct=r.pct===null?0:r.pct;
     const col = r.pct===null?"#cdd6e0": pct>=80?"var(--green)":pct>=50?"var(--yellow)":"var(--red)";
-    bars+='<div class="preprow"><div class="prepname">'+r.p+'</div>'+
+    bars+='<div class="preprow"><div class="prepname" lang="da">'+r.p+'</div>'+
       '<div class="prepbar"><i style="width:'+pct+'%;background:'+col+'"></i></div>'+
       '<div class="preppct">'+(r.pct===null?"–":pct+"%")+'</div></div>';
   });
 
-  let weakTags = attempted.length? weak.map(r=>'<span class="tag weak">'+r.p+' ('+r.pct+'%)</span>').join("") : '<span style="color:var(--ink-soft)">Der er ikke data nok endnu</span>';
-  let strongTags = attempted.length? strong.map(r=>'<span class="tag strong">'+r.p+' ('+r.pct+'%)</span>').join("") : '<span style="color:var(--ink-soft)">Der er ikke data nok endnu</span>';
+  let weakTags = attempted.length? weak.map(r=>'<span class="tag weak" lang="da">'+r.p+' ('+r.pct+'%)</span>').join("") : '<span style="color:var(--ink-soft)">'+PP.ui("Der er ikke data nok endnu")+'</span>';
+  let strongTags = attempted.length? strong.map(r=>'<span class="tag strong" lang="da">'+r.p+' ('+r.pct+'%)</span>').join("") : '<span style="color:var(--ink-soft)">'+PP.ui("Der er ikke data nok endnu")+'</span>';
 
   elStats.innerHTML=
     '<div class="card">'+
-    '<div class="backrow"><button class="topbtn" onclick="goMenu()">← Tilbage</button>'+
-    '<span class="qcount">Statistik</span></div>'+
+    '<div class="backrow"><button class="topbtn" onclick="goMenu()">'+PP.ui("← Tilbage")+'</button>'+
+    '<span class="qcount">'+PP.ui("Statistik")+'</span></div>'+
     '<div class="statgrid" style="margin-top:14px">'+
-    '<div class="stat"><div class="n">'+acc+'%</div><div class="l">Nøjagtighed</div></div>'+
-    '<div class="stat"><div class="n">'+prog.total+'</div><div class="l">Spørgsmål i alt</div></div>'+
-    '<div class="stat"><div class="n">'+prog.streak+'</div><div class="l">Nuværende serie</div></div>'+
-    '<div class="stat"><div class="n">'+prog.best+'</div><div class="l">Bedste serie</div></div>'+
-    '<div class="stat"><div class="n">'+prog.xp+'</div><div class="l">XP i alt</div></div>'+
-    '<div class="stat"><div class="n">'+speedBest+'</div><div class="l">Lynrunde-rekord</div></div>'+
+    '<div class="stat"><div class="n">'+acc+'%</div><div class="l">'+PP.ui("Nøjagtighed")+'</div></div>'+
+    '<div class="stat"><div class="n">'+prog.total+'</div><div class="l">'+PP.ui("Spørgsmål i alt")+'</div></div>'+
+    '<div class="stat"><div class="n">'+prog.streak+'</div><div class="l">'+PP.ui("Nuværende serie")+'</div></div>'+
+    '<div class="stat"><div class="n">'+prog.best+'</div><div class="l">'+PP.ui("Bedste serie")+'</div></div>'+
+    '<div class="stat"><div class="n">'+prog.xp+'</div><div class="l">'+PP.ui("XP i alt")+'</div></div>'+
+    '<div class="stat"><div class="n">'+speedBest+'</div><div class="l">'+PP.ui("Lynrunde-rekord")+'</div></div>'+
     '</div>'+
-    '<div class="section-title" style="color:var(--ink)">Svageste præpositioner</div>'+
+    '<div class="section-title" style="color:var(--ink)">'+PP.ui("Svageste præpositioner")+'</div>'+
     '<div>'+weakTags+'</div>'+
-    '<div class="section-title" style="color:var(--ink)">Stærkeste præpositioner</div>'+
+    '<div class="section-title" style="color:var(--ink)">'+PP.ui("Stærkeste præpositioner")+'</div>'+
     '<div>'+strongTags+'</div>'+
-    '<div class="section-title" style="color:var(--ink)">Alle præpositioner</div>'+
+    '<div class="section-title" style="color:var(--ink)">'+PP.ui("Alle præpositioner")+'</div>'+
     '<div class="preplist">'+bars+'</div>'+
-    '<button class="btn grey full" onclick="resetProg()">Nulstil alle fremskridt</button>'+
+    '<button class="btn grey full" onclick="resetProg()">'+PP.ui("Nulstil alle fremskridt")+'</button>'+
     '</div>';
 }
 function resetProg(){
-  if(confirm("Er du sikker? Al din fremgang slettes.")){
+  if(confirm(PP.text("Er du sikker? Al din fremgang slettes."))){
     prog=defaultProg(); saveProg();
     try{ localStorage.removeItem("praep_speed_best"); }catch(e){}
     updateTopBar(); renderStats(); renderMenu();
@@ -1554,6 +1557,7 @@ renderMenu();
 renderMiniStats();
 updateTopBar();
 show("menu");
+if(PP.ready&&ITEMS.length===537&&TRANS.length===40&&ITEMS.every(it=>Object.prototype.hasOwnProperty.call(PP.notes,it.ex))&&TRANS.every(t=>Object.prototype.hasOwnProperty.call(PP.notes,t[3])))window.Sjovt?.locale?.markReady?.();
 
 /* ---- Sjovt Dansk fx hooks (additive; no game logic touched) ---- */
 if(window.Sjovt){
@@ -1572,15 +1576,15 @@ if(window.Sjovt){
 }
 </script>
 <section class="sd-about" aria-labelledby="sd-about-h">
-  <h2 id="sd-about-h">Præpositionsmester: øv danske præpositioner</h2>
-  <p>Præpositionsmester er gratis øvelser i de danske præpositioner for dig på A2–B1-niveau. I quiz og spil træner du de små ord, der driller de fleste, der lærer dansk: i eller på for steder og tid, til for retning, og de faste udtryk, hvor verbet altid følges af samme præposition, som at vente på eller at tænke på. Du ser ordet i en rigtig sætning, så du lærer mønstret, ikke bare reglen.</p>
-  <h3>Ofte stillede spørgsmål</h3>
-  <details><summary>Hvornår bruger man i, og hvornår på?</summary><p>I bruges typisk om noget lukket eller et land og en by (i Danmark, i køkkenet), mens på bruges om overflader, de fleste øer og mange arbejdspladser (på bordet, på Fyn, på biblioteket).</p></details>
-  <details><summary>Hvorfor har nogle verber en fast præposition?</summary><p>Mange danske verber hører sammen med én bestemt præposition, som vente på eller glæde sig til, og den skal læres sammen med verbet som én enhed.</p></details>
-  <details><summary>Hvilket niveau er Præpositionsmester til?</summary><p>Spillet passer til A2–B1-niveau, når du kender de grundlæggende sætninger og vil have styr på de små ord.</p></details>
-  <details><summary>Er der en engelsk forklaring af præpositionerne?</summary><p>Ja, der er en engelsk guide til i, på, til og af, som du kan læse før eller efter, du spiller.</p></details>
-  <p class="sd-about-en"><a href="../en/danish-prepositions/index.html" hreflang="en" lang="en">Read the guide in English: Danish prepositions →</a></p>
+  <h2 id="sd-about-h" data-pp-loc="Præpositionsmester: øv danske præpositioner">Præpositionsmester: øv danske præpositioner</h2>
+  <p data-pp-loc="Præpositionsmester er gratis øvelser i de danske præpositioner for dig på A2–B1-niveau. I quiz og spil træner du de små ord, der driller de fleste, der lærer dansk: i eller på for steder og tid, til for retning, og de faste udtryk, hvor verbet altid følges af samme præposition, som at vente på eller at tænke på. Du ser ordet i en rigtig sætning, så du lærer mønstret, ikke bare reglen.">Præpositionsmester er gratis øvelser i de danske præpositioner for dig på A2–B1-niveau. I quiz og spil træner du de små ord, der driller de fleste, der lærer dansk: i eller på for steder og tid, til for retning, og de faste udtryk, hvor verbet altid følges af samme præposition, som at vente på eller at tænke på. Du ser ordet i en rigtig sætning, så du lærer mønstret, ikke bare reglen.</p>
+  <h3 data-pp-loc="Ofte stillede spørgsmål">Ofte stillede spørgsmål</h3>
+  <details><summary data-pp-loc="Hvornår bruger man i, og hvornår på?">Hvornår bruger man i, og hvornår på?</summary><p data-pp-loc="I bruges typisk om noget lukket eller et land og en by (i Danmark, i køkkenet), mens på bruges om overflader, de fleste øer og mange arbejdspladser (på bordet, på Fyn, på biblioteket).">I bruges typisk om noget lukket eller et land og en by (i Danmark, i køkkenet), mens på bruges om overflader, de fleste øer og mange arbejdspladser (på bordet, på Fyn, på biblioteket).</p></details>
+  <details><summary data-pp-loc="Hvorfor har nogle verber en fast præposition?">Hvorfor har nogle verber en fast præposition?</summary><p data-pp-loc="Mange danske verber hører sammen med én bestemt præposition, som vente på eller glæde sig til, og den skal læres sammen med verbet som én enhed.">Mange danske verber hører sammen med én bestemt præposition, som vente på eller glæde sig til, og den skal læres sammen med verbet som én enhed.</p></details>
+  <details><summary data-pp-loc="Hvilket niveau er Præpositionsmester til?">Hvilket niveau er Præpositionsmester til?</summary><p data-pp-loc="Spillet passer til A2–B1-niveau, når du kender de grundlæggende sætninger og vil have styr på de små ord.">Spillet passer til A2–B1-niveau, når du kender de grundlæggende sætninger og vil have styr på de små ord.</p></details>
+  <details><summary data-pp-loc="Er der en engelsk forklaring af præpositionerne?">Er der en engelsk forklaring af præpositionerne?</summary><p data-pp-loc="Ja, der er en engelsk guide til i, på, til og af, som du kan læse før eller efter, du spiller.">Ja, der er en engelsk guide til i, på, til og af, som du kan læse før eller efter, du spiller.</p></details>
+  <p class="sd-about-en"><a href="../en/danish-prepositions/index.html" hreflang="en" lang="en" data-pp-loc="Read the guide in English: Danish prepositions →">Read the guide in English: Danish prepositions →</a></p>
 </section>
-<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="danske-phraser/dansk-mester.html">Dansk Mester – danske fraser og verber med præposition →</a></li><li><a href="forbindenor/Forbindenor.html">Forbindeord – få teksten til at hænge sammen →</a></li></ul></nav>
+<nav class="sd-next" aria-label="Øv videre" data-pp-aria-label="Øv videre"><p class="sd-next-h" data-pp-loc="Øv videre">Øv videre</p><ul><li><a href="danske-phraser/dansk-mester.html" data-pp-loc="Dansk Mester – danske fraser og verber med præposition →">Dansk Mester – danske fraser og verber med præposition →</a></li><li><a href="forbindenor/Forbindenor.html" data-pp-loc="Forbindeord – få teksten til at hænge sammen →">Forbindeord – få teksten til at hænge sammen →</a></li></ul></nav>
 </body>
 </html>

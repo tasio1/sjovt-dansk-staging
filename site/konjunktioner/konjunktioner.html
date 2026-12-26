@@ -288,13 +288,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:14px;font-
 <nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="../index.html">← MENU</a></nav>
 <div class="wrap">
   <div class="shell">
-    <h1>Konjunktion Crush</h1>
-    <p class="sub">Vælg den rigtige konjunktion og lær reglen!</p>
+    <h1 data-kk-copy="title">Konjunktion Crush</h1>
+    <p class="sub" data-kk-copy="sub">Vælg den rigtige konjunktion og lær reglen!</p>
 
     <div class="hud">
-      <div class="stat"><div class="lab">Point</div><div class="val" id="scoreVal">0</div></div>
-      <div class="stat"><div class="lab">Serie</div><div class="val" id="streakVal">0</div></div>
-      <div class="stat"><div class="lab">Niveau</div><div class="val" id="lvlVal">1</div></div>
+      <div class="stat"><div class="lab" data-kk-copy="points">Point</div><div class="val" id="scoreVal">0</div></div>
+      <div class="stat"><div class="lab" data-kk-copy="streak">Serie</div><div class="val" id="streakVal">0</div></div>
+      <div class="stat"><div class="lab" data-kk-copy="level">Niveau</div><div class="val" id="lvlVal">1</div></div>
     </div>
     <div class="lives" id="lives"></div>
     <div class="pbar"><div class="pfill" id="pfill"></div></div>
@@ -307,8 +307,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:14px;font-
       <div class="head" id="ruleHead"></div>
       <div class="body" id="ruleBody"></div>
     </div>
-    <button class="next hidden" id="next">Næste →</button>
-    <footer>300 sætninger · virker helt uden internet</footer>
+    <button class="next hidden" id="next" data-kk-copy="next">Næste →</button>
+    <footer data-kk-copy="footer">300 sætninger · virker helt uden internet</footer>
   </div>
 </div>
 
@@ -319,21 +319,21 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:14px;font-
 <div class="screen" id="startScreen">
   <div class="panel">
     <div class="big"><span data-sd-sprite="slik" data-scale="6" data-label="Ikon" class="sd-bob"></span></div>
-    <h2>Konjunktion Crush</h2>
-    <p>Udfyld hullet i sætningen med den rigtige <b>konjunktion</b>. Svar rigtigt for at opbygge en serie og få point — og læs reglen efter hvert svar.</p>
-    <p>Du har <b>5 liv</b> <span data-sd-sprite="hjerte" data-scale="2"></span>. Klar?</p>
+    <h2 data-kk-copy="title">Konjunktion Crush</h2>
+    <p data-kk-html="startDesc">Udfyld hullet i sætningen med den rigtige <b>konjunktion</b>. Svar rigtigt for at opbygge en serie og få point — og læs reglen efter hvert svar.</p>
+    <p><span data-kk-copy="livesIntro">Du har</span> <b data-kk-copy="livesCount">5 liv</b> <span data-sd-sprite="hjerte" data-scale="2"></span><span data-kk-copy="ready">. Klar?</span></p>
     <div class="legend">
-      <span class="sd-badge sd-badge--panel">Hovedsætning</span>
-      <span class="sd-badge sd-badge--panel">Bisætning</span>
-      <span class="sd-badge sd-badge--panel">Hv-ord</span>
+      <span class="sd-badge sd-badge--panel" data-kk-copy="hoved">Hovedsætning</span>
+      <span class="sd-badge sd-badge--panel" data-kk-copy="led">Bisætning</span>
+      <span class="sd-badge sd-badge--panel" data-kk-copy="hv">Hv-ord</span>
     </div>
-    <label class="flt" for="lvlSelect">Niveau
+    <label class="flt" for="lvlSelect"><span data-kk-copy="level">Niveau</span>
       <select id="lvlSelect" class="sd-select">
-        <option value="all">Alle niveauer</option>
+        <option value="all" data-kk-copy="all">Alle niveauer</option>
       </select>
     </label>
-    <button class="play" id="startBtn">Spil!</button>
-    <p style="margin-top:12px;font-size:13px">Rekord: <b id="hiStart">0</b></p>
+    <button class="play" id="startBtn" data-kk-copy="play">Spil!</button>
+    <p style="margin-top:12px;font-size:13px"><span data-kk-copy="record">Rekord:</span> <b id="hiStart">0</b></p>
   </div>
 </div>
 
@@ -341,12 +341,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:14px;font-
 <div class="screen hidden" id="overScreen">
   <div class="panel">
     <div class="big" id="overEmoji"></div>
-    <h2 id="overTitle">Slut!</h2>
-    <p>Du fik <b id="finalScore">0</b> point</p>
-    <p>Rigtige svar: <b id="finalRight">0</b> · Længste serie: <b id="finalCombo">0</b></p>
-    <p>Rekord: <b id="hiOver">0</b> <span id="newHi" style="display:none">★ Ny rekord!</span></p>
-    <button class="play" id="againBtn">Spil igen</button>
-    <button class="play play2" id="reviewBtn" style="display:none">Gennemgå fejl</button>
+    <h2 id="overTitle" data-kk-copy="over">Slut!</h2>
+    <p><span data-kk-copy="scorePrefix">Du fik</span> <b id="finalScore">0</b> <span data-kk-copy="scoreSuffix">point</span></p>
+    <p><span data-kk-copy="correctCount">Rigtige svar:</span> <b id="finalRight">0</b> · <span data-kk-copy="longest">Længste serie:</span> <b id="finalCombo">0</b></p>
+    <p><span data-kk-copy="record">Rekord:</span> <b id="hiOver">0</b> <span id="newHi" style="display:none" data-kk-copy="newRecord">★ Ny rekord!</span></p>
+    <button class="play" id="againBtn" data-kk-copy="again">Spil igen</button>
+    <button class="play play2" id="reviewBtn" style="display:none" data-kk-copy="review">Gennemgå fejl</button>
   </div>
 </div>
 
@@ -354,12 +354,13 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:14px;font-
 <div class="screen hidden" id="reviewDoneScreen">
   <div class="panel">
     <div class="big"><span data-sd-sprite="stjerne" data-scale="6" class="sd-bob"></span></div>
-    <h2>Gennemgang færdig!</h2>
-    <p>Du har gennemgået alle dine fejl. Godt gået!</p>
-    <button class="play" id="reviewDoneBtn">Spil igen</button>
+    <h2 data-kk-copy="done">Gennemgang færdig!</h2>
+    <p data-kk-copy="doneDesc">Du har gennemgået alle dine fejl. Godt gået!</p>
+    <button class="play" id="reviewDoneBtn" data-kk-copy="again">Spil igen</button>
   </div>
 </div>
 
+<script src="locale.js"></script>
 <script>
 // ===== RULE DEFINITIONS (display word + explanation) =====
 const RULES = {
@@ -749,6 +750,10 @@ const QUESTIONS = RAW.map(([code,text,distr])=>{
 });
 
 // ===== GAME =====
+const KK=window.KonjunktionLocale;
+const kt=(key,da,vars={})=>KK?KK.t(key,vars):da;
+const kc=()=>KK?KK.code():"da";
+let lastRuleCorrect=null;
 const $ = id=>document.getElementById(id);
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
 
@@ -781,7 +786,7 @@ function speakerBtn(text, cls){
   const b = document.createElement("button");
   b.className = "dc-tts-button " + (cls||"");
   b.type = "button";
-  b.setAttribute("aria-label","Lyt til sætningen");
+  b.setAttribute("aria-label",kt("listen","Lyt til sætningen"));
   b.addEventListener("click", e=>{ e.stopPropagation(); speak(text); });
   return b;
 }
@@ -826,7 +831,7 @@ function start(){
 }
 
 function renderLives(){
-  const el=$('lives'); el.innerHTML=''; el.setAttribute('aria-label',lives+' liv tilbage'); el.setAttribute('role','img');
+  const el=$('lives'); el.innerHTML=''; el.setAttribute('aria-label',kt('lifeLabel',lives+' liv tilbage',{n:lives})); el.setAttribute('role','img');
   for(let i=0;i<5;i++){ const s=document.createElement('span'); s.className='life'+(i<lives?'':' lost'); s.innerHTML=window.Sjovt?Sjovt.spriteSVG('hjerte',2):''; el.appendChild(s); }
 }
 function updateHud(){
@@ -847,10 +852,11 @@ function renderQuestion(q){
 
   const chip=$('chip');
   chip.className='chip sd-badge sd-badge--panel '+q.cat;
-  chip.textContent=catName[q.cat];
+  chip.textContent=kt(q.cat,catName[q.cat]);chip.lang=kc();
 
   const parts = q.text.split('___');
-  $('sentence').innerHTML = '<span class="sentence-text">' + parts[0] + '<span class="sd-gap" id="blank" role="img" aria-label="mellemrum"></span>' + (parts[1]||'') + '</span>';
+  $('sentence').innerHTML = '<span class="sentence-text">' + parts[0] + '<span class="sd-gap" id="blank" role="img" aria-label="'+kt('gap','mellemrum')+'"></span>' + (parts[1]||'') + '</span>';
+  $('sentence').lang='da';
   $('sentence').appendChild(speakerBtn(q.text.replace('___', q.answer), 'sentence-speaker'));
 
   const opts = shuffle([q.answer, ...q.distractors]);
@@ -859,7 +865,7 @@ function renderQuestion(q){
     const b=document.createElement('button');
     b.className='candy c'+i;
     b.style.animationDelay=(i*0.05)+'s';
-    b.textContent=w;
+    b.textContent=w;b.lang='da';
     b.onclick=()=>choose(b,w);
     box.appendChild(b);
   });
@@ -888,7 +894,7 @@ function startReview(){
     const chipEl=$('chip');
     chipEl.parentNode.insertBefore(badge,chipEl);
   }
-  badge.textContent='Gennemgang af fejl ('+reviewDeck.length+' sætninger)';
+  badge.textContent=kt('reviewBadge','Gennemgang af fejl ('+reviewDeck.length+' sætninger)',{n:reviewDeck.length});badge.lang=kc();
   badge.style.display='block';
 
   renderQuestion(reviewDeck[reviewIdx]);
@@ -929,7 +935,7 @@ function choose(btn,word){
       score += gain;
       flashGreen();
       burstAt(btn,true);
-      if(streak>=3) showCombo('SERIE x'+mult+'! +'+gain);
+      if(streak>=3) showCombo(kt('combo','SERIE x'+mult+'! +'+gain,{mult,gain}));
     }
     blank.classList.add('is-ok');
   } else {
@@ -964,10 +970,14 @@ function choose(btn,word){
 
 function showRule(correct){
   const r=$('rule');
-  $('ruleHead').innerHTML = correct
-    ? '<span class="verdict ok">✓ Rigtigt!</span>'
-    : '<span class="verdict no">✗ Det rigtige er: '+current.answer+'</span>';
-  $('ruleBody').innerHTML = current.rule;
+  lastRuleCorrect=correct;
+  const verdict=document.createElement('span');verdict.className='verdict '+(correct?'ok':'no');verdict.lang=kc();
+  verdict.textContent=correct?kt('correct','✓ Rigtigt!'):kt('incorrect','✗ Det rigtige er: ');
+  if(!correct){const answer=document.createElement('span');answer.lang='da';answer.textContent=current.answer;verdict.appendChild(answer);}
+  $('ruleHead').replaceChildren(verdict);
+  const key=Object.keys(RULES).find(id=>RULES[id][1]===current.rule);
+  $('ruleBody').innerHTML=KK?KK.rule(key,current.answer,current.cat,current.rule):current.rule;
+  $('ruleBody').lang=kc();
   r.classList.add('show');
 }
 
@@ -981,7 +991,7 @@ function gameOver(){
   $('newHi').style.display = (score>0 && score===getHi()) ? 'inline' : 'none';
   const oe=$('overEmoji'); oe.innerHTML='';
   if(window.Sjovt){ oe.appendChild(Sjovt.sprite(score>=300?'pokal':score>=150?'stjerne':'slik',{scale:6,cls:'sd-bob'})); if(score>=150) Sjovt.fx.celebrate(); }
-  $('overTitle').textContent = score>=300?'Sukkermester!': score>=150?'Flot spillet!':'Slut!';
+  $('overTitle').textContent = score>=300?kt('master','Sukkermester!'):score>=150?kt('great','Flot spillet!'):kt('over','Slut!');
   $('reviewBtn').style.display = sessionMistakes.length>0 ? 'block' : 'none';
   $('overScreen').classList.remove('hidden');
 }
@@ -1009,6 +1019,23 @@ function burstAt(el,good){
 
 if(window.Sjovt) Sjovt.watchScreens('.screen');
 
+// Locale switching repaints only support text, without rebuilding the deck,
+// options, timers, score, or mistaken-answer history.
+function paintKK(){
+  if(!KK)return;
+  KK.paint();
+  document.documentElement.setAttribute('data-sd-locale-pilot','');
+  $('lives').setAttribute('aria-label',kt('lifeLabel',lives+' liv tilbage',{n:lives}));
+  if(current){
+    $('chip').textContent=kt(current.cat,catName[current.cat]);$('chip').lang=kc();
+    const gap=$('blank');if(gap&&!answered)gap.setAttribute('aria-label',kt('gap','mellemrum'));
+    document.querySelectorAll('.sentence-speaker').forEach(n=>{n.setAttribute('aria-label',kt('listen','Lyt til sætningen'));n.lang=kc();});
+    if(answered&&lastRuleCorrect!==null&&$('rule').classList.contains('show'))showRule(lastRuleCorrect);
+  }
+  const badge=$('reviewBadge');if(badge)badge.textContent=kt('reviewBadge','Gennemgang af fejl ('+reviewDeck.length+' sætninger)',{n:reviewDeck.length});
+  if(!$('overScreen').classList.contains('hidden'))$('overTitle').textContent=score>=300?kt('master','Sukkermester!'):score>=150?kt('great','Flot spillet!'):kt('over','Slut!');
+}
+if(KK){document.documentElement.setAttribute('data-sd-locale-pilot','');if(KK)window.Sjovt?.locale?.markReady?.();window.addEventListener('sd:localechange',paintKK);document.addEventListener('DOMContentLoaded',paintKK);}
 // events
 initLvlSelect();
 $('startBtn').onclick=start;
@@ -1018,7 +1045,8 @@ $('reviewDoneBtn').onclick=start;
 $('next').onclick=nextQuestion;
 $('hiStart').textContent=getHi();
 document.addEventListener('keydown',e=>{
-  if(e.target && e.target.tagName==='SELECT') return;
+  if(e.defaultPrevented || e.target?.closest?.('.sd-flags,.sd-drawer,.xpm,.xpm-btn,.sd-menu-btn')) return;
+  if(e.target?.closest?.('button,select,input,textarea,summary,a')) return;
   if(e.key==='Enter'){
     if(!$('startScreen').classList.contains('hidden')) start();
     else if(!$('overScreen').classList.contains('hidden')) start();
@@ -1031,14 +1059,14 @@ document.addEventListener('keydown',e=>{
 });
 </script>
 <section class="sd-about" aria-labelledby="sd-about-h">
-  <h2 id="sd-about-h">Konjunktion Crush: øv danske konjunktioner</h2>
-  <p>Konjunktion Crush er gratis øvelser i danske konjunktioner for dig på B1-niveau. Du vælger det rigtige bindeord i sætningen og lærer samtidig, hvad ordet gør ved sætningens opbygning: og, men og for ændrer intet, fordi, hvis og selvom starter en ledsætning, og derfor flytter verbet foran subjektet. At vælge det rigtige ord handler altså ikke kun om betydning, men også om at kende ordstillingen, det kræver.</p>
-  <h3>Ofte stillede spørgsmål</h3>
-  <details><summary>Hvad er forskellen på og og fordi?</summary><p>Og binder to selvstændige sætninger sammen uden at ændre ordstillingen, mens fordi starter en ledsætning, hvor ikke flytter foran verbet.</p></details>
-  <details><summary>Hvorfor flytter verbet, når man bruger derfor?</summary><p>Derfor er et biord, der optager sætningens første plads, og så skal verbet stå lige efter, og subjektet rykker bagved: Derfor bliver jeg hjemme.</p></details>
-  <details><summary>Hvilket niveau er Konjunktion Crush til?</summary><p>Spillet passer til B1-niveau, når du kan bygge enkle sætninger og vil lære at binde dem sammen.</p></details>
-  <details><summary>Hvor kan jeg læse mere om de tre typer bindeord?</summary><p>Der er et blogindlæg, der forklarer og, fordi og derfor side om side med eksempler.</p></details>
+  <h2 id="sd-about-h" data-kk-copy="aboutTitle">Konjunktion Crush: øv danske konjunktioner</h2>
+  <p data-kk-copy="about">Konjunktion Crush er gratis øvelser i danske konjunktioner for dig på B1-niveau. Du vælger det rigtige bindeord i sætningen og lærer samtidig, hvad ordet gør ved sætningens opbygning: og, men og for ændrer intet, fordi, hvis og selvom starter en ledsætning, og derfor flytter verbet foran subjektet. At vælge det rigtige ord handler altså ikke kun om betydning, men også om at kende ordstillingen, det kræver.</p>
+  <h3 data-kk-copy="faq">Ofte stillede spørgsmål</h3>
+  <details><summary data-kk-copy="q1">Hvad er forskellen på og og fordi?</summary><p data-kk-copy="a1">Og binder to selvstændige sætninger sammen uden at ændre ordstillingen, mens fordi starter en ledsætning, hvor ikke flytter foran verbet.</p></details>
+  <details><summary data-kk-copy="q2">Hvorfor flytter verbet, når man bruger derfor?</summary><p data-kk-copy="a2">Derfor er et biord, der optager sætningens første plads, og så skal verbet stå lige efter, og subjektet rykker bagved: Derfor bliver jeg hjemme.</p></details>
+  <details><summary data-kk-copy="q3">Hvilket niveau er Konjunktion Crush til?</summary><p data-kk-copy="a3">Spillet passer til B1-niveau, når du kan bygge enkle sætninger og vil lære at binde dem sammen.</p></details>
+  <details><summary data-kk-copy="q4">Hvor kan jeg læse mere om de tre typer bindeord?</summary><p data-kk-copy="a4">Der er et blogindlæg, der forklarer og, fordi og derfor side om side med eksempler.</p></details>
 </section>
-<nav class="sd-next" aria-label="Øv videre"><p class="sd-next-h">Øv videre</p><ul><li><a href="../forbindenor/Forbindenor.html">Forbindeord – få teksten til at hænge sammen →</a></li><li><a href="../saetningsmaskinen/index.html">Sætningsmaskinen – øv ledsætninger →</a></li></ul></nav>
+<nav class="sd-next" aria-label="Øv videre" data-kk-aria="further"><p class="sd-next-h" data-kk-copy="further">Øv videre</p><ul><li><a href="../forbindenor/Forbindenor.html" data-kk-copy="links">Forbindeord – få teksten til at hænge sammen →</a></li><li><a href="../saetningsmaskinen/index.html" data-kk-copy="sentences">Sætningsmaskinen – øv ledsætninger →</a></li></ul></nav>
 </body>
 </html>

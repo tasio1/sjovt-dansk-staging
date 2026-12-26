@@ -256,6 +256,7 @@ h1 .o{color:var(--orange);text-shadow:0 0 10px var(--orange-hot)}
 <link rel="stylesheet" href="../shared/sd-extras.css">
 <link rel="stylesheet" href="../shared/explainer/modal.css">
 <script src="../shared/explainer/modal.js"></script>
+<style>.hero h1:lang(en),.hero h1:lang(uk){letter-spacing:.06em;overflow-wrap:anywhere;word-break:normal;}.locale-notice{margin:0 0 12px;text-align:center;color:var(--sd-text);}</style>
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -280,13 +281,13 @@ h1 .o{color:var(--orange);text-shadow:0 0 10px var(--orange-hot)}
   <div class="panel" id="game">
     <div class="cat"><span id="cat" class="sd-badge sd-badge--panel">&mdash;</span></div>
     <div class="sentence-row">
-      <p class="sentence" id="sentence"></p>
+      <p class="sentence" id="sentence" lang="da"></p>
       <div id="speakerSlot"></div>
     </div>
-    <div class="opts" id="opts"></div>
+    <div class="opts" id="opts" lang="da"></div>
     <div class="reveal" id="reveal">
       <div class="lbl">Overs&aelig;ttelse</div>
-      <div class="tr" id="tr"></div>
+      <div class="tr" id="tr" lang="en"></div>
       <div class="note" id="note"></div>
     </div>
     <button class="btn" id="next">N&aelig;ste &raquo;</button>
@@ -303,6 +304,7 @@ h1 .o{color:var(--orange);text-shadow:0 0 10px var(--orange-hot)}
   <div class="tools"><button class="reset-btn" id="resetBtn" type="button">Nulstil fremskridt</button></div>
   <div class="foot">359 sekvenser &middot; husk inversion</div>
 </div>
+<script src="locale.js"></script>
 <script>
 /* ============================================================
    DATA  -  [category, answer, danish(with {} blank), english, clarification]
@@ -699,6 +701,39 @@ Object.keys(byCat).forEach(k=> byCat[k]=Array.from(byCat[k]));
 const allAnswers = Array.from(new Set(records.map(r=>r.ans)));
 
 const $ = id => document.getElementById(id);
+// Locale changes repaint support copy only: never re-enter render(), choose(), or saveRun().
+const catalog=window.ForbindeordLocale||{};
+  if(catalog.en&&catalog.uk)window.Sjovt?.locale?.markReady?.();
+function code(){const c=window.Sjovt?.locale?.get()||'da';return catalog[c]?.messages?c:'da';}
+function tr(key,vars={},fallback=''){return String(catalog[code()]?.messages?.[key]??catalog.da?.messages?.[key]??fallback).replace(/\{(\w+)\}/g,(_,k)=>String(vars[k]??''));}
+function setText(node,key,vars={},fallback){if(!node)return;node.textContent=tr(key,vars,fallback??node.textContent);node.lang=code();}
+function noteKey(rec){return rec.ans==='så'&&rec.note.includes('her følgen')?'så=>effect':rec.ans;}
+let lastToast=null,endOutcome=null;
+function paintRoundCopy(){
+  const pool=state.weakMode?state.weakPool:records,order=state.weakMode?state.weakOrder:state.order,rec=pool[order[state.i]];
+  if(!rec)return;
+  $('cat').textContent=catalog[code()]?.categories?.[rec.cat]||rec.cat;$('cat').lang=catalog[code()]?.categories?.[rec.cat]?code():'da';
+  const translated=catalog[code()]?.notes?.[noteKey(rec)];
+  $('note').innerHTML=esc(translated||rec.note).replace(/'([^']+)'/g,'<b>$1</b>');$('note').lang=translated?code():'da';
+  const blank=$('bk');if(blank&&blank.getAttribute('role')==='img')blank.setAttribute('aria-label',tr('gap',{},'mellemrum'));
+  const speaker=$('speakerSlot').querySelector('button');if(speaker){speaker.title=tr('listen',{},'Lyt');speaker.setAttribute('aria-label',tr('listenSentence',{},'Lyt til sætningen'));speaker.lang=code();}
+  $('count').textContent=tr('sequence',{n:state.i+1,total:order.length},'Sekvens '+(state.i+1)+' / '+order.length)+(state.weakMode?tr('weakSuffix',{},' · Svage ord'):'');$('count').lang=code();
+  setText($('next'),state.lives<=0?'seeResult':'next',{},state.lives<=0?'Se resultat »':'Næste »');
+  if(state.weakMode){const count=new Set(state.weakPool.map(r=>r.ans)).size;setText($('weakCount'),'weakCount',{count,total:state.weakPool.length},count+' svage ord ('+state.weakPool.length+' sekvenser)');}
+}
+function paintLocale(){
+  const title=document.querySelector('.hero h1'),value=tr('title',{},'FORBINDEORD');
+  const divide=code()==='da'?7:value.lastIndexOf(' ')+1;
+  title.firstChild.nodeValue=value.slice(0,divide);title.querySelector('.o').textContent=value.slice(divide);title.lang=code();
+  [['.sub','subtitle'],['#weakBtn','weakBtn'],['.weak-banner > b','weakTitle'],['#backBtn','back'],['#reveal .lbl','translation'],['#end h2','result'],['#again','again'],['#resetBtn','reset'],['.foot','foot'],['#sd-about-h','aboutTitle'],['.sd-about > p','about'],['.sd-about > h3','faq'],['.sd-next-h','related'],['.sd-next li:first-child a','related0'],['.sd-next li:last-child a','related1']].forEach(([sel,key])=>setText(document.querySelector(sel),key));
+  [['.chip.score','score'],['.chip.streak','streak'],['.chip.lives','energy'],['.chip.best','record']].forEach(([sel,key])=>{const n=document.querySelector(sel);if(n){const first=Array.from(n.childNodes).find(x=>x.nodeType===3);if(first)first.nodeValue=tr(key,{},first.nodeValue);n.lang=code();}});
+  document.querySelectorAll('.sd-about details').forEach((n,i)=>{setText(n.querySelector('summary'),'faqQ'+i);setText(n.querySelector('p'),'faqA'+i);});
+  const related=document.querySelector('.sd-next');if(related)related.setAttribute('aria-label',tr('related',{},'Øv videre'));
+  paintRoundCopy();
+  if(lastToast)setText($('toast'),lastToast);
+  if(endOutcome!==null)setText($('endMsg'),endOutcome?'win':'lose',{total:records.length,n:state.i+1});
+  if(!catalog.da){const n=$('locale-missing'),c=window.Sjovt?.locale?.get()||'da';if(n){n.hidden=c==='da';n.lang=c;n.textContent=c==='uk'?'Переклад не завантажено; пояснення данською.':'Translation could not load; explanations are in Danish.';}}
+}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
@@ -960,6 +995,7 @@ function render(noFocus){
   const total = order.length;
   $('bar').style.width=(state.i/total*100)+'%';
   $('count').textContent='Sekvens '+(state.i+1)+' / '+total+(state.weakMode?' · Svage ord':'');
+  paintRoundCopy();
   saveRun(opts,(resume && !state.weakMode)?resume.pick:null);   // keep the stored answer when re-rendering a restored answered item
   if(resume && resume.pick!==null && !state.weakMode){ showAnswered(rec,resume.pick); }
   else if(!noFocus){ focusEl(box.querySelector('.opt')); }   // US-031: focus the first option
@@ -981,7 +1017,7 @@ function showAnswered(rec,w){
   });
   bk.textContent=rec.initial?cap(rec.ans):rec.ans; bk.removeAttribute('role'); bk.removeAttribute('aria-label'); bk.classList.add('filled','is-filled','is-ok');
   $('reveal').classList.add('show');
-  if(state.lives<=0){ $('next').textContent='Se resultat »'; }
+  if(state.lives<=0){setText($('next'),'seeResult',{},'Se resultat »');}
   $('next').classList.add('show');
 }
 function choose(btn,w,rec){
@@ -999,8 +1035,8 @@ function choose(btn,w,rec){
     btn.classList.add('correct'); Sjovt.fx.correct(btn);
     state.streak++; state.score+=100+Math.min(state.streak,10)*10;
     if(state.streak%5===0){
-      if(state.lives<6){ state.lives++; energyPopup('+1 ENERGI'); }
-      else { energyPopup('ENERGI FULD'); }
+      if(state.lives<6){ state.lives++; energyPopup('energyPlus','+1 ENERGI'); }
+      else { energyPopup('energyFull','ENERGI FULD'); }
     }
   }else{
     btn.classList.add('wrong'); Sjovt.fx.wrong(btn);
@@ -1009,7 +1045,7 @@ function choose(btn,w,rec){
   recordAnswer(rec,isCorrect);
   updateHud();
   $('reveal').classList.add('show');
-  if(state.lives<=0){ $('next').textContent='Se resultat »'; }
+  if(state.lives<=0){setText($('next'),'seeResult',{},'Se resultat »');}
   $('next').classList.add('show');
   saveRun(Array.from(document.querySelectorAll('.opt')).map(o=>o.textContent), w);
   focusEl($('next'));                                  // US-031: focus the Next button after an answer
@@ -1027,9 +1063,9 @@ function recordAnswer(rec,isCorrect){
   saveProgress();
   refreshWeakBtn();
 }
-function energyPopup(msg){
-  const t=$('toast');
-  t.textContent=msg;
+function energyPopup(key,msg){
+  const t=$('toast');lastToast=key;
+  setText(t,key,{},msg);
   t.classList.remove('show');
   void t.offsetWidth;           // restart the animation
   t.classList.add('show');
@@ -1065,13 +1101,11 @@ function end(win){
   $('weakBanner').classList.remove('show');
   $('finalScore').textContent=state.score;
   Sjovt.fx.enter($('end')); Sjovt.fx.celebrate();
-  $('endMsg').textContent=win
-    ? 'Du gennemførte alle '+records.length+' sekvenser. Flot klaret!'
-    : 'Energien er brugt op efter '+(state.i+1)+' sekvenser. Prøv igen!';
+  endOutcome=win;setText($('endMsg'),win?'win':'lose',{total:records.length,n:state.i+1},win?'Du gennemførte alle '+records.length+' sekvenser. Flot klaret!':'Energien er brugt op efter '+(state.i+1)+' sekvenser. Prøv igen!');
   focusEl($('again'));                                 // US-031: focus after the screen is visible
 }
 function startOver(){
-  state.score=0;state.streak=0;state.lives=6;state.i=0;
+  endOutcome=null;state.score=0;state.streak=0;state.lives=6;state.i=0;
   state.order=shuffle([...Array(records.length).keys()]);
   state.weakMode=false; state.weakPool=[]; state.weakOrder=[];
   $('end').classList.remove('show');
@@ -1084,7 +1118,7 @@ $('again').onclick=startOver;
 
 /* ---------- RESET (US-030) ---------- */
 $('resetBtn').onclick=()=>{
-  if(!window.confirm('Vil du nulstille al fremskridt i Forbindeord? Point, rekord og svage ord slettes, og spillet starter forfra.')){
+  if(!window.confirm(tr('resetConfirm',{},'Vil du nulstille al fremskridt i Forbindeord? Point, rekord og svage ord slettes, og spillet starter forfra.'))){
     focusEl($('resetBtn')); return;
   }
   try{ localStorage.removeItem(LS_KEY); }catch(e){}
@@ -1124,7 +1158,7 @@ function enterWeakMode(){
 function exitWeakMode(){
   state.weakMode=false; state.weakPool=[]; state.weakOrder=[];
   $('weakBanner').classList.remove('show');
-  energyPopup('✓ Ingen svage ord tilbage!');
+  energyPopup('noWeak','✓ Ingen svage ord tilbage!');
   render();
 }
 $('weakBtn').onclick=()=>{ if(!state.weakMode) enterWeakMode(); };
@@ -1132,6 +1166,8 @@ $('backBtn').onclick=()=>exitWeakMode();
 
 refreshWeakBtn();
 render(true);
+const fallbackNotice=document.createElement('p');fallbackNotice.id='locale-missing';fallbackNotice.className='locale-notice';fallbackNotice.hidden=true;document.querySelector('.wrap').insertBefore(fallbackNotice,document.querySelector('.hud'));
+paintLocale();document.addEventListener('DOMContentLoaded',paintLocale,{once:true});window.addEventListener('sd:localechange',paintLocale);
 Sjovt.watchScreens('#game');
 </script>
 <section class="sd-about" aria-labelledby="sd-about-h">

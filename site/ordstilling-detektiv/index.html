@@ -264,7 +264,7 @@ body{
   background:repeating-linear-gradient(90deg,#e3d3ab 0 28px,#dccba0 28px 30px);
   border:2px dashed #9a7f4e;
 }
-.answer.empty::before{content:"Tap the words below in the correct order…";color:#9a8050;font-style:italic;font-size:13px}
+.answer.empty::before{content:var(--sd-caption-order,"Tryk på ordene nedenfor i den rigtige rækkefølge …");color:#9a8050;font-style:italic;font-size:13px}
 .answer.ok{border-color:var(--green);background:#d9ebcf}
 .answer.no{border-color:var(--red2);background:#f0d4cb}
 
@@ -349,6 +349,7 @@ body{
     <div class="mast-row"><span data-sd-sprite="lup" data-scale="6" class="sd-bob" aria-hidden="true"></span><h1>Ordstillings&shy;detektiven</h1></div>
     <div class="tag">Ordstillings&shy;detektiven — 12 sager · A1 → B2</div>
     <div class="rank sd-badge sd-badge--panel" id="rankBadge">Rang: Detektivelev</div>
+    <p id="od-locale-unavailable" role="status" hidden></p>
   </div>
 
   <!-- ================= MAP ================= -->
@@ -409,6 +410,7 @@ body{
 </div>
 <div class="flash" id="flash"></div>
 
+<script src="locale.js"></script>
 <script>
 /* =========================================================
    DATA — 12 cases. Each sentence: da (correct order) + en.
@@ -833,8 +835,21 @@ prog.finalBest=prog.finalBest||0;
 
 /* ---------- helpers ---------- */
 const $=id=>document.getElementById(id);
+const localeCatalog=window.OrdstillingLocale||{};
+  if(localeCatalog.en?.messages&&localeCatalog.uk?.messages)window.Sjovt?.locale?.markReady?.();
+const lang=()=>{const l=window.Sjovt?.locale?.get()||'da';return localeCatalog[l]?.messages?l:'da';};
+const escLocale=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function tr(key,vars={},fallback=''){let str=localeCatalog[lang()]?.messages?.[key]??localeCatalog.da?.messages?.[key]??fallback;return String(str).replace(/\{(\w+)\}/g,(_,k)=>String(vars[k]??''));}
+function ml(key,vars={},fallback=''){return '<span data-od-key="'+escLocale(key)+'" data-od-vars="'+escLocale(JSON.stringify(vars))+'" data-od-da="'+escLocale(fallback)+'" lang="'+lang()+'">'+escLocale(tr(key,vars,fallback))+'</span>';}
+function cl(c,field){return '<span data-od-case="'+c.n+'" data-od-field="'+field+'" lang="'+lang()+'">'+(localeCatalog[lang()]?.cases?.[c.n]?.[field]||c[field])+'</span>';}
+function bind(node,key,vars={},attr){if(!node)return;let fallback=attr?node.getAttribute(attr):node.textContent;node.setAttribute(attr?'data-od-attr-'+attr:'data-od-key',key);node.setAttribute(attr?'data-od-da-'+attr:'data-od-da',fallback||'');if(!attr)node.setAttribute('data-od-vars',JSON.stringify(vars));paintNode(node);}
+function paintNode(node){const key=node.getAttribute('data-od-key');if(key){let vars=JSON.parse(node.getAttribute('data-od-vars')||'{}');node.textContent=tr(key,vars,node.getAttribute('data-od-da')||'');node.lang=lang();} const id=node.getAttribute('data-od-case'),field=node.getAttribute('data-od-field');if(id&&field){let c=CASES.find(x=>x.n===Number(id));if(c){node.innerHTML=localeCatalog[lang()]?.cases?.[c.n]?.[field]||c[field];node.lang=lang();}}for(let attr of ['aria-label','title']){let k=node.getAttribute('data-od-attr-'+attr);if(k){node.setAttribute(attr,tr(k,{},node.getAttribute('data-od-da-'+attr)||''));node.lang=lang();}}}
+function paintLocale(){document.querySelectorAll('[data-od-key],[data-od-case],[data-od-attr-aria-label],[data-od-attr-title]').forEach(paintNode);}
+function setMsg(node,key,vars={},fallback=''){node.innerHTML=ml(key,vars,fallback);}
+function labelStatic(){const pairs=[['.mast-row h1','title'],['.masthead .tag','subtitle'],['.intro-line','caseFiles'],['#resetBtn','reset'],['#weakBtn','weak'],['#backBtn','back'],['.hud .stat:nth-child(1) .l','points'],['.hud .stat:nth-child(2) .l','streak'],['.hud .stat:nth-child(3) .l','lives'],['#weakBanner','weakBanner'],['#clearBtn','clear'],['#checkBtn','check'],['.footnote','foot'],['#sd-about-h','aboutTitle'],['.sd-about > p:first-of-type','about'],['.sd-about h3','faq'],['.sd-about-en a','guide'],['.sd-next-h','practiceMore'],['.sd-next li:nth-child(1) a','related1'],['.sd-next li:nth-child(2) a','related2']];pairs.forEach(([sel,k])=>bind(document.querySelector(sel),k));document.querySelectorAll('.tiers .tier-pill').forEach((n,i)=>bind(n,'tier',{level:['A1','A2','B1','B2'][i],range:['1–3','4–6','7–10','11–12'][i]}));document.querySelectorAll('.sd-about details').forEach((n,i)=>{bind(n.querySelector('summary'),'faq'+(i+1));bind(n.querySelector('p'),'faq'+(i+1)+'a');});bind($('backBtn'),'backMap',{},'aria-label');bind(document.querySelector('.sd-next'),'practiceMore',{},'aria-label');}
+
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const flash=t=>{const f=$("flash");f.textContent=t;f.classList.remove("show");void f.offsetWidth;f.classList.add("show")};
+const flash=(key,vars,fallback)=>{const f=$("flash");setMsg(f,key,vars,fallback);f.classList.remove("show");void f.offsetWidth;f.classList.add("show")};
 
 /* ---------- speech synthesis (Danish) ---------- */
 let voices = [];
@@ -866,7 +881,7 @@ function speakerBtn(text, cls){
   b.className = "dc-tts-button " + (cls||"");
   b.type = "button";
   b.title = "Lyt til sætningen";
-  b.setAttribute("aria-label","Lyt til sætningen");
+  b.setAttribute("aria-label","Lyt til sætningen");bind(b,"listen",{},"title");bind(b,"listen",{},"aria-label");
   b.addEventListener("click", e=>{ e.stopPropagation(); speak(text); });
   return b;
 }
@@ -875,9 +890,9 @@ function solvedCount(){return CASES.filter(c=>prog.solved[c.n]).length}
 function allSolved(){return solvedCount()===CASES.length}
 function rankFor(){
   const s=solvedCount();
-  if(prog.finalBest>=90) return RANKS[6];
+  if(prog.finalBest>=90) return 6;
   const idx=Math.min(RANKS.length-2, Math.floor(s/2));
-  return RANKS[idx];
+  return idx;
 }
 function caseUnlocked(n){ return n===1 || !!prog.solved[n-1]; }
 
@@ -891,7 +906,7 @@ function renderLvlFilter(){
   host.innerHTML=levels.map(lv=>{
     const cls=lv==="All" ? "" : " t-"+lv.toLowerCase();
     const active=lv===lvlFilterValue ? " active" : "";
-    return `<button type="button" class="tier-pill${cls}${active}" data-lvl="${lv}">${lv==="All"?"Alle":lv}</button>`;
+    return `<button type="button" class="tier-pill${cls}${active}" data-lvl="${lv}">${lv==="All"?ml("all",{},"Alle"):lv}</button>`;
   }).join("");
   host.querySelectorAll("button[data-lvl]").forEach(btn=>{
     btn.onclick=()=>{ lvlFilterValue=btn.getAttribute("data-lvl"); renderMap(); };
@@ -899,7 +914,7 @@ function renderLvlFilter(){
 }
 
 function renderMap(){
-  $("rankBadge").textContent="Rang: "+rankFor();
+  const ri=rankFor(); $("rankBadge").innerHTML=ml("rank",{name:tr("rank"+ri,{},RANKS[ri])},"Rang: {name}"); $("rankBadge").dataset.rank=ri;
   renderLvlFilter();
   const g=$("mapGrid"); g.innerHTML="";
   CASES.filter(c=>lvlFilterValue==="All"||c.cefr===lvlFilterValue).forEach(c=>{
@@ -910,11 +925,11 @@ function renderMap(){
     b.innerHTML=
       `<span class="num">${done?"✓":c.n}</span>`+
       `<span class="lvl sd-badge sd-badge--panel">${c.cefr}</span>`+
-      `<span class="ct">${c.title}</span>`+
-      `<span class="cf">${c.focus}</span>`+
-      (done?`<span class="stamp">Løst</span>`:"")+
-      (!unlocked?`<span class="lock">LÅST</span>`:"")+
-      (done&&prog.best[c.n]?`<span class="best">bedst ${prog.best[c.n]} %</span>`:"");
+      `<span class="ct">${cl(c,"title")}</span>`+
+      `<span class="cf">${cl(c,"focus")}</span>`+
+      (done?`<span class="stamp">${ml("solved",{},"Løst")}</span>`:"")+
+      (!unlocked?`<span class="lock">${ml("locked",{},"LÅST")}</span>`:"")+
+      (done&&prog.best[c.n]?`<span class="best">${ml("best",{pct:prog.best[c.n]},"bedst {pct} %")}</span>`:"");
     if(unlocked) b.onclick=()=>startCase(c.n);
     g.appendChild(b);
   });
@@ -923,21 +938,21 @@ function renderMap(){
   const fUnlocked=allSolved();
   f.className="casebtn final-card"+(fUnlocked?"":" locked");
   f.disabled=!fUnlocked;
-  f.innerHTML=`<span class="lvl sd-badge sd-badge--panel">FINALE</span>`+
-    `<span class="ct">Den afsluttende efterforskning</span>`+
-    `<span class="cf">100 blandede spørgsmål · tilpasser sig · på tid · alle emner</span>`+
-    (fUnlocked?(prog.finalBest?`<div class="best" style="position:static;margin-top:6px">bedst ${prog.finalBest} %</div>`:""):`<span class="lock" style="position:static;display:block;margin-top:6px">Løs alle 12 sager for at låse op</span>`);
+  f.innerHTML=`<span class="lvl sd-badge sd-badge--panel">${ml("final",{},"FINALE")}</span>`+
+    `<span class="ct">${ml("finalTitle",{},"Den afsluttende efterforskning")}</span>`+
+    `<span class="cf">${ml("finalDesc",{},"100 blandede spørgsmål · tilpasser sig · på tid · alle emner")}</span>`+
+    (fUnlocked?(prog.finalBest?`<div class="best" style="position:static;margin-top:6px">${ml("best",{pct:prog.finalBest},"bedst {pct} %")}</div>`:""):`<span class="lock" style="position:static;display:block;margin-top:6px">${ml("unlockFinal",{},"Løs alle 12 sager for at låse op")}</span>`);
   if(fUnlocked) f.onclick=()=>startFinal();
   g.appendChild(f);
 
   const s=solvedCount();
-  $("progNote").textContent=`Sager løst: ${s} / 12`+(allSolved()?" · FINALEN ER LÅST OP":"");
+  $("progNote").innerHTML=ml("progress",{n:s},"Sager løst: {n} / 12")+(allSolved()?" · "+ml("finalUnlocked",{},"FINALEN ER LÅST OP"):"");
   $("progBar").style.width=(s/12*100)+"%";
   const hasWeak=Object.values(prog.weak).some(v=>v>0);
   $("weakBtn").classList.toggle("hidden",!hasWeak);
 }
 $("resetBtn").onclick=()=>{
-  if(confirm("Vil du nulstille alle fremskridt og stempler?")){prog={solved:{},best:{},weak:{},finalBest:0};saveP(prog);renderMap();}
+  if(confirm(tr("resetConfirm",{},"Vil du nulstille alle fremskridt og stempler?"))){prog={solved:{},best:{},weak:{},finalBest:0};saveP(prog);renderMap();}
 };
 $("weakBtn").onclick=()=>startWeak();
 $("backBtn").onclick=()=>{ stopTimer(); show("map"); renderMap(); focusMapStart(); };
@@ -960,10 +975,10 @@ function startWeak(){
   $("weakBanner").classList.remove("hidden");
   $("timer").classList.add("hidden");
   $("caseHead").innerHTML=
-    `<div class="file">ØVETILSTAND · ALLE NIVEAUER</div>`+
-    `<h2>Svage sætninger</h2>`+
-    `<details class="storybox"><summary><span class="sb-closed">Læs sagen</span><span class="sb-open">Skjul sagen</span></summary><div class="story">Gennemgå de sætninger, du har haft svært ved. Hvert rigtigt svar gør puljen mindre – den skrumper, efterhånden som du øver dig.</div></details>`+
-    `<div class="focus">${q.length} sætning${q.length===1?"":"er"} i puljen</div>`;
+    `<div class="file">${ml("weakFile",{},"ØVETILSTAND · ALLE NIVEAUER")}</div>`+
+    `<h2>${ml("weak",{},"Svage sætninger")}</h2>`+
+    `<details class="storybox"><summary><span class="sb-closed">${ml("readCase",{},"Læs sagen")}</span><span class="sb-open">${ml("hideCase",{},"Skjul sagen")}</span></summary><div class="story">${ml("weakStory",{},"Gennemgå de sætninger, du har haft svært ved. Hvert rigtigt svar gør puljen mindre – den skrumper, efterhånden som du øver dig.")}</div></details>`+
+    `<div class="focus">${ml(q.length===1?"poolOne":"pool",{n:q.length},q.length===1?"{n} sætning i puljen":"{n} sætninger i puljen")}</div>`;
   show("play"); renderHUD(); loadQuestion();
 }
 
@@ -988,10 +1003,10 @@ function startCase(n){
   G={mode:"case", caseN:n, c, queue:makeQueue(n), i:0, score:0, streak:0, lives:3, correct:0, total:0};
   $("timer").classList.add("hidden");
   $("caseHead").innerHTML=
-    `<div class="file">SAGSMAPPE #${String(n).padStart(2,"0")} · ${c.cefr}</div>`+
-    `<h2>${c.title}</h2>`+
-    `<details class="storybox"><summary><span class="sb-closed">Læs sagen</span><span class="sb-open">Skjul sagen</span></summary><div class="story">${c.story}</div></details>`+
-    `<div class="focus">Fokus: ${c.focus}</div>`;
+    `<div class="file">${ml("caseFile",{n:String(n).padStart(2,"0"),level:c.cefr},"SAGSMAPPE #{n} · {level}")}</div>`+
+    `<h2>${cl(c,"title")}</h2>`+
+    `<details class="storybox"><summary><span class="sb-closed">${ml("readCase",{},"Læs sagen")}</span><span class="sb-open">${ml("hideCase",{},"Skjul sagen")}</span></summary><div class="story">${cl(c,"story")}</div></details>`+
+    `<div class="focus">${ml("focus",{},"Fokus:")} ${cl(c,"focus")}</div>`;
   show("play"); renderHUD(); loadQuestion();
 }
 
@@ -1009,10 +1024,10 @@ function startFinal(){
   q.sort((a,b)=>rank[a.cefr]-rank[b.cefr]+ (Math.random()-0.5));
   G={mode:"final", caseN:0, c:null, queue:q, i:0, score:0, streak:0, lives:99, correct:0, total:0, time:0};
   $("caseHead").innerHTML=
-    `<div class="file">SÆRLIG SAGSMAPPE · ALLE NIVEAUER</div>`+
-    `<h2>Den afsluttende efterforskning</h2>`+
-    `<details class="storybox"><summary><span class="sb-closed">Læs sagen</span><span class="sb-open">Skjul sagen</span></summary><div class="story">100 blandede udsagn fra alle sagerne. Sværhedsgraden stiger, dine svage punkter dukker oftere op, og uret tikker. Bevis, at du er mesterdetektiven.</div></details>`+
-    `<div class="focus">Tilpasser sig · På tid · A1 → B2</div>`;
+    `<div class="file">${ml("specialFile",{},"SÆRLIG SAGSMAPPE · ALLE NIVEAUER")}</div>`+
+    `<h2>${ml("finalTitle",{},"Den afsluttende efterforskning")}</h2>`+
+    `<details class="storybox"><summary><span class="sb-closed">${ml("readCase",{},"Læs sagen")}</span><span class="sb-open">${ml("hideCase",{},"Skjul sagen")}</span></summary><div class="story">${ml("finalStory",{},"100 blandede udsagn fra alle sagerne. Sværhedsgraden stiger, dine svage punkter dukker oftere op, og uret tikker. Bevis, at du er mesterdetektiven.")}</div></details>`+
+    `<div class="focus">${ml("adaptive",{},"Tilpasser sig · På tid · A1 → B2")}</div>`;
   show("play"); renderHUD(); startTimer(); loadQuestion();
 }
 
@@ -1047,10 +1062,8 @@ function loadQuestion(){
   const tokens=item.da.split(" ");
   cur={item, correct:tokens, placed:[], caseN:item.caseN||G.caseN};
 
-  $("promptLbl").textContent=(G.mode==="final"||G.mode==="weak")
-    ? `▸ UDSAGN ${G.i+1} / ${total}  ·  ${item.cefr}`
-    : `▸ UDSAGN ${G.i+1} / ${total}`;
-  $("enLine").innerHTML=`Sæt sammen på dansk: <b>"${item.en}"</b>`;
+  $("promptLbl").innerHTML=ml("prompt",{i:G.i+1,total},"▸ UDSAGN {i} / {total}")+((G.mode==="final"||G.mode==="weak")?` · ${item.cefr}`:"");
+  $("enLine").innerHTML=ml("assemble",{},"Sæt sammen på dansk:")+` <b lang="en">"${escLocale(item.en)}"</b>`;
 
   // answer slot
   const ans=$("answer"); ans.className="answer empty"; ans.innerHTML="";
@@ -1058,7 +1071,7 @@ function loadQuestion(){
   const pool=$("pool"); pool.innerHTML="";
   shuffle(tokens.map((t,idx)=>({t,idx}))).forEach(o=>{
     const el=document.createElement("button");
-    el.className="tile"; el.textContent=o.t; el.dataset.idx=o.idx;
+    el.className="tile"; el.lang="da"; el.textContent=o.t; el.dataset.idx=o.idx;
     el.onclick=()=>placeTile(el,o);
     pool.appendChild(el);
   });
@@ -1099,7 +1112,7 @@ function placeTile(el,o){
   cur.placed.push(o.t);
   const ans=$("answer"); ans.classList.remove("empty");
   const chip=document.createElement("button");
-  chip.className="tile inans"; chip.textContent=o.t;
+  chip.className="tile inans"; chip.lang="da"; chip.textContent=o.t;
   chip.onclick=()=>{ // return to pool
     if(ans.classList.contains("locked"))return;
     el.classList.remove("used"); el.removeAttribute("tabindex");
@@ -1145,7 +1158,7 @@ $("checkBtn").onclick=()=>{
     G.correct++; G.streak++;
     const pts=10+Math.min(G.streak,5)*2+(G.mode==="final"?5:0);
     G.score+=pts;
-    if(G.streak>1&&G.streak%3===0) flash("x"+G.streak+" i træk!");
+    if(G.streak>1&&G.streak%3===0) flash("combo",{n:G.streak},"x{n} i træk!");
     if(G.mode==="weak"){
       const cn=cur.caseN;
       prog.weak[cn]=(prog.weak[cn]||1)-1;
@@ -1167,20 +1180,20 @@ function showExplain(ok){
   const tipText=G.mode==="weak"?(cur.item.grammarTip||""):(c?c.grammarTip:"");
   const ex=$("explain");
   ex.className="explain show "+(ok?"good":"bad");
-  $("verdict").textContent=ok?"✓ Sagens logik holder!":"✗ Ordstillingen holder ikke.";
+  setMsg($("verdict"),ok?"correct":"incorrect",{},ok?"✓ Sagens logik holder!":"✗ Ordstillingen holder ikke.");
   const solidText=ok&&cur.builtText?cur.builtText:cur.correct.join(" ");
   const solEl=$("sol");
   solEl.innerHTML="";
   const solTextSpan=document.createElement("span");
-  solTextSpan.textContent=solidText;
+  solTextSpan.textContent=solidText;solTextSpan.lang="da";
   solEl.appendChild(solTextSpan);
   solEl.appendChild(speakerBtn(solidText));
-  $("trLine").textContent="“"+cur.item.en+"”";
-  $("why").innerHTML = (ok?"":"<b>Den rigtige rækkefølge står ovenfor.</b> ")+ tipText;
+  $("trLine").textContent="“"+cur.item.en+"”";$("trLine").lang="en";
+  $("why").innerHTML = (ok?"":"<b>"+ml("correctOrder",{},"Den rigtige rækkefølge står ovenfor.")+"</b> ")+(c?cl(c,"grammarTip"):tipText);
   if(G.mode!=="final" && G.mode!=="weak" && G.lives<=0){
-    $("nextBtn").textContent="Se resultatet ▸";
+    setMsg($("nextBtn"),"result",{},"Se resultatet ▸");
   }else{
-    $("nextBtn").textContent = (G.i>=G.queue.length-1)?"Afslut ▸":"Næste ▸";
+    setMsg($("nextBtn"),(G.i>=G.queue.length-1)?"finish":"next",{},(G.i>=G.queue.length-1)?"Afslut ▸":"Næste ▸");
   }
   const nb=$("nextBtn");
   try{ nb.focus({preventScroll:true}); }catch(e){ nb.focus(); }
@@ -1207,15 +1220,15 @@ function finishSession(){
     const remaining=Object.values(prog.weak).filter(v=>v>0).length;
     area.innerHTML=
       `<div class="res-sprites" aria-hidden="true"><span data-sd-sprite="lup" data-scale="6" class="sd-hop"></span></div>`+
-      `<div class="bigstamp" style="color:#d98324;border-color:#d98324;transform:rotate(-3deg)">ØVET</div>`+
-      `<h2>Svage sætninger</h2>`+
-      `<div class="score">${G.correct} sætninger klaret ud af ${G.total}</div>`+
+      `<div class="bigstamp" style="color:#d98324;border-color:#d98324;transform:rotate(-3deg)">${ml("practised",{},"ØVET")}</div>`+
+      `<h2>${ml("weak",{},"Svage sætninger")}</h2>`+
+      `<div class="score">${ml("weakScore",{n:G.correct,total:G.total},"{n} sætninger klaret ud af {total}")}</div>`+
       `<p>${remaining>0
-        ? `Godt arbejde! Der er stadig <b>${remaining} sag${remaining===1?"":"er"}</b> med svage sætninger. Fortsæt med at øve dig!`
-        : `Fremragende! Du har ryddet alle svage sætninger fra puljen.`}</p>`+
+        ? ml(remaining===1?"remainingOne":"remaining",{n:remaining},"Godt arbejde! Der er stadig {n} sag(er) med svage sætninger. Fortsæt med at øve dig!")
+        : ml("weakGone",{},"Fremragende! Du har ryddet alle svage sætninger fra puljen.")}</p>`+
       `<div class="controls" style="margin-top:16px">
-         <button class="btn clear" id="againBtn">Øv igen</button>
-         <button class="btn check" id="mapBtn2" aria-label="Tilbage til sagskort">← TILBAGE</button>
+         <button class="btn clear" id="againBtn">${ml("againWeak",{},"Øv igen")}</button>
+         <button class="btn check" id="mapBtn2" data-od-attr-aria-label="backMap" data-od-da-aria-label="Tilbage til sagskort" aria-label="${escLocale(tr("backMap",{},"Tilbage til sagskort"))}">${ml("back",{},"← TILBAGE")}</button>
        </div>`;
     $("againBtn").onclick=()=>startWeak();
     try{ $("againBtn").focus({preventScroll:true}); }catch(e){}
@@ -1230,15 +1243,15 @@ function finishSession(){
     const next=CASES.find(x=>x.n===G.caseN+1);
     area.innerHTML=
       `<div class="res-sprites" aria-hidden="true">${passed?'<span data-sd-sprite="pokal" data-scale="2"></span>':''}<span data-sd-sprite="lup" data-scale="6" class="${passed?'sd-hop':'sd-wig'}"></span>${passed?'<span data-sd-sprite="stjerne" data-scale="2"></span>':''}</div>`+
-      (passed?`<div class="bigstamp">LØST</div>`:`<div class="bigstamp" style="color:#8a6a30;border-color:#8a6a30;transform:rotate(-4deg)">GENÅBN</div>`)+
-      `<h2>${G.c.title}</h2>`+
-      `<div class="score">${G.correct} / ${G.total} rigtige · ${pct} %</div>`+
+      (passed?`<div class="bigstamp">${ml("solvedStamp",{},"LØST")}</div>`:`<div class="bigstamp" style="color:#8a6a30;border-color:#8a6a30;transform:rotate(-4deg)">${ml("reopen",{},"GENÅBN")}</div>`)+
+      `<h2>${cl(G.c,"title")}</h2>`+
+      `<div class="score">${ml("caseScore",{n:G.correct,total:G.total,pct},"{n} / {total} rigtige · {pct} %")}</div>`+
       `<p>${passed
-        ? (next?`Sagen er afsluttet, detektiv. <b>Sag ${next.n}: ${next.title}</b> er nu låst op.`:`Fremragende – alle sager er løst! Den <b>afsluttende efterforskning</b> venter.`)
-        : `Du løb tør for spor. Du skal have mindst 60 % rigtige (og beholde et liv) for at stemple sagen som <b>løst</b>. Prøv igen – ordene bliver blandet forfra hver gang.`}</p>`+
+        ? (next?`${ml("unlockedNext",{n:next.n},"Sagen er afsluttet, detektiv. Sag {n}:")} <b>${cl(next,"title")}</b> ${ml("nowUnlocked",{},"er nu låst op.")}`:ml("allCases",{},"Fremragende – alle sager er løst! Den afsluttende efterforskning venter."))
+        : ml("fail",{},"Du løb tør for spor. Du skal have mindst 60 % rigtige (og beholde et liv) for at stemple sagen som løst. Prøv igen – ordene bliver blandet forfra hver gang.")}</p>`+
       `<div class="controls" style="margin-top:16px">
-         <button class="btn clear" id="againBtn">Prøv sagen igen</button>
-         <button class="btn check" id="mapBtn2" aria-label="Tilbage til sagskort">← TILBAGE</button>
+         <button class="btn clear" id="againBtn">${ml("againCase",{},"Prøv sagen igen")}</button>
+         <button class="btn check" id="mapBtn2" data-od-attr-aria-label="backMap" data-od-da-aria-label="Tilbage til sagskort" aria-label="${escLocale(tr("backMap",{},"Tilbage til sagskort"))}">${ml("back",{},"← TILBAGE")}</button>
        </div>`;
     $("againBtn").onclick=()=>startCase(G.caseN);
     try{ $("againBtn").focus({preventScroll:true}); }catch(e){}
@@ -1246,16 +1259,16 @@ function finishSession(){
   }else{
     prog.finalBest=Math.max(prog.finalBest,pct); saveP(prog);
     const m=Math.floor(G.time/60),s=G.time%60;
-    const title = pct>=90?"MESTERDETEKTIV":pct>=70?"Skarp efterforsker":pct>=50?"Dygtig opklarer":"Fortsæt efterforskningen";
+    const titleKey=pct>=90?"master":pct>=70?"sharp":pct>=50?"skilled":"continueInvest";const title = pct>=90?"MESTERDETEKTIV":pct>=70?"Skarp efterforsker":pct>=50?"Dygtig opklarer":"Fortsæt efterforskningen";
     area.innerHTML=
       `<div class="res-sprites" aria-hidden="true"><span data-sd-sprite="pokal" data-scale="2"></span><span data-sd-sprite="lup" data-scale="6" class="sd-hop"></span></div>`+
-      `<div class="bigstamp" style="${pct>=90?'':'color:#8a6a30;border-color:#8a6a30'}">${pct>=90?'MESTER':'SAG'}</div>`+
-      `<h2>${title}</h2>`+
+      `<div class="bigstamp" style="${pct>=90?'':'color:#8a6a30;border-color:#8a6a30'}">${ml(pct>=90?"masterStamp":"caseStamp",{},pct>=90?"MESTER":"SAG")}</div>`+
+      `<h2>${ml(titleKey,{},title)}</h2>`+
       `<div class="score">${G.correct} / ${G.total} · ${pct} %</div>`+
-      `<p>Tid: <b>${m}:${String(s).padStart(2,"0")}</b> · Point: <b>${G.score}</b>${pct>=90?"<br>Du har styr på dansk ordstilling fra A1 til B2.":"<br>De punkter, du fejlede, dukker oftere op næste gang."}</p>`+
+      `<p>${ml("time",{},"Tid:")} <b>${m}:${String(s).padStart(2,"0")}</b> · ${ml("pointLabel",{},"Point:")} <b>${G.score}</b><br>${ml(pct>=90?"masterText":"weakNext",{},pct>=90?"Du har styr på dansk ordstilling fra A1 til B2.":"De punkter, du fejlede, dukker oftere op næste gang.")}</p>`+
       `<div class="controls" style="margin-top:16px">
-         <button class="btn clear" id="againBtn">Kør igen</button>
-         <button class="btn check" id="mapBtn2" aria-label="Tilbage til sagskort">← TILBAGE</button>
+         <button class="btn clear" id="againBtn">${ml("againFinal",{},"Kør igen")}</button>
+         <button class="btn check" id="mapBtn2" data-od-attr-aria-label="backMap" data-od-da-aria-label="Tilbage til sagskort" aria-label="${escLocale(tr("backMap",{},"Tilbage til sagskort"))}">${ml("back",{},"← TILBAGE")}</button>
        </div>`;
     $("againBtn").onclick=()=>startFinal();
     try{ $("againBtn").focus({preventScroll:true}); }catch(e){}
@@ -1265,6 +1278,9 @@ function finishSession(){
 
 /* ---------- boot ---------- */
 renderMap();
+function repaint(){paintLocale();const selected=window.Sjovt?.locale?.get()||"da",notice=$("od-locale-unavailable");notice.hidden=selected==="da"||!!localeCatalog[selected]?.messages;notice.lang=selected;notice.textContent=selected==="uk"?"Не вдалося завантажити переклад. Гра відображається данською.":"The translation could not be loaded. The game is shown in Danish.";const ri=rankFor();$("rankBadge").innerHTML=ml("rank",{name:tr("rank"+ri,{},RANKS[ri])},"Rang: {name}");}
+window.addEventListener('sd:localechange',repaint);
+window.addEventListener('DOMContentLoaded',()=>{labelStatic();repaint();});
 Sjovt.watchScreens('#mapScreen, #playScreen');
 </script>
 <section class="sd-about" aria-labelledby="sd-about-h">

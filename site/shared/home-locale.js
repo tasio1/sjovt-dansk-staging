@@ -16,7 +16,7 @@ window.SjovtHomeLocale = {
     "footer": "sjovtdansk.dk – practise a little every day.",
     "scan": "Scan & play →",
     "start": "PRESS START",
-    "notice": "Exercises stay in Danish. Faste makkerpar has English and Ukrainian instructions and explanations; the other games are currently available in Danish only.",
+    "notice": "Exercises remain Danish. All 25 games offer support in English and Ukrainian.",
     "pilot": "English / Ukrainian help",
     "legacy": "Danish-only game",
     "types": {
@@ -71,7 +71,7 @@ window.SjovtHomeLocale = {
     "footer": "sjovtdansk.dk — тренуйтеся потроху щодня.",
     "scan": "Скануйте й грайте →",
     "start": "НАТИСНІТЬ START",
-    "notice": "Завдання залишаються данською. У Faste makkerpar інструкції та пояснення доступні англійською й українською; решта ігор поки що лише данською.",
+    "notice": "Усі 25 ігор мають пояснення англійською й українською. Завдання залишаються данською.",
     "pilot": "Пояснення EN / UK",
     "legacy": "Гра лише данською",
     "types": {

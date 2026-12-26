@@ -175,8 +175,8 @@ html.sd-page .opt:disabled { cursor: default; }
 html.sd-page .opt:disabled:not(.correct):not(.wrong) { --_fg: var(--sd-text-soft); box-shadow: var(--sd-box), 0 8px 0 -4px var(--sd-ink); }
 html.sd-page .opt.correct { background: var(--sd-ok-bg); color: var(--sd-text); animation: none; box-shadow: var(--sd-box-ok), 0 12px 0 -4px var(--sd-ok); }
 html.sd-page .opt.wrong   { background: var(--sd-bad-bg); color: var(--sd-text); animation: none; box-shadow: var(--sd-box-bad), 0 12px 0 -4px var(--sd-bad); }
-html.sd-page .opt.correct::after { content: "  ✓ RIGTIGT"; font-family: var(--sd-font-display); font-size: 14px; color: var(--sd-ok); white-space: nowrap; }
-html.sd-page .opt.wrong::after   { content: "  ✗ FORKERT"; font-family: var(--sd-font-display); font-size: 14px; color: var(--sd-bad); white-space: nowrap; }
+html.sd-page .opt.correct::after { content:var(--sd-caption-ok-check,"  ✓ RIGTIGT"); font-family: var(--sd-font-display); font-size: 14px; color: var(--sd-ok); white-space: nowrap; }
+html.sd-page .opt.wrong::after   { content:var(--sd-caption-bad-cross,"  ✗ FORKERT"); font-family: var(--sd-font-display); font-size: 14px; color: var(--sd-bad); white-space: nowrap; }
 
 /* feedback (never colour-only: icon + text) */
 html.sd-page .feedback { text-align: left; min-height: 0; margin: 16px 4px 0; font-family: var(--sd-font-body); font-weight: 700; font-size: 17px; }
@@ -221,7 +221,7 @@ html.sd-page .match-cell {
 }
 html.sd-page .match-cell:hover { --_bg: var(--sd-cream); color: #101010; }
 html.sd-page .match-cell.sel { --_bg: var(--sd-cream); color: #101010; box-shadow: var(--sd-box-focus), 0 6px 0 -4px var(--sd-ink); }
-html.sd-page .match-cell.sel::after { content: "◀ VALGT"; font-family: var(--sd-font-display); font-size: 13px; display: block; }
+html.sd-page .match-cell.sel::after { content:var(--sd-caption-selected,"◀ VALGT"); font-family: var(--sd-font-display); font-size: 13px; display: block; }
 html.sd-page .match-cell.miss { background: var(--sd-bad-bg); color: var(--sd-text); animation: sd-shake .36s steps(6); box-shadow: var(--sd-box-bad); }
 html.sd-page .match-cell.miss::after { content: "✗"; font-family: var(--sd-font-display); font-size: 18px; color: var(--sd-bad); display: block; }
 html.sd-page .match-cell.gone { opacity: 0; transform: none; pointer-events: none; }
@@ -261,7 +261,7 @@ html.sd-page .ach.un { filter: none; background: var(--sd-cream); color: #101010
 html.sd-page .ach .aico { font-size: 0; min-height: 40px; display: flex; justify-content: center; align-items: center; }
 html.sd-page .ach { min-width: 0; }
 html.sd-page .ach .aname { max-width: 100%; overflow-wrap: anywhere; hyphens: auto; font-family: var(--sd-font-display); font-weight: 700; font-size: clamp(12px, 3.6vw, 15px); text-transform: uppercase; margin-top: 6px; line-height: 1.25; }
-html.sd-page .ach:not(.un) .aname::after { content: " · LÅST"; display: block; font-size: 13px; font-weight: 400; }
+html.sd-page .ach:not(.un) .aname::after { content:var(--sd-caption-locked-dot," · LÅST"); display: block; font-size: 13px; font-weight: 400; }
 html.sd-page .ach.un .aname::after { content: " ✓"; }
 
 /* ------------------------------------------------------------- bottom nav */

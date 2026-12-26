@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="da" data-explainer="en-et,bestemt-form,flertal">
+<html lang="da" data-sd-locale-pilot data-explainer="en-et,bestemt-form,flertal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -340,11 +340,11 @@
         </button>
         <button class="mode-card" data-mode="definite">
           <span class="emblem"><span data-sd-sprite="pin" data-scale="4"></span></span>
-          <span><h3>Bestemt form</h3><p>en bil → <em>bilen</em>, et hus → <em>huset</em></p></span>
+          <span><h3>Bestemt form</h3><p lang="da">en bil → <em>bilen</em>, et hus → <em>huset</em></p></span>
         </button>
         <button class="mode-card" data-mode="plural">
           <span class="emblem"><span data-sd-sprite="kort" data-scale="4"></span></span>
-          <span><h3>Flertal</h3><p>en bil → <em>biler</em>, et hus → <em>huse</em></p></span>
+          <span><h3>Flertal</h3><p lang="da">en bil → <em>biler</em>, et hus → <em>huse</em></p></span>
         </button>
         <button class="mode-card" data-mode="sentence">
           <span class="emblem"><span data-sd-sprite="snak" data-scale="4"></span></span>
@@ -409,33 +409,33 @@
       <div class="prompt">
         <div class="hint" id="hint"></div>
         <div class="word-row">
-          <div class="word" id="word">&nbsp;</div>
+          <div class="word" id="word" lang="da">&nbsp;</div>
           <span id="wordSpeaker"></span>
         </div>
         <div class="translation" id="trans"></div>
       </div>
 
-      <div class="buttons hidden" id="enetButtons">
+      <div class="buttons hidden" id="enetButtons" lang="da">
         <button class="btn-big" id="btnEn">en</button>
         <button class="btn-big" id="btnEt">et</button>
       </div>
 
       <div class="answer-row hidden" id="typeRow">
-        <input type="text" id="answerInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv her...">
+        <input type="text" id="answerInput" lang="da" aria-label="Skriv her..." autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv her...">
         <button id="submitBtn">Svar</button>
       </div>
 
-      <div class="options hidden" id="optionsBox"></div>
+      <div class="options hidden" id="optionsBox" lang="da"></div>
 
       <div class="flash hidden" id="flashCard" role="button" tabindex="0" aria-label="Vend kortet">
         <div class="flash-inner">
-          <div class="flash-face"><span class="tag" id="flashTagF"></span><span class="big" id="flashFront"></span><span id="flashFrontSpeaker"></span><span class="sub" id="flashFrontT"></span></div>
-          <div class="flash-face flash-back"><span class="tag" id="flashTagB"></span><span class="big" id="flashBack"></span><span id="flashBackSpeaker"></span><span class="sub" id="flashBackT"></span></div>
+          <div class="flash-face"><span class="tag" id="flashTagF"></span><span class="big" id="flashFront" lang="da"></span><span id="flashFrontSpeaker"></span><span class="sub" id="flashFrontT"></span></div>
+          <div class="flash-face flash-back"><span class="tag" id="flashTagB"></span><span class="big" id="flashBack" lang="da"></span><span id="flashBackSpeaker"></span><span class="sub" id="flashBackT"></span></div>
         </div>
       </div>
       <div class="flash-tip hidden" id="flashTip">Tryk på kortet for at vende det</div>
 
-      <div class="match-wrap hidden" id="matchBox">
+      <div class="match-wrap hidden" id="matchBox" lang="da">
         <div class="match-col" id="matchLeft"></div>
         <div class="match-col" id="matchRight"></div>
       </div>
@@ -461,6 +461,7 @@
   </div>
 </div>
 
+<script src="locale.js"></script>
 <script>
 /* =====================================================================
    NAVNEORD: w=ubestemt, a=artikel, d=bestemt ental, p=ubestemt flertal
@@ -911,8 +912,8 @@ function speakerBtn(text, cls){
   const b = document.createElement("button");
   b.className = "dc-tts-button " + (cls||"");
   b.type = "button";
-  b.setAttribute("aria-label","Lyt");
-  b.title = "Lyt";
+  b.setAttribute("aria-label",tr("Lyt"));
+  b.title = tr("Lyt");b.lang=localeCode();
   b.addEventListener("click", e=>{ e.stopPropagation(); speak(text); });
   return b;
 }
@@ -932,7 +933,7 @@ function loadProgress(){
 function saveProgress(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(P)); }catch(e){} }
 function resetProgress(){ // US-030: confirmed reset of this game's progress only (key en_et_traener_v1, incl. word streaks "ws")
   let ok=false;
-  try{ ok=window.confirm("Nulstil al fremgang i denne øvelse? Det kan ikke fortrydes."); }catch(e){ ok=false; }
+  try{ ok=window.confirm(tr("Nulstil al fremgang i denne øvelse? Det kan ikke fortrydes.")); }catch(e){ ok=false; }
   if(!ok)return;
   try{ localStorage.removeItem(LS_KEY); }catch(e){}
   P=defaultProgress();
@@ -966,10 +967,10 @@ function refreshWeakCard(){
   const sub=document.getElementById("weakSubtitle");
   if(n===0){
     card.classList.add("weak-disabled");
-    if(sub)sub.textContent="Ingen fejl endnu – bliv ved med at øve!";
+    if(sub)sub.textContent=tr("Ingen fejl endnu – bliv ved med at øve!");
   }else{
     card.classList.remove("weak-disabled");
-    if(sub)sub.textContent=n+" ord at gentræne";
+    if(sub)sub.textContent=tr("{n} ord at gentræne",{n});
   }
 }
 
@@ -1031,6 +1032,71 @@ let mode=null, category=null, style=null;
 let queue=[], idx=0, correct=0, streak=0, bestStreak=0, answered=false, current=null;
 let timer=null, timeLeft=0, speedCorrect=0;
 let matchSel=null, matchDone=0, matchTotal=0, matchBatch=[];
+let selectedQuote=quotes[0], feedbackRender=null, endRender=null, mcAskA=true;
+const staticOriginals=new Map();
+const ENET=typeof ENET_LOCALE==="object"&&ENET_LOCALE?ENET_LOCALE:{static:[],strings:{},notes:{},sent:{},syn:{},opp:{}};
+const ENET_READY=typeof ENET_LOCALE==="object"&&Object.keys(ENET.notes||{}).length===229&&Array.isArray(ENET.static);
+if(ENET_READY)window.Sjovt?.locale?.markReady?.();
+function localeCode(){return ENET_READY&&window.Sjovt&&Sjovt.locale?Sjovt.locale.get():"da";}
+function tr(key,values={}){
+  const pair=ENET.strings[key],loc=localeCode();
+  const str=loc==="da"||!pair?key:pair[loc==="en"?0:1];
+  return str.replace(/\{(\w+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(values,k)?String(values[k]):m);
+}
+function noteOf(item){
+  const pair=item&&ENET.notes[item.w],loc=localeCode();
+  return loc==="da"||!pair?item.note:pair[loc==="en"?0:1];
+}
+function sentenceGloss(item){return localeCode()==="uk"?ENET.sent[item.s]:item.en;}
+function glossLang(){return localeCode()==="uk"?"uk":"en";}
+function localizePrompt(){
+  if(sections.game.classList.contains("hidden"))return;
+  if(style==="mc"){
+    hintEl.textContent=tr(category==="opposites"?"Find modsætningen til:":"Find synonymet til:");
+    if(current)transEl.textContent=glossOf(current,mcAskA?"a":"b");
+  }else if(style==="flash"){
+    hintEl.textContent=tr(category==="opposites"?"Modsætninger – vend kortet":"Synonymer – vend kortet");
+    const tag=tr(category==="opposites"?"modsætning":"synonym");
+    $("flashTagF").textContent=tag;$("flashTagB").textContent=tag;
+    if(queue[idx]){$("flashFrontT").textContent=glossOf(queue[idx],"a");$("flashBackT").textContent=glossOf(queue[idx],"b");}
+  }else if(style==="match") hintEl.textContent=tr(category==="opposites"?"Find ordenes modsætninger":"Find ordenes synonymer");
+  else if(mode==="enet"||mode==="speed"||mode==="weak")hintEl.textContent=tr("Hvilken artikel?");
+  else if(mode==="definite")hintEl.innerHTML=tr("Skriv i <b>bestemt form</b> (ental)");
+  else if(mode==="plural")hintEl.innerHTML=tr("Skriv i <b>flertal</b> (ubestemt)");
+  else if(mode==="sentence"&&current){
+    hintEl.innerHTML=tr('Udfyld: <b>{form}</b> af <em lang="da">{lemma}</em>',{form:tr(current.form),lemma:current.lemma});
+    const gap=wordEl.querySelector(".sd-gap");if(gap){gap.setAttribute("aria-label",tr("mellemrum"));gap.lang=localeCode();}
+  }
+}
+function paintLocale(){
+  const loc=localeCode();
+  document.querySelectorAll(".book,.sd-about,.sd-next").forEach(e=>e.lang=loc);
+  for(const [selector,da,en,uk] of ENET.static){
+    const node=document.querySelector(selector);if(!node)continue;
+    if(!staticOriginals.has(node))staticOriginals.set(node,node.innerHTML);
+    node.innerHTML=loc==="da"?(da||staticOriginals.get(node)):loc==="en"?en:uk;
+  }
+  $("quote").textContent=tr(selectedQuote);
+  const countStr=tr("{n} navneord · 100 modsætninger · 100 synonymer",{n:'<span id="wordCount">'+WORDS.length+'</span>'});
+  document.querySelector(".count-note").innerHTML=countStr;
+  const icon=document.querySelector("[data-label]");if(icon){icon.dataset.label=tr("Ikon");icon.setAttribute("aria-label",tr("Ikon"));}
+  answerInput.placeholder=tr("Skriv her...");answerInput.setAttribute("aria-label",tr("Skriv her..."));
+  flashCard.setAttribute("aria-label",tr("Vend kortet"));document.querySelector(".sd-next").setAttribute("aria-label",tr("Øv videre"));
+  // Shared chrome owns its own locale. Game controls and optional glosses carry their correct language.
+  document.querySelectorAll(".book .dc-tts-button").forEach(b=>{b.title=tr("Lyt");b.setAttribute("aria-label",tr("Lyt"));b.lang=loc;});
+  [transEl,$("flashFrontT"),$("flashBackT")].forEach(e=>e.lang=glossLang());
+  document.querySelector(".sd-about-en a").lang=loc==="uk"?"uk":"en";
+  document.title=tr("En eller et? Øv køn på danske navneord | Sjovt Dansk");
+  refreshWeakCard();
+  if(sections.game.classList.contains("hidden")){scorePill.textContent=tr("Point: ")+"0 / 0";streakPill.textContent=tr("Serie: ")+"0";timerPill.textContent=tr("Tid: ")+"60";}
+  if(!endRender)$("endTitle").textContent=tr("Færdig!");
+  localizePrompt();
+  if(!sections.game.classList.contains("hidden")){updateStats(true);timerPill.textContent=tr("Tid: ")+timeLeft;}
+  nextBtn.textContent=tr(style==="flash"?"Næste kort →":style==="match"?"Nye par →":"Næste →");
+  if(feedbackRender)feedbackRender();
+  if(endRender)endRender();
+}
+
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 // Words that accept two genders carry an optional a2 (second article) and d2 (its definite form), e.g. øl: en/et.
@@ -1060,7 +1126,7 @@ function toMenu(){
   stopTimer();
   category=null;style=null;
   homeBtn.style.display="none";
-  $("quote").textContent=pick(quotes);
+  selectedQuote=pick(quotes);$("quote").textContent=tr(selectedQuote);feedbackRender=null;endRender=null;
   show("menu");
   refreshWeakCard();
 }
@@ -1105,15 +1171,15 @@ function hideAllInputs(){
   enetButtons.classList.add("hidden");typeRow.classList.add("hidden");
   optionsBox.classList.add("hidden");flashCard.classList.add("hidden");
   flashTip.classList.add("hidden");matchBox.classList.add("hidden");
-  nextBtn.style.display="none";nextBtn.textContent="Næste →";
+  nextBtn.style.display="none";nextBtn.textContent=tr("Næste →");feedbackRender=null;endRender=null;
   messageEl.innerHTML="";clearFb();transEl.textContent="";
   setWordSpeaker(null);
 }
 
 function startTimer(){
-  timerPill.textContent="Tid: "+timeLeft;timerPill.classList.remove("low");
+  timerPill.textContent=tr("Tid: ")+timeLeft;timerPill.classList.remove("low");
   timer=setInterval(()=>{
-    timeLeft--;timerPill.textContent="Tid: "+timeLeft;
+    timeLeft--;timerPill.textContent=tr("Tid: ")+timeLeft;
     if(timeLeft<=10)timerPill.classList.add("low");
     if(timeLeft<=0){stopTimer();finishSpeed();}
   },1000);
@@ -1127,18 +1193,18 @@ document.addEventListener("explainer:close",()=>{
   if(!timer&&mode==="speed"&&timeLeft>0&&!sections.game.classList.contains("hidden"))startTimer();
 });
 
-function updateStats(){
-  if(mode==="speed")scorePill.textContent="Rigtige: "+speedCorrect;
-  else if(style==="match"){scorePill.textContent="Par: "+matchDone+" / "+matchTotal;progressEl.style.width=(matchTotal?matchDone/matchTotal*100:0)+"%";}
-  else if(style==="flash"){scorePill.textContent="Kort: "+(idx+1)+" / "+queue.length;progressEl.style.width=((idx+1)/queue.length*100)+"%";}
-  else{scorePill.textContent="Point: "+correct+" / "+queue.length;progressEl.style.width=(idx/queue.length*100)+"%";}
-  streakPill.textContent="Serie: "+streak;
-  if(window.Sjovt){ const sig=scorePill.textContent; if(updateStats._p!==undefined&&updateStats._p!==sig) Sjovt.fx.bump(scorePill); updateStats._p=sig;
-    if(updateStats._s!==undefined&&streak>updateStats._s) Sjovt.fx.bump(streakPill); updateStats._s=streak; }
+function updateStats(localizing=false){
+  if(mode==="speed")scorePill.textContent=tr("Rigtige: ") +speedCorrect;
+  else if(style==="match"){scorePill.textContent=tr("Par: ") +matchDone+" / "+matchTotal;progressEl.style.width=(matchTotal?matchDone/matchTotal*100:0)+"%";}
+  else if(style==="flash"){scorePill.textContent=tr("Kort: ") +(idx+1)+" / "+queue.length;progressEl.style.width=((idx+1)/queue.length*100)+"%";}
+  else{scorePill.textContent=tr("Point: ") +correct+" / "+queue.length;progressEl.style.width=(idx/queue.length*100)+"%";}
+  streakPill.textContent=tr("Serie: ") +streak;
+  if(window.Sjovt){ const sig=scorePill.textContent; if(!localizing&&updateStats._p!==undefined&&updateStats._p!==sig) Sjovt.fx.bump(scorePill); updateStats._p=sig;
+    if(!localizing&&updateStats._s!==undefined&&streak>updateStats._s) Sjovt.fx.bump(streakPill); updateStats._s=streak; }
 }
 
 function showQuestion(){
-  answered=false;messageEl.innerHTML="";messageEl.style.color="";clearFb();nextBtn.style.display="none";transEl.textContent="";
+  answered=false;feedbackRender=null;messageEl.innerHTML="";messageEl.style.color="";clearFb();nextBtn.style.display="none";transEl.textContent="";
   if(mode!=="speed" && idx>=queue.length){finishRound();return;}
 
   let item = mode==="speed" ? pick(filteredWords()) : queue[idx];
@@ -1147,22 +1213,22 @@ function showQuestion(){
   wordEl.classList.remove("is-sentence");
 
   if(mode==="enet"||mode==="speed"||mode==="weak"){
-    hintEl.textContent="Hvilken artikel?";wordEl.textContent=item.w;
+    hintEl.textContent=tr("Hvilken artikel?");wordEl.textContent=item.w;
     btnEn.disabled=false;btnEt.disabled=false;
     setWordSpeaker(null); // article not revealed yet — avoid giving away the answer
   }else if(mode==="definite"){
-    hintEl.innerHTML="Skriv i <b>bestemt form</b> (ental)";
+    hintEl.innerHTML=tr("Skriv i <b>bestemt form</b> (ental)");
     wordEl.innerHTML='<span class="art">'+artLabel(item)+'</span> '+item.w;
     setWordSpeaker(item.a+" "+item.w);
     resetInput();
   }else if(mode==="plural"){
-    hintEl.innerHTML="Skriv i <b>flertal</b> (ubestemt)";
+    hintEl.innerHTML=tr("Skriv i <b>flertal</b> (ubestemt)");
     wordEl.innerHTML='<span class="art">'+artLabel(item)+'</span> '+item.w;
     setWordSpeaker(item.a+" "+item.w);
     resetInput();
   }else if(mode==="sentence"){
-    hintEl.innerHTML="Udfyld: <b>"+item.form+"</b> af <em>"+item.lemma+"</em>";
-    wordEl.innerHTML=item.s.replace("___",'<span class="sd-gap" role="img" aria-label="mellemrum"></span>');
+    hintEl.innerHTML=tr('Udfyld: <b>{form}</b> af <em lang="da">{lemma}</em>',{form:tr(item.form),lemma:item.lemma});
+    wordEl.innerHTML=item.s.replace("___",'<span class="sd-gap" role="img" lang="'+localeCode()+'" aria-label="'+tr("mellemrum")+'"></span>');
     wordEl.classList.add("is-sentence");
     setWordSpeaker(null); // sentence has a gap — speak the full answer sentence once revealed
     resetInput();
@@ -1187,7 +1253,7 @@ function submitTyped(){
   let targets;
   if(mode==="definite"){targets=defTargets(current);target=targets.join(" / ");full=artLabel(current)+" "+current.w+" → "+target;}
   else if(mode==="plural"){target=current.p;full=artLabel(current)+" "+current.w+" → "+current.p;}
-  else{target=current.answer;full=current.answer+(current.en?'  ('+current.en+')':'');}
+  else{target=current.answer;full=current.answer;}
   const ok=(targets||[target]).some(t=>norm(t)===val);
   register(ok,target,full);
   if(window.Sjovt) (ok?Sjovt.fx.correct:Sjovt.fx.wrong)(ok?submitBtn:answerInput);
@@ -1198,17 +1264,15 @@ function setFb(ok){ messageEl.className="sd-fb "+(ok?"sd-fb--ok":"sd-fb--bad"); 
 function clearFb(){ messageEl.className=""; }
 function register(ok,answerTxt,full){
   setFb(ok);
-  if(ok){
-    correct++;if(mode==="speed")speedCorrect++;
-    streak++;bestStreak=Math.max(bestStreak,streak);
-    messageEl.style.color="var(--ok)";
-    if(mode==="speed")messageEl.innerHTML=pick(praise);
-    else messageEl.innerHTML=pick(praise)+" <b>"+(full||answerTxt)+"</b>";
-  }else{
-    streak=0;messageEl.style.color="var(--bad)";
-    const noteHTML=(current&&current.note)?'<small>'+current.note+'</small>':'';
-    messageEl.innerHTML=pick(consol)+" Det rigtige svar: <b>"+(full||answerTxt)+"</b>."+noteHTML;
-  }
+  const label=pick(ok?praise:consol), item=current, playedMode=mode;
+  if(ok){correct++;if(mode==="speed")speedCorrect++;streak++;bestStreak=Math.max(bestStreak,streak);messageEl.style.color="var(--ok)";}
+  else{streak=0;messageEl.style.color="var(--bad)";}
+  feedbackRender=()=>{
+    const answer='<b lang="da">'+(full||answerTxt)+'</b>'+(playedMode==="sentence"&&item.en?' <span lang="'+glossLang()+'">('+sentenceGloss(item)+')</span>':'');
+    if(ok)messageEl.innerHTML=tr(label)+(playedMode==="speed"?'':' '+answer);
+    else messageEl.innerHTML=tr(label)+" "+tr("Det rigtige svar:")+" "+answer+"."+(item&&item.note?'<small>'+noteOf(item)+'</small>':'');
+  };
+  feedbackRender();
   recordAnswer(itemKeyFor(mode,current), ok, mode!=="sentence"&&current?current.w:null);
   updateStats();
 }
@@ -1216,6 +1280,10 @@ function register(ok,answerTxt,full){
 /* ===================== OPPOSITES / SYNONYMS ===================== */
 function pairData(){return category==="opposites"?OPPOSITES:SYNONYMS;}
 function glossOf(p,which){ // english gloss
+  if(localeCode()==="uk"){
+    const k=p.a+"|"+p.b;
+    return category==="synonyms"?ENET.syn[k]:ENET.opp[k][which==="a"?0:1];
+  }
   if(category==="synonyms")return p.t;
   return which==="a"?p.ta:p.tb;
 }
@@ -1241,15 +1309,15 @@ function initMC(){
   updateStats();mcQuestion();
 }
 function mcQuestion(){
-  answered=false;messageEl.innerHTML="";clearFb();transEl.textContent="";nextBtn.style.display="none";
+  answered=false;feedbackRender=null;messageEl.innerHTML="";clearFb();transEl.textContent="";nextBtn.style.display="none";
   if(idx>=queue.length){finishRound();return;}
   const p=queue[idx];current=p;
   // randomly ask for partner of a or b
-  const askA=Math.random()<0.5;
+  const askA=Math.random()<0.5;mcAskA=askA;
   const promptWord=askA?p.a:p.b;
   const answer=askA?p.b:p.a;
   current._ans=answer;
-  hintEl.textContent=category==="opposites"?"Find modsætningen til:":"Find synonymet til:";
+  hintEl.textContent=tr(category==="opposites"?"Find modsætningen til:":"Find synonymet til:");
   wordEl.textContent=promptWord;
   wordEl.classList.remove("is-sentence");
   setWordSpeaker(promptWord);
@@ -1281,11 +1349,14 @@ function mcAnswer(btn,chosen){
   });
   const p=current; setFb(ok);
   if(window.Sjovt) (ok?Sjovt.fx.correct:Sjovt.fx.wrong)(btn);
-  if(ok){correct++;streak++;bestStreak=Math.max(bestStreak,streak);messageEl.style.color="var(--ok)";messageEl.innerHTML=pick(praise);}
-  else{streak=0;messageEl.style.color="var(--bad)";messageEl.innerHTML=pick(consol);}
-  // show full pair + translations
-  const gloss=category==="opposites"?(p.ta+" ↔ "+p.tb):p.t;
-  messageEl.innerHTML+='<small><b>'+p.a+'</b> '+(category==="opposites"?"↔":"=")+' <b>'+p.b+'</b> · '+gloss+'</small>';
+  if(ok){correct++;streak++;bestStreak=Math.max(bestStreak,streak);messageEl.style.color="var(--ok)";}
+  else{streak=0;messageEl.style.color="var(--bad)";}
+  const label=pick(ok?praise:consol);
+  feedbackRender=()=>{
+    const gloss=category==="opposites"?(glossOf(p,"a")+" ↔ "+glossOf(p,"b")):glossOf(p,"a");
+    messageEl.innerHTML=tr(label)+'<small><b lang="da">'+p.a+'</b> '+(category==="opposites"?"↔":"=")+' <b lang="da">'+p.b+'</b> · <span lang="'+glossLang()+'">'+gloss+'</span></small>';
+  };
+  feedbackRender();
   recordAnswer(itemKeyFor(null,p), ok);
   idx++;updateStats();nextBtn.style.display="block";
 }
@@ -1293,18 +1364,18 @@ function mcAnswer(btn,chosen){
 /* --- Flashcards --- */
 function initFlash(){
   flashCard.classList.remove("hidden");flashTip.classList.remove("hidden");
-  hintEl.textContent=category==="opposites"?"Modsætninger – vend kortet":"Synonymer – vend kortet";
+  hintEl.textContent=tr(category==="opposites"?"Modsætninger – vend kortet":"Synonymer – vend kortet");
   wordEl.textContent="";transEl.textContent="";
   flashCard.onclick=()=>flashCard.classList.toggle("flipped");
   flashCard.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();flashCard.classList.toggle("flipped");}};
   updateStats();flashShow();
-  nextBtn.style.display="block";nextBtn.textContent="Næste kort →";
+  nextBtn.style.display="block";nextBtn.textContent=tr("Næste kort →");
 }
 function flashShow(){
   if(idx>=queue.length){finishRound();return;}
   const p=queue[idx];
   flashCard.classList.remove("flipped");
-  const conj=category==="opposites"?"modsætning":"synonym";
+  const conj=tr(category==="opposites"?"modsætning":"synonym");
   $("flashTagF").textContent=conj;$("flashTagB").textContent=conj;
   $("flashFront").textContent=p.a;$("flashFrontT").textContent=glossOf(p,"a");
   $("flashBack").textContent=p.b;$("flashBackT").textContent=glossOf(p,"b");
@@ -1316,7 +1387,7 @@ function flashShow(){
 /* --- Matching --- */
 function initMatch(){
   matchBox.classList.remove("hidden");
-  hintEl.textContent=category==="opposites"?"Find ordenes modsætninger":"Find ordenes synonymer";
+  hintEl.textContent=tr(category==="opposites"?"Find ordenes modsætninger":"Find ordenes synonymer");
   wordEl.textContent="";transEl.textContent="";
   nextBtn.style.display="none";
   matchDone=0;matchSel=null;
@@ -1361,8 +1432,8 @@ function matchClick(tile){
     streak++;bestStreak=Math.max(bestStreak,streak);updateStats();
     if(window.Sjovt) Sjovt.fx.correct(tile);
     if(matchDone>=matchTotal){
-      setFb(true);messageEl.style.color="var(--ok)";messageEl.innerHTML=pick(praise)+" Alle par fundet!";
-      nextBtn.style.display="block";nextBtn.textContent="Nye par →";
+      setFb(true);messageEl.style.color="var(--ok)";const label=pick(praise);feedbackRender=()=>{messageEl.innerHTML=tr(label)+" "+tr("Alle par fundet!");};feedbackRender();
+      nextBtn.style.display="block";nextBtn.textContent=tr("Nye par →");
     }
   }else{
     streak=0;updateStats();
@@ -1376,7 +1447,7 @@ function matchClick(tile){
 /* ===================== NEXT BUTTON ===================== */
 nextBtn.addEventListener("click",()=>{
   if(style==="flash"){idx++;flashShow();}
-  else if(style==="match"){messageEl.innerHTML="";clearFb();nextBtn.style.display="none";buildMatchBatch();}
+  else if(style==="match"){feedbackRender=null;messageEl.innerHTML="";clearFb();nextBtn.style.display="none";buildMatchBatch();}
   else if(style==="mc"){mcQuestion();}
   else{showQuestion();}
 });
@@ -1385,7 +1456,7 @@ nextBtn.addEventListener("click",()=>{
 function finishRound(){
   stopTimer();
   if(style==="flash"){
-    showEnd(null,"Du gennemgik alle "+queue.length+" kort","Godt studeret!",false,true);return;
+    showEnd(null,()=>tr("Du gennemgik alle {n} kort",{n:queue.length}),()=>tr("Godt studeret!"),false,true);return;
   }
   const total=queue.length, pct=Math.round(correct/total*100);
   if(mode==="weak"){
@@ -1395,20 +1466,19 @@ function finishRound(){
       return isCleared(noun)||(keys.length>0&&keys.every(k=>P.perItem[k].c>=P.perItem[k].t));
     }).length;
     refreshWeakCard();
-    showEnd(pct,correct+" / "+total+" rigtige",
-      "Ryddet: "+cleared+" / "+total+" svage ord · Serie: "+bestStreak);
+    showEnd(pct,()=>tr("{c} / {n} rigtige",{c:correct,n:total}),
+      ()=>tr("Ryddet: {c} / {n} svage ord · Serie: {s}",{c:cleared,n:total,s:bestStreak}));
     return;
   }
-  showEnd(pct,correct+" / "+total+" rigtige","Bedste serie: "+bestStreak);
+  showEnd(pct,()=>tr("{c} / {n} rigtige",{c:correct,n:total}),()=>tr("Bedste serie: {s}",{s:bestStreak}));
 }
 function finishSpeed(){
   answered=true;btnEn.disabled=true;btnEt.disabled=true;
-  showEnd(null,speedCorrect+" rigtige på "+SPEED_TIME+" sek.","Bedste serie: "+bestStreak,true);
+  showEnd(null,()=>tr("{c} rigtige på {n} sek.",{c:speedCorrect,n:SPEED_TIME}),()=>tr("Bedste serie: {s}",{s:bestStreak}),true);
 }
 function showEnd(pct,line,sub,isSpeed,isFlash){
   show("end");
-  $("endLine").textContent=line;
-  let emoji="stjerne",title="Vidunderligt!",grade=sub;
+  let emoji="stjerne",title="Vidunderligt!";
   if(isFlash){emoji="stjerne";title="Færdig med kortene!";}
   else if(isSpeed){
     if(speedCorrect>=25){emoji="terning";title="Hurtigere end Kaninen!";}
@@ -1419,12 +1489,12 @@ function showEnd(pct,line,sub,isSpeed,isFlash){
     else if(pct>=70){emoji="stjerne";title="Vidunderligt!";}
     else if(pct>=50){emoji="terning";title="Godt på vej!";}
     else{emoji="terning";title="Øvelse gør mester!";}
-    grade=pct+"% rigtige · "+sub;
+
   }
   const ee=$("endEmoji");ee.innerHTML="";
   if(window.Sjovt){ee.appendChild(Sjovt.sprite(emoji,{scale:7,cls:"sd-bob"}));
     if(isFlash||(isSpeed?speedCorrect>=15:pct>=70)) Sjovt.fx.celebrate();}
-  $("endTitle").textContent=title;$("endGrade").textContent=grade;
+  endRender=()=>{ $("endLine").textContent=line();$("endTitle").textContent=tr(title);$("endGrade").textContent=isSpeed||isFlash?sub():tr("{p}% rigtige · {s}",{p:pct,s:sub()});};endRender();
 }
 
 /* ===================== EVENTS ===================== */
@@ -1434,6 +1504,7 @@ submitBtn.addEventListener("click",submitTyped);
 answerInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.stopPropagation();submitTyped();}});
 $("resetBtn").addEventListener("click",resetProgress);
 document.addEventListener("keydown",e=>{
+  if(e.defaultPrevented||e.target?.closest?.(".sd-flags,.sd-drawer,.xpm,.xpm-btn,.sd-menu-btn"))return;
   if(sections.game.classList.contains("hidden"))return;
   if(!answered&&style==="mc"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[1-9]$/.test(e.key)){ // US-047: number keys pick the nth option
     const o=optionsBox.children[Number(e.key)-1];
@@ -1448,6 +1519,8 @@ document.addEventListener("keydown",e=>{
 
 if(window.Sjovt) Sjovt.watchScreens("#menu,#submenu,#game,#end");
 toMenu();
+window.addEventListener("sd:localechange",paintLocale);
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",paintLocale,{once:true});else paintLocale();
 </script>
 <section class="sd-about" aria-labelledby="sd-about-h">
   <h2 id="sd-about-h">En eller et? Øv kønnet på danske navneord</h2>

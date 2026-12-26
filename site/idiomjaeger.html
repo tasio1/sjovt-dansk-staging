@@ -348,6 +348,8 @@ label.flt{display:flex;flex-direction:column;gap:3px;font-size:.78rem;font-weigh
 </style>
 <link rel="stylesheet" href="shared/sjovt.css">
 <script src="shared/sjovt.js"></script>
+<script src="shared/locales/idiom-data.js"></script>
+<script src="shared/locales/idiom-ui.js"></script>
 <link rel="stylesheet" href="shared/themes/idiomjaeger.css">
 <link rel="stylesheet" href="shared/tts-button.css">
 <link rel="stylesheet" href="shared/sd-extras.css">
@@ -357,11 +359,12 @@ label.flt{display:flex;flex-direction:column;gap:3px;font-size:.78rem;font-weigh
 <nav class="sd-bar" aria-label="Sjovt Dansk" data-sd-static><a class="sd-bar-home" href="index.html">← MENU</a></nav>
 <div class="wrap">
   <header class="app">
-    <h1><span class="compass" data-sd-sprite="kiste" data-scale="5" aria-hidden="true"></span> Idiomjæger</h1>
-    <p>Den danske idiom-skattejagt · A2 → C1</p>
+    <h1><span class="compass" data-sd-sprite="kiste" data-scale="5" aria-hidden="true"></span> <span data-ij-copy="Idiomjæger">Idiomjæger</span></h1>
+    <p data-ij-copy="Den danske idiom-skattejagt · A2 → C1">Den danske idiom-skattejagt · A2 → C1</p>
   </header>
   <div id="app"></div>
-  <div class="foot">Fremgang gemmes automatisk på din enhed.</div>
+  <div class="foot" data-ij-copy="Fremgang gemmes automatisk på din enhed.">Fremgang gemmes automatisk på din enhed.</div>
+  <p id="ij-locale-warning" role="status" hidden></p>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -656,9 +659,17 @@ function pix(n,sc){return window.Sjovt?Sjovt.spriteSVG(n,sc||2):'';}
 const MOTIVATE=["Flot fundet!","Skat fundet!","Idiom afsløret!","Fremragende arbejde!","Modersmålsniveau!","Bliv ved med at jage!","Stort fund!"];
 function motivate(){return MOTIVATE[Math.floor(Math.random()*MOTIVATE.length)];}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function ijT(s){return window.IdiomLocale?.t(s)??s;}
+function ijCode(){return window.IdiomLocale?.code()??'da';}
+function ij(s){return '<span data-ij-copy="'+esc(s)+'" lang="'+ijCode()+'">'+esc(ijT(s))+'</span>';}
+function ijMark(node,source){if(window.IdiomLocale)window.IdiomLocale.mark(node,source);else{node.dataset.ijCopy=source;node.textContent=source;node.lang='da';}}
+function ijAttr(name,s){return 'data-ij-'+name+'="'+esc(s)+'" '+(name==='aria'?'aria-label':'placeholder')+'="'+esc(ijT(s))+'"';}
+function ijEntry(d,f,cls=''){const value=window.IdiomLocale?.field(d,f)??{text:d[f],lang:'en'};return '<span'+(cls?' class="'+esc(cls)+'"':'')+' data-ij-entry="'+esc(d.id+'|'+f)+'" lang="'+value.lang+'"'+(f==='t'&&ijCode()==='da'?' hidden':'')+'>'+esc((f==='t'?'→ ':'')+value.text)+'</span>';}
+function ijOpt(key,label,selected){return '<option value="'+esc(key)+'"'+(selected?' selected':'')+' data-ij-copy="'+esc(label)+'">'+esc(ijT(label))+'</option>';}
+function paintIdiom(){if(window.IdiomLocale)window.IdiomLocale.paint(document,DATA_BY_ID);const w=document.getElementById('ij-locale-warning');if(!w)return;const complete=window.IdiomLocale?.complete?.(DATA_BY_ID);const requested=window.Sjovt?.locale?.get()||'da';w.hidden=!!complete;const fallback='Nogle forklaringer mangler. Spillet kan stadig spilles på dansk og med de oprindelige engelske betydninger.';const msg=window.IdiomLocale?.t(fallback)??(requested==='uk'?'Деякі переклади недоступні. Оригінальні данські завдання й англійські значення залишаються доступними.':requested==='en'?'Some support translations are unavailable. Original Danish exercises and English meanings remain available.':fallback);if(!complete){if(w.textContent!==msg)w.textContent=msg;w.lang=requested;}}
 function lvlBadge(l){return`<span class="lvl-badge sd-badge sd-badge--panel lvl-${l}">${l}</span>`;}
-function gapHTML(t){return esc(t).replace(/_____/g,'<span class="sd-gap" role="img" aria-label="mellemrum"></span>');}
-function catTag(c){return`<span class="tag cat">${esc(catDa(c))}</span>`;}
+function gapHTML(t){return esc(t).replace(/_____/g,'<span class="sd-gap" role="img" '+ijAttr('aria','mellemrum')+'></span>');}
+function catTag(c){return`<span class="tag cat">${ij(catDa(c))}</span>`;}
 
 /* ============================================================
    SPEECH SYNTHESIS (Danish)
@@ -695,17 +706,17 @@ function speak(text){
 function speakerBtn(text,cls){
   const id='spk'+(_spkSeq++);
   _spkMap[id]=text;
-  return `<button type="button" class="dc-tts-button${cls==='sm'?' dc-tts-button--sm':''}" data-spk="${id}" aria-label="Lyt" onclick="event.stopPropagation();speak(_spkMap['${id}'])"></button>`;
+  return `<button type="button" class="dc-tts-button${cls==='sm'?' dc-tts-button--sm':''}" data-spk="${id}" ${ijAttr('aria','Lyt')} onclick="event.stopPropagation();speak(_spkMap['${id}'])"></button>`;
 }
 let _spkSeq=0;
 let _spkMap={};
 
 let toastT;
-function toast(msg){const t=document.getElementById('toast');t.innerHTML=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
+function toast(msg){const t=document.getElementById('toast');ijMark(t,msg);t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
 function burst(x,y,colors){colors=colors||['#f0c14b','#c8941f','#3f8f4a','#fff'];for(let i=0;i<14;i++){const p=document.createElement('div');p.className='particle';const ang=Math.random()*Math.PI*2,dist=40+Math.random()*70;p.style.cssText=`left:${x}px;top:${y}px;background:${colors[i%colors.length]};--dx:${Math.cos(ang)*dist}px;--dy:${Math.sin(ang)*dist}px`;document.body.appendChild(p);p.addEventListener('animationend',()=>p.remove());}}
 function burstAt(el){if(!el)return;const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);}
 
-function topbar(extra,noBack){return`<div class="topbar">${noBack?'':'<button class="btn small ghost" onclick="goMenu()">← TILBAGE</button>'}<div class="coins"${noBack?' style="margin-left:auto"':''}><span data-sd-sprite="stjerne" data-scale="2" aria-hidden="true"></span> <span id="coinNum">${S.coins}</span> guld</div></div>${extra||''}`;}
+function topbar(extra,noBack){return`<div class="topbar">${noBack?'':'<button class="btn small ghost" onclick="goMenu()">'+ij('← TILBAGE')+'</button>'}<div class="coins"${noBack?' style="margin-left:auto"':''}><span data-sd-sprite="stjerne" data-scale="2" aria-hidden="true"></span> <span id="coinNum">${S.coins}</span> ${ij('guld')}</div></div>${extra||''}`;}
 
 /* ============================================================
    ACHIEVEMENTS
@@ -732,20 +743,20 @@ function renderMenu(){
   app.innerHTML=`
   <div class="panel">
     ${topbar('',true)}
-    <h2 class="section-title">Vælg din jagt</h2>
-    <div class="progress-line">Mestrede skatte: <b>${masteredCount()}</b> / ${DATA.length} · Nøjagtighed: <b>${accuracy()}%</b> · Serie: <b>${S.streak}</b> <span class="ij-streak">${pix('molle',2)}</span></div>
+    <h2 class="section-title">${ij('Vælg din jagt')}</h2>
+    <div class="progress-line">${ij('Mestrede skatte:')} <b>${masteredCount()}</b> / ${DATA.length} · ${ij('Nøjagtighed:')} <b>${accuracy()}%</b> · ${ij('Serie:')} <b>${S.streak}</b> <span class="ij-streak">${pix('molle',2)}</span></div>
     <div class="row mb" style="gap:10px">
-      <label class="flt">Niveau<select class="sd-select" id="fPlayLvl" onchange="setPlayLevel(this.value)">${['all',...LEVELS].map(l=>`<option value="${l}" ${PLAY_LVL===l?'selected':''}>${l==='all'?'Alle niveauer':l}</option>`).join('')}</select></label>
+      <label class="flt">${ij('Niveau')}<select class="sd-select" id="fPlayLvl" onchange="setPlayLevel(this.value)">${['all',...LEVELS].map(l=>ijOpt(l,l==='all'?'Alle niveauer':l,PLAY_LVL===l)).join('')}</select></label>
     </div>
     <div class="menu-grid">
-      <button class="btn primary" onclick="renderLearn()"><span class="ico" data-sd-sprite="kort" data-scale="4" aria-hidden="true"></span>Lærings-tilstand<span class="sub">Bladr og studér</span></button>
-      <button class="btn" onclick="renderPractice()"><span class="ico" data-sd-sprite="terning" data-scale="4" aria-hidden="true"></span>Øve-tilstand<span class="sub">Bland alle spiltyper</span></button>
-      <button class="btn" onclick="renderGames()"><span class="ico" data-sd-sprite="tandhjul" data-scale="4" aria-hidden="true"></span>Spil<span class="sub">13 spiltyper</span></button>
-      <button class="btn" onclick="startWeak()"><span class="ico" data-sd-sprite="lup" data-scale="4" aria-hidden="true"></span>Svage Idiomer<span class="sub">${weakIdioms().length} til repetition</span></button>
-      <button class="btn" onclick="renderStats()"><span class="ico" data-sd-sprite="pokal" data-scale="2" aria-hidden="true"></span>Statistik<span class="sub">Din fremgang</span></button>
-      <button class="btn" onclick="renderDict()"><span class="ico" data-sd-sprite="kiste" data-scale="4" aria-hidden="true"></span>Idiom-ordbog<span class="sub">Alle ${DATA.length} idiomer</span></button>
+      <button class="btn primary" onclick="renderLearn()"><span class="ico" data-sd-sprite="kort" data-scale="4" aria-hidden="true"></span>${ij('Lærings-tilstand')}<span class="sub">${ij('Bladr og studér')}</span></button>
+      <button class="btn" onclick="renderPractice()"><span class="ico" data-sd-sprite="terning" data-scale="4" aria-hidden="true"></span>${ij('Øve-tilstand')}<span class="sub">${ij('Bland alle spiltyper')}</span></button>
+      <button class="btn" onclick="renderGames()"><span class="ico" data-sd-sprite="tandhjul" data-scale="4" aria-hidden="true"></span>${ij('Spil')}<span class="sub">${ij('13 spiltyper')}</span></button>
+      <button class="btn" onclick="startWeak()"><span class="ico" data-sd-sprite="lup" data-scale="4" aria-hidden="true"></span>${ij('Svage Idiomer')}<span class="sub">${ij(weakIdioms().length+' til repetition')}</span></button>
+      <button class="btn" onclick="renderStats()"><span class="ico" data-sd-sprite="pokal" data-scale="2" aria-hidden="true"></span>${ij('Statistik')}<span class="sub">${ij('Din fremgang')}</span></button>
+      <button class="btn" onclick="renderDict()"><span class="ico" data-sd-sprite="kiste" data-scale="4" aria-hidden="true"></span>${ij('Idiom-ordbog')}<span class="sub">${ij('Alle '+DATA.length+' idiomer')}</span></button>
     </div>
-    <div class="center mt"><button class="btn small ghost" onclick="renderAch()">Badges (${S.ach.length}/${ACHS.length})</button></div>
+    <div class="center mt"><button class="btn small ghost" onclick="renderAch()">${ij('Badges ('+S.ach.length+'/'+ACHS.length+')')}</button></div>
   </div>`;
 }
 
@@ -759,15 +770,15 @@ function levelPool(){return PLAY_LVL==='all'?DATA:DATA.filter(d=>d.l===PLAY_LVL)
 function setPlayLevel(v){PLAY_LVL=v;renderMenu();}
 function filterControls(onChange){
   return`<div class="row mb" style="gap:10px">
-    <label class="flt">Kategori<select class="sd-select" id="fCat">${['all',...CATS].map(c=>`<option value="${c}" ${FILT.cat===c?'selected':''}>${c==='all'?'Alle':catDa(c)}</option>`).join('')}</select></label>
-    <label class="flt">Niveau<select class="sd-select" id="fLvl">${['all','A2','B1','B2','C1'].map(l=>`<option value="${l}" ${FILT.lvl===l?'selected':''}>${l==='all'?'Alle':l}</option>`).join('')}</select></label>
-    <label class="flt">Status<select class="sd-select" id="fMast">
-      <option value="all" ${FILT.mast==='all'?'selected':''}>Alle</option>
-      <option value="yes" ${FILT.mast==='yes'?'selected':''}>Mestrede</option>
-      <option value="no" ${FILT.mast==='no'?'selected':''}>Ikke mestrede</option>
+    <label class="flt">${ij('Kategori')}<select class="sd-select" id="fCat">${['all',...CATS].map(c=>ijOpt(c,c==='all'?'Alle':catDa(c),FILT.cat===c)).join('')}</select></label>
+    <label class="flt">${ij('Niveau')}<select class="sd-select" id="fLvl">${['all','A2','B1','B2','C1'].map(l=>ijOpt(l,l==='all'?'Alle':l,FILT.lvl===l)).join('')}</select></label>
+    <label class="flt">${ij('Status')}<select class="sd-select" id="fMast">
+      ${ijOpt('all','Alle',FILT.mast==='all')}
+      ${ijOpt('yes','Mestrede',FILT.mast==='yes')}
+      ${ijOpt('no','Ikke mestrede',FILT.mast==='no')}
     </select></label>
   </div>
-  <input type="text" id="fQ" placeholder="Søg efter idiom eller betydning …" value="${esc(FILT.q)}" style="width:100%;margin-bottom:10px">`;
+  <input type="text" id="fQ" ${ijAttr('placeholder','Søg efter idiom eller betydning …')} value="${esc(FILT.q)}" style="width:100%;margin-bottom:10px">`;
 }
 function bindFilters(cb){
   ['fCat','fLvl','fMast'].forEach(idn=>{const el=document.getElementById(idn);if(el)el.onchange=()=>{FILT.cat=document.getElementById('fCat').value;FILT.lvl=document.getElementById('fLvl').value;FILT.mast=document.getElementById('fMast').value;cb();};});
@@ -779,7 +790,7 @@ function applyFilter(){
     if(FILT.lvl!=='all'&&d.l!==FILT.lvl)return false;
     if(FILT.mast==='yes'&&!isMastered(d.id))return false;
     if(FILT.mast==='no'&&isMastered(d.id))return false;
-    if(FILT.q){const s=FILT.q.toLowerCase();if(!(d.d.toLowerCase().includes(s)||d.m.toLowerCase().includes(s)))return false;}
+    if(FILT.q){const s=FILT.q.toLowerCase();if(!([d.d,d.m,window.IdiomSupportData?.[d.id]?.da?.m,window.IdiomSupportData?.[d.id]?.uk?.m].some(v=>typeof v==='string'&&v.toLowerCase().includes(s))))return false;}
     return true;
   });
 }
@@ -793,21 +804,21 @@ function idiomCardHTML(d,full){
   return`<div class="idiom-card">
     <h3>${isMastered(d.id)?'<span class="mastered-dot">★</span> ':''}${esc(d.d)}${speakerBtn(d.d,'sm')}</h3>
     <div>${catTag(d.c)} ${lvlBadge(d.l)}</div>
-    <div class="meaning">${esc(d.m)}</div>
-    <div style="font-size:.88rem">${esc(d.x)}</div>
+    <div class="meaning">${ijEntry(d,'m')}</div>
+    <div style="font-size:.88rem">${ijEntry(d,'x')}</div>
     <div class="ex">"${esc(d.e)}"${speakerBtn(d.e,'sm')}</div>
-    <div class="tr">→ ${esc(d.t)}</div>
-    ${full&&rel.length?`<div class="related"><b>Beslægtede:</b> ${rel.map(r=>esc(r.d)).join(' · ')}</div>`:''}
+    <div class="tr">${ijEntry(d,'t')}</div>
+    ${full&&rel.length?`<div class="related"><b>${ij('Beslægtede:')}</b> ${rel.map(r=>esc(r.d)).join(' · ')}</div>`:''}
   </div>`;
 }
 function renderLearn(){
-  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">Lærings-tilstand</h2>${filterControls()}<div id="learnList" class="list"></div></div>`;
-  const draw=()=>{const r=applyFilter();document.getElementById('learnList').innerHTML=r.length?r.map(d=>idiomCardHTML(d,true)).join(''):'<div class="empty">Ingen idiomer matcher filteret.</div>';};
+  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">${ij('Lærings-tilstand')}</h2>${filterControls()}<div id="learnList" class="list"></div></div>`;
+  const draw=()=>{const r=applyFilter();document.getElementById('learnList').innerHTML=r.length?r.map(d=>idiomCardHTML(d,true)).join(''):'<div class="empty">'+ij('Ingen idiomer matcher filteret.')+'</div>';};
   bindFilters(draw);draw();
 }
 function renderDict(){
-  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">Idiom-ordbog</h2>${filterControls()}<div class="progress-line" id="dictCount"></div><div id="dictList" class="list"></div></div>`;
-  const draw=()=>{const r=applyFilter();document.getElementById('dictCount').textContent=`${r.length} idiomer`;document.getElementById('dictList').innerHTML=r.length?r.map(d=>idiomCardHTML(d,true)).join(''):'<div class="empty">Ingen idiomer matcher filteret.</div>';};
+  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">${ij('Idiom-ordbog')}</h2>${filterControls()}<div class="progress-line" id="dictCount"></div><div id="dictList" class="list"></div></div>`;
+  const draw=()=>{const r=applyFilter();ijMark(document.getElementById('dictCount'),r.length+' idiomer');document.getElementById('dictList').innerHTML=r.length?r.map(d=>idiomCardHTML(d,true)).join(''):'<div class="empty">'+ij('Ingen idiomer matcher filteret.')+'</div>';};
   bindFilters(draw);draw();
 }
 
@@ -830,14 +841,14 @@ const GAMES=[
   {id:'mixed',t:'Blandet repetition',d:'Tilfældigt fra alt'},
 ];
 function renderGames(){
-  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">Spil — 13 jagter</h2><div class="menu-grid">
-  ${GAMES.map(g=>`<button class="btn" onclick="launchGame('${g.id}')">${g.t}<span class="sub">${g.d}</span></button>`).join('')}
+  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">${ij('Spil — 13 jagter')}</h2><div class="menu-grid">
+  ${GAMES.map(g=>`<button class="btn" onclick="launchGame('${g.id}')">${ij(g.t)}<span class="sub">${ij(g.d)}</span></button>`).join('')}
   </div></div>`;
 }
 function renderPractice(){
-  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">Øve-tilstand</h2>
-  <p class="center" style="font-size:.95rem">En blandet runde med intervalrepetition – svage idiomer dukker oftere op. 12 spørgsmål på tværs af spiltyper.</p>
-  <div class="center mt"><button class="btn primary" onclick="startPractice()">Start øvelse</button></div></div>`;
+  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">${ij('Øve-tilstand')}</h2>
+  <p class="center" style="font-size:.95rem">${ij('En blandet runde med intervalrepetition – svage idiomer dukker oftere op. 12 spørgsmål på tværs af spiltyper.')}</p>
+  <div class="center mt"><button class="btn primary" onclick="startPractice()">${ij('Start øvelse')}</button></div></div>`;
 }
 
 /* ============================================================
@@ -847,10 +858,10 @@ function mcq(correctText,distractors){
   const opts=shuffle([{text:correctText,correct:true},...distractors.map(x=>({text:x,correct:false}))]);
   return opts;
 }
-function bIdiomMeaning(d){return{id:d.id,promptHTML:`<div>${esc(d.d)}${speakerBtn(d.d)}<span class="q-sub">Hvad betyder idiomet?</span></div>`,options:mcq(d.m,otherMeanings(d,null,3))};}
-function bMeaningIdiom(d){return{id:d.id,promptHTML:`<div>"${esc(d.m)}"<span class="q-sub">Hvilket idiom passer?</span></div>`,options:mcq(d.d,otherIdioms(d,null,3))};}
-function bExampleDetective(d){return{id:d.id,promptHTML:`<div style="font-size:1.05rem">"${esc(d.e)}"${speakerBtn(d.e)}<span class="q-sub">Hvad betyder idiomet i sætningen?</span></div>`,options:mcq(d.m,otherMeanings(d,null,3))};}
-function bContext(d){return{id:d.id,promptHTML:`<div style="font-size:1.02rem">Situation: <i>${esc(d.x)}</i><span class="q-sub">Hvilket dansk idiom passer bedst?</span></div>`,options:mcq(d.d,otherIdioms(d,null,3))};}
+function bIdiomMeaning(d){return{id:d.id,promptHTML:`<div>${esc(d.d)}${speakerBtn(d.d)}<span class="q-sub">${ij('Hvad betyder idiomet?')}</span></div>`,options:mcq(d.m,otherMeanings(d,null,3))};}
+function bMeaningIdiom(d){return{id:d.id,promptHTML:`<div><span lang="en">"${esc(d.m)}"</span><span class="q-sub">${ij('Hvilket idiom passer?')}</span></div>`,options:mcq(d.d,otherIdioms(d,null,3))};}
+function bExampleDetective(d){return{id:d.id,promptHTML:`<div style="font-size:1.05rem">"${esc(d.e)}"${speakerBtn(d.e)}<span class="q-sub">${ij('Hvad betyder idiomet i sætningen?')}</span></div>`,options:mcq(d.m,otherMeanings(d,null,3))};}
+function bContext(d){return{id:d.id,promptHTML:`<div style="font-size:1.02rem">${ij('Situation:')} <i lang="en">${esc(d.x)}</i><span class="q-sub">${ij('Hvilket dansk idiom passer bedst?')}</span></div>`,options:mcq(d.d,otherIdioms(d,null,3))};}
 function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
 function blankWord(sentence,word){
   const re=new RegExp('(^|[^a-zA-ZæøåÆØÅ0-9])('+escRe(word)+')(?=[^a-zA-ZæøåÆØÅ0-9]|$)','i');
@@ -867,7 +878,7 @@ let Q=null;
 function startQuiz(cfg){
   if(!cfg.pool||!cfg.pool.length){emptyPool();return;}
   Q={cfg,i:0,score:0,lives:cfg.lives||0,answered:false,timeLeft:cfg.timer||0,timerH:null,used:new Set()};
-  if(cfg.timer){Q.timerH=setInterval(()=>{Q.timeLeft--;const t=document.getElementById('timerBig');if(t)t.textContent='Tid: '+Q.timeLeft+'s';if(Q.timeLeft<=0)endQuiz();},1000);}
+  if(cfg.timer){Q.timerH=setInterval(()=>{Q.timeLeft--;const t=document.getElementById('timerBig');if(t)ijMark(t,'Tid: '+Q.timeLeft+'s');if(Q.timeLeft<=0)endQuiz();},1000);}
   nextQuestion();
 }
 function nextQuestion(){
@@ -881,16 +892,16 @@ function renderQuestion(){
   const c=Q.cfg,q=Q.current;
   const total=c.total?` / ${c.total}`:'';
   const heart=window.Sjovt?Sjovt.spriteSVG('hjerte',2):'♥';
-  const lives=c.lives?`<span class="lives" role="img" aria-label="Liv: ${Q.lives} af ${c.lives}">${Array(Math.max(0,Q.lives)).fill('<span class="sd-sprite">'+heart+'</span>').join('')}${Array(Math.max(0,(c.lives)-Q.lives)).fill('<span class="sd-sprite lost">'+heart+'</span>').join('')}<span aria-hidden="true">&nbsp;${Q.lives}/${c.lives}</span></span>`:'';
-  const timer=c.timer?`<div class="timer-big" id="timerBig">Tid: ${Q.timeLeft}s</div>`:'';
+  const lives=c.lives?`<span class="lives" role="img" ${ijAttr('aria','Liv: '+Q.lives+' af '+c.lives)}>${Array(Math.max(0,Q.lives)).fill('<span class="sd-sprite">'+heart+'</span>').join('')}${Array(Math.max(0,(c.lives)-Q.lives)).fill('<span class="sd-sprite lost">'+heart+'</span>').join('')}<span aria-hidden="true">&nbsp;${Q.lives}/${c.lives}</span></span>`:'';
+  const timer=c.timer?`<div class="timer-big" id="timerBig">${ij('Tid: '+Q.timeLeft+'s')}</div>`:'';
   app.innerHTML=`<div class="panel">${topbar()}
-    <h2 class="section-title">${c.title}</h2>
-    <div class="row between progress-line"><span>Spørgsmål ${Q.i+1}${total}</span><span>Point: <b>${Q.score}</b></span>${lives?'<span>'+lives+'</span>':''}</div>
+    <h2 class="section-title">${ij(c.title)}</h2>
+    <div class="row between progress-line"><span>${ij('Spørgsmål')} ${Q.i+1}${total}</span><span>${ij('Point:')} <b>${Q.score}</b></span>${lives?'<span>'+lives+'</span>':''}</div>
     ${timer}
     <div class="q-prompt">${q.promptHTML}</div>
-    <div class="choices" id="choices">${q.options.map((o,idx)=>`<button class="btn choice" data-i="${idx}">${String.fromCharCode(65+idx)}) ${esc(o.text)}</button>`).join('')}</div>
+    <div class="choices" id="choices">${q.options.map((o,idx)=>`<button class="btn choice" data-i="${idx}">${String.fromCharCode(65+idx)}) <span lang="${DATA.some(d=>d.m===o.text)?'en':'da'}">${esc(o.text)}</span></button>`).join('')}</div>
     <div class="feedback" id="fb"></div><div id="explainSlot"></div>
-    <div class="center mt hidden" id="nextWrap"><button class="btn primary" id="nextBtn">Næste ⟶</button></div>
+    <div class="center mt hidden" id="nextWrap"><button class="btn primary" id="nextBtn">${ij('Næste ⟶')}</button></div>
   </div>`;
   document.querySelectorAll('#choices .choice').forEach(b=>b.onclick=()=>answer(parseInt(b.dataset.i),b));
   const nb=document.getElementById('nextBtn');if(nb)nb.onclick=()=>{Q.i++;nextQuestion();};
@@ -912,12 +923,12 @@ function answer(idx,btn){
   document.querySelectorAll('#choices .choice').forEach((b,i)=>{b.disabled=true;if(q.options[i].correct)b.classList.add('correct');else if(i===idx)b.classList.add('wrong');});
   recordAnswer(q.id,correct);
   const fb=document.getElementById('fb');
-  if(correct){fb.textContent=motivate()+' +10 guld';fb.className='feedback good';burstAt(btn);}
-  else{fb.textContent='Ikke helt — '+esc(d.d);fb.className='feedback bad';}
+  if(correct){ijMark(fb,motivate()+' +10 guld');fb.className='feedback good';burstAt(btn);}
+  else{ijMark(fb,'Ikke helt — '+d.d);fb.className='feedback bad';}
   if(_justMastered===q.id){toast('Skat låst op! "'+esc(d.d)+'" mestret!');_justMastered=null;}
-  document.getElementById('explainSlot').innerHTML=`<div class="explain"><b>${esc(d.d)}</b>${speakerBtn(d.d,'sm')} — ${esc(d.m)}<br>${esc(d.x)}<br><i>"${esc(d.e)}"</i>${speakerBtn(d.e,'sm')} → ${esc(d.t)}</div>`;
+  document.getElementById('explainSlot').innerHTML=`<div class="explain"><b>${esc(d.d)}</b>${speakerBtn(d.d,'sm')} — ${ijEntry(d,'m')}<br>${ijEntry(d,'x')}<br><i lang="da">"${esc(d.e)}"</i>${speakerBtn(d.e,'sm')} ${ijEntry(d,'t')}</div>`;
   if(correct)Q.score++;
-  if(Q.cfg.lives){if(!correct){Q.lives--;if(Q.lives<=0){document.getElementById('nextWrap').classList.remove('hidden');document.getElementById('nextBtn').textContent='Se resultat ⟶';document.getElementById('nextBtn').onclick=endQuiz;revealNext();return;}}}
+  if(Q.cfg.lives){if(!correct){Q.lives--;if(Q.lives<=0){document.getElementById('nextWrap').classList.remove('hidden');ijMark(document.getElementById('nextBtn'),'Se resultat ⟶');document.getElementById('nextBtn').onclick=endQuiz;revealNext();return;}}}
   document.getElementById('nextWrap').classList.remove('hidden');
   revealNext();
 }
@@ -929,12 +940,12 @@ function endQuiz(){
   if(c.onEnd)c.onEnd(Q.score,total,pct);
   let msg=pct>=80?'Forståelse på modersmålsniveau!':pct>=50?'Godt jaget!':'Bliv ved med at jage!';
   app.innerHTML=`<div class="panel center">${topbar()}
-    <h2 class="section-title">Runde slut</h2>
+    <h2 class="section-title">${ij('Runde slut')}</h2>
     <div class="ij-hero"><span data-sd-sprite="pokal" data-scale="8" class="sd-hop" aria-hidden="true"></span></div>
-    <div class="stat-box" style="max-width:240px;margin:10px auto"><div class="num">${Q.score}</div><div class="lbl">rigtige svar${c.timer?' på 60s':''}</div></div>
-    <p style="font-size:1.1rem"><b>${msg}</b></p>
-    <p class="progress-line">Nøjagtighed: ${accuracy()}% · Guld: ${S.coins}</p>
-    <div class="row" style="justify-content:center"><button class="btn primary" onclick="launchGame('${c.gid}')">Spil igen</button><button class="btn" onclick="renderGames()">Andre spil</button><button class="btn ghost" onclick="goMenu()">Menu</button></div>
+    <div class="stat-box" style="max-width:240px;margin:10px auto"><div class="num">${Q.score}</div><div class="lbl">${ij('rigtige svar')}${c.timer?' '+ij('på 60s'):''}</div></div>
+    <p style="font-size:1.1rem"><b>${ij(msg)}</b></p>
+    <p class="progress-line">${ij('Nøjagtighed:')} ${accuracy()}% · ${ij('Guld:')} ${S.coins}</p>
+    <div class="row" style="justify-content:center"><button class="btn primary" onclick="launchGame('${c.gid}')">${ij('Spil igen')}</button><button class="btn" onclick="renderGames()">${ij('Andre spil')}</button><button class="btn ghost" onclick="goMenu()">${ij('Menu')}</button></div>
   </div>`;
 }
 
@@ -957,12 +968,12 @@ function nextText(){
 function renderText(){
   const c=T.cfg,q=T.current;
   app.innerHTML=`<div class="panel">${topbar()}
-    <h2 class="section-title">${c.title}</h2>
-    <div class="row between progress-line"><span>Spørgsmål ${T.i+1} / ${c.total}</span><span>Point: <b>${T.score}</b></span></div>
+    <h2 class="section-title">${ij(c.title)}</h2>
+    <div class="row between progress-line"><span>${ij('Spørgsmål')} ${T.i+1} / ${c.total}</span><span>${ij('Point:')} <b>${T.score}</b></span></div>
     <div class="q-prompt">${q.promptHTML}</div>
-    <div class="text-input-row"><input type="text" id="txtIn" placeholder="Skriv det manglende ord …" autocomplete="off"><button class="btn primary" id="txtGo">Svar</button></div>
+    <div class="text-input-row"><input type="text" id="txtIn" ${ijAttr('placeholder','Skriv det manglende ord …')} autocomplete="off"><button class="btn primary" id="txtGo">${ij('Svar')}</button></div>
     <div class="feedback" id="fb"></div><div id="explainSlot"></div>
-    <div class="center mt hidden" id="nextWrap"><button class="btn primary" id="nextBtn">Næste ⟶</button></div>
+    <div class="center mt hidden" id="nextWrap"><button class="btn primary" id="nextBtn">${ij('Næste ⟶')}</button></div>
   </div>`;
   const inp=document.getElementById('txtIn');inp.focus();
   const go=()=>checkText();
@@ -979,10 +990,10 @@ function checkText(){
   recordAnswer(q.id,correct);
   document.getElementById('txtIn').disabled=true;document.getElementById('txtGo').disabled=true;
   const fb=document.getElementById('fb');
-  if(correct){fb.textContent=motivate()+' +10 guld';fb.className='feedback good';burstAt(document.getElementById('txtGo'));T.score++;}
-  else{fb.textContent='Det rigtige ord var: "'+esc(q.answer)+'"';fb.className='feedback bad';}
+  if(correct){ijMark(fb,motivate()+' +10 guld');fb.className='feedback good';burstAt(document.getElementById('txtGo'));T.score++;}
+  else{ijMark(fb,'Det rigtige ord var: "'+q.answer+'"');fb.className='feedback bad';}
   if(_justMastered===q.id){toast('Skat låst op! "'+esc(d.d)+'" mestret!');_justMastered=null;}
-  document.getElementById('explainSlot').innerHTML=`<div class="explain"><b>${esc(d.d)}</b>${speakerBtn(d.d,'sm')} — ${esc(d.m)}<br><i>"${esc(d.e)}"</i>${speakerBtn(d.e,'sm')} → ${esc(d.t)}</div>`;
+  document.getElementById('explainSlot').innerHTML=`<div class="explain"><b>${esc(d.d)}</b>${speakerBtn(d.d,'sm')} — ${ijEntry(d,'m')}<br>${ijEntry(d,'x')}<br><i lang="da">"${esc(d.e)}"</i>${speakerBtn(d.e,'sm')} ${ijEntry(d,'t')}</div>`;
   document.getElementById('nextWrap').classList.remove('hidden');
   revealNext();
   T.answered=false;
@@ -990,11 +1001,11 @@ function checkText(){
 function endText(){
   const c=T.cfg,pct=Math.round(T.score/c.total*100);
   let msg=pct>=80?'Modersmålsniveau!':pct>=50?'Godt klaret!':'Bliv ved!';
-  app.innerHTML=`<div class="panel center">${topbar()}<h2 class="section-title">Runde slut</h2>
+  app.innerHTML=`<div class="panel center">${topbar()}<h2 class="section-title">${ij('Runde slut')}</h2>
     <div class="ij-hero"><span data-sd-sprite="pokal" data-scale="8" class="sd-hop" aria-hidden="true"></span></div>
-    <div class="stat-box" style="max-width:240px;margin:10px auto"><div class="num">${T.score}/${c.total}</div><div class="lbl">rigtige</div></div>
-    <p><b>${msg}</b></p>
-    <div class="row" style="justify-content:center"><button class="btn primary" onclick="launchGame('${c.gid}')">Spil igen</button><button class="btn ghost" onclick="renderGames()">Andre spil</button></div></div>`;
+    <div class="stat-box" style="max-width:240px;margin:10px auto"><div class="num">${T.score}/${c.total}</div><div class="lbl">${ij('rigtige')}</div></div>
+    <p><b>${ij(msg)}</b></p>
+    <div class="row" style="justify-content:center"><button class="btn primary" onclick="launchGame('${c.gid}')">${ij('Spil igen')}</button><button class="btn ghost" onclick="renderGames()">${ij('Andre spil')}</button></div></div>`;
 }
 
 /* ============================================================
@@ -1011,12 +1022,12 @@ function startMemory(pool){
 }
 function renderMemory(){
   app.innerHTML=`<div class="panel">${topbar()}
-    <h2 class="section-title">Idiom Memory</h2>
-    <div class="progress-line">Par fundet: <b>${MEM.matched}</b>/6 · Træk: ${MEM.moves}</div>
+    <h2 class="section-title">${ij('Idiom Memory')}</h2>
+    <div class="progress-line">${ij('Par fundet:')} <b>${MEM.matched}</b>/6 · ${ij('Træk:')} ${MEM.moves}</div>
     <div class="mem-grid" id="memGrid">
-      ${MEM.cards.map((c,i)=>`<div class="mem-card${c.matched?' matched':''}${MEM.flipped.includes(i)?' flipped':''}" data-i="${i}"><span class="back" data-sd-sprite="stjerne" data-scale="2" aria-hidden="true"></span><span class="face">${esc(c.text)}${c.kind==='d'?speakerBtn(c.text):''}</span></div>`).join('')}
+      ${MEM.cards.map((c,i)=>`<div class="mem-card${c.matched?' matched':''}${MEM.flipped.includes(i)?' flipped':''}" data-i="${i}"><span class="back" data-sd-sprite="stjerne" data-scale="2" aria-hidden="true"></span><span class="face" lang="${c.kind==='d'?'da':'en'}">${esc(c.text)}${c.kind==='d'?speakerBtn(c.text):''}</span></div>`).join('')}
     </div>
-    <div class="scrollnote">Vend to kort og find idiom + betydning.</div></div>`;
+    <div class="scrollnote">${ij('Vend to kort og find idiom + betydning.')}</div></div>`;
   document.querySelectorAll('#memGrid .mem-card').forEach(el=>el.onclick=()=>memFlip(parseInt(el.dataset.i)));
 }
 function memFlip(i){
@@ -1038,9 +1049,9 @@ function memFlip(i){
   }
 }
 function endMemory(){
-  app.innerHTML=`<div class="panel center">${topbar()}<h2 class="section-title">Færdig!</h2>
-  <div class="ij-hero"><span data-sd-sprite="stjerne" data-scale="8" class="sd-hop" aria-hidden="true"></span><span data-sd-sprite="kiste" data-scale="6" class="sd-bob" aria-hidden="true"></span></div><p><b>Alle par fundet på ${MEM.moves} træk!</b></p>
-  <div class="row" style="justify-content:center"><button class="btn primary" onclick="launchGame('memory')">Igen</button><button class="btn ghost" onclick="renderGames()">Andre spil</button></div></div>`;
+  app.innerHTML=`<div class="panel center">${topbar()}<h2 class="section-title">${ij('Færdig!')}</h2>
+  <div class="ij-hero"><span data-sd-sprite="stjerne" data-scale="8" class="sd-hop" aria-hidden="true"></span><span data-sd-sprite="kiste" data-scale="6" class="sd-bob" aria-hidden="true"></span></div><p><b>${ij('Alle par fundet på '+MEM.moves+' træk!')}</b></p>
+  <div class="row" style="justify-content:center"><button class="btn primary" onclick="launchGame('memory')">${ij('Igen')}</button><button class="btn ghost" onclick="renderGames()">${ij('Andre spil')}</button></div></div>`;
 }
 
 /* ============================================================
@@ -1055,11 +1066,11 @@ function startMatch(pool){
 }
 function renderMatch(){
   app.innerHTML=`<div class="panel">${topbar()}
-    <h2 class="section-title">Find par</h2>
-    <div class="progress-line">Forbundet: <b>${MP.done}</b>/5 — tryk et idiom og dets betydning</div>
+    <h2 class="section-title">${ij('Find par')}</h2>
+    <div class="progress-line">${ij('Forbundet:')} <b>${MP.done}</b>/5 — ${ij('tryk et idiom og dets betydning')}</div>
     <div class="match-cols">
-      <div class="match-col" id="colL">${MP.left.map(d=>`<div class="match-item" data-id="${d.id}" data-side="L">${esc(d.d)}${speakerBtn(d.d)}</div>`).join('')}</div>
-      <div class="match-col" id="colR">${MP.right.map(d=>`<div class="match-item" data-id="${d.id}" data-side="R">${esc(d.m)}</div>`).join('')}</div>
+      <div class="match-col" id="colL">${MP.left.map(d=>`<div class="match-item" data-id="${d.id}" data-side="L" lang="da">${esc(d.d)}${speakerBtn(d.d)}</div>`).join('')}</div>
+      <div class="match-col" id="colR">${MP.right.map(d=>`<div class="match-item" data-id="${d.id}" data-side="R" lang="en">${esc(d.m)}</div>`).join('')}</div>
     </div></div>`;
   document.querySelectorAll('.match-item').forEach(el=>el.onclick=()=>matchClick(el));
 }
@@ -1081,17 +1092,17 @@ function matchClick(el){
   }
 }
 function endMatch(){
-  app.innerHTML=`<div class="panel center">${topbar()}<h2 class="section-title">Færdig!</h2>
-  <div class="ij-hero"><span data-sd-sprite="stjerne" data-scale="8" class="sd-hop" aria-hidden="true"></span><span data-sd-sprite="kiste" data-scale="6" class="sd-bob" aria-hidden="true"></span></div><p><b>Alle par forbundet!</b></p>
-  <div class="row" style="justify-content:center"><button class="btn primary" onclick="launchGame('match')">Igen</button><button class="btn ghost" onclick="renderGames()">Andre spil</button></div></div>`;
+  app.innerHTML=`<div class="panel center">${topbar()}<h2 class="section-title">${ij('Færdig!')}</h2>
+  <div class="ij-hero"><span data-sd-sprite="stjerne" data-scale="8" class="sd-hop" aria-hidden="true"></span><span data-sd-sprite="kiste" data-scale="6" class="sd-bob" aria-hidden="true"></span></div><p><b>${ij('Alle par forbundet!')}</b></p>
+  <div class="row" style="justify-content:center"><button class="btn primary" onclick="launchGame('match')">${ij('Igen')}</button><button class="btn ghost" onclick="renderGames()">${ij('Andre spil')}</button></div></div>`;
 }
 
 /* ============================================================
    CATEGORY PICKER
    ============================================================ */
 function renderCategoryPick(){
-  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">Vælg kategori</h2>
-  <div class="menu-grid">${CATS.map(c=>{const n=DATA.filter(d=>d.c===c).length;return`<button class="btn" onclick="startCategory('${c.replace(/'/g,"\\'")}')">${catDa(c)}<span class="sub">${n} idiomer</span></button>`;}).join('')}</div></div>`;
+  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">${ij('Vælg kategori')}</h2>
+  <div class="menu-grid">${CATS.map(c=>{const n=DATA.filter(d=>d.c===c).length;return`<button class="btn" onclick="startCategory('${c.replace(/'/g,"\\'")}')">${ij(catDa(c))}<span class="sub">${ij(n+' idiomer')}</span></button>`;}).join('')}</div></div>`;
 }
 function startCategory(cat){
   const pool=DATA.filter(d=>d.c===cat);
@@ -1109,10 +1120,10 @@ function launchGame(id){
     case'exampleDetective':return startQuiz({gid:id,title:'Eksempeldetektiven',pool:levelPool(),build:bExampleDetective,total:10});
     case'fillMissing':return startText({gid:id,title:'Udfyld hullet',pool:levelPool(),total:8,
       canUse:d=>!!blankWord(d.e,d.k),
-      make:d=>({id:d.id,answer:d.k,promptHTML:`<div style="font-size:1.05rem">${gapHTML(blankWord(d.e,d.k))}<span class="q-sub">Udfyld det manglende ord (${d.m})</span></div>`})});
+      make:d=>({id:d.id,answer:d.k,promptHTML:`<div style="font-size:1.05rem">${gapHTML(blankWord(d.e,d.k))}<span class="q-sub">${ij('Udfyld det manglende ord')} (<span lang="en">${esc(d.m)}</span>)</span></div>`})});
     case'complete':return startText({gid:id,title:'Fuldfør udtrykket',pool:levelPool(),total:8,
       canUse:d=>d.d.trim().split(/\s+/).length>=2,
-      make:d=>{const w=lastWord(d.d);const shown=d.d.replace(new RegExp(escRe(w)+'[\\s!?.]*$'),'_____');return{id:d.id,answer:w,promptHTML:`<div>${gapHTML(shown)}<span class="q-sub">Fuldfør udtrykket — betyder: ${esc(d.m)}</span></div>`};}});
+      make:d=>{const w=lastWord(d.d);const shown=d.d.replace(new RegExp(escRe(w)+'[\\s!?.]*$'),'_____');return{id:d.id,answer:w,promptHTML:`<div>${gapHTML(shown)}<span class="q-sub">${ij('Fuldfør udtrykket — betyder:')} <span lang="en">${esc(d.m)}</span></span></div>`};}});
     case'memory':return startMemory(levelPool());
     case'match':return startMatch(levelPool());
     case'category':return renderCategoryPick();
@@ -1141,41 +1152,50 @@ function renderStats(){
   const lvls=['A2','B1','B2','C1'].map(l=>{const items=DATA.filter(d=>d.l===l);const m=items.filter(d=>isMastered(d.id)).length;return{name:l,pct:items.length?Math.round(m/items.length*100):0,m,n:items.length};});
   const today=S.daily[todayKey()]||0;
   app.innerHTML=`<div class="panel">${topbar()}
-    <h2 class="section-title">Statistik</h2>
+    <h2 class="section-title">${ij('Statistik')}</h2>
     <div class="stat-grid">
-      <div class="stat-box"><div class="num">${masteredCount()}</div><div class="lbl">Idiomer lært</div></div>
-      <div class="stat-box"><div class="num">${accuracy()}%</div><div class="lbl">Nøjagtighed</div></div>
-      <div class="stat-box"><div class="num">${S.streak}</div><div class="lbl">Nuværende serie</div></div>
-      <div class="stat-box"><div class="num">${S.longest}</div><div class="lbl">Længste serie</div></div>
-      <div class="stat-box"><div class="num">${seen}</div><div class="lbl">Mødt mindst 1x</div></div>
-      <div class="stat-box"><div class="num">${today}</div><div class="lbl">Svar i dag</div></div>
+      <div class="stat-box"><div class="num">${masteredCount()}</div><div class="lbl">${ij('Idiomer lært')}</div></div>
+      <div class="stat-box"><div class="num">${accuracy()}%</div><div class="lbl">${ij('Nøjagtighed')}</div></div>
+      <div class="stat-box"><div class="num">${S.streak}</div><div class="lbl">${ij('Nuværende serie')}</div></div>
+      <div class="stat-box"><div class="num">${S.longest}</div><div class="lbl">${ij('Længste serie')}</div></div>
+      <div class="stat-box"><div class="num">${seen}</div><div class="lbl">${ij('Mødt mindst 1x')}</div></div>
+      <div class="stat-box"><div class="num">${today}</div><div class="lbl">${ij('Svar i dag')}</div></div>
     </div>
-    <h3 style="margin:14px 0 6px">Kategori-mestring</h3>
-    ${catBars.map(b=>`<div class="bar-row"><span class="name">${catDa(b.name)}</span><span class="bar-track"><span class="bar-val" style="width:${b.pct}%"></span></span><span class="pct">${b.pct}%</span></div>`).join('')}
-    <h3 style="margin:14px 0 6px">Niveau-mestring</h3>
+    <h3 style="margin:14px 0 6px">${ij('Kategori-mestring')}</h3>
+    ${catBars.map(b=>`<div class="bar-row"><span class="name">${ij(catDa(b.name))}</span><span class="bar-track"><span class="bar-val" style="width:${b.pct}%"></span></span><span class="pct">${b.pct}%</span></div>`).join('')}
+    <h3 style="margin:14px 0 6px">${ij('Niveau-mestring')}</h3>
     ${lvls.map(b=>`<div class="bar-row"><span class="name">${lvlBadge(b.name)} ${b.m}/${b.n}</span><span class="bar-track"><span class="bar-val" style="width:${b.pct}%"></span></span><span class="pct">${b.pct}%</span></div>`).join('')}
-    <h3 style="margin:14px 0 6px">Svageste idiomer</h3>
-    ${weakest.length?weakest.map(o=>`<div style="font-size:.85rem;margin:3px 0">• <b>${esc(o.d.d)}</b> — ${Math.round(o.s.correct/o.s.seen*100)}% (${o.s.correct}/${o.s.seen})</div>`).join(''):'<div class="empty">Spil mere for at se data.</div>'}
-    <h3 style="margin:14px 0 6px">Stærkeste idiomer</h3>
-    ${strongest.length?strongest.map(o=>`<div style="font-size:.85rem;margin:3px 0">• <b>${esc(o.d.d)}</b> — ${Math.round(o.s.correct/o.s.seen*100)}%</div>`).join(''):'<div class="empty">Spil mere for at se data.</div>'}
-    <div class="center mt"><button class="btn small ghost" onclick="resetProgress()">Nulstil fremgang</button></div>
+    <h3 style="margin:14px 0 6px">${ij('Svageste idiomer')}</h3>
+    ${weakest.length?weakest.map(o=>`<div style="font-size:.85rem;margin:3px 0">• <b>${esc(o.d.d)}</b> — ${Math.round(o.s.correct/o.s.seen*100)}% (${o.s.correct}/${o.s.seen})</div>`).join(''):'<div class="empty">'+ij('Spil mere for at se data.')+'</div>'}
+    <h3 style="margin:14px 0 6px">${ij('Stærkeste idiomer')}</h3>
+    ${strongest.length?strongest.map(o=>`<div style="font-size:.85rem;margin:3px 0">• <b>${esc(o.d.d)}</b> — ${Math.round(o.s.correct/o.s.seen*100)}%</div>`).join(''):'<div class="empty">'+ij('Spil mere for at se data.')+'</div>'}
+    <div class="center mt"><button class="btn small ghost" onclick="resetProgress()">${ij('Nulstil fremgang')}</button></div>
   </div>`;
 }
-function resetProgress(){if(confirm('Nulstil al fremgang, guld og badges?')){S=DEFAULT_STATE();save();toast('Fremgang nulstillet.');goMenu();}}
+function resetProgress(){if(confirm(ijT('Nulstil al fremgang, guld og badges?'))){S=DEFAULT_STATE();save();toast('Fremgang nulstillet.');goMenu();}}
 
 /* ============================================================
    ACHIEVEMENTS VIEW
    ============================================================ */
 function renderAch(){
-  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">Badges & Skatte</h2>
-  <div class="progress-line">${S.ach.length} af ${ACHS.length} låst op</div>
-  <div class="badge-grid">${ACHS.map(a=>{const un=S.ach.includes(a.id);return`<div class="badge${un?' un':''}"><span class="ico">${pix(a.ico,3)}</span><span><span class="t">${a.t} ${un?'✓':''}</span><br><span class="d">${a.d}</span></span></div>`;}).join('')}</div></div>`;
+  app.innerHTML=`<div class="panel">${topbar()}<h2 class="section-title">${ij('Badges & Skatte')}</h2>
+  <div class="progress-line">${S.ach.length} ${ij('af')} ${ACHS.length} ${ij('låst op')}</div>
+  <div class="badge-grid">${ACHS.map(a=>{const un=S.ach.includes(a.id);return`<div class="badge${un?' un':''}"><span class="ico">${pix(a.ico,3)}</span><span><span class="t">${ij(a.t)} ${un?'✓':''}</span><br><span class="d">${ij(a.d)}</span></span></div>`;}).join('')}</div></div>`;
 }
 
 /* ============================================================
    INIT
    ============================================================ */
 renderMenu();
+window.addEventListener('sd:localechange',paintIdiom);
+new MutationObserver(paintIdiom).observe(app,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.sd-about h2,.sd-about h3,.sd-about p,.sd-about summary,.sd-next-h,.sd-next a').forEach(n=>ijMark(n,n.textContent.trim()));
+  const foot=document.querySelector('.sd-next');if(foot){foot.dataset.ijAria='Øv videre';foot.setAttribute('aria-label',ijT('Øv videre'));}
+  paintIdiom();
+});
+paintIdiom();
+if(window.IdiomLocale?.complete?.(DATA_BY_ID)&&window.IdiomSupportData)window.Sjovt?.locale?.markReady?.();
 </script>
 <script>
 /* ---- Sjovt Dansk integration (additive hooks only: fx, sprites, a11y; no game logic) ---- */
@@ -1226,7 +1246,11 @@ renderMenu();
     });
     app.querySelectorAll('.mem-card,.match-item').forEach(function(el){
       if(!el.hasAttribute('tabindex')){ el.setAttribute('tabindex','0'); el.setAttribute('role','button'); }
-      if(el.classList.contains('mem-card')) el.setAttribute('aria-label', el.classList.contains('matched')?'Matchet par: '+el.textContent.replace(/♪/g,'').trim():(el.classList.contains('flipped')?el.textContent.replace(/♪/g,'').trim():'Vend kort'));
+      if(el.classList.contains('mem-card')){
+        var label=el.classList.contains('matched')?'Matchet par: '+el.textContent.replace(/♪/g,'').trim():(el.classList.contains('flipped')?el.textContent.replace(/♪/g,'').trim():'Vend kort');
+        if(el.classList.contains('matched')||!el.classList.contains('flipped')){el.dataset.ijAria=label;el.setAttribute('aria-label',ijT(label));}
+        else {delete el.dataset.ijAria;el.setAttribute('aria-label',label);}
+      }
       if(el.classList.contains('match-item')) el.setAttribute('aria-pressed', el.classList.contains('sel')?'true':'false');
     });
     document.documentElement.classList.toggle('ij-compact',!!panel.querySelector('.q-prompt,.mem-grid,.match-cols'));

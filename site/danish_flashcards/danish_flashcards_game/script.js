@@ -154,6 +154,43 @@ const verbs = [
     { infinitive: 'tømme', present: 'tømmer', past: 'tømte', pastParticiple: 'tømt', translation: 'to empty', example: 'Hun tømmer skraldespanden.', exampleEn: 'She empties the trash can.', cefr: 'B1', note: 'Regelmæssigt verbum (-te/-t). Bruges om at fjerne alt indhold; »tappe« bruges om væsker.' },
 ];
 
+// Local support locale does not alter dictionary data, card selection or progress.
+const VERB=typeof VERB_LOCALE==='object'&&VERB_LOCALE?VERB_LOCALE:{strings:{},verbs:{},staticRows:[],faq:[]};
+const VERB_READY=typeof VERB_LOCALE==='object'&&verbs.every(v=>{const x=VERB.verbs?.[v.infinitive];return x&&x.noteEn&&x.noteUk&&x.gloss&&x.example;});
+if(VERB_READY)window.Sjovt?.locale?.markReady?.();
+function localeCode(){return VERB_READY&&window.Sjovt&&Sjovt.locale?Sjovt.locale.get():'da';}
+function tr(key,values={}){const pair=VERB.strings[key],loc=localeCode();const t=loc==='da'||!pair?key:pair[loc==='en'?0:1];return t.replace(/\{(\w+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(values,k)?String(values[k]):m);}
+const originals=new Map();
+function glossLang(){return localeCode()==='uk'?'uk':'en';}
+function paintCardLocale(){
+    const card=cardWrapper.querySelector('.flashcard');if(!card)return;
+    const verb=verbs[currentIndex],l=localeCode(),data=VERB.verbs[verb.infinitive];
+    const gloss=card.querySelector('.verb-gloss');gloss.textContent=l==='uk'?data.gloss:verb.translation;gloss.lang=glossLang();
+    const example=card.querySelector('.example-en');example.textContent=l==='uk'?data.example:verb.exampleEn;example.lang=glossLang();
+    const note=card.querySelector('.verb-note');if(note){note.textContent=l==='da'?verb.note:l==='en'?data.noteEn:data.noteUk;note.lang=l;}
+    card.querySelectorAll('[data-form-label]').forEach(e=>e.textContent=tr(e.dataset.formLabel));
+    card.querySelectorAll('.dc-tts-button').forEach(e=>{e.setAttribute('aria-label',tr('Lyt'));e.title=tr('Lyt');e.lang=l;});
+    card.setAttribute('aria-label',tr('Vend kortet'));
+}
+function paintScoreText(){
+    const fv=filteredVerbs();const completed=fv.filter(v=>statuses[verbs.indexOf(v)].status!=='unreviewed').length;
+    const review=inReviewMode(),total=review?reviewDeck.length:fv.length,n=review?reviewPos+1:Math.max(0,fv.indexOf(verbs[currentIndex]))+1;
+    cardNumberEl.textContent=tr(review?'Repetition {n} af {total}':'Kort {n} af {total}',{n,total});
+    remainingEl.textContent=tr('Tilbage: {n}',{n:review?total-reviewPos:total-completed});
+    correctCountEl.textContent=tr('Rigtige: {n}',{n:correctCount});wrongCountEl.textContent=tr('Forkerte: {n}',{n:wrongCount});
+    const done=document.getElementById('sd-done-text');if(done)done.textContent=tr('Rigtige: {c} · Forkerte: {w}',{c:correctCount,w:wrongCount});
+}
+function paintLocale(){
+    const l=localeCode();document.querySelectorAll('.app-container,.sd-about,.sd-next').forEach(e=>e.lang=l);
+    VERB.staticRows.forEach(([selector,key])=>{const e=document.querySelector(selector);if(e)e.textContent=tr(key);});
+    VERB.faq.forEach(([selector,en,uk])=>{const e=document.querySelector(selector);if(!e)return;if(!originals.has(e))originals.set(e,e.innerHTML);e.innerHTML=l==='da'?originals.get(e):l==='en'?en:uk;});
+    document.querySelector('.sd-next').setAttribute('aria-label',tr('Øv videre'));
+    document.title=tr('Danske verber som flashcards – glosekort | Sjovt Dansk');
+    const all=document.querySelector('#cefr-filter [data-level="All"]');if(all)all.textContent=tr('Alle');
+    reviewMistakesBtn.title=tr(statuses.some(s=>s.status==='wrong')?'Øv de verber, du har svaret forkert på':'Ingen fejl endnu – øv dig videre!');
+    paintCardLocale();paintScoreText();
+    const fb=document.getElementById('sd-fb');if(fb.dataset.feedbackKey&&fb.textContent)fb.textContent=(fb.dataset.feedbackOk==='true'?'✓ ':'✗ ')+tr(fb.dataset.feedbackKey);
+}
 // Status tracking for each verb: 'unreviewed', 'correct', or 'wrong'
 let statuses = verbs.map(() => ({ status: 'unreviewed' }));
 
@@ -260,7 +297,7 @@ function speakerBtn(text, cls){
     const b = document.createElement("button");
     b.className = "dc-tts-button " + (cls||"");
     b.type = "button";
-    b.setAttribute("aria-label","Lyt");
+    b.setAttribute("aria-label",tr("Lyt"));b.title=tr("Lyt");b.lang=localeCode();
     b.addEventListener("click", e=>{ e.stopPropagation(); speak(text); });
     return b;
 }
@@ -290,8 +327,8 @@ function updateReviewBtn() {
     const hasWrong = statuses.some(s => s.status === 'wrong');
     reviewMistakesBtn.disabled = !hasWrong || inReviewMode();
     reviewMistakesBtn.title = hasWrong
-        ? 'Øv de verber, du har svaret forkert på'
-        : 'Ingen fejl endnu – øv dig videre!';
+        ? tr('Øv de verber, du har svaret forkert på')
+        : tr('Ingen fejl endnu – øv dig videre!');
 }
 
 // Enter Review Mode: snapshot current position, build the sub-deck, render
@@ -343,7 +380,7 @@ function buildCefrFilter() {
     levels.forEach(level => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = level === 'All' ? 'Alle' : level;
+        btn.textContent = level === 'All' ? tr('Alle') : level;
         btn.dataset.level = level;
         btn.style.cssText = [
             'padding:3px 9px',
@@ -419,18 +456,18 @@ function renderCard() {
     // Front side: shows infinitive and translation
     const front = document.createElement('div');
     front.classList.add('card-face', 'card-front');
-    front.innerHTML = `<div class="infinitive-row"><span>${verb.infinitive}</span></div><div style="font-size:0.8rem; margin-top:0.5rem;">${verb.translation}</div>`;
+    front.innerHTML = `<div class="infinitive-row"><span lang="da">${verb.infinitive}</span></div><div class="verb-gloss" style="font-size:0.8rem; margin-top:0.5rem;"></div>`;
     front.querySelector('.infinitive-row').appendChild(speakerBtn(verb.infinitive, 'speaker-front'));
 
     // Back side: shows conjugated forms plus an example sentence in context
     const back = document.createElement('div');
     back.classList.add('card-face', 'card-back');
     back.innerHTML = `
-        <p><strong>Nutid:</strong> ${verb.present}</p>
-        <p><strong>Datid:</strong> ${verb.past}</p>
-        <p><strong>Tillægsform:</strong> ${verb.pastParticiple}</p>
-        <p class="example example-row">"${verb.example}"</p>
-        <p class="example-en">${verb.exampleEn}</p>
+        <p><strong data-form-label="Nutid:"></strong> <span lang="da">${verb.present}</span></p>
+        <p><strong data-form-label="Datid:"></strong> <span lang="da">${verb.past}</span></p>
+        <p><strong data-form-label="Tillægsform:"></strong> <span lang="da">${verb.pastParticiple}</span></p>
+        <p class="example example-row" lang="da">"${verb.example}"</p>
+        <p class="example-en"></p>
     `;
     back.querySelector('.example-row').appendChild(speakerBtn(verb.example, 'speaker-back'));
 
@@ -457,7 +494,7 @@ function renderCard() {
     card.appendChild(back);
     card.tabIndex = 0;
     card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', 'Vend kortet');
+    card.setAttribute('aria-label', tr('Vend kortet'));
     card.addEventListener('click', () => {
         card.classList.toggle('is-flipped');
     });
@@ -469,6 +506,7 @@ function renderCard() {
     });
 
     cardWrapper.appendChild(card);
+    paintCardLocale();
 }
 
 // Render the list of verbs in the sidebar with status indicators
@@ -517,11 +555,11 @@ function updateScoreboard() {
     if (inReviewMode()) {
         // Show review-specific counters
         const total = reviewDeck.length;
-        cardNumberEl.textContent = `Repetition ${reviewPos + 1} af ${total}`;
+        cardNumberEl.textContent = tr("Repetition {n} af {total}",{n:reviewPos+1,total});
         const remaining = total - reviewPos;
-        remainingEl.textContent = `Tilbage: ${remaining}`;
-        correctCountEl.textContent = `Rigtige: ${correctCount}`;
-        wrongCountEl.textContent = `Forkerte: ${wrongCount}`;
+        remainingEl.textContent = tr("Tilbage: {n}",{n:remaining});
+        correctCountEl.textContent = tr("Rigtige: {n}",{n:correctCount});
+        wrongCountEl.textContent = tr("Forkerte: {n}",{n:wrongCount});
 
         const progressBar = document.getElementById('progress-bar');
         progressBar.style.background = 'linear-gradient(90deg, var(--wl-red-dark), var(--wl-red))';
@@ -543,11 +581,11 @@ function updateScoreboard() {
         const filteredPosition = fv.indexOf(verbs[currentIndex]);
         const displayIndex = filteredPosition >= 0 ? filteredPosition : 0;
 
-        cardNumberEl.textContent = `Kort ${displayIndex + 1} af ${fv.length}`;
+        cardNumberEl.textContent = tr("Kort {n} af {total}",{n:displayIndex+1,total:fv.length});
         const remaining = fv.length - completedCount;
-        remainingEl.textContent = `Tilbage: ${remaining}`;
-        correctCountEl.textContent = `Rigtige: ${correctCount}`;
-        wrongCountEl.textContent = `Forkerte: ${wrongCount}`;
+        remainingEl.textContent = tr("Tilbage: {n}",{n:remaining});
+        correctCountEl.textContent = tr("Rigtige: {n}",{n:correctCount});
+        wrongCountEl.textContent = tr("Forkerte: {n}",{n:wrongCount});
 
         const progressPercent = fv.length > 0 ? (completedCount / fv.length) * 100 : 0;
         progressBar.style.width = `${progressPercent}%`;
@@ -677,7 +715,7 @@ rightBtn.addEventListener('click', () => {
 // Restart the game
 restartBtn.addEventListener('click', () => {
     // US-011: never wipe progress without confirmation (wording matches Magiske Verber)
-    if (!confirm('Vil du nulstille alle fremskridt? Det kan ikke fortrydes.')) return;
+    if (!confirm(tr('Vil du nulstille alle fremskridt? Det kan ikke fortrydes.'))) return;
     // Exit review mode if active before resetting
     if (inReviewMode()) {
         reviewDeck = null;
@@ -692,7 +730,7 @@ restartBtn.addEventListener('click', () => {
     saveProgress();
     renderAll();
     const sdFb = document.getElementById('sd-fb');
-    if (sdFb) { sdFb.className = 'sd-fb-line'; sdFb.textContent = ''; }
+    if (sdFb) { sdFb.className = 'sd-fb-line'; sdFb.textContent = ''; delete sdFb.dataset.feedbackKey; }
 });
 
 // Enter review mode when "Review Mistakes" is clicked
@@ -723,7 +761,8 @@ window.addEventListener('DOMContentLoaded', () => {
 
     renderAll();
     // Reflect persisted mistake state on the Review button
-    updateReviewBtn();
+    updateReviewBtn();paintLocale();
+    window.addEventListener("sd:localechange",paintLocale);
 });
 
 
@@ -738,7 +777,7 @@ window.addEventListener('DOMContentLoaded', () => {
     function setFb(ok, text) {
         if (!fbEl) return;
         fbEl.className = 'sd-fb-line ' + (ok ? 'ok' : 'bad');
-        fbEl.textContent = (ok ? '✓ ' : '✗ ') + text;
+        fbEl.dataset.feedbackKey=text;fbEl.dataset.feedbackOk=String(ok);fbEl.textContent = (ok ? '✓ ' : '✗ ') + tr(text);
     }
     wrongBtn.addEventListener('click', () => {
         if (wrongBtn.disabled || !lastClickAccepted) return;
@@ -759,7 +798,7 @@ window.addEventListener('DOMContentLoaded', () => {
         const done = !inReviewMode() && fv.length > 0 && fv.every(v => statuses[verbs.indexOf(v)].status !== 'unreviewed');
         if (doneEl) {
             doneEl.hidden = !done;
-            if (done && doneText) doneText.textContent = `Rigtige: ${correctCount} · Forkerte: ${wrongCount}`;
+            if (done && doneText) doneText.textContent = tr("Rigtige: {c} · Forkerte: {w}",{c:correctCount,w:wrongCount});
         }
         if (done && wasDone === false && S) { S.fx.celebrate(); S.fx.enter(doneEl); }
         wasDone = done;

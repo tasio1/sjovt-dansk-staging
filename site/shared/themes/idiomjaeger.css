@@ -139,8 +139,8 @@ html.sd-page .choice.correct, html.sd-page .choice.wrong, html.sd-page .choice:d
 html.sd-page .choice:disabled:not(.correct):not(.wrong) { --_bg: var(--sd-panel-2); --_fg: var(--sd-text-soft); box-shadow: var(--sd-box), 0 8px 0 -4px var(--sd-ink); }
 html.sd-page .choice.correct { background: var(--sd-ok-bg) !important; color: var(--sd-text) !important; box-shadow: var(--sd-box-ok), 0 12px 0 -4px var(--sd-ok) !important; border: 0 !important; animation: none; }
 html.sd-page .choice.wrong   { background: var(--sd-bad-bg) !important; color: var(--sd-text) !important; box-shadow: var(--sd-box-bad), 0 12px 0 -4px var(--sd-bad) !important; border: 0 !important; animation: none; }
-html.sd-page .choice.correct::after { content: "  ✓ RIGTIGT"; font-family: var(--sd-font-display); font-size: 14px; color: var(--sd-ok); white-space: nowrap; }
-html.sd-page .choice.wrong::after   { content: "  ✗ FORKERT"; font-family: var(--sd-font-display); font-size: 14px; color: var(--sd-bad); white-space: nowrap; }
+html.sd-page .choice.correct::after { content:var(--sd-caption-ok-check,"  ✓ RIGTIGT"); font-family: var(--sd-font-display); font-size: 14px; color: var(--sd-ok); white-space: nowrap; }
+html.sd-page .choice.wrong::after   { content:var(--sd-caption-bad-cross,"  ✗ FORKERT"); font-family: var(--sd-font-display); font-size: 14px; color: var(--sd-bad); white-space: nowrap; }
 
 html.sd-page .feedback { text-align: left; min-height: 0; margin: 16px 4px 0; font-family: var(--sd-font-body); font-weight: 700; font-size: 16px; }
 html.sd-page .feedback:empty { display: none; }
@@ -238,7 +238,7 @@ html.sd-page .badge {
 }
 html.sd-page .badge.un { filter: none; background: var(--sd-cream); color: #101010; box-shadow: var(--sd-box), 4px 4px 0 0 var(--sd-orange); }
 html.sd-page .badge.un .d { color: #3A3326; }
-html.sd-page .badge:not(.un) .t::after { content: " · LÅST"; font-family: var(--sd-font-display); font-size: 13px; }
+html.sd-page .badge:not(.un) .t::after { content:var(--sd-caption-locked-dot," · LÅST"); font-family: var(--sd-font-display); font-size: 13px; }
 html.sd-page .badge .t { font-family: var(--sd-font-display); font-size: 16px; text-transform: uppercase; }
 html.sd-page .badge .d { font-size: 14px; color: var(--sd-text-soft); }
 

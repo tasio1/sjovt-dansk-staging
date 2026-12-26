@@ -420,3 +420,65 @@ html[data-sd-motion="off"] :is(.sd-conf, .sd-burst) { display: none !important; 
 .sd-home-controls .theme-btn{min-width:44px;min-height:44px;padding:0 6px;margin:0;border:2px solid var(--sd-cream);box-shadow:none;background:var(--sd-ink);color:var(--sd-cream);font:700 13px var(--sd-font-body)}
 .sd-home-controls .theme-btn:hover,.sd-home-controls .theme-btn:focus-visible{background:var(--sd-orange);color:var(--sd-ink);outline:2px solid var(--sd-cream)}
 .sd-home-controls .theme-btn[data-sd-theme-dark]{background:var(--sd-cream);color:var(--sd-ink)}
+
+/* Honest mixed-version notice; never shown when the actual locale runtime registers. */
+.sd-game-locale-unavailable:not([hidden]){display:block;margin:.5rem auto;padding:.55rem .8rem;max-width: min(94%, 54rem);font-size:.875rem;line-height:1.4;border:2px solid currentColor;text-align:center;overflow-wrap:anywhere}
+
+/* Localized theme-generated captions, activated only for verified runtime catalogs. */
+html[data-sd-ui-locale="en"] {
+  --sd-caption-time: "TIME ";
+  --sd-caption-order: "Tap the words below in the correct order …";
+  --sd-caption-ok: "✓ CORRECT";
+  --sd-caption-bad: "✗ INCORRECT";
+  --sd-caption-case: "CASE FILE";
+  --sd-caption-verdict: "VERDICT";
+  --sd-caption-rule: "RULE  ";
+  --sd-caption-ok-plain: " CORRECT";
+  --sd-caption-bad-plain: " INCORRECT";
+  --sd-caption-fix-time: "FIX THE TIME";
+  --sd-caption-ok-check: "  ✓ CORRECT";
+  --sd-caption-bad-cross: "  ✗ INCORRECT";
+  --sd-caption-selected: "◀ SELECTED";
+  --sd-caption-locked-dot: " · LOCKED";
+  --sd-caption-play: "Play →";
+  --sd-caption-off: "OFF";
+  --sd-caption-on: "ON";
+  --sd-caption-locked: "LOCKED";
+  --sd-caption-reading-correct: " ✓ Correct";
+  --sd-caption-reading-choice: " ✗ Your choice";
+  --sd-caption-reading-wrong: "✗ Not correct";
+  --sd-caption-reading-selected: "■ Selected gap";
+  --sd-caption-hide-questions: "Hide questions";
+  --sd-caption-ok-lower: "✓ correct";
+  --sd-caption-bad-lower: "✗ incorrect";
+}
+html[data-sd-ui-locale="uk"] {
+  --sd-caption-time: "ЧАС ";
+  --sd-caption-order: "Натискай слова внизу в правильному порядку …";
+  --sd-caption-ok: "✓ ПРАВИЛЬНО";
+  --sd-caption-bad: "✗ НЕПРАВИЛЬНО";
+  --sd-caption-case: "СПРАВА";
+  --sd-caption-verdict: "ВЕРДИКТ";
+  --sd-caption-rule: "ПРАВИЛО  ";
+  --sd-caption-ok-plain: " ПРАВИЛЬНО";
+  --sd-caption-bad-plain: " НЕПРАВИЛЬНО";
+  --sd-caption-fix-time: "ВИПРАВ ЧАС";
+  --sd-caption-ok-check: "  ✓ ПРАВИЛЬНО";
+  --sd-caption-bad-cross: "  ✗ НЕПРАВИЛЬНО";
+  --sd-caption-selected: "◀ ОБРАНО";
+  --sd-caption-locked-dot: " · ЗАБЛОКОВАНО";
+  --sd-caption-play: "Грати →";
+  --sd-caption-off: "ВИМК.";
+  --sd-caption-on: "УВІМК.";
+  --sd-caption-locked: "ЗАКРИТО";
+  --sd-caption-reading-correct: " ✓ Правильно";
+  --sd-caption-reading-choice: " ✗ Твій вибір";
+  --sd-caption-reading-wrong: "✗ Неправильно";
+  --sd-caption-reading-selected: "■ Обраний пропуск";
+  --sd-caption-hide-questions: "Сховати запитання";
+  --sd-caption-ok-lower: "✓ правильно";
+  --sd-caption-bad-lower: "✗ неправильно";
+}
+
+/* Keep the flag chooser at the right edge even if the mobile toolbar wraps. */
+@media (max-width:420px){.sd-bar .sd-flags{margin-left:auto}}

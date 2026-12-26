@@ -115,19 +115,38 @@
     tabFade(strip);
   }
 
+  var modalCopy={
+    en:{title:"Explanation",close:"Close",closeHelp:"Close explanation",choose:"Choose an explanation",screen:"Screen: ",error:"The explanation could not be loaded. Close and try again, or reload the page.",button:"EXPLANATION",short:"HELP",label:"Help: see an explanation"},
+    uk:{title:"Пояснення",close:"Закрити",closeHelp:"Закрити пояснення",choose:"Оберіть пояснення",screen:"Екран: ",error:"Не вдалося завантажити пояснення. Закрийте й спробуйте ще раз або оновіть сторінку.",button:"ПОЯСНЕННЯ",short:"ДОВІДКА",label:"Допомога: переглянути пояснення"},
+    da:{title:"Forklaring",close:"Luk",closeHelp:"Luk forklaring",choose:"Vælg forklaring",screen:"Skærm: ",error:"Forklaringen kunne ikke indlæses. Luk og prøv igen, eller genindlæs siden.",button:"FORKLARING",short:"HJÆLP",label:"Hjælp: se en forklaring"}
+  };
+  function localeCode(){var c=window.Sjovt&&window.Sjovt.locale&&window.Sjovt.locale.get();return modalCopy[c]?c:"da";}
+  function copy(){return modalCopy[localeCode()];}
+  function sceneTitle(sc){return sc&&sc.title?(window.Explainer&&window.Explainer.translate?window.Explainer.translate(sc.title):sc.title):copy().title;}
+  function paintLocale(){
+    var c=copy(),lang=localeCode(),btn=doc.querySelector(".xpm-btn");
+    if(btn){btn.lang=lang;btn.querySelector(".xpm-btn-t").textContent=c.button;btn.querySelector(".xpm-btn-s").textContent=c.short;btn.setAttribute("aria-label",c.label);}
+    var s=state;if(!s||!s.overlay)return;
+    s.overlay.lang=lang;s.overlay.setAttribute("aria-label",c.title);
+    s.title.textContent=sceneTitle(s.scenes[s.index]);s.closeBtn.textContent=c.close;s.closeBtn.setAttribute("aria-label",c.closeHelp);
+    if(s.tabs){s.tabs.setAttribute("aria-label",c.choose);Array.prototype.forEach.call(s.tabs.children,function(b,k){b.textContent=sceneTitle(s.scenes[k]);});}
+    if(s.screen)s.screen.setAttribute("aria-label",c.screen+sceneTitle(s.scenes[s.index]));
+    var msg=s.overlay.querySelector(".xpm-error");if(msg)msg.textContent=c.error;
+  }
+
   function show(i) {
     var s = state; if (!s) return;
     if (s.player && s.player.destroy) s.player.destroy();
     s.stage.innerHTML = ""; s.controls.innerHTML = "";
     s.index = i;
     var sc = s.scenes[i];
-    s.title.textContent = sc.title || "Forklaring";
+    s.title.textContent = sceneTitle(sc);
     if (s.tabs) Array.prototype.forEach.call(s.tabs.children, function (b, k) {
       b.setAttribute("aria-selected", k === i ? "true" : "false"); b.tabIndex = k === i ? 0 : -1;
     });
     if (s.tabs) { revealTab(s.tabs, s.tabs.children[i]); }
     s.player = window.Explainer.mount(s.stage, sc, { controls: s.controls, autoplay: true, loop: true });
-    s.screen.setAttribute("aria-label", "Skærm: " + (sc.title || "forklaring"));
+    s.screen.setAttribute("aria-label", copy().screen + sceneTitle(sc));paintLocale();
   }
 
   function open(ids, trigger) {
@@ -174,7 +193,7 @@
       s.overlay = overlay; s.panel = panel; s.closeBtn = closeBtn;
       doc.body.appendChild(overlay); root.classList.add("xpm-open");
       s.opened = true; emit("explainer:open", s.ids);
-      closeBtn.focus();
+      paintLocale();closeBtn.focus();
       return;
     }
     var mon = el("div", "xpm-monitor"); mon.setAttribute("role", "group");
@@ -214,6 +233,7 @@
     btn.addEventListener("click", function () { open(ids, btn); });
     var bar = doc.querySelector(".sd-bar");
     if (bar) bar.insertBefore(btn, bar.querySelector(".sd-bar-logo")); else { btn.className += " xpm-btn-float"; doc.body.appendChild(btn); }
+    paintLocale();
   }
 
   function init() {
@@ -222,6 +242,7 @@
   }
   var win = window;
   win.addEventListener("keydown", onKeyDown, true);
+  win.addEventListener("sd:localechange",paintLocale);
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init); else init();
 
   win.ExplainerModal = { open: open, close: close, isOpen: function () { return !!state; } };

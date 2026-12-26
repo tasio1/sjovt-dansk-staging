@@ -11,7 +11,7 @@
     node.type = 'button'; node.addEventListener('click', cb); return node;
   };
   const support=window.Sjovt?.locale;
-  const DANISH={"section":"Ordværkstedet · A2–B1","title":"Ord der passer sammen","introBefore":"På dansk siger vi for eksempel ","introAfter":". Vælg det udsagnsord blandt de tre, der passer bedst i sætningen.","roundMeta":"6 sætninger pr. runde · Ingen tidtagning","unavailable":"Opgaverne kunne ikke indlæses. Prøv at genindlæse siden.","question":"Vælg et ord","counter":"Opgave {n} af {total}","next":"Videre","resultNext":"Se resultat","back":"Vælg runde","help":"Tip","helpBody":"Ord hænger ofte sammen i faste udtryk. Læs hele sætningen, og prøv de tre udsagnsord med ordene omkring hullet.","resultTitle":"Runden er slut","score":"{n} af {total} rigtige.","resultNote":"Prøv at bruge nogle af ordparrene i dine egne sætninger.","retry":"Øv mine fejl","related":"Øv videre","related1":"Øv sammensatte ord i Ordværkstedet","related2":"Øv danske vendinger","right":"Rigtigt!","wrong":"Ikke helt. Prøv at huske ordparret.","pair":"Makkerpar: ","round0":"Hjemme","round1":"I undervisningen","round2":"På arbejdet"};
+  const DANISH={"gameName":"Faste makkerpar","section":"Ordværkstedet · A2–B1","title":"Ord der passer sammen","introBefore":"På dansk siger vi for eksempel ","introAfter":". Vælg det udsagnsord blandt de tre, der passer bedst i sætningen.","roundMeta":"6 sætninger pr. runde · Ingen tidtagning","unavailable":"Opgaverne kunne ikke indlæses. Prøv at genindlæse siden.","question":"Vælg et ord","counter":"Opgave {n} af {total}","next":"Videre","resultNext":"Se resultat","back":"Vælg runde","help":"Tip","helpBody":"Ord hænger ofte sammen i faste udtryk. Læs hele sætningen, og prøv de tre udsagnsord med ordene omkring hullet.","resultTitle":"Runden er slut","score":"{n} af {total} rigtige.","resultNote":"Prøv at bruge nogle af ordparrene i dine egne sætninger.","retry":"Øv mine fejl","related":"Øv videre","related1":"Øv sammensatte ord i Ordværkstedet","related2":"Øv danske vendinger","right":"Rigtigt!","wrong":"Ikke helt. Prøv at huske ordparret.","pair":"Makkerpar: ","round0":"Hjemme","round1":"I undervisningen","round2":"På arbejdet"};
   const catalog=window.MakkerLocale || {};
   const code=()=>support?.get() || 'da';
   const text=(key,vars={})=>{
@@ -27,13 +27,13 @@
     set(before,'introBefore');set(after,'introAfter');strong.lang='da';
     p.replaceChildren(before,strong,after);
     for(const [selector,key] of [
-      ['header .sd-label','section'],['#intro-title','title'],['#intro .sd-muted','roundMeta'],['#unavailable','unavailable'],
+      ['header .sd-label','section'],['header h1','gameName'],['#intro-title','title'],['#intro .sd-muted','roundMeta'],['#unavailable','unavailable'],
       ['#back','back'],['#help summary','help'],['#help p','helpBody'],['#result-title','resultTitle'],
       ['#score + p','resultNote'],['#retry','retry'],['#menu','back'],['.sd-next-h','related'],
       ['.sd-next li:first-child a','related1'],['.sd-next li:last-child a','related2']
     ])set(document.querySelector(selector),key);
     document.querySelector('.sd-next').setAttribute('aria-label',text('related').value);
-    document.querySelector('.sd-next').lang=code();
+    document.querySelector('.sd-next').lang=text('related').lang;
   };
   const picker=by('locale-picker');
   // Cached pre-pilot HTML may not yet have the locale picker.
@@ -45,6 +45,10 @@
   }
   setIntro();
   const data = window.MAKKER_DATA?.rounds;
+  const validText=v=>typeof v==='string'&&v.trim().length>0;
+  const readyIds=Array.isArray(data)?data.flatMap(r=>r.items||[]).map(item=>item.id):[];
+  if(readyIds.length===18 && ['en','uk'].every(l=>Object.keys(DANISH).every(key=>validText(catalog[l]?.[key]))&&readyIds.every(id=>validText(catalog.explanations?.[l]?.[id]))&&readyIds.every(id=>validText(catalog.settings?.[l]?.[id])))&&readyIds.every(id=>validText(catalog.settings?.da?.[id])))support?.markReady?.();
+
   const nonempty = s => typeof s === 'string' && s.trim() === s && s.length > 0;
   const ids = new Set(), keys = ['id','setting','sentence','correct','wrong1','wrong2','chunk','explanation','complete'];
   const names = new Set();
@@ -69,7 +73,7 @@
     locked = false; lastCorrect=null; by('feedback').replaceChildren(); by('next').hidden = true;
     const q = round[cursor];
     set(by('counter'),'counter',{n:cursor+1,total:round.length});
-    by('question').textContent = q.setting;by('question').lang='da';
+    paintSetting(q);
     by('utterance').textContent = q.sentence;
     set(by('next'),cursor+1===round.length?'resultNext':'next');
     const items = [{text:q.correct,correct:true},{text:q.wrong1},{text:q.wrong2}];
@@ -92,6 +96,7 @@
     for(const node of nodes)node.lang='da';
     by('choices').replaceChildren(...nodes);
   }
+  function paintSetting(q){const value=catalog.settings?.[code()]?.[q.id];const translated=typeof value==='string'&&value.trim();by('question').textContent=translated?value:q.setting;by('question').lang=translated?code():'da';}
   function paintFeedback(){
     const q=round[cursor];if(!q||lastCorrect===null)return;
     const complete=el('p',q.complete);complete.lang='da';
@@ -110,6 +115,7 @@
     setIntro();
     for(const b of by('rounds').children)set(b,'round'+b.dataset.round);
     if(!by('play').hidden && round[cursor]){
+      paintSetting(round[cursor]);
       set(by('counter'),'counter',{n:cursor+1,total:round.length});
       set(by('next'),cursor+1===round.length?'resultNext':'next');
       if(locked)paintFeedback();

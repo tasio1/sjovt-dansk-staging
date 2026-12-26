@@ -366,7 +366,7 @@
     <div class="row between">
       <div class="brand">
         <span class="logo" data-sd-sprite="modsat" data-scale="3" aria-hidden="true"></span>
-        <span>Modsat<small>Træn danske modsætninger</small></span>
+        <span><span id="antBrand">Modsat</span><small id="antBrandSub">Træn danske modsætninger</small></span>
       </div>
       <button class="btn ghost small" id="navSettings">Indstillinger</button>
     </div>
@@ -493,7 +493,9 @@
 </div>
 
 <div id="toast"></div>
+<p id="antLocaleUnavailable" role="status" hidden></p>
 
+<script src="shared/locales/antonyms.js"></script>
 <script>
 /* ============================================================
    1) DATA  —  PASTE YOUR 500 ANTONYM PAIRS HERE
@@ -912,6 +914,19 @@ function save(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); 
    ============================================================ */
 const $ = sel => document.querySelector(sel);
 const $$ = sel => Array.from(document.querySelectorAll(sel));
+// Only explicit support nodes are localized. Quiz tokens and answer comparisons remain unchanged.
+const antLocale=window.AntonymsLocale||{};
+  if(antLocale.en?.messages&&antLocale.uk?.messages)window.Sjovt?.locale?.markReady?.();
+const uiLang=()=>{const l=window.Sjovt?.locale?.get()||'da';return antLocale[l]?.messages?l:'da';};
+const escLocale=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function tr(key,vars={},fallback=''){let str=antLocale[uiLang()]?.messages?.[key]??antLocale.da?.messages?.[key]??fallback;return String(str).replace(/\{(\w+)\}/g,(_,k)=>String(vars[k]??''));}
+function ml(key,vars={},fallback=''){return '<span data-ant-key="'+escLocale(key)+'" data-ant-vars="'+escLocale(JSON.stringify(vars))+'" data-ant-da="'+escLocale(fallback)+'" lang="'+uiLang()+'">'+escLocale(tr(key,vars,fallback))+'</span>';}
+function bind(node,key,vars={},attr,fallback){if(!node)return;let da=fallback??(attr?node.getAttribute(attr):node.textContent);node.setAttribute(attr?'data-ant-attr-'+attr:'data-ant-key',key);node.setAttribute(attr?'data-ant-da-'+attr:'data-ant-da',da||'');if(!attr)node.setAttribute('data-ant-vars',JSON.stringify(vars));paintNode(node);}
+function paintNode(node){const key=node.getAttribute('data-ant-key');if(key){let vars=JSON.parse(node.getAttribute('data-ant-vars')||'{}');if(node.dataset.antCatCount){vars.name=tr('cat_'+node.dataset.antCatCount,{},CAT_DA[node.dataset.antCatCount]);}node.textContent=tr(key,vars,node.getAttribute('data-ant-da')||'');node.lang=uiLang();}for(let a of ['aria-label','placeholder','title']){let k=node.getAttribute('data-ant-attr-'+a);if(k){node.setAttribute(a,tr(k,{},node.getAttribute('data-ant-da-'+a)||''));node.lang=uiLang();}}}
+function setMsg(node,key,vars={},fallback=''){bind(node,key,vars,null,fallback);}
+function paintLocale(){document.querySelectorAll('[data-ant-key],[data-ant-attr-aria-label],[data-ant-attr-placeholder],[data-ant-attr-title]').forEach(paintNode);const selected=window.Sjovt?.locale?.get()||'da',notice=$('#antLocaleUnavailable');notice.hidden=selected==='da'||!!antLocale[selected]?.messages;notice.lang=selected;notice.textContent=selected==='uk'?'Не вдалося завантажити переклад. Гра відображається данською.':'The translation could not be loaded. The game is shown in Danish.';}
+function labelStatic(){const pairs=[['#antBrand','brand'],['#antBrandSub','brandSub'],['#navSettings','settings'],['#screen-dashboard > h2:first-of-type','chooseMode'],['#screen-dashboard h1','introTitle'],['#screen-dashboard h1 + p','intro'],['#screen-dashboard > h2:last-of-type','progress'],['#stTotal + .l','answered'],['#stCorrect + .l','correct'],['#stIncorrect + .l','wrong'],['#stMastered + .l','mastered'],['#stWeak + .l','weak'],['#stSpeed + .l','bestSpeed'],['#screen-category h2','category'],['#screen-difficulty h2','difficulty'],['#startCategory','start'],['#startDifficulty','start'],['#quitPlay','quit'],['#nextBtn','next'],['#sumAgain','again'],['[data-home]','home'],['#screen-review .row h2','review'],['#practiceWeak','practiceWeak'],['#reviewEmpty','reviewEmpty'],['#screen-review .card > h2','mastered'],['#screen-settings h2','settings'],['#screen-settings .toggle-row:nth-of-type(1) .t','examples'],['#screen-settings .toggle-row:nth-of-type(1) .d','examplesDesc'],['#screen-settings .toggle-row:nth-of-type(2) .t','weakOnly'],['#screen-settings .toggle-row:nth-of-type(2) .d','weakOnlyDesc'],['#screen-settings .toggle-row:nth-of-type(3) .t','unmastered'],['#screen-settings .toggle-row:nth-of-type(3) .d','unmasteredDesc'],['#screen-settings .toggle-row:nth-of-type(4) .t','voice'],['#testVoice','voiceTry'],['#resetBtn','reset'],['#sd-about-h','aboutTitle'],['.sd-about > p:first-of-type','about'],['.sd-about h3','faq'],['.sd-next-h','related'],['.sd-next li:nth-child(1) a','related1'],['.sd-next li:nth-child(2) a','related2']];pairs.forEach(([sel,k])=>bind($(sel),k));$$('[data-back]').forEach(n=>bind(n,'back'));$$('.sd-about details').forEach((n,i)=>{bind(n.querySelector('summary'),'faq'+(i+1));bind(n.querySelector('p'),'faq'+(i+1)+'a');});bind($('.sd-next'),'related',{},'aria-label');for(const [id,k] of [['setExamples','examples'],['setWeakOnly','weakOnly'],['setUnmasteredOnly','unmastered']]){bind($('#'+id),k,{},'aria-label');}}
+
 const keyOf = p => p.wordA + "|" + p.wordB;
 /* word -> Set of every Danish word it is paired with (either direction) */
 const ANT_MAP = new Map();
@@ -945,9 +960,9 @@ function normalize(s){
 
 /* Toast notification */
 let toastTimer;
-function toast(msg){
+function toast(key,vars={},fallback=""){
   const t = $("#toast");
-  t.textContent = msg; t.classList.add("show");
+  setMsg(t,key,vars,fallback);t.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>t.classList.remove("show"), 1800);
 }
@@ -961,7 +976,7 @@ function refreshVoices(){
   voices = speechSynthesis.getVoices();
   const v = danishVoice();
   const info = $("#voiceInfo");
-  if(info) info.textContent = v ? ("Bruger: " + v.name) : "Ingen dansk stemme fundet (bruger standardstemmen)";
+  if(info)setMsg(info,v?"voiceUsing":"voiceMissing",v?{name:v.name}:{},v?"Bruger: {name}":"Ingen dansk stemme fundet (bruger standardstemmen)");
 }
 function danishVoice(){
   return (window.DanskSpeech&&DanskSpeech.pickVoice(voices))||voices.find(v=>/da(-|_)?DK/i.test(v.lang)) || voices.find(v=>/^da/i.test(v.lang)) || null;
@@ -987,7 +1002,7 @@ function speakerBtn(text, cls){
   const b = document.createElement("button");
   b.className = "dc-tts-button" + (cls==="sm" ? " dc-tts-button--sm" : "");
   b.type = "button";
-  b.setAttribute("aria-label","Lyt");
+  b.setAttribute("aria-label","Lyt");bind(b,"listen",{},"aria-label");
   b.addEventListener("click", e=>{ e.stopPropagation(); speak(text); });
   return b;
 }
@@ -1015,7 +1030,7 @@ function showScreen(name, noFocus){
 function levelFromXP(xp){ return Math.floor(xp/100)+1; }
 function updateHud(){
   state.level = levelFromXP(state.xp);
-  $("#hudLevel").textContent = "Niv. " + state.level;
+  setMsg($("#hudLevel"),"hudLevel",{n:state.level},"Niv. {n}");
   $("#hudXP").textContent = state.xp + " XP";
   $("#hudStreak").textContent = state.streak;
   const acc = state.totalQuestions ? Math.round(state.correct/state.totalQuestions*100) : 0;
@@ -1047,7 +1062,7 @@ function addXP(n){
   const before = state.level;
   state.xp += n;
   state.level = levelFromXP(state.xp);
-  if(state.level > before) toast("Nyt niveau! Niveau " + state.level);
+  if(state.level > before) toast("newLevel",{n:state.level},"Nyt niveau! Niveau {n}");
 }
 function bumpMastery(p, delta){
   const k = keyOf(p);
@@ -1082,7 +1097,7 @@ function recordAnswer(pair, isCorrect){
   session.asked++;
   save();
   updateHud();
-  $("#runStreak").textContent = "Serie " + session.runStreak;
+  setMsg($("#runStreak"),"streak",{n:session.runStreak},"Serie {n}");
 }
 
 /* ============================================================
@@ -1125,7 +1140,7 @@ function startSession(mode, opts){
   clearPending();
   let pool = getPool(opts);
   if(pool.length < 1){
-    toast("Ingen par matcher filteret endnu.");
+    toast("emptyFilter",{},"Ingen par matcher filteret endnu.");
     return;
   }
   touchDailyStreak();
@@ -1139,7 +1154,7 @@ function startSession(mode, opts){
   };
 
   $("#speedTimer").classList.toggle("hidden", mode!=="speed");
-  $("#runStreak").textContent = "Serie 0";
+  setMsg($("#runStreak"),"streak",{n:0},"Serie {n}");
   showScreen("play");
 
   if(mode==="speed") startSpeedTimer();
@@ -1199,9 +1214,9 @@ function renderChoice(){
   const area = $("#playArea");
   area.innerHTML = `
     <div class="prompt">
-      <div class="label">Hvad er det modsatte?</div>
-      <div class="word" id="promptWord">${shown}</div>
-      <div class="sub">(${shownEn})</div>
+      <div class="label">${ml("choicePrompt",{},"Hvad er det modsatte?")}</div>
+      <div class="word" id="promptWord" lang="da">${shown}</div>
+      <div class="sub" lang="en">(${shownEn})</div>
     </div>
     <div class="options" id="opts"></div>`;
   $("#promptWord").appendChild(speakerBtn(shown));
@@ -1210,7 +1225,7 @@ function renderChoice(){
   const box = $("#opts");
   opts.forEach(opt=>{
     const b = document.createElement("button");
-    b.className = "option"; b.textContent = opt;
+    b.className = "option"; b.lang="da"; b.textContent = opt;
     b.addEventListener("click", ()=>{
       const ok = opt===answer;
       $$("#opts .option").forEach(el=>{
@@ -1238,16 +1253,16 @@ function renderReverse(){
   const area = $("#playArea");
   area.innerHTML = `
     <div class="prompt">
-      <div class="label">Vælg det danske modsætningspar</div>
-      <div class="word">${pair.enA} / ${pair.enB}</div>
-      <div class="sub">Engelsk betydning</div>
+      <div class="label">${ml("reversePrompt",{},"Vælg det danske modsætningspar")}</div>
+      <div class="word" lang="en">${pair.enA} / ${pair.enB}</div>
+      <div class="sub">${ml("englishMeaning",{},"Engelsk betydning")}</div>
     </div>
     <div class="options" id="opts"></div>`;
 
   const box = $("#opts");
   opts.forEach(opt=>{
     const b = document.createElement("button");
-    b.className="option"; b.textContent=opt;
+    b.className="option"; b.lang="da"; b.textContent=opt;
     b.addEventListener("click", ()=>{
       const ok = opt===answerText;
       $$("#opts .option").forEach(el=>{
@@ -1275,19 +1290,20 @@ function renderMissing(){
   const area = $("#playArea");
   area.innerHTML = `
     <div class="prompt">
-      <div class="label">Skriv det modsatte</div>
-      <div class="word" id="promptWord">${shown} →&nbsp;?</div>
-      <div class="sub">Hint: begynder med »${hintPrefix(answer, accepted)}«</div>
+      <div class="label">${ml("missingPrompt",{},"Skriv det modsatte")}</div>
+      <div class="word" id="promptWord" lang="da">${shown} →&nbsp;?</div>
+      <div class="sub">${ml("hint",{prefix:hintPrefix(answer, accepted)},"Hint: begynder med »{prefix}«")}</div>
     </div>
     <div class="typebox">
       <input id="answerInput" type="text" autocomplete="off" autocapitalize="off"
              spellcheck="false" placeholder="Skriv her…" />
-      <button class="btn" id="checkBtn">Tjek</button>
+      <button class="btn" id="checkBtn">${ml("check",{},"Tjek")}</button>
     </div>`;
   $("#promptWord").appendChild(speakerBtn(shown,"sm"));
   if(session.mode!=="speed") speak(shown);
 
   const input = $("#answerInput");
+  bind(input,"placeholder",{},"placeholder");
   focusEl(input);
   const submit = ()=>{
     const ok = acceptedNorm.includes(normalize(input.value));
@@ -1311,7 +1327,7 @@ function renderMatch(){
   const area = $("#playArea");
   area.innerHTML = `
     <div class="prompt" style="padding:16px">
-      <div class="label">Find modsætningen til hvert ord</div>
+      <div class="label">${ml("matchPrompt",{},"Find modsætningen til hvert ord")}</div>
     </div>
     <div class="match-grid">
       <div class="match-col" id="colL"></div>
@@ -1323,7 +1339,7 @@ function renderMatch(){
 
   function makeItem(item, side){
     const el = document.createElement("button");
-    el.className="match-item"; el.textContent=item.text;
+    el.className="match-item"; el.lang="da"; el.textContent=item.text;
     el.addEventListener("click", ()=>{
       if(el.classList.contains("done")) return;
       if(side==="L"){
@@ -1369,20 +1385,20 @@ function showFeedback(pair, ok, inline){
 
   const examplesHtml = state.settings.examples ? `
     <div class="examples">
-      <div class="ex"><strong>${pair.wordA}:</strong> <em>${pair.exampleA}</em></div>
-      <div class="ex"><strong>${pair.wordB}:</strong> <em>${pair.exampleB}</em></div>
+      <div class="ex" lang="da"><strong>${pair.wordA}:</strong> <em>${pair.exampleA}</em></div>
+      <div class="ex" lang="da"><strong>${pair.wordB}:</strong> <em>${pair.exampleB}</em></div>
     </div>` : "";
 
   fb.innerHTML = `
-    <div class="verdict">${ok?"✓ Rigtigt!":"✗ Ikke helt"}</div>
+    <div class="verdict">${ml(ok?"verdictRight":"verdictWrong",{},ok?"✓ Rigtigt!":"✗ Ikke helt")}</div>
     <div class="pairline">
-      <span id="fbA">${pair.wordA}</span>
+      <span id="fbA" lang="da">${pair.wordA}</span>
       <span class="arrow">⇄</span>
-      <span id="fbB">${pair.wordB}</span>
+      <span id="fbB" lang="da">${pair.wordB}</span>
     </div>
-    <div class="trans">${pair.enA} ⇄ ${pair.enB} · ${catDa(pair.category)} · ${diffDa(pair.difficulty)}</div>
+    <div class="trans"><span lang="en">${pair.enA} ⇄ ${pair.enB}</span> · ${ml("cat_"+pair.category,{},catDa(pair.category))} · ${ml("diff_"+pair.difficulty,{},diffDa(pair.difficulty))}</div>
     ${examplesHtml}
-    <div class="explain">»${pair.wordA}« betyder <strong>${pair.enA}</strong>. Det modsatte er »${pair.wordB}« (<strong>${pair.enB}</strong>).</div>`;
+    <div class="explain"><span lang="da">»${pair.wordA}«</span> ${ml("meaning",{},"betyder")} <strong lang="en">${pair.enA}</strong>. ${ml("opposite",{},"Det modsatte er")} <span lang="da">»${pair.wordB}«</span> (<strong lang="en">${pair.enB}</strong>).</div>`;
   $("#feedbackArea").appendChild(fb);
 
   // add speaker buttons to the words & examples
@@ -1448,7 +1464,7 @@ function startSpeedTimer(){
       // score = correct answers this round
       if(session.askedCorrect > state.bestSpeed){
         state.bestSpeed = session.askedCorrect; save();
-        toast("Ny rekord i hurtigrunden: " + session.askedCorrect + "!");
+        toast("speedRecord",{n:session.askedCorrect},"Ny rekord i hurtigrunden: {n}!");
       }
       showSummary(true);
     }
@@ -1462,11 +1478,9 @@ function showSummary(isSpeed){
   endSession();
   const correct = session.askedCorrect, total = session.asked;
   const pct = total ? Math.round(correct/total*100) : 0;
-  $("#sumScore").textContent = correct + " / " + total + " rigtige";
+  setMsg($("#sumScore"),"summaryScore",{n:correct,total},"{n} / {total} rigtige");
   if(window.Sjovt) Sjovt.fx.celebrate();
-  $("#sumLine").textContent = isSpeed
-    ? ("Hurtigrunde! " + correct + " rigtige på 60 sekunder. Træfsikkerhed: " + pct + " %.")
-    : ("Runden er slut – træfsikkerhed: " + pct + " %. Du har optjent " + (correct*10) + " XP.");
+  setMsg($("#sumLine"),isSpeed?"summarySpeed":"summaryRegular",{n:correct,pct,xp:correct*10},isSpeed?"Hurtigrunde! {n} rigtige på 60 sekunder. Træfsikkerhed: {pct} %.":"Runden er slut – træfsikkerhed: {pct} %. Du har optjent {xp} XP.");
   updateDashboard();
   showScreen("summary");
 }
@@ -1490,7 +1504,7 @@ function buildModeMenu(){
   MODES.forEach(m=>{
     const b = document.createElement("button");
     b.className="mode-btn";
-    b.innerHTML = `<span class="emoji" data-sd-sprite="${m.emoji}" data-scale="4" aria-hidden="true"></span><span class="t">${m.t}</span><span class="d">${m.d}</span>`;
+    b.innerHTML = `<span class="emoji" data-sd-sprite="${m.emoji}" data-scale="4" aria-hidden="true"></span><span class="t">${ml("mode_"+m.id+"_t",{},m.t)}</span><span class="d">${ml("mode_"+m.id+"_d",{},m.d)}</span>`;
     b.addEventListener("click", ()=>launchMode(m.id));
     grid.appendChild(b);
   });
@@ -1515,7 +1529,7 @@ function buildCategoryPills(){
   CATEGORIES.forEach(c=>{
     const count = ANTONYMS.filter(p=>p.category===c).length;
     const pill = document.createElement("button");
-    pill.className="pill"; pill.textContent = catDa(c) + " (" + count + ")";
+    pill.className="pill"; pill.textContent = catDa(c) + " (" + count + ")";pill.dataset.antCatCount=c;bind(pill,"catCount",{name:catDa(c),n:count},null,"{name} ({n})");
     pill.addEventListener("click", ()=>{
       chosenCategory = c;
       $$("#categoryPills .pill").forEach(p=>p.classList.remove("active"));
@@ -1529,7 +1543,7 @@ function buildDifficultyPills(){
   ["Easy","Medium","Hard","Mixed"].forEach(d=>{
     const pill = document.createElement("button");
     pill.className="pill" + (d==="Mixed"?" active":"");
-    pill.textContent = diffDa(d);
+    pill.textContent = diffDa(d);bind(pill,"diff_"+d);
     pill.addEventListener("click", ()=>{
       chosenDifficulty = d;
       $$("#difficultyPills .pill").forEach(p=>p.classList.remove("active"));
@@ -1553,7 +1567,7 @@ function buildReview(){
 
   weakPairs.forEach(p=>weakBox.appendChild(reviewRow(p,"weak")));
   if(masterPairs.length===0){
-    masterBox.innerHTML = `<p class="trans">Ingen mestrede par endnu – svar rigtigt på et par tre gange for at mestre det.</p>`;
+    masterBox.innerHTML = `<p class="trans">${ml("noMaster",{},"Ingen mestrede par endnu – svar rigtigt på et par tre gange for at mestre det.")}</p>`;
   }else{
     masterPairs.forEach(p=>masterBox.appendChild(reviewRow(p,"master")));
   }
@@ -1563,10 +1577,10 @@ function reviewRow(p, type){
   row.className="review-item";
   row.innerHTML = `
     <div>
-      <div class="w">${p.wordA} ⇄ ${p.wordB}</div>
-      <div class="e">${p.enA} / ${p.enB} · ${catDa(p.category)}</div>
+      <div class="w" lang="da">${p.wordA} ⇄ ${p.wordB}</div>
+      <div class="e"><span lang="en">${p.enA} / ${p.enB}</span> · ${ml("cat_"+p.category,{},catDa(p.category))}</div>
     </div>
-    <span class="badge ${type==='weak'?'weak':'master'}">${type==='weak'?('★ '+masteryOf(p)+'/3'):'✓ mestret'}</span>`;
+    <span class="badge ${type==='weak'?'weak':'master'}">${type==='weak'?('★ '+masteryOf(p)+'/3'):ml("masteredBadge",{},"✓ mestret")}</span>`;
   row.querySelector(".w").appendChild(speakerBtn(p.wordA,"sm"));
   return row;
 }
@@ -1583,11 +1597,11 @@ function bindSettings(){
   });
   $("#testVoice").addEventListener("click", ()=>{ refreshVoices(); speak("Goddag, dette er dansk udtale."); });
   $("#resetBtn").addEventListener("click", ()=>{
-    if(confirm("Vil du nulstille alle fremskridt, al XP, alle serier og alle gemte data? Det kan ikke fortrydes.")){
+    if(confirm(tr("resetConfirm",{},"Vil du nulstille alle fremskridt, al XP, alle serier og alle gemte data? Det kan ikke fortrydes."))){
       try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
       state = defaultState();
       save(); updateHud(); updateDashboard(); bindSettings();
-      toast("Fremskridt nulstillet.");
+      toast("resetDone",{},"Fremskridt nulstillet.");
       showScreen("dashboard");
     }
   });
@@ -1605,7 +1619,7 @@ function wire(){
   $("#nextBtn").addEventListener("click", nextQuestion);
 
   $("#startCategory").addEventListener("click", ()=>{
-    if(!chosenCategory){ toast("Vælg først et emne."); return; }
+    if(!chosenCategory){ toast("pickCategory",{},"Vælg først et emne."); return; }
     startSession("category", {category:chosenCategory});
   });
   $("#startDifficulty").addEventListener("click", ()=>{
@@ -1619,7 +1633,7 @@ function wire(){
 
   // Review entry from dashboard handled via mode menu; also expose a quick link:
   $("#practiceWeak").addEventListener("click", ()=>{
-    if(state.mistakes.length===0){ toast("Ingen svage par!"); return; }
+    if(state.mistakes.length===0){ toast("noWeak",{},"Ingen svage par!"); return; }
     startSession("review", {mistakesOnly:true, ignoreSettings:true});
   });
 }
@@ -1649,7 +1663,7 @@ function init(){
     }
   }
 }
-init();
+init();window.addEventListener("sd:localechange",paintLocale);window.addEventListener("DOMContentLoaded",()=>{labelStatic();if(!$("#voiceInfo").hasAttribute("data-ant-key"))bind($("#voiceInfo"),"voiceSearching");paintLocale();});
 </script>
 <script>
 /* Sjovt Dansk fx hooks (additive only; game logic untouched) */

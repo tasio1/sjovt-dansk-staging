@@ -355,9 +355,10 @@ const homeCode=()=>Sjovt.locale?.get()||"da";
 const homeTextSelectors={heroTag:"#h1 em",heroText:".hero-text p",gameType:"#spil h2",empty:"#empty p",about:".sd-panel--hl p:first-child",blog:'.sd-panel--hl a[href="blog/index.html"]',guide:'.sd-panel--hl a[href="en/index.html"]',footer:"footer.site .wrap span:last-child",scan:".hero-qr span",start:".gb-start"};
 const homeDanish={choose:$(".hero-text a").firstChild.nodeValue.trim(),search:$("#search").placeholder,games:$("#games").parentElement.getAttribute("aria-label"),play:"Spil",open:"Åbn",notice:"",pilot:"",legacy:""};
 for(const [key,selector] of Object.entries(homeTextSelectors))homeDanish[key]=$(selector).textContent;
-const homeComplete=code=>code==="da"||Boolean(homeCatalog[code]&&games.every(g=>typeof homeCatalog[code].descriptions?.[g.url]==="string"&&typeof homeCatalog[code].types?.[g.type]==="string")&&Object.keys(homeDanish).every(key=>typeof homeCatalog[code][key]==="string"));
+const homeComplete=code=>code==="da"||Boolean(homeCatalog[code]&&typeof Sjovt.locale?.gameTitle==="function"&&games.every(g=>typeof homeCatalog[code].descriptions?.[g.url]==="string"&&typeof homeCatalog[code].types?.[g.type]==="string"&&Sjovt.locale.gameTitle(g.url,g.title,code)?.lang===code)&&Object.keys(homeDanish).every(key=>typeof homeCatalog[code][key]==="string"));
 const uiCode=()=>homeComplete(homeCode())?homeCode():"da";
 const homeText=key=>uiCode()==="da"?homeDanish[key]:homeCatalog[uiCode()][key];
+const homeTitle=g=>Sjovt.locale?.gameTitle?.(g.url,g.title,uiCode())||{text:g.title,lang:"da"};
 const homeDescription=g=>uiCode()==="da"?g.description:homeCatalog[uiCode()].descriptions[g.url];
 const homeType=g=>uiCode()==="da"?g.type:homeCatalog[uiCode()].types[g.type];
 const homeStatus=document.createElement("p");homeStatus.className="sd-home-locale-status";homeStatus.hidden=true;
@@ -371,19 +372,19 @@ function paintHome(){
   $("#search").placeholder=homeText("search");$("#search").lang=code;
   $("#spil").setAttribute("aria-label",homeText("choose"));$("#spil").lang=code;
   $("#games").parentElement.setAttribute("aria-label",homeText("games"));$("#games").parentElement.lang=code;
-  homeStatus.hidden=code==="da";homeStatus.textContent=homeText("notice");homeStatus.lang=code;
+  const selected=homeCode();homeStatus.hidden=selected==="da";if(code!==selected){homeStatus.textContent=selected==="uk"?"Переклад недоступний. Оновіть сторінку.":"Translation unavailable. Reload the page.";homeStatus.lang=selected;}else{homeStatus.textContent=homeText("notice");homeStatus.lang=code;}
 }
 
 function cardHTML(g) {
-  const code=uiCode();const status=code==="da"?"":(g.url==="./faste-makkerpar/index.html"?homeText("pilot"):homeText("legacy"));
+  const code=uiCode();const title=homeTitle(g);const status=code==="da"?"":(homeText("pilot"));
   return `
-    <a class="sd-card card" style="--gc:${g.color};--gc-l:${g.bg};--gc-d:${g.dark}" href="${g.url}" aria-label="${esc(homeText("open")+" "+g.title+(status?" — "+status:""))}">
+    <a class="sd-card card" style="--gc:${g.color};--gc-l:${g.bg};--gc-d:${g.dark}" href="${g.url}" aria-label="${esc(homeText("open")+" "+title.text+(status?" — "+status:""))}">
       <div class="stage">
         <span class="sd-badge sd-badge--cream lvl">${esc(g.level)}</span>
         ${Sjovt.spriteSVG(g.sprite, 7).replace("<svg", '<svg class="spr"')}
       </div>
       <div class="body">
-        <h3 lang="da">${esc(g.title)}</h3>
+        <h3 lang="${title.lang}">${esc(title.text)}</h3>
         <div class="tags"><span class="sd-badge" lang="${code}">${esc(homeType(g))}</span></div>
         <p class="desc" lang="${code}">${esc(homeDescription(g))}</p>
         ${status?`<span class="sd-card-support" lang="${code}">${esc(status)}</span>`:""}
@@ -393,7 +394,7 @@ function cardHTML(g) {
 }
 function renderGames() {
   const term = searchTerm.trim().toLowerCase();
-  const list = games.filter(g => !term || (g.title + " " + g.description + " " + g.type + " " + homeDescription(g) + " " + homeType(g)).toLowerCase().includes(term));
+  const list = games.filter(g => !term || (g.title + " " + homeTitle(g).text + " " + g.description + " " + g.type + " " + homeDescription(g) + " " + homeType(g)).toLowerCase().includes(term));
   $("#games").innerHTML = list.map(cardHTML).join("");
   document.querySelectorAll("#games .stage > svg").forEach(s => { const w = document.createElement("span"); w.className = "sd-sprite"; s.replaceWith(w); w.appendChild(s); });
   $("#empty").hidden = list.length !== 0;
