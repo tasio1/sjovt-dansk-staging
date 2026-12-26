@@ -1,0 +1,2139 @@
+{
+  "schemaVersion": 1,
+  "siteUrl": "https://sjovtdansk.dk/",
+  "exerciseLanguage": "da",
+  "supportLanguages": [
+    "da",
+    "en",
+    "uk",
+    "pl"
+  ],
+  "levelMeaning": "Recommended starting range; practice feedback is not a formal assessment.",
+  "resources": {
+    "wiki": {
+      "da": "https://sjovtdansk.dk/wiki/index.html",
+      "en": "https://sjovtdansk.dk/en/wiki/index.html",
+      "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+      "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+    },
+    "blog": {
+      "da": "https://sjovtdansk.dk/da/blog/index.html",
+      "en": "https://sjovtdansk.dk/blog/index.html",
+      "uk": "https://sjovtdansk.dk/uk/blog/index.html",
+      "pl": "https://sjovtdansk.dk/pl/blog/index.html"
+    },
+    "englishGuides": [
+      {
+        "url": "https://sjovtdansk.dk/en/en-or-et/index.html",
+        "title": "En or Et? Gender of Danish Nouns Explained | Sjovt Dansk",
+        "description": "En or et in Danish? About three in four nouns are en-words. Learn the endings that give the gender away, why it matters, and practise in a free game.",
+        "gameUrls": [
+          "https://sjovtdansk.dk/en-og-et/index.html"
+        ]
+      },
+      {
+        "url": "https://sjovtdansk.dk/en/danish-word-order/index.html",
+        "title": "Danish Word Order: The V2 Rule Made Simple | Sjovt Dansk",
+        "description": "Danish word order explained simply: the V2 rule, inversion, questions, where ikke goes and how subordinate clauses differ. With a quiz and a free game.",
+        "gameUrls": [
+          "https://sjovtdansk.dk/ordstilling-detektiv/index.html",
+          "https://sjovtdansk.dk/saetningsmaskinen/index.html"
+        ]
+      },
+      {
+        "url": "https://sjovtdansk.dk/en/danish-prepositions/index.html",
+        "title": "Danish Prepositions: i, på, til and af | Sjovt Dansk",
+        "description": "Danish prepositions made simple: when to use i or på for places and time, til for direction, af for by and of, plus common fixed phrases. Free quiz.",
+        "gameUrls": [
+          "https://sjovtdansk.dk/dansk-praepositioner.html",
+          "https://sjovtdansk.dk/danske-phraser/dansk-mester.html"
+        ]
+      },
+      {
+        "url": "https://sjovtdansk.dk/en/danish-verb-tenses/index.html",
+        "title": "Danish Verb Tenses: Past, Perfect and Future | Sjovt Dansk",
+        "description": "Danish verb tenses made simple: present, past, perfect, past perfect and how to talk about the future. Verb groups, irregular verbs and a quiz.",
+        "gameUrls": [
+          "https://sjovtdansk.dk/tidsmaskinen/index.html",
+          "https://sjovtdansk.dk/magiske_verber.html"
+        ]
+      },
+      {
+        "url": "https://sjovtdansk.dk/en/danish-pronouns/index.html",
+        "title": "Danish Pronouns: jeg or mig, min or sin? | Sjovt Dansk",
+        "description": "Danish pronouns explained simply: jeg or mig, den or det, min, mit or mine, sin or hans, and nogen or nogle. Clear tables, a quick quiz and a free game.",
+        "gameUrls": [
+          "https://sjovtdansk.dk/pronomenmysteriet/index.html"
+        ]
+      }
+    ],
+    "olderEnglishPosts": [
+      {
+        "url": "https://sjovtdansk.dk/blog/danish-inversion/index.html",
+        "title": "Danish Inversion: Why the Verb Jumps Forward | Sjovt Dansk",
+        "description": "Learn why the verb takes second position in Danish main clauses, even after a phrase like i dag or a whole hvis-clause. Includes examples and a quiz.",
+        "gameUrls": [
+          "https://sjovtdansk.dk/ordstilling-detektiv/index.html"
+        ]
+      },
+      {
+        "url": "https://sjovtdansk.dk/blog/og-fordi-derfor/index.html",
+        "title": "og, fordi or derfor? Joining Danish Sentences | Sjovt Dansk",
+        "description": "Danish conjunctions made simple: og keeps normal word order, fordi moves ikke before the verb, and derfor flips the verb forward. Examples and a quiz.",
+        "gameUrls": [
+          "https://sjovtdansk.dk/konjunktioner/konjunktioner.html",
+          "https://sjovtdansk.dk/forbindenor/Forbindenor.html"
+        ]
+      },
+      {
+        "url": "https://sjovtdansk.dk/blog/ikke-in-subordinate-clauses/index.html",
+        "title": "Where Does ikke Go in a Danish Sentence? | Sjovt Dansk",
+        "description": "Where does ikke go in Danish? After the verb in a main clause, but before the verb after fordi, at, hvis or om. One simple rule, clear examples and a quiz.",
+        "gameUrls": [
+          "https://sjovtdansk.dk/saetningsmaskinen/index.html"
+        ]
+      },
+      {
+        "url": "https://sjovtdansk.dk/blog/sin-or-hans/index.html",
+        "title": "sin or hans? Danish Possessives Explained | Sjovt Dansk",
+        "description": "sin or hans in Danish? Use sin, sit, sine for his or her own when the subject is han, hun or a name, and hans or hendes for someone else's. With a quiz.",
+        "gameUrls": [
+          "https://sjovtdansk.dk/pronomenmysteriet/index.html"
+        ]
+      },
+      {
+        "url": "https://sjovtdansk.dk/blog/har-or-er-perfect/index.html",
+        "title": "har or er? The Danish Perfect Tense Explained | Sjovt Dansk",
+        "description": "har or er in the Danish perfect? Most verbs take har. Verbs of moving somewhere or changing state take er when the result counts. A simple test and a quiz.",
+        "gameUrls": [
+          "https://sjovtdansk.dk/tidsmaskinen/index.html"
+        ]
+      }
+    ]
+  },
+  "games": [
+    {
+      "id": "dansk-mester",
+      "url": "https://sjovtdansk.dk/danske-phraser/dansk-mester.html",
+      "title": {
+        "da": "Dansk Mester",
+        "en": "Danish Master",
+        "uk": "Майстер данської",
+        "pl": "Mistrz duńskiego"
+      },
+      "description": {
+        "da": "Lær hverdagsvendinger – fra hilsner til småsnak.",
+        "en": "Learn everyday expressions, from greetings to small talk.",
+        "uk": "Вивчайте повсякденні вислови: від привітань до невимушеної розмови.",
+        "pl": "Naucz się codziennych zwrotów – od powitań po pogawędki."
+      },
+      "category": {
+        "da": "Vendinger",
+        "en": "Expressions",
+        "uk": "Вислови",
+        "pl": "Wyrażenia"
+      },
+      "cefr": {
+        "min": "A1",
+        "max": "A2",
+        "label": "A1–A2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Meaning quiz",
+        "Flashcards",
+        "Danish–English matching",
+        "Timed challenge",
+        "Mixed practice",
+        "Spaced review",
+        "Weak-word practice"
+      ],
+      "skill": {
+        "da": "Ordforråd og brugbare vendinger",
+        "en": "Vocabulary and useful expressions",
+        "uk": "Словниковий запас і корисні вирази",
+        "pl": "Słownictwo i przydatne wyrażenia"
+      },
+      "overview": {
+        "da": "Lær hele danske udtryk frem for enkeltord. Vælg mellem to læringsspor: verber med faste forbindelser eller hverdagsfraser og faste udtryk. Emnerne omfatter rutiner, kommunikation, arbejde, følelser og sociale situationer.",
+        "en": "Learn complete Danish expressions instead of memorising isolated words. The game has two learning paths: verbs with fixed combinations, and everyday phrases and fixed expressions. Topics include daily routines, communication, work, feelings and social situations.",
+        "uk": "Вивчайте цілі данські вирази, а не лише окремі слова. У грі є два напрями навчання: дієслова зі сталими сполученнями та повсякденні фрази й сталі вирази. Теми охоплюють щоденні справи, спілкування, роботу, почуття й соціальні ситуації.",
+        "pl": "Ucz się całych duńskich zwrotów zamiast zapamiętywać pojedyncze słowa w oderwaniu od kontekstu. Gra oferuje dwie ścieżki nauki: czasowniki w stałych połączeniach oraz codzienne zwroty i utarte wyrażenia. Tematy obejmują codzienne czynności, komunikację, pracę, uczucia i sytuacje towarzyskie."
+      },
+      "howToPlay": {
+        "da": "Vælg spor og kategori, og øv dig med betydningsquiz, glosekort, match mellem dansk og engelsk, udfordringer på tid, blandede opgaver, gentagelse med mellemrum eller øvelser med svære ord. Brug niveaufiltret, da noget materiale er mere avanceret.",
+        "en": "Choose a path and category. Select a multiple-choice meaning quiz, flashcards, matching Danish and English, a timed challenge, mixed practice, spaced review or weak-word practice. Some material is more advanced, so use the level filter to find a suitable starting point.",
+        "uk": "Оберіть напрям і категорію. Спробуйте тест на значення слова з варіантами відповідей, картки, зіставлення данських та англійських слів, завдання на час, змішані вправи, інтервальне повторення або тренування складних слів. Деякі матеріали складніші, тому скористайтеся фільтром рівня, щоб знайти відповідний початок.",
+        "pl": "Wybierz ścieżkę i kategorię. Skorzystaj z quizu wielokrotnego wyboru dotyczącego znaczeń, fiszek, dopasowywania duńskich i angielskich wyrazów, wyzwania na czas, ćwiczeń mieszanych, powtórek w odstępach czasu lub ćwiczeń z trudnymi słowami. Część materiału jest bardziej zaawansowana, dlatego użyj filtra poziomu, aby znaleźć odpowiedni punkt wyjścia."
+      },
+      "teacherIdea": {
+        "da": "Vælg tre udtryk efter en runde. Brug dem i et lille rollespil eller skriv dine egne eksempler.",
+        "en": "Common phrases help you build sentences without having to assemble every word from scratch. After a round, select three expressions and use them in a short role-play or write examples of your own.",
+        "uk": "Поширені фрази допомагають складати речення без необхідності щоразу поєднувати всі слова з нуля. Після раунду оберіть три вирази й використайте їх у короткій рольовій грі або напишіть власні приклади.",
+        "pl": "Znajomość częstych zwrotów może ułatwić budowanie zdań bez układania każdego z nich od początku, słowo po słowie. Po rundzie wybierz trzy wyrażenia i wykorzystaj je w krótkiej scence lub napisz własne przykłady."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "en-og-et",
+      "url": "https://sjovtdansk.dk/en-og-et/index.html",
+      "title": {
+        "da": "En/Et-træner",
+        "en": "En/Et Trainer",
+        "uk": "Тренажер en/et",
+        "pl": "Trener en/et"
+      },
+      "description": {
+        "da": "Hold op med at gætte: lær, hvilke ord der er en-ord, og hvilke der er et-ord.",
+        "en": "Stop guessing: learn which nouns take en and which take et.",
+        "uk": "Припиніть вгадувати: вивчайте, з якими іменниками вживають en, а з якими — et.",
+        "pl": "Przestań zgadywać: naucz się, które rzeczowniki łączą się z en, a które z et."
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "A1",
+        "max": "A2",
+        "label": "A1–A2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Article choice",
+        "Definite form",
+        "Plural",
+        "Sentence gaps",
+        "Antonyms",
+        "Synonyms",
+        "60-second article challenge",
+        "Mistake review"
+      ],
+      "skill": {
+        "da": "Grammatik og ordforråd",
+        "en": "Grammar and vocabulary",
+        "uk": "Граматика та словниковий запас",
+        "pl": "Gramatyka i słownictwo"
+      },
+      "overview": {
+        "da": "Danske navneord har normalt fælleskøn (en) eller intetkøn (et). Øv artikler, bestemt form, flertal og ordforråd: en bil → bilen, et hus → huset.",
+        "en": "Danish nouns generally belong to the common gender (en) or neuter gender (et). Practise recognising which article goes with a noun, rather than translating the word. The game also includes definite and plural forms and related vocabulary practice.",
+        "uk": "Данські іменники переважно належать до спільного роду (en) або середнього роду (et). Тренуйтеся розпізнавати, який артикль уживається з іменником, а не перекладати слово. У грі також є вправи на означену форму, множину й пов’язану лексику.",
+        "pl": "Duńskie rzeczowniki należą zazwyczaj do rodzaju wspólnego (en) lub nijakiego (et). Przećwicz rozpoznawanie, który przedimek pasuje do rzeczownika, zamiast tłumaczyć samo słowo. W grze znajdziesz również formy określone, liczbę mnogą oraz ćwiczenia związanego z nimi słownictwa."
+      },
+      "howToPlay": {
+        "da": "Vælg En eller et?, Bestemt form eller Flertal. Prøv at udfylde huller i sætninger, øv antonymer eller synonymer, prøv en artikeludfordring på 60 sekunder eller gentag ord, du tidligere svarede forkert på. Synonymer og antonymer kan også øves som quiz, glosekort og ordpar. Brug niveaufiltret til at vælge passende ord.",
+        "en": "Choose En eller et?, Bestemt form or Flertal. Try sentence gaps, antonyms, synonyms, a 60-second article challenge or words you previously got wrong. Antonym and synonym practice has quiz, flashcard and pair-matching modes. A level filter lets you choose easier or harder noun sets.",
+        "uk": "Оберіть En eller et?, Bestemt form або Flertal. Заповнюйте пропуски в реченнях, працюйте з антонімами й синонімами, пройдіть 60-секундне завдання на артиклі або поверніться до слів, у яких припустилися помилок. Для антонімів і синонімів доступні тести, картки та зіставлення пар. Фільтр рівня дає змогу обрати легші чи складніші набори іменників.",
+        "pl": "Wybierz En eller et?, Bestemt form lub Flertal. Rozwiązuj zadania z lukami w zdaniach, antonimami i synonimami, podejmij 60-sekundowe wyzwanie z przedimkami albo przećwicz wyrazy z wcześniejszych błędnych odpowiedzi. Ćwiczenia antonimów i synonimów obejmują quiz, fiszki i dopasowywanie par. Filtr poziomu pozwala wybrać łatwiejsze lub trudniejsze zestawy rzeczowników."
+      },
+      "teacherIdea": {
+        "da": "Skriv artikel og navneord sammen på en ordliste. Brug hvert ord i en sætning.",
+        "en": "Knowing an article can help you form later expressions correctly, for example en bil → bilen, or et hus → huset. Ask learners to keep a short vocabulary list with the article and noun together, then use each in a sentence.",
+        "uk": "Знання артикля допомагає правильно утворювати наступні форми, наприклад en bil → bilen або et hus → huset. Запропонуйте учням вести короткий словник, записуючи артикль разом з іменником, а потім використати кожне слово в реченні.",
+        "pl": "Znajomość przedimka może pomóc później poprawnie tworzyć formy rzeczownika, np. en bil → bilen lub et hus → huset. Poproś uczniów o prowadzenie krótkiej listy słownictwa, na której przedimek i rzeczownik będą zapisane razem, a następnie o użycie każdego rzeczownika w zdaniu."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "kort-og-vej",
+      "url": "https://sjovtdansk.dk/kort-og-vej/index.html",
+      "title": {
+        "da": "Kort og vej",
+        "en": "Maps and Directions",
+        "uk": "Карти й напрямки",
+        "pl": "Mapy i kierunki"
+      },
+      "description": {
+        "da": "Følg danske vejbeskrivelser, og find det rigtige sted på tre kort.",
+        "en": "Follow Danish directions and find the right place on three maps.",
+        "uk": "Дотримуйтеся вказівок данською і знаходьте потрібне місце на трьох картах.",
+        "pl": "Podążaj za duńskimi wskazówkami i znajdź właściwe miejsce na trzech mapach."
+      },
+      "category": {
+        "da": "Læsning",
+        "en": "Reading",
+        "uk": "Читання",
+        "pl": "Czytanie"
+      },
+      "cefr": {
+        "min": "A1",
+        "max": "A2",
+        "label": "A1–A2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Follow directions on three fictional maps"
+      ],
+      "skill": {
+        "da": "Hverdagslæsning og vejvisning",
+        "en": "Everyday reading and directions",
+        "uk": "Повсякденне читання та орієнтування",
+        "pl": "Czytanie codziennych tekstów i orientacja w terenie"
+      },
+      "overview": {
+        "da": "Læs korte vejbeskrivelser og find det rigtige bestemmelsessted. Øv stednavne og udtryk som ligeud, til højre og til venstre.",
+        "en": "Read short Danish directions and work out where a route ends. Learn to recognise place names and common instructions, such as ligeud, til højre and til venstre.",
+        "uk": "Читайте короткі вказівки данською й визначайте кінцеву точку маршруту. Навчіться впізнавати назви місць і поширені інструкції, наприклад ligeud, til højre та til venstre.",
+        "pl": "Czytaj krótkie duńskie wskazówki i ustalaj, dokąd prowadzi trasa. Naucz się rozpoznawać nazwy miejsc i częste polecenia, takie jak ligeud, til højre i til venstre."
+      },
+      "howToPlay": {
+        "da": "Vælg et af tre fiktive kort: bymidten, havnen eller nabolaget. Find startstedet, følg instruktionerne på kortets gitter, og vælg, hvor du ender. Du kan få et ordforrådstip eller øve fejl efter en runde.",
+        "en": "Choose one of three fictional maps: the town centre, the harbour or the neighbourhood. Find the starting point, follow each instruction in order on the grid, and select the destination. You can open a vocabulary tip or practise your mistakes after a round.",
+        "uk": "Оберіть одну з трьох вигаданих карт: центр міста, порт або житловий район. Знайдіть початкову точку, послідовно виконайте інструкції на карті й оберіть пункт призначення. Можна відкрити словникову підказку або повторити завдання, у яких припустилися помилок.",
+        "pl": "Wybierz jedną z trzech fikcyjnych map: centrum miasta, port lub dzielnicę mieszkalną. Znajdź punkt startowy, wykonaj po kolei polecenia na siatce mapy i wybierz miejsce docelowe. Możesz skorzystać ze wskazówki słownikowej lub przećwiczyć błędne odpowiedzi po rundzie."
+      },
+      "teacherIdea": {
+        "da": "Arbejd to og to: Den ene forklarer en rute på et enkelt kort, mens den anden følger instruktionerne og fortæller, hvor ruten ender.",
+        "en": "Directions depend on where someone is facing, not just where words appear on a page. Work in pairs: one learner gives directions on a simple map, while the other follows them and explains where they ended up.",
+        "uk": "Напрямок залежить від того, куди повернута людина, а не лише від розміщення слів на сторінці. Попрацюйте в парах: один учень пояснює маршрут на простій карті, інший виконує вказівки й пояснює, куди потрапив.",
+        "pl": "Wskazówki dotyczące drogi zależą od kierunku, w którym dana osoba jest zwrócona, a nie tylko od położenia słów na stronie. Pracujcie w parach: jedna osoba podaje wskazówki na prostej mapie, druga wykonuje polecenia i wyjaśnia, dokąd dotarła."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/asking-directions/index.html",
+          "title": "Hvordan finder jeg vej? Dansk til bus, gade og station | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/asking-directions/index.html",
+          "title": "Asking for directions in Danish: buses, streets and stations | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/asking-directions/index.html",
+          "title": "Як запитати дорогу данською: автобус, вулиця та станція | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/asking-directions/index.html",
+          "title": "Jak zapytać o drogę po duńsku? Autobus, ulica i dworzec | Sjovt Dansk"
+        }
+      ]
+    },
+    {
+      "id": "beskedjagten",
+      "url": "https://sjovtdansk.dk/beskedjagten/index.html",
+      "title": {
+        "da": "Beskedjagten",
+        "en": "Message Hunt",
+        "uk": "Полювання на повідомлення",
+        "pl": "Polowanie na wiadomości"
+      },
+      "description": {
+        "da": "Læs to korte beskeder, og find den ændrede dag, tid eller det nye mødested.",
+        "en": "Read two short messages and find the changed day, time or meeting place.",
+        "uk": "Прочитайте два короткі повідомлення і знайдіть змінений день, час або місце зустрічі.",
+        "pl": "Przeczytaj dwie krótkie wiadomości i znajdź zmieniony dzień, godzinę lub miejsce spotkania."
+      },
+      "category": {
+        "da": "Læsning",
+        "en": "Reading",
+        "uk": "Читання",
+        "pl": "Czytanie"
+      },
+      "cefr": {
+        "min": "A1",
+        "max": "A2",
+        "label": "A1–A2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Compare old and updated messages"
+      ],
+      "skill": {
+        "da": "Læsning efter bestemte oplysninger",
+        "en": "Reading for specific information",
+        "uk": "Читання для пошуку конкретної інформації",
+        "pl": "Wyszukiwanie konkretnych informacji w tekście"
+      },
+      "overview": {
+        "da": "Læs en tidligere besked og en ny besked, og find den oplysning, der gælder nu. Øv ugedage, klokkeslæt og mødesteder i genkendelige hverdagssituationer.",
+        "en": "Read an old message and an updated message, then identify the information that now applies. Practise weekdays, times and meeting places using familiar everyday situations.",
+        "uk": "Прочитайте старе й оновлене повідомлення, а потім визначте, яка інформація тепер актуальна. Тренуйте дні тижня, час і місця зустрічей у знайомих повсякденних ситуаціях.",
+        "pl": "Przeczytaj wcześniejszą wiadomość i jej zaktualizowaną wersję, a następnie rozpoznaj informację, która teraz obowiązuje. Przećwicz dni tygodnia, godziny i miejsca spotkań w znanych sytuacjach codziennych."
+      },
+      "howToPlay": {
+        "da": "Læs begge beskeder og vælg den rigtige nye oplysning. En runde består af seks opgaver uden tidspres. Læs forklaringen, og prøv eventuelle fejl igen.",
+        "en": "Read the two messages carefully and choose the correct new detail from the options. A round contains six tasks without a timer. Feedback helps you notice the change, and you can return to mistakes afterwards.",
+        "uk": "Уважно прочитайте два повідомлення та оберіть правильну нову деталь із варіантів. Один раунд містить шість завдань без обмеження часу. Пояснення допомагає помітити зміну, а після раунду можна повернутися до помилок.",
+        "pl": "Przeczytaj uważnie obie wiadomości i wybierz prawidłową nową informację spośród podanych opcji. Runda zawiera sześć zadań bez limitu czasu. Informacja zwrotna pomaga zauważyć zmianę, a później można wrócić do błędnych odpowiedzi."
+      },
+      "teacherIdea": {
+        "da": "Brug to korte, fiktive beskeder. Understreg det, der er ændret, og forklar ændringen til en makker.",
+        "en": "A small change in a message can matter in everyday life. This game encourages careful reading without needing to understand every word. Give learners two short fictional notices and ask them to underline the changed information and explain it to a partner.",
+        "uk": "У повсякденному житті навіть невелика зміна в повідомленні може бути важливою. Гра заохочує читати уважно, не обов’язково розуміючи кожне слово. Дайте учням два короткі вигадані повідомлення та попросіть підкреслити змінену інформацію й пояснити її партнерові.",
+        "pl": "Nawet niewielka zmiana w wiadomości może mieć znaczenie w codziennym życiu. Gra zachęca do uważnego czytania bez konieczności rozumienia każdego słowa. Rozdaj uczniom dwa krótkie fikcyjne ogłoszenia i poproś o podkreślenie zmienionej informacji oraz wyjaśnienie jej drugiej osobie."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/danish-text-messages/index.html",
+          "title": "Forstå danske beskeder: aftaler, afbud og ændringer | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/danish-text-messages/index.html",
+          "title": "Understanding Danish text messages: appointments, cancellations and changes | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/danish-text-messages/index.html",
+          "title": "Данські повідомлення: домовленості, скасування та зміни | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/danish-text-messages/index.html",
+          "title": "Jak rozumieć duńskie wiadomości: spotkania, odwołania i zmiany | Sjovt Dansk"
+        }
+      ]
+    },
+    {
+      "id": "butikslisten",
+      "url": "https://sjovtdansk.dk/butikslisten/index.html",
+      "title": {
+        "da": "Butikslisten",
+        "en": "Shopping List",
+        "uk": "Список покупок",
+        "pl": "Lista zakupów"
+      },
+      "description": {
+        "da": "Find varen, mængden og enheden på en indkøbsliste.",
+        "en": "Find the item, quantity and unit on a shopping list.",
+        "uk": "Знайдіть товар, кількість та одиницю вимірювання у списку покупок.",
+        "pl": "Znajdź produkt, ilość i jednostkę na liście zakupów."
+      },
+      "category": {
+        "da": "Læsning",
+        "en": "Reading",
+        "uk": "Читання",
+        "pl": "Czytanie"
+      },
+      "cefr": {
+        "min": "A1",
+        "max": "A2",
+        "label": "A1–A2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Match shopping list to shelf signs"
+      ],
+      "skill": {
+        "da": "Praktisk læsning og indkøbsord",
+        "en": "Functional reading and shopping vocabulary",
+        "uk": "Практичне читання та лексика покупок",
+        "pl": "Czytanie tekstów użytkowych i słownictwo zakupowe"
+      },
+      "overview": {
+        "da": "Lær at finde varen, mængden og enheden på en dansk indkøbsliste. Øv blandt andet kg, liter, poser og pakker.",
+        "en": "Learn to recognise a product, its quantity and its unit on a Danish shopping list. The challenge is to read all three details correctly, including common units and packaging words such as kg, liter, poser and pakker.",
+        "uk": "Навчіться розпізнавати товар, його кількість та одиницю вимірювання в данському списку покупок. Завдання полягає в тому, щоб правильно прочитати всі три деталі, зокрема поширені позначення й слова про упаковку, як-от kg, liter, poser та pakker.",
+        "pl": "Naucz się rozpoznawać produkt, jego ilość i jednostkę na duńskiej liście zakupów. Zadanie polega na prawidłowym odczytaniu wszystkich trzech informacji, w tym popularnych jednostek i nazw opakowań, takich jak kg, liter, poser i pakker."
+      },
+      "howToPlay": {
+        "da": "Vælg frugt og grønt, kølevarer eller kolonialvarer. Læs en linje på indkøbslisten, og vælg det fiktive hyldeskilt, der passer præcist. Der er seks varer i hver afdeling, uden tidspres. Du behøver ikke omregne enheder.",
+        "en": "Choose fruit and vegetables, refrigerated products or pantry groceries. Read one line of a shopping list and select the fictional shelf sign that matches it exactly. There are six items in a department, with no timer. No unit conversions are needed.",
+        "uk": "Оберіть відділ фруктів і овочів, охолоджених продуктів або бакалії. Прочитайте один рядок списку покупок і знайдіть вигаданий цінник на полиці, який точно йому відповідає. У кожному відділі шість товарів без обмеження часу. Перераховувати одиниці вимірювання не потрібно.",
+        "pl": "Wybierz owoce i warzywa, produkty chłodnicze lub artykuły do spiżarni. Przeczytaj jeden wiersz listy zakupów i wybierz fikcyjną etykietę na półce, która dokładnie mu odpowiada. W każdym dziale jest sześć produktów do znalezienia, bez limitu czasu. Przeliczanie jednostek nie jest wymagane."
+      },
+      "teacherIdea": {
+        "da": "Lav en lille indkøbsliste bagefter, sammenlign vareetiketter eller spil en indkøbssamtale på dansk.",
+        "en": "Similar-looking labels can refer to different products or amounts. Practise this game before making a simple shopping list, comparing sample product labels or holding a shopping role-play in Danish.",
+        "uk": "Схожі на вигляд етикетки можуть позначати різні товари або кількості. Потренуйтеся в грі перед складанням простого списку покупок, порівнянням навчальних етикеток або рольовою грою «покупки данською».",
+        "pl": "Podobnie wyglądające etykiety mogą dotyczyć innych produktów lub ilości. Zagraj przed przygotowaniem prostej listy zakupów, porównywaniem przykładowych etykiet lub odegraniem scenki zakupowej po duńsku."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/danish-shopping/index.html",
+          "title": "Dansk i supermarkedet: varer, mængder og priser | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/danish-shopping/index.html",
+          "title": "Danish at the supermarket: shopping, quantities and prices | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/danish-shopping/index.html",
+          "title": "Данська мова в супермаркеті: продукти, кількість і ціни | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/danish-shopping/index.html",
+          "title": "Duński w supermarkecie: produkty, ilości i ceny | Sjovt Dansk"
+        }
+      ]
+    },
+    {
+      "id": "tal-og-tid",
+      "url": "https://sjovtdansk.dk/tal-og-tid/index.html",
+      "title": {
+        "da": "Tal og tid",
+        "en": "Numbers and Time",
+        "uk": "Числа й час",
+        "pl": "Liczby i czas"
+      },
+      "description": {
+        "da": "Aflæs uret, og skriv tal, årstal, datoer og priser: fra halv ti til halvfjerds.",
+        "en": "Read the clock and write numbers, years, dates and prices, from half past nine to seventy.",
+        "uk": "Визначайте час за годинником, записуйте числа, роки, дати й ціни: від пів на десяту до сімдесяти.",
+        "pl": "Odczytaj zegar i zapisz liczby, lata, daty i ceny – od wpół do dziesiątej do siedemdziesięciu."
+      },
+      "category": {
+        "da": "Tal",
+        "en": "Numbers",
+        "uk": "Числа",
+        "pl": "Liczby"
+      },
+      "cefr": {
+        "min": "A1",
+        "max": "B1",
+        "label": "A1–B1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Read a clock",
+        "Find a clock",
+        "Digital time",
+        "Numbers",
+        "Years",
+        "Ordinal numbers",
+        "Dates",
+        "Prices"
+      ],
+      "skill": {
+        "da": "Tal og tid i hverdagen",
+        "en": "Numbers and time in everyday Danish",
+        "uk": "Числа й час у повсякденній данській мові",
+        "pl": "Liczby i czas w codziennym języku duńskim"
+      },
+      "overview": {
+        "da": "Øv danske taludtryk, klokkeslæt, tal, årstal, ordenstal, datoer og priser.",
+        "en": "Practise Danish number expressions, which can be challenging even when ordinary vocabulary feels familiar. Activities cover telling time, numerals, years, ordinal numbers, dates and prices.",
+        "uk": "Тренуйте данські числові вирази, які можуть залишатися складними навіть тоді, коли звичайна лексика вже знайома. Завдання охоплюють визначення часу, числівники, роки, порядкові числівники, дати й ціни.",
+        "pl": "Przećwicz duńskie wyrażenia liczbowe, które mogą być wymagające nawet wtedy, gdy codzienne słownictwo jest już dobrze znane. Zadania obejmują określanie godziny, liczebniki, lata, liczebniki porządkowe, daty i ceny."
+      },
+      "howToPlay": {
+        "da": "Vælg opgaver om at aflæse et ur, finde det rigtige ur eller læse digital tid. Du kan også vælge talgrupper fra 0–20 til 50–99 og hundredtal eller lære årstal, ordenstal, datoer og priser. Start med de tal, du kender.",
+        "en": "Choose the clock activities (read a clock, find the clock, or digital time), number groups from 0–20 through 50–99 and hundreds, or the year/ordinal/date/price activities. Read each prompt and complete the task. Work from familiar numbers towards the less familiar ones.",
+        "uk": "Оберіть вправи з годинником (прочитати час, знайти відповідний годинник або цифровий час), групи чисел від 0–20 до 50–99 і сотень або вправи на роки, порядкові числівники, дати й ціни. Прочитайте кожне завдання та виконайте його. Переходьте від знайомих чисел до менш знайомих.",
+        "pl": "Wybierz zadania z zegarem (odczytaj godzinę, znajdź właściwy zegar lub odczytaj czas cyfrowy), grupy liczb od 0–20 przez 50–99 po setki albo ćwiczenia dotyczące lat, liczebników porządkowych, dat i cen. Przeczytaj każde polecenie i wykonaj zadanie. Przechodź od znanych liczb do tych mniej znanych."
+      },
+      "teacherIdea": {
+        "da": "Brug en fiktiv ugeplan, og sig eller skriv datoer og klokkeslæt på dansk.",
+        "en": "Correctly understanding times and numbers helps with transport, appointments and shopping. After a round, give learners a fictional appointment schedule and ask them to say or write the dates and times in Danish.",
+        "uk": "Правильне розуміння часу й чисел потрібне в транспорті, під час домовленостей і покупок. Після раунду запропонуйте учням вигаданий розклад зустрічей та попросіть назвати або записати дати й час данською.",
+        "pl": "Prawidłowe rozumienie godzin i liczb jest przydatne w podróży, podczas umawiania spotkań i robienia zakupów. Po rundzie daj uczniom fikcyjny terminarz spotkań i poproś, aby powiedzieli lub zapisali daty i godziny po duńsku."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/telling-the-time/index.html",
+          "title": "Hvad er klokken? Lær dansk tid uden at komme for sent | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/telling-the-time/index.html",
+          "title": "Telling the time in Danish: how to avoid arriving late | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/telling-the-time/index.html",
+          "title": "Котра година данською? Вивчіть час і не запізнюйтеся | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/telling-the-time/index.html",
+          "title": "Która godzina? Naucz się określać czas po duńsku i nie spóźniaj się | Sjovt Dansk"
+        }
+      ]
+    },
+    {
+      "id": "boejningsvaerkstedet",
+      "url": "https://sjovtdansk.dk/boejningsvaerkstedet/index.html",
+      "title": {
+        "da": "Bøjningsværkstedet",
+        "en": "Word Inflection Workshop",
+        "uk": "Майстерня словозміни",
+        "pl": "Warsztat odmiany wyrazów"
+      },
+      "description": {
+        "da": "Bøj hele navneleddet: flertal, bestemt form, tillægsord og komparation.",
+        "en": "Inflect whole noun phrases: plurals, definite forms, adjectives and comparisons.",
+        "uk": "Змінюйте форми цілих іменникових словосполучень: множина, означена форма, прикметники та ступені порівняння.",
+        "pl": "Odmieniaj całe frazy rzeczownikowe: liczbę mnogą, formy określone, przymiotniki i stopniowanie."
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "A1",
+        "max": "B2",
+        "label": "A1–B2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Four noun forms",
+        "Build noun phrases",
+        "Adjective inflection",
+        "Comparison",
+        "Definite versus indefinite",
+        "Quantity words"
+      ],
+      "skill": {
+        "da": "Grammatik og ordformer",
+        "en": "Grammar and word forms",
+        "uk": "Граматика та словоформи",
+        "pl": "Gramatyka i odmiana wyrazów"
+      },
+      "overview": {
+        "da": "Øv, hvordan ordene i en navneordsgruppe hænger sammen: ental og flertal, bestemthed, artikler, tillægsord og gradbøjning. Se fx en stor bil og et stort hus.",
+        "en": "Learn how the words in a Danish noun phrase change together: number, definiteness, article, adjectives and comparisons. For example, en stor bil and et stort hus use different adjective forms.",
+        "uk": "Вивчайте, як разом змінюються слова в іменниковому словосполученні данською: число, означеність, артикль, прикметники та ступені порівняння. Наприклад, у en stor bil та et stort hus ужито різні форми прикметника.",
+        "pl": "Poznaj, jak wspólnie zmieniają się wyrazy w duńskiej grupie rzeczownikowej: liczba, określoność, przedimek, formy przymiotników i stopniowanie. Na przykład en stor bil i et stort hus zawierają różne formy przymiotnika."
+      },
+      "howToPlay": {
+        "da": "Vælg et af seks værksteder: navneordets fire former, navneordsgrupper, tillægsordets bøjning, gradbøjning, bestemt eller ubestemt form i sammenhæng eller mængdeord. Vælg niveau og læs forklaringerne.",
+        "en": "Choose one of six workshops: four noun forms, building noun phrases, adjective inflection, comparison, definite versus indefinite in context, or quantity words. Select a level and work through the exercises, reading the explanation when a form is unfamiliar.",
+        "uk": "Оберіть одну із шести майстерень: чотири форми іменника, побудова іменникових словосполучень, змінювання прикметників, ступені порівняння, означена й неозначена форми в контексті або слова, що позначають кількість. Оберіть рівень і виконуйте завдання, читаючи пояснення незнайомих форм.",
+        "pl": "Wybierz jeden z sześciu warsztatów: cztery formy rzeczownika, budowanie grup rzeczownikowych, odmianę przymiotników, stopniowanie, formy określone i nieokreślone w kontekście lub wyrażenia ilościowe. Wybierz poziom i wykonuj ćwiczenia, czytając objaśnienia, gdy dana forma jest Ci nieznana."
+      },
+      "teacherIdea": {
+        "da": "Beskriv en ting i ental, flertal og bestemt form, og sammenlign ordformerne.",
+        "en": "Noun forms and adjective endings affect one another, so practising them together can make the patterns clearer. Have learners describe the same object in singular, plural and definite forms, then compare their examples.",
+        "uk": "Форми іменників і закінчення прикметників взаємопов’язані, тому спільне тренування допомагає помітити закономірності. Запропонуйте учням описати той самий предмет в однині, множині та означеній формі, а потім порівняти приклади.",
+        "pl": "Formy rzeczownika i końcówki przymiotnika są ze sobą powiązane, więc ćwiczenie ich razem może ułatwić dostrzeżenie reguł. Poproś uczniów o opisanie tego samego przedmiotu w liczbie pojedynczej, mnogiej i w formach określonych, a następnie o porównanie swoich przykładów."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "vaelg-et-svar",
+      "url": "https://sjovtdansk.dk/vaelg-et-svar/index.html",
+      "title": {
+        "da": "Vælg et svar",
+        "en": "Choose a Reply",
+        "uk": "Обери відповідь",
+        "pl": "Wybierz odpowiedź"
+      },
+      "description": {
+        "da": "Bed om gentagelse, forklaring eller hjælp i korte danske samtaler.",
+        "en": "Ask for repetition, clarification or help in short Danish conversations.",
+        "uk": "Просіть повторити, пояснити або допомогти в коротких розмовах данською.",
+        "pl": "Poproś o powtórzenie, wyjaśnienie lub pomoc w krótkich duńskich rozmowach."
+      },
+      "category": {
+        "da": "Vendinger",
+        "en": "Expressions",
+        "uk": "Вислови",
+        "pl": "Wyrażenia"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "A2",
+        "label": "A2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Choose a conversational response"
+      ],
+      "skill": {
+        "da": "Hverdagssamtaler og kommunikation",
+        "en": "Everyday communication and conversational strategies",
+        "uk": "Повсякденне спілкування та розмовні стратегії",
+        "pl": "Codzienna komunikacja i strategie konwersacyjne"
+      },
+      "overview": {
+        "da": "Øv, hvad du kan sige, når du ikke har hørt eller forstået noget. Bed om gentagelse, afklaring eller hjælp i korte, fiktive samtaler.",
+        "en": "Learn what to say when you did not hear, understand or know something. Rather than guessing the other person's meaning, practise asking for repetition, clarification or help in short fictional conversations.",
+        "uk": "Вивчайте, що сказати, коли ви чогось не почули, не зрозуміли або не знаєте. Замість того щоб здогадуватися, що мав на увазі співрозмовник, тренуйтеся просити повторити, уточнити чи допомогти в коротких вигаданих діалогах.",
+        "pl": "Naucz się, co powiedzieć, gdy nie udało Ci się czegoś usłyszeć, zrozumieć lub gdy czegoś nie wiesz. Zamiast zgadywać znaczenie wypowiedzi drugiej osoby, przećwicz proszenie o powtórzenie, wyjaśnienie lub pomoc w krótkich fikcyjnych rozmowach."
+      },
+      "howToPlay": {
+        "da": "Vælg hverdag, undervisning eller arbejdsplads. Læs situationen, den andens replik og dit mål med samtalen. Vælg svaret, der passer bedst. Der er seks samtaler uden tidspres i hver runde; læs feedbacken og prøv fejl igen.",
+        "en": "Choose everyday life, a class or group, or the workplace. Read the setting, speaker's words and your communication goal, then choose the response that best meets that goal. Each round has six dialogues without a timer. Review the feedback and try missed responses again.",
+        "uk": "Оберіть повсякденне життя, заняття або групу чи робочу ситуацію. Прочитайте опис ситуації, слова співрозмовника та вашу комунікативну мету, а потім оберіть відповідь, яка найкраще їй відповідає. Кожен раунд містить шість діалогів без обмеження часу. Прочитайте пояснення й повторіть завдання з помилками.",
+        "pl": "Wybierz codzienne życie, zajęcia lub grupę albo miejsce pracy. Przeczytaj opis sytuacji, słowa rozmówcy i swój cel komunikacyjny, a następnie wybierz reakcję, która najlepiej służy temu celowi. Każda runda obejmuje sześć dialogów bez limitu czasu. Przeczytaj informację zwrotną i ponownie przećwicz reakcje, które sprawiły Ci trudność."
+      },
+      "teacherIdea": {
+        "da": "Lav et rollespil to og to. Ændr derefter samtalens mål, så den anden skal finde et nyt passende svar.",
+        "en": "Learning to ask clear follow-up questions makes it easier to stay involved in real conversations. In pairs, role-play one situation, then change the goal so the listener must choose a different appropriate response.",
+        "uk": "Уміння ставити зрозумілі уточнювальні запитання допомагає залишатися учасником реальної розмови. У парах розіграйте одну ситуацію, потім змініть мету так, щоб слухач мав обрати іншу доречну відповідь.",
+        "pl": "Nauka zadawania jasnych pytań uzupełniających może ułatwić dalszy udział w rzeczywistej rozmowie. Odegrajcie w parach jedną sytuację, a potem zmieńcie cel rozmowy, aby druga osoba musiała wybrać inną odpowiednią reakcję."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/conversation-help/index.html",
+          "title": "Hvad siger jeg, når jeg ikke forstår dansk? | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/conversation-help/index.html",
+          "title": "What can I say when I don't understand Danish? | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/conversation-help/index.html",
+          "title": "Що сказати, коли не розумієте данську мову? | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/conversation-help/index.html",
+          "title": "Co powiedzieć po duńsku, gdy czegoś nie rozumiesz? | Sjovt Dansk"
+        }
+      ]
+    },
+    {
+      "id": "verb-glosekort",
+      "url": "https://sjovtdansk.dk/danish_flashcards/danish_flashcards_game/index.html",
+      "title": {
+        "da": "Verb-glosekort",
+        "en": "Verb Flashcards",
+        "uk": "Картки дієслів",
+        "pl": "Fiszki czasowników"
+      },
+      "description": {
+        "da": "Vend kortene og lær de danske verbers former.",
+        "en": "Turn the cards over and learn Danish verb forms.",
+        "uk": "Перевертайте картки й вивчайте форми данських дієслів.",
+        "pl": "Odwracaj karty i ucz się form duńskich czasowników."
+      },
+      "category": {
+        "da": "Verber",
+        "en": "Verbs",
+        "uk": "Дієслова",
+        "pl": "Czasowniki"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "B1",
+        "label": "A2–B1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Verb flashcards",
+        "Review difficult cards"
+      ],
+      "skill": {
+        "da": "Husk udsagnsordenes former",
+        "en": "Memorising verb forms",
+        "uk": "Запам’ятовування форм дієслів",
+        "pl": "Zapamiętywanie form czasownika"
+      },
+      "overview": {
+        "da": "Øv regelmæssige og uregelmæssige udsagnsord med glosekort. Forsiden viser infinitiv og betydning. Bagsiden viser nutid, datid og kort tillægsform, en eksempelsætning og en note om brug.",
+        "en": "Study regular and irregular verbs on flashcards. The front shows the infinitive and a meaning; the back shows present, past and past participle forms, an example sentence and a usage note.",
+        "uk": "Вивчайте правильні й неправильні дієслова за допомогою карток. На лицьовому боці наведено інфінітив і значення; на зворотному — теперішній і минулий час, дієприкметник минулого часу, речення-приклад та примітка щодо вживання.",
+        "pl": "Ucz się czasowników regularnych i nieregularnych z fiszek. Na przedniej stronie fiszki znajduje się bezokolicznik oraz znaczenie; na tylnej stronie: forma czasu teraźniejszego, przeszłego i imiesłowu czasu przeszłego, zdanie przykładowe oraz wskazówka dotycząca użycia."
+      },
+      "howToPlay": {
+        "da": "Vælg niveau, eller gå på opdagelse i hele ordlisten. Vend kortet, kontrollér formerne, og markér, om du kendte dem. Du kan lytte til danske sætninger, hvis din enhed understøtter dansk oplæsning, og gentage de svære kort.",
+        "en": "Select a level or explore the full verb list. Turn a card over to check the forms, then mark whether you knew them. You can listen to Danish examples where your device supports Danish read-aloud, and use the review mode to return to difficult cards.",
+        "uk": "Оберіть рівень або перегляньте весь список дієслів. Переверніть картку, щоб перевірити форми, і позначте, чи знали ви їх. Можна прослуховувати данські приклади, якщо ваш пристрій підтримує озвучення данською, а в режимі повторення повернутися до складних карток.",
+        "pl": "Wybierz poziom lub przejrzyj pełną listę czasowników. Odwróć fiszkę, by sprawdzić formy, a następnie oznacz, czy je znasz. Możesz odsłuchiwać duńskie przykłady, jeśli urządzenie obsługuje odczytywanie tekstu po duńsku, oraz wracać do trudnych fiszek w trybie powtórek."
+      },
+      "teacherIdea": {
+        "da": "Vælg tre udsagnsord efter en runde. Skriv dine egne sætninger i nutid og datid.",
+        "en": "Danish verbs do not change for different grammatical persons, but their tense forms can be quite different. Flashcards are useful for recall. Ask learners to use three recalled verbs in their own present and past sentences afterwards.",
+        "uk": "Данські дієслова не змінюються за граматичними особами, але їхні часові форми можуть суттєво різнитися. Картки підходять для тренування пригадування. Після гри попросіть учнів використати три пригадані дієслова у власних реченнях у теперішньому й минулому часі.",
+        "pl": "Duńskie czasowniki nie odmieniają się przez osoby gramatyczne, lecz ich formy w różnych czasach mogą się znacznie różnić. Fiszki służą do ćwiczenia przypominania sobie form. Po ćwiczeniu poproś uczniów o użycie trzech zapamiętanych czasowników we własnych zdaniach w czasie teraźniejszym i przeszłym."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "magiske-verber",
+      "url": "https://sjovtdansk.dk/magiske_verber.html",
+      "title": {
+        "da": "Magiske Verber",
+        "en": "Magic Verbs",
+        "uk": "Чарівні дієслова",
+        "pl": "Magiczne czasowniki"
+      },
+      "description": {
+        "da": "Træn verbernes bøjning i alle tider.",
+        "en": "Practise conjugating verbs in every tense.",
+        "uk": "Тренуйте вживання форм дієслів у різних часах.",
+        "pl": "Ćwicz odmianę czasowników we wszystkich czasach."
+      },
+      "category": {
+        "da": "Verber",
+        "en": "Verbs",
+        "uk": "Дієслова",
+        "pl": "Czasowniki"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "B1",
+        "label": "A2–B1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Sentence quiz",
+        "Change tense",
+        "Build the perfect",
+        "Irregular verbs",
+        "Repair incorrect forms",
+        "Identify a tense",
+        "Timed challenge",
+        "Mixed review"
+      ],
+      "skill": {
+        "da": "Bøjning af udsagnsord i sammenhæng",
+        "en": "Verb conjugation in context",
+        "uk": "Дієвідмінювання в контексті",
+        "pl": "Odmiana czasowników w kontekście"
+      },
+      "overview": {
+        "da": "Øv infinitiv, nutid, datid og førnutid i hele sætninger. Hvor glosekort træner hukommelsen, lægger dette spil vægt på, hvilken form der passer i situationen.",
+        "en": "Practise applying the forms of common Danish verbs in sentences, including infinitive, present, past and perfect forms. The game complements verb flashcards by asking you to select or recognise the form in a particular context.",
+        "uk": "Тренуйте вживання форм поширених данських дієслів у реченнях, зокрема інфінітива, теперішнього й минулого часу та перфектних форм. Гра доповнює картки з дієсловами, пропонуючи обрати або розпізнати потрібну форму в конкретному контексті.",
+        "pl": "Przećwicz stosowanie form częstych duńskich czasowników w zdaniach, w tym bezokolicznika, czasu teraźniejszego, przeszłego i czasu przeszłego złożonego. Gra uzupełnia fiszki czasownikowe, wymagając wybrania lub rozpoznania właściwej formy w konkretnym kontekście."
+      },
+      "howToPlay": {
+        "da": "Vælg mellem sætningsquiz, skift af tid, førnutid med har eller er, uregelmæssige udsagnsord, rettelse af forkerte former, genkendelse af tid, tidspres og blandet repetition. Vælg sværhedsgrad og gentag fejl.",
+        "en": "Choose from sentence quizzes, changing tense, building the perfect with har or er, irregular verb practice, repairing a wrong form, identifying a tense, a timed challenge or mixed review. Choose a difficulty, and revisit mistakes when needed.",
+        "uk": "Оберіть тести з реченнями, зміну часу, утворення перфекта з har або er, вправи на неправильні дієслова, виправлення хибної форми, визначення часу, завдання на час або змішане повторення. Оберіть складність і за потреби поверніться до помилок.",
+        "pl": "Wybieraj spośród quizów zdaniowych, zadań ze zmianą czasu, tworzenia czasu przeszłego złożonego za pomocą har lub er, ćwiczeń czasowników nieregularnych, poprawiania niewłaściwej formy, rozpoznawania czasu gramatycznego, wyzwania na czas lub ćwiczeń mieszanych. Ustaw poziom trudności i, jeśli potrzeba, wróć do błędnych odpowiedzi."
+      },
+      "teacherIdea": {
+        "da": "Peg på de ord i sætningen, der viser tiden, og omskriv sætningen med et andet tidsudtryk.",
+        "en": "A memorised verb table is useful, but a sentence tells you which form to use. Ask learners to explain what in the sentence signals the chosen tense, and then rewrite it using a different time expression.",
+        "uk": "Таблиця форм дієслів корисна, але саме речення підказує, яку форму вжити. Попросіть учнів пояснити, що в реченні вказує на обраний час, а потім переписати його з іншим часовим виразом.",
+        "pl": "Zapamiętana tabela odmiany jest przydatna, ale to zdanie wskazuje, jakiej formy użyć. Poproś uczniów o wyjaśnienie, co w zdaniu sygnalizuje wybrany czas gramatyczny, a następnie o przepisanie zdania z innym określeniem czasu."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "praepositionsmester",
+      "url": "https://sjovtdansk.dk/dansk-praepositioner.html",
+      "title": {
+        "da": "Præpositionsmester",
+        "en": "Preposition Master",
+        "uk": "Майстер прийменників",
+        "pl": "Mistrz przyimków"
+      },
+      "description": {
+        "da": "Få styr på de drilske småord: i, på, til, af …",
+        "en": "Master tricky little words: i, på, til, af …",
+        "uk": "Опануйте складні службові слова: i, på, til, af …",
+        "pl": "Opanuj podstępne krótkie słówka: i, på, til, af …"
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "B1",
+        "label": "A2–B1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Fill a gap",
+        "Select an answer",
+        "Drag a preposition",
+        "Find or correct a mistake",
+        "Confused pairs",
+        "English-to-Danish translation",
+        "Timed challenge",
+        "Mistake review"
+      ],
+      "skill": {
+        "da": "Forholdsord og faste forbindelser",
+        "en": "Prepositions and fixed verb combinations",
+        "uk": "Прийменники та сталі дієслівні сполучення",
+        "pl": "Przyimki i stałe połączenia z czasownikami"
+      },
+      "overview": {
+        "da": "Øv små, vigtige ord som i, på, til, af og fra. De kan fortælle om sted, tid, retning og sammenhæng; nogle udsagnsord har et bestemt forholdsord, fx vente på.",
+        "en": "Explore small but important words such as i, på, til, af and fra. Learn how they describe location, time, direction and relationships, and how some verbs are commonly used with a particular preposition, for example vente på.",
+        "uk": "Вивчайте короткі, але важливі слова, як-от i, på, til, af та fra. З’ясуйте, як вони позначають місце, час, напрямок і зв’язки, а також як деякі дієслова вживаються з конкретним прийменником, наприклад vente på.",
+        "pl": "Poznaj krótkie, lecz ważne słowa, takie jak i, på, til, af i fra. Naucz się, jak określają miejsce, czas, kierunek i relacje oraz jak niektóre czasowniki często łączą się z konkretnym przyimkiem, np. vente på."
+      },
+      "howToPlay": {
+        "da": "Brug niveaufiltret og vælg opgavetype: udfyld hul, vælg svar, træk forholdsord, find eller ret fejl, sammenlign ordpar, oversæt fra engelsk til dansk, prøv en runde på tid eller gentag fejl.",
+        "en": "Use the level filter and choose a challenge: fill a gap, select an answer, drag a preposition, find or correct a mistake, compare easily confused pairs, translate from English to Danish, play a short timed round or review errors.",
+        "uk": "Скористайтеся фільтром рівня й оберіть завдання: заповнити пропуск, обрати відповідь, перетягнути прийменник, знайти або виправити помилку, порівняти схожі прийменники, перекласти з англійської данською, зіграти короткий раунд на час чи повторити помилки.",
+        "pl": "Ustaw filtr poziomu i wybierz ćwiczenie: uzupełnianie luki, wybór odpowiedzi, przeciąganie przyimka, znajdowanie lub poprawianie błędu, porównywanie łatwych do pomylenia par, tłumaczenie z angielskiego na duński, krótką rundę na czas lub przećwiczenie błędów."
+      },
+      "teacherIdea": {
+        "da": "Find tre eksempler på samme forholdsord i forskellige sammenhænge. Sammenlign, hvad det udtrykker.",
+        "en": "Danish prepositions do not always match prepositions in other languages. Learning them in complete contexts is more useful than memorising one translation. Try collecting three examples of the same preposition in different situations.",
+        "uk": "Данські прийменники не завжди відповідають прийменникам в інших мовах. Вивчати їх у цілому контексті корисніше, ніж запам’ятовувати один переклад. Спробуйте зібрати три приклади одного прийменника в різних ситуаціях.",
+        "pl": "Duńskie przyimki nie zawsze odpowiadają przyimkom w innych językach. Warto poznawać je w pełnym kontekście, zamiast zapamiętywać jedno tłumaczenie. Spróbuj zebrać trzy przykłady użycia tego samego przyimka w różnych sytuacjach."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "sammensatte-ord",
+      "url": "https://sjovtdansk.dk/sammensatte-ord/index.html",
+      "title": {
+        "da": "Sammensatte ord",
+        "en": "Compound Words",
+        "uk": "Складні слова",
+        "pl": "Wyrazy złożone"
+      },
+      "description": {
+        "da": "Vælg mellem ét eller flere ord, og øv dansk stavning.",
+        "en": "Choose between one or several words and practise Danish spelling.",
+        "uk": "Вибирайте, писати разом чи окремо, і тренуйте правопис данської.",
+        "pl": "Wybieraj między jednym a kilkoma wyrazami i ćwicz duńską pisownię."
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "B1",
+        "label": "A2–B1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Build a compound word",
+        "One word or several words"
+      ],
+      "skill": {
+        "da": "Stavning og sammensatte navneord",
+        "en": "Spelling and compound nouns",
+        "uk": "Правопис і складні іменники",
+        "pl": "Pisownia i rzeczowniki złożone"
+      },
+      "overview": {
+        "da": "Øv, hvornår danske ord skrives sammen, og hvornår de skal stå hver for sig. Betydningen i sætningen er vigtigere end antallet af ord i en oversættelse.",
+        "en": "Learn when Danish words are written together as a compound and when they remain separate words in a phrase. The task depends on what the words mean in their sentence, not on how many separate words the translation has in another language.",
+        "uk": "Вивчайте, коли данські слова пишуть разом як складне слово, а коли вони залишаються окремими словами у словосполученні. Завдання залежить від значення слів у реченні, а не від того, скільки окремих слів містить переклад іншою мовою.",
+        "pl": "Naucz się rozpoznawać, kiedy duńskie słowa pisze się łącznie jako wyraz złożony, a kiedy pozostają odrębnymi wyrazami w wyrażeniu. Decyduje ich znaczenie w zdaniu, a nie liczba wyrazów w tłumaczeniu na inny język."
+      },
+      "howToPlay": {
+        "da": "Vælg Byg ordet eller Et ord eller flere?. Læs sætningen, og vælg den rigtige stavemåde af to muligheder. En runde har seks sætninger uden tidspres; du kan få tips og gentage fejl.",
+        "en": "Choose Byg ordet to find correct compound spellings, or Et ord eller flere? to distinguish compounds from phrases. Read a sentence and select the correct spelling from two alternatives. Each round has six sentences without a timer; hints and mistake review are available.",
+        "uk": "Оберіть Byg ordet, щоб знайти правильний правопис складних слів, або Et ord eller flere?, щоб розрізняти складні слова й словосполучення. Прочитайте речення та оберіть правильне написання з двох варіантів. У раунді шість речень без обмеження часу; доступні підказки й повторення помилок.",
+        "pl": "Wybierz Byg ordet, aby znajdować prawidłowe formy wyrazów złożonych, lub Et ord eller flere?, aby odróżniać wyrazy złożone od połączeń wyrazowych. Przeczytaj zdanie i wybierz poprawną pisownię spośród dwóch możliwości. Każda runda obejmuje sześć zdań bez limitu czasu; dostępne są wskazówki i powtórki błędów."
+      },
+      "teacherIdea": {
+        "da": "Sammenlign kaffekop og en kop kaffe. Find på nogle sammensatte ord fra hverdagen, og forklar, hvad de betyder.",
+        "en": "Correct spacing makes written Danish clearer. Compare examples such as kaffekop and en kop kaffe. Ask learners to create a few compound nouns from everyday objects and explain their meanings.",
+        "uk": "Правильне написання разом або окремо робить письмову данську зрозумілішою. Порівняйте kaffekop та en kop kaffe. Запропонуйте учням утворити кілька складних іменників, пов’язаних із повсякденними предметами, та пояснити їхнє значення.",
+        "pl": "Poprawne stosowanie odstępów pomaga zachować czytelność pisemnego duńskiego. Porównaj przykłady kaffekop i en kop kaffe. Poproś uczniów o utworzenie kilku rzeczowników złożonych związanych z codziennymi przedmiotami oraz o wyjaśnienie ich znaczenia."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/danish-compound-words/index.html",
+          "title": "Sammensatte ord: hvornår skriver vi ét ord? | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/danish-compound-words/index.html",
+          "title": "Danish compound words: when should two words become one? | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/danish-compound-words/index.html",
+          "title": "Складні слова в данській мові: коли пишемо разом? | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/danish-compound-words/index.html",
+          "title": "Duńskie wyrazy złożone: kiedy pisać łącznie? | Sjovt Dansk"
+        }
+      ]
+    },
+    {
+      "id": "faste-makkerpar",
+      "url": "https://sjovtdansk.dk/faste-makkerpar/index.html",
+      "title": {
+        "da": "Faste makkerpar",
+        "en": "Word Partnerships",
+        "uk": "Сталі словосполучення",
+        "pl": "Stałe związki wyrazowe"
+      },
+      "description": {
+        "da": "Find udsagnsordet, der passer til en fast ordforbindelse.",
+        "en": "Find the verb that fits a fixed word combination.",
+        "uk": "Знайдіть дієслово, яке підходить до сталого словосполучення.",
+        "pl": "Znajdź czasownik pasujący do stałego połączenia wyrazowego."
+      },
+      "category": {
+        "da": "Vendinger",
+        "en": "Expressions",
+        "uk": "Вислови",
+        "pl": "Wyrażenia"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "B1",
+        "label": "A2–B1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Choose the verb in a collocation"
+      ],
+      "skill": {
+        "da": "Faste ordforbindelser",
+        "en": "Collocations and everyday verb combinations",
+        "uk": "Сталі словосполучення та повсякденні дієслівні сполучення",
+        "pl": "Kolokacje i codzienne połączenia czasowników z innymi wyrazami"
+      },
+      "overview": {
+        "da": "Øv ord, der ofte bruges sammen på dansk, især udsagnsord med andre ord. Eksempler er børste tænder og trække vejret.",
+        "en": "Practise common combinations of words, especially verbs that naturally occur with other words in everyday Danish. Examples include børste tænder and trække vejret.",
+        "uk": "Тренуйте поширені поєднання слів, особливо дієслова, які природно вживаються разом з іншими словами в повсякденній данській мові. Наприклад, børste tænder та trække vejret.",
+        "pl": "Przećwicz częste połączenia słów, zwłaszcza czasowników, które naturalnie występują z innymi wyrazami w codziennym duńskim. Przykłady to børste tænder i trække vejret."
+      },
+      "howToPlay": {
+        "da": "Vælg hjem, undervisning eller arbejde. Læs en sætning med et manglende udsagnsord, og vælg det bedste af tre muligheder. Der er seks sætninger uden tidspres. Se forbindelsen i den færdige sætning, og prøv fejl igen.",
+        "en": "Choose home, a teaching setting or the workplace. Read a Danish sentence with a missing verb and select the best option from three choices. Each round has six sentences with no timer, and feedback shows the completed phrase in context. Try missed items again.",
+        "uk": "Оберіть домашні ситуації, навчальне середовище або роботу. Прочитайте данське речення з пропущеним дієсловом і оберіть найкращий варіант із трьох. У кожному раунді шість речень без обмеження часу. Пояснення показує завершений вираз у контексті. Повторіть завдання, у яких припустилися помилок.",
+        "pl": "Wybierz dom, sytuację związaną z nauką lub miejsce pracy. Przeczytaj duńskie zdanie z brakującym czasownikiem i wybierz najlepszą spośród trzech opcji. Każda runda obejmuje sześć zdań bez limitu czasu. Informacja zwrotna pokazuje uzupełnione wyrażenie w kontekście. Ponownie przećwicz zadania z błędnymi odpowiedziami."
+      },
+      "teacherIdea": {
+        "da": "Vælg tre ordforbindelser fra spillet og skriv en ny sætning med hver.",
+        "en": "Knowing a natural word combination helps learners express a familiar action without translating individual words. After playing, choose three of the combinations and write a different example sentence for each.",
+        "uk": "Знання природного словосполучення допомагає описати знайому дію без перекладу кожного слова окремо. Після гри оберіть три словосполучення й напишіть для кожного інше речення-приклад.",
+        "pl": "Znajomość naturalnych połączeń wyrazowych może ułatwić opisywanie znanych czynności bez tłumaczenia każdego słowa osobno. Po grze wybierz trzy połączenia i napisz inne zdanie przykładowe dla każdego z nich."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/danish-word-combinations/index.html",
+          "title": "Tal mere naturligt dansk med faste ordforbindelser | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/danish-word-combinations/index.html",
+          "title": "Speak Danish more naturally with common word combinations | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/danish-word-combinations/index.html",
+          "title": "Як говорити данською природніше: сталі словосполучення | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/danish-word-combinations/index.html",
+          "title": "Mów naturalniej po duńsku dzięki stałym połączeniom wyrazowym | Sjovt Dansk"
+        }
+      ]
+    },
+    {
+      "id": "nutids-r-vaerksted",
+      "url": "https://sjovtdansk.dk/nutids-r-vaerksted/index.html",
+      "title": {
+        "da": "Nutids-r-værksted",
+        "en": "Present-tense -r Workshop",
+        "uk": "Майстерня закінчення -r",
+        "pl": "Warsztat końcówki -r"
+      },
+      "description": {
+        "da": "Brug spise-prøven til at vælge den rigtige endelse og rette nutids-r.",
+        "en": "Use the spise test to choose the right ending and correct present-tense -r.",
+        "uk": "Застосуйте перевірку зі словом spise, щоб обрати правильне закінчення та виправити -r у теперішньому часі.",
+        "pl": "Użyj testu ze słowem spise, by wybrać właściwą końcówkę i poprawić -r w czasie teraźniejszym."
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "B1",
+        "label": "A2–B1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Choose the substitution form and correct the verb"
+      ],
+      "skill": {
+        "da": "Nutids-r og infinitiv",
+        "en": "Present tense versus infinitive spelling",
+        "uk": "Правопис теперішнього часу та інфінітива",
+        "pl": "Pisownia form czasu teraźniejszego i bezokolicznika"
+      },
+      "overview": {
+        "da": "Øv forskellen på nutid og infinitiv, især når de to ordformer lyder ens. Brug udskiftningstesten med spise og spiser.",
+        "en": "Practise deciding whether a Danish verb needs the present-tense ending -r, particularly when the infinitive and present sound similar. The activity teaches a useful substitution test using spise and spiser.",
+        "uk": "Тренуйтеся визначати, чи потрібне данському дієслову закінчення -r у теперішньому часі, особливо коли інфінітив і теперішній час звучать схоже. У грі ви навчитеся корисної перевірки підстановкою spise та spiser.",
+        "pl": "Przećwicz rozstrzyganie, czy duński czasownik potrzebuje końcówki czasu teraźniejszego -r, szczególnie gdy bezokolicznik i forma czasu teraźniejszego brzmią podobnie. Zadanie pokazuje przydatny test gramatyczny z podstawianiem spise i spiser."
+      },
+      "howToPlay": {
+        "da": "Vælg fritid, skole eller arbejde. Læs sætningen, afgør først, om spise eller spiser passer grammatisk, og vælg derefter, om det markerede udsagnsord skal ændres. Hver runde har otte sætninger, to valg pr. sætning og intet tidspres.",
+        "en": "Choose leisure, school or work. Read a sentence, first decide whether spise or spiser would fit grammatically, then choose whether to keep or change the highlighted verb. Each round has eight sentences, two decisions per sentence and no timer.",
+        "uk": "Оберіть дозвілля, школу або роботу. Прочитайте речення, спочатку визначте, яка форма граматично підходить — spise чи spiser, потім вирішіть, залишити чи змінити виділене дієслово. У раунді вісім речень, два рішення на речення й немає обмеження часу.",
+        "pl": "Wybierz czas wolny, szkołę lub pracę. Przeczytaj zdanie i najpierw ustal, czy gramatycznie pasuje spise, czy spiser, a następnie zdecyduj, czy zachować wyróżniony czasownik, czy go zmienić. Każda runda zawiera osiem zdań, po dwie decyzje dla każdego zdania, bez limitu czasu."
+      },
+      "teacherIdea": {
+        "da": "Sammenlign Jeg vil spise med Jeg spiser. Prøv testen, når du læser korrektur på en kort tekst.",
+        "en": "The substitution method gives learners a practical proofreading technique even when pronunciation is not enough. For example, compare Jeg vil spise with Jeg spiser. Apply the same test to a short writing task after playing.",
+        "uk": "Метод підстановки дає практичний спосіб перевіряти правопис навіть тоді, коли вимови недостатньо. Наприклад, порівняйте Jeg vil spise та Jeg spiser. Після гри застосуйте ту саму перевірку до короткого письмового завдання.",
+        "pl": "Metoda podstawiania to praktyczny sposób sprawdzania tekstu, nawet gdy sama wymowa nie wystarcza. Przykładowo porównaj Jeg vil spise i Jeg spiser. Po grze zastosuj ten sam test w krótkim zadaniu pisemnym."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/danish-present-tense-r/index.html",
+          "title": "Nutids-r: sådan vælger du mellem -re og -rer | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/danish-present-tense-r/index.html",
+          "title": "Danish present-tense -r: how to choose between -re and -rer | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/danish-present-tense-r/index.html",
+          "title": "Данське nutids-r: як обрати між -re та -rer | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/danish-present-tense-r/index.html",
+          "title": "Duńskie nutids-r: jak wybrać między -re a -rer? | Sjovt Dansk"
+        }
+      ]
+    },
+    {
+      "id": "falske-venner",
+      "url": "https://sjovtdansk.dk/falske-venner/index.html",
+      "title": {
+        "da": "Falske venner",
+        "en": "False Friends",
+        "uk": "Хибні друзі перекладача",
+        "pl": "Fałszywi przyjaciele"
+      },
+      "description": {
+        "da": "Find betydningen af danske ord, der ligner engelske ord.",
+        "en": "Find the meaning of Danish words that resemble English words.",
+        "uk": "Знайдіть значення данських слів, схожих на англійські.",
+        "pl": "Znajdź znaczenie duńskich słów, które przypominają angielskie."
+      },
+      "category": {
+        "da": "Ordforråd",
+        "en": "Vocabulary",
+        "uk": "Лексика",
+        "pl": "Słownictwo"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "B1",
+        "label": "A2–B1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Everyday contexts",
+        "Work and leisure contexts",
+        "Review"
+      ],
+      "responseLanguage": "en",
+      "skill": {
+        "da": "Ordforråd og betydning i sammenhæng",
+        "en": "Vocabulary and interpreting meaning in context",
+        "uk": "Словниковий запас і розуміння значення в контексті",
+        "pl": "Słownictwo i odczytywanie znaczenia z kontekstu"
+      },
+      "overview": {
+        "da": "Nogle danske ord ligner engelske ord, men betyder noget andet. Dansk mad betyder fx food, ikke angry. Brug den danske sætning til at finde betydningen.",
+        "en": "Some Danish words look like familiar English words but mean something different. For example, Danish mad means food, not angry. Practise using the surrounding Danish sentence to find the intended meaning.",
+        "uk": "Деякі данські слова схожі на знайомі англійські, проте мають інше значення. Наприклад, данське mad означає їжу, а не «злий» (англійське mad у значенні angry). Тренуйтеся визначати потрібне значення за контекстом данського речення.",
+        "pl": "Niektóre duńskie słowa wyglądają podobnie do znanych słów angielskich, ale znaczą coś innego. Na przykład duńskie mad oznacza jedzenie, a nie „zły” ani „wściekły” (ang. mad). Przećwicz wykorzystywanie kontekstu duńskiego zdania do ustalania zamierzonego znaczenia."
+      },
+      "howToPlay": {
+        "da": "Spillet kræver lidt engelsk. Vælg hverdag, arbejde og fritid eller repetition. Læs den danske sætning, og vælg den rigtige engelske betydning af det markerede ord. Der er tre runder med seks opgaver, og du kan gentage fejl.",
+        "en": "This game is for learners who know a little English. Choose an everyday, work-and-leisure or review round. Read a Danish sentence, then select the correct English meaning of the highlighted Danish word. There are three rounds of six items, and you can repeat mistakes.",
+        "uk": "Ця гра призначена для тих, хто трохи знає англійську. Оберіть раунд про повсякденне життя, роботу й дозвілля або повторення. Прочитайте речення данською та оберіть правильне англійське значення виділеного данського слова. Є три раунди по шість завдань; можна повторювати помилки.",
+        "pl": "Gra jest przeznaczona dla osób znających trochę angielskiego. Wybierz rundę z życia codziennego, pracy i czasu wolnego lub powtórki. Przeczytaj duńskie zdanie, a następnie wybierz prawidłowe angielskie znaczenie wyróżnionego duńskiego wyrazu. Dostępne są trzy rundy po sześć zadań oraz możliwość przećwiczenia błędnych odpowiedzi."
+      },
+      "teacherIdea": {
+        "da": "Sammenlign dansk og engelsk brug af en falsk ven. Skriv derefter en ny dansk sætning, der viser den rigtige betydning.",
+        "en": "Similar spelling can be misleading. The game encourages learners to check context instead of assuming a word's meaning. Compare a Danish and English use of a false friend, then create a new Danish sentence showing the correct meaning.",
+        "uk": "Схожий правопис може вводити в оману. Гра заохочує перевіряти контекст, а не припускати значення слова. Порівняйте данське й англійське вживання хибного друга перекладача, а потім складіть нове данське речення з правильним значенням.",
+        "pl": "Podobna pisownia może wprowadzać w błąd. Gra zachęca do sprawdzania kontekstu zamiast zakładania z góry znaczenia wyrazu. Porównaj duńskie i angielskie użycie fałszywego przyjaciela, a następnie utwórz nowe duńskie zdanie pokazujące poprawne znaczenie."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/danish-english-false-friends/index.html",
+          "title": "Falske venner: danske ord, der snyder på engelsk | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/danish-english-false-friends/index.html",
+          "title": "Danish-English false friends: words that can trick you | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/danish-english-false-friends/index.html",
+          "title": "Фальшиві друзі перекладача: данські слова, схожі на англійські | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/danish-english-false-friends/index.html",
+          "title": "Fałszywi przyjaciele: duńskie i angielskie słowa, które mogą zmylić | Sjovt Dansk"
+        }
+      ]
+    },
+    {
+      "id": "pronomenmysteriet",
+      "url": "https://sjovtdansk.dk/pronomenmysteriet/index.html",
+      "title": {
+        "da": "Pronomenmysteriet",
+        "en": "Pronoun Mystery",
+        "uk": "Загадка займенників",
+        "pl": "Zagadka zaimków"
+      },
+      "description": {
+        "da": "Opklar sagen: jeg/mig, min/mit/mine, sin eller hans, den/det/de og nogen/nogle/noget.",
+        "en": "Solve the case: jeg/mig, min/mit/mine, sin or hans, den/det/de and nogen/nogle/noget.",
+        "uk": "Розгадайте справу: jeg/mig, min/mit/mine, sin чи hans, den/det/de та nogen/nogle/noget.",
+        "pl": "Rozwiąż sprawę: jeg/mig, min/mit/mine, sin czy hans, den/det/de oraz nogen/nogle/noget."
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "B2",
+        "label": "A2–B2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Subject and object pronouns",
+        "Possessive agreement",
+        "Reflexive possessives",
+        "Den/det/de",
+        "Nogen/nogle/noget",
+        "Demonstratives"
+      ],
+      "skill": {
+        "da": "Stedord og henvisninger",
+        "en": "Pronouns and reference",
+        "uk": "Займенники та співвіднесення з іншими словами",
+        "pl": "Zaimki i wskazywanie osób oraz rzeczy"
+      },
+      "overview": {
+        "da": "Øv, hvordan danske stedord henviser til personer og ting, og hvordan de bøjes. Se fx jeg/mig, min/mit/mine og sin/hans.",
+        "en": "Investigate how Danish pronouns refer to people and things, how their forms change, and how a sentence helps you decide which pronoun fits. Practise distinctions such as jeg/mig, min/mit/mine and sin/hans.",
+        "uk": "Досліджуйте, як данські займенники вказують на людей і предмети, як змінюються їхні форми та як речення допомагає визначити потрібний займенник. Тренуйте розрізнення jeg/mig, min/mit/mine та sin/hans.",
+        "pl": "Sprawdź, jak duńskie zaimki odnoszą się do osób i rzeczy, jak zmieniają się ich formy oraz jak zdanie pomaga wybrać właściwy zaimek. Przećwicz rozróżnienia takie jak jeg/mig, min/mit/mine i sin/hans."
+      },
+      "howToPlay": {
+        "da": "Vælg mellem stedord som grundled eller genstandsled, ejestedordenes bøjning, tilbagevisende ejestedord, den/det/de, nogen/nogle/noget eller påpegende stedord. Vælg eller indsæt den form, der passer, og brug niveauvalget.",
+        "en": "Choose subject versus object pronouns, possessive agreement, reflexive possessives, den/det/de, nogen/nogle/noget, or demonstratives. Read each case and select or complete the appropriate form according to the exercise. Use the level controls to choose suitable practice.",
+        "uk": "Оберіть займенники в ролі підмета й додатка, узгодження присвійних займенників, зворотні присвійні займенники, den/det/de, nogen/nogle/noget або вказівні займенники. Прочитайте кожен приклад і оберіть або доповніть відповідну форму згідно із завданням. Використовуйте налаштування рівня, щоб дібрати вправи.",
+        "pl": "Wybierz zaimki w funkcji podmiotu lub dopełnienia, odmianę zaimków dzierżawczych zgodnie z rzeczownikiem, zwrotne zaimki dzierżawcze, den/det/de, nogen/nogle/noget albo zaimki wskazujące. Przeczytaj każde zadanie i wybierz lub uzupełnij odpowiednią formę zgodnie z poleceniem. Ustaw poziom, aby dopasować ćwiczenia do swoich umiejętności."
+      },
+      "teacherIdea": {
+        "da": "Skift grundleddet eller navneordet i en sætning, og forklar, hvordan stedordet også skal ændres.",
+        "en": "A pronoun can change who owns an object or who performs an action. After the game, ask learners to change the subject or noun in a sentence and explain how the pronoun must change as well.",
+        "uk": "Займенник може змінювати те, кому належить предмет або хто виконує дію. Після гри попросіть учнів змінити підмет чи іменник у реченні та пояснити, як має змінитися займенник.",
+        "pl": "Wybór zaimka może zmienić to, do kogo należy dany przedmiot lub kto wykonuje czynność. Po grze poproś uczniów o zmianę podmiotu lub rzeczownika w zdaniu i wyjaśnienie, jak w związku z tym musi zmienić się zaimek."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "tidsmaskinen",
+      "url": "https://sjovtdansk.dk/tidsmaskinen/index.html",
+      "title": {
+        "da": "Tidsmaskinen",
+        "en": "Time Machine",
+        "uk": "Машина часу",
+        "pl": "Wehikuł czasu"
+      },
+      "description": {
+        "da": "Rejs langs tidslinjen: datid, perfektum, fremtid og modalverber i sammenhæng.",
+        "en": "Travel along the timeline: past, present perfect, future and modal verbs in context.",
+        "uk": "Подорожуйте шкалою часу: минулий час, перфект, майбутній час і модальні дієслова в контексті.",
+        "pl": "Podróżuj wzdłuż osi czasu: czas przeszły, perfektum, przyszły i czasowniki modalne w kontekście."
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "C1",
+        "label": "A2–C1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Present versus past",
+        "Past versus perfect",
+        "Past perfect",
+        "Future constructions",
+        "Modal verbs",
+        "Conditional sentences",
+        "Infinitives with at",
+        "Active or passive",
+        "Commands"
+      ],
+      "skill": {
+        "da": "Tider, verbalkonstruktioner og betydning",
+        "en": "Tenses, verb constructions and meaning in context",
+        "uk": "Часи, дієслівні конструкції та значення в контексті",
+        "pl": "Czasy, konstrukcje czasownikowe i znaczenie w kontekście"
+      },
+      "overview": {
+        "da": "Øv at vælge den udsagnsordsform eller konstruktion, der passer til en situation. Tidsudtryk, hensigter og forholdet mellem begivenheder kan vise, om du fx skal bruge datid, førnutid eller førdatid.",
+        "en": "Practise choosing the right Danish verb construction for a specific situation. A time expression, intended meaning or connection between events can help distinguish forms such as datid, førnutid and førdatid.",
+        "uk": "Тренуйте вибір правильної данської дієслівної конструкції для конкретної ситуації. Часовий вираз, потрібне значення або зв’язок між подіями допомагають розрізняти форми datid, førnutid та førdatid.",
+        "pl": "Przećwicz wybieranie właściwej duńskiej konstrukcji czasownikowej do konkretnej sytuacji. Określenie czasu, zamierzone znaczenie lub relacja między zdarzeniami mogą pomóc odróżnić formy takie jak datid, førnutid i førdatid."
+      },
+      "howToPlay": {
+        "da": "Vælg nutid eller datid, datid eller førnutid, førdatid, fremtid, modalverber, betingelsessætninger, infinitiv med eller uden at, aktiv eller passiv form eller bydeform. Vælg et passende niveau, og brug sammenhængen til at løse opgaverne.",
+        "en": "Choose present versus past, past versus perfect, past perfect, future constructions, modal verbs, conditional sentences, the use of at with infinitives, active or passive voice, or commands. Choose a suitable level and use the sentence context to solve the tasks.",
+        "uk": "Оберіть теперішній чи минулий час, минулий час чи перфект, давноминулий час, конструкції майбутнього часу, модальні дієслова, умовні речення, вживання at з інфінітивом, активний чи пасивний стан або наказові форми. Оберіть відповідний рівень і використовуйте контекст речення для розв’язання завдань.",
+        "pl": "Wybierz czas teraźniejszy i przeszły, porównanie czasu przeszłego z przeszłym złożonym, czas zaprzeszły, konstrukcje przyszłe, czasowniki modalne, zdania warunkowe, użycie at przy bezokoliczniku, stronę czynną lub bierną albo tryb rozkazujący. Dobierz poziom i korzystaj z kontekstu zdania przy rozwiązywaniu zadań."
+      },
+      "teacherIdea": {
+        "da": "Tegn en tidslinje til nogle eksempelsætninger, og prøv at ændre, hvornår en begivenhed skete eller skal ske.",
+        "en": "Danish expresses time and intentions through several constructions, not just verb endings. Use example sentences to build a simple timeline, and ask learners how the language changes if a plan or past event is described differently.",
+        "uk": "У данській мові час і наміри виражаються різними конструкціями, а не лише дієслівними закінченнями. Побудуйте просту часову шкалу за реченнями-прикладами та запитайте учнів, як зміниться мовлення, якщо план або минулу подію описати інакше.",
+        "pl": "Język duński wyraża czas i zamiary za pomocą różnych konstrukcji, a nie tylko końcówek czasowników. Wykorzystaj przykładowe zdania do stworzenia prostej osi czasu i zapytaj uczniów, jak zmieni się język, gdy plan lub przeszłe zdarzenie zostaną opisane inaczej."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "saetningsmaskinen",
+      "url": "https://sjovtdansk.dk/saetningsmaskinen/index.html",
+      "title": {
+        "da": "Sætningsmaskinen",
+        "en": "Sentence Builder",
+        "uk": "Конструктор речень",
+        "pl": "Konstruktor zdań"
+      },
+      "description": {
+        "da": "Byg danske sætninger med ordblokke, og øv ordstilling i hoved- og ledsætninger.",
+        "en": "Build Danish sentences with word blocks and practise word order in main and subordinate clauses.",
+        "uk": "Будуйте данські речення з окремих слів і тренуйте порядок слів у головних та підрядних реченнях.",
+        "pl": "Buduj duńskie zdania z bloków wyrazowych i ćwicz szyk w zdaniach głównych i podrzędnych."
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "A2",
+        "max": "C1",
+        "label": "A2–C1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Place the adverb",
+        "Transform a main clause into a subordinate clause",
+        "Build a direct question",
+        "Build an indirect question"
+      ],
+      "skill": {
+        "da": "Ordstilling og spørgsmål",
+        "en": "Word order and questions",
+        "uk": "Порядок слів і запитання",
+        "pl": "Szyk wyrazów i pytania"
+      },
+      "overview": {
+        "da": "Sæt ordblokke i den rigtige rækkefølge. Øv forskellen på hoved- og ledsætninger, især placeringen af ikke og andre sætningsadverbier.",
+        "en": "Build Danish sentences by putting word blocks in order. Practise how word order changes between a main clause and a subordinate clause, especially the position of ikke and other sentence adverbs.",
+        "uk": "Будуйте данські речення, розташовуючи блоки слів у правильному порядку. Тренуйте, як змінюється порядок слів у головному й підрядному реченнях, особливо позиція ikke та інших реченнєвих прислівників.",
+        "pl": "Buduj duńskie zdania, układając bloki wyrazów we właściwej kolejności. Przećwicz różnice między szykiem zdania głównego i podrzędnego, zwłaszcza położenie ikke oraz innych przysłówków zdaniowych."
+      },
+      "howToPlay": {
+        "da": "Fire opgavetyper kan spilles: placér adverbiet, lav en hovedsætning om til en ledsætning, byg et direkte spørgsmål eller byg et indirekte spørgsmål. Flyt eller vælg ordene, og kontrollér dit svar. Andre viste aktiviteter kan endnu ikke spilles.",
+        "en": "Four activities are currently available: place the adverb correctly, transform a main clause into a subordinate clause, build a direct question and build an indirect question. Move or select words to form the sentence, then check your answer. Other listed activities are not currently playable.",
+        "uk": "Наразі доступні чотири види завдань: правильно розташувати прислівник, перетворити головне речення на підрядне, побудувати пряме запитання або непряме запитання. Перемістіть або оберіть слова, щоб скласти речення, та перевірте відповідь. Інші зазначені види завдань поки недоступні.",
+        "pl": "Obecnie dostępne są cztery ćwiczenia: umieszczanie przysłówka we właściwym miejscu, przekształcanie zdania głównego w podrzędne, budowanie pytania bezpośredniego i budowanie pytania pośredniego. Przesuwaj lub wybieraj wyrazy, tworząc zdanie, a następnie sprawdź odpowiedź. Pozostałe wymienione ćwiczenia nie są jeszcze dostępne."
+      },
+      "teacherIdea": {
+        "da": "Lav et direkte spørgsmål om til et indirekte, eller tilføj fordi til en hovedsætning. Tal om, hvad der flyttes, og hvorfor.",
+        "en": "Moving whole sentence elements can help make an otherwise abstract word-order rule visible. Try changing a direct question into an indirect one or adding fordi to a simple main clause. Discuss what moved and why.",
+        "uk": "Переміщення цілих елементів речення може зробити абстрактне правило порядку слів наочнішим. Спробуйте перетворити пряме запитання на непряме або додати fordi до простого головного речення. Обговоріть, що перемістилося й чому.",
+        "pl": "Przemieszczanie całych elementów zdania może pomóc zobaczyć abstrakcyjną regułę szyku. Spróbuj zamienić pytanie bezpośrednie na pośrednie lub dodać fordi do prostego zdania głównego. Omów, które elementy zmieniły miejsce i dlaczego."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "konjunktion-crush",
+      "url": "https://sjovtdansk.dk/konjunktioner/konjunktioner.html",
+      "title": {
+        "da": "Konjunktion Crush",
+        "en": "Conjunction Crush",
+        "uk": "Сполучники: головоломка",
+        "pl": "Spójniki: łamigłówka"
+      },
+      "description": {
+        "da": "Bind sætningerne sammen med de rigtige konjunktioner.",
+        "en": "Connect sentences with the right conjunctions.",
+        "uk": "Поєднуйте речення правильними сполучниками.",
+        "pl": "Łącz zdania odpowiednimi spójnikami."
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "B1",
+        "max": "B1",
+        "label": "B1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Choose a conjunction",
+        "Mistake review"
+      ],
+      "skill": {
+        "da": "Bindeord og ordstilling",
+        "en": "Conjunctions and word order",
+        "uk": "Сполучники та порядок слів",
+        "pl": "Spójniki i szyk wyrazów"
+      },
+      "overview": {
+        "da": "Øv at forbinde sætninger med ord som og, men, fordi, hvis og selvom. Vælg ord efter både sammenhængen mellem oplysningerne og sætningernes grammatik.",
+        "en": "Practise linking Danish clauses with words such as og, men, fordi, hvis and selvom. Choose a word that fits both the relationship between the ideas and the grammatical construction.",
+        "uk": "Тренуйтеся поєднувати данські частини складних речень за допомогою og, men, fordi, hvis та selvom. Оберіть слово, яке відповідає і смисловому зв’язку між думками, і граматичній конструкції.",
+        "pl": "Przećwicz łączenie duńskich zdań i zdań składowych słowami takimi jak og, men, fordi, hvis i selvom. Wybierz słowo, które pasuje zarówno do relacji między myślami, jak i do konstrukcji gramatycznej."
+      },
+      "howToPlay": {
+        "da": "Vælg niveau i quizzen, læs sætningerne og vælg det bindeord, der passer bedst. Læs forklaringen og gentag senere de svar, du fik forkert.",
+        "en": "Select a level in the quiz, read the sentences, and choose the linking word that makes sense. After answering, read the explanation and later return to incorrect answers in the review mode.",
+        "uk": "Оберіть рівень тесту, прочитайте речення та знайдіть слово-зв’язку, що відповідає змісту. Після відповіді прочитайте пояснення, а згодом поверніться до неправильних відповідей у режимі повторення.",
+        "pl": "Ustaw poziom w quizie, przeczytaj zdania i wybierz spójnik, który pasuje do ich znaczenia. Po udzieleniu odpowiedzi przeczytaj objaśnienie, a później wróć do błędnych odpowiedzi w trybie powtórek."
+      },
+      "teacherIdea": {
+        "da": "Sammenlign og eller men med fordi: Hvilke ord forbinder sideordnede led, og hvilke indleder en ledsætning? Prøv forskellige måder at forbinde to korte sætninger på.",
+        "en": "Different linking words introduce different sentence structures. Compare coordinating conjunctions such as og or men with words that introduce subordinate clauses, such as fordi. A follow-up exercise can combine two simple sentences in several meaningful ways.",
+        "uk": "Різні слова-зв’язки вводять різні структури речення. Порівняйте сурядні сполучники og або men зі словами, що вводять підрядне речення, наприклад fordi. У наступній вправі можна об’єднати два простих речення кількома змістовними способами.",
+        "pl": "Różne spójniki wprowadzają różne konstrukcje zdaniowe. Porównaj spójniki współrzędne, takie jak og lub men, ze słowami wprowadzającymi zdania podrzędne, takimi jak fordi. W kolejnym ćwiczeniu można połączyć dwa proste zdania na kilka sensownych sposobów."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "forbindeord",
+      "url": "https://sjovtdansk.dk/forbindenor/Forbindenor.html",
+      "title": {
+        "da": "Forbindeord",
+        "en": "Linking Words",
+        "uk": "Слова-зв’язки",
+        "pl": "Słowa łączące"
+      },
+      "description": {
+        "da": "Vælg det rigtige forbindeord, og få sætningerne til at hænge sammen.",
+        "en": "Choose the correct linking word and make sentences flow together.",
+        "uk": "Обирайте потрібні слова-зв’язки, щоб речення логічно поєднувалися.",
+        "pl": "Wybierz właściwe słowo łączące, by zdania płynnie się łączyły."
+      },
+      "category": {
+        "da": "Ordforråd",
+        "en": "Vocabulary",
+        "uk": "Лексика",
+        "pl": "Słownictwo"
+      },
+      "cefr": {
+        "min": "B1",
+        "max": "B1",
+        "label": "B1"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Choose linking words",
+        "Weak-word review"
+      ],
+      "skill": {
+        "da": "Tekstbinding og sammenhæng",
+        "en": "Linking ideas and text cohesion",
+        "uk": "Зв’язок між думками та зв’язність тексту",
+        "pl": "Łączenie myśli i spójność tekstu"
+      },
+      "overview": {
+        "da": "Lær at genkende ord, der forbinder oplysninger, tilføjer noget, viser kontrast, forklarer årsag og virkning eller angiver rækkefølge.",
+        "en": "Learn to recognise words that connect information, show a contrast, add an idea, explain a cause or consequence, or indicate a sequence. The choice depends on what the sentences mean together.",
+        "uk": "Навчіться розпізнавати слова, які поєднують інформацію, показують протиставлення, додають думку, пояснюють причину чи наслідок або вказують на послідовність. Вибір залежить від загального змісту речень.",
+        "pl": "Naucz się rozpoznawać słowa, które łączą informacje, pokazują kontrast, dodają myśl, wyjaśniają przyczynę lub skutek albo wskazują kolejność. Wybór zależy od tego, jaki sens mają zdania odczytane razem."
+      },
+      "howToPlay": {
+        "da": "Læs spørgsmålet eller sætningen, og vælg det forbindeord, der passer til sammenhængen. Læs forklaringen, og vend tilbage til de ord, du havde svært ved.",
+        "en": "Read each Danish question or sentence context and choose the appropriate linking word. Review the explanation after your choice. When you have made mistakes, return to weak linking words for focused practice.",
+        "uk": "Прочитайте кожне данське запитання або контекст речення та оберіть відповідне слово-зв’язку. Після відповіді перегляньте пояснення. Якщо припустилися помилок, поверніться до складних слів-зв’язок для цілеспрямованої практики.",
+        "pl": "Przeczytaj każde duńskie pytanie lub zdanie wraz z kontekstem i wybierz odpowiedni wyraz łączący. Po wyborze przeczytaj objaśnienie. Jeśli pojawią się błędy, wróć do trudnych wyrazów łączących w ramach ukierunkowanych ćwiczeń."
+      },
+      "teacherIdea": {
+        "da": "Skriv et kort afsnit, markér ord som derfor, også eller alligevel, og forklar deres funktion.",
+        "en": "Linking words help readers understand relationships between ideas. After playing, ask learners to write a short paragraph, then highlight words such as derfor, også or alligevel and explain their function in the text.",
+        "uk": "Слова-зв’язки допомагають читачеві зрозуміти взаємозв’язок між думками. Після гри попросіть учнів написати короткий абзац, виділити такі слова, як derfor, også або alligevel, і пояснити їхню функцію в тексті.",
+        "pl": "Wyrazy łączące mogą ułatwiać czytelnikom rozpoznawanie relacji między myślami. Po grze poproś uczniów o napisanie krótkiego akapitu, zaznaczenie wyrazów takich jak derfor, også lub alligevel i wyjaśnienie ich funkcji w tekście."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "danske-antonymer",
+      "url": "https://sjovtdansk.dk/danish-antonyms-game.html",
+      "title": {
+        "da": "Danske Antonymer",
+        "en": "Danish Antonyms",
+        "uk": "Данські антоніми",
+        "pl": "Duńskie antonimy"
+      },
+      "description": {
+        "da": "Øv modsætningsord med quiz og par-spil.",
+        "en": "Practise opposites with quizzes and matching games.",
+        "uk": "Тренуйте антоніми у вікторинах та іграх на пошук пар.",
+        "pl": "Ćwicz przeciwieństwa w quizach i grach na dopasowywanie."
+      },
+      "category": {
+        "da": "Ordforråd",
+        "en": "Vocabulary",
+        "uk": "Лексика",
+        "pl": "Słownictwo"
+      },
+      "cefr": {
+        "min": "B1",
+        "max": "B2",
+        "label": "B1–B2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Choose an opposite",
+        "Match pairs",
+        "Write the missing opposite",
+        "Reverse translation",
+        "Timed challenge",
+        "Theme or difficulty practice",
+        "Mistake review"
+      ],
+      "skill": {
+        "da": "Ordforråd og betydningsrelationer",
+        "en": "Vocabulary and semantic relationships",
+        "uk": "Словниковий запас і смислові зв’язки",
+        "pl": "Słownictwo i relacje znaczeniowe"
+      },
+      "overview": {
+        "da": "Lær ord sammen med deres modsætninger, fra stor/lille til mere avancerede ord. Et ordpar giver to måder at udtrykke forskelle på.",
+        "en": "Learn words by studying opposites, from common pairs such as stor/lille to more advanced vocabulary. Learning a pair gives you two related ways to express a distinction.",
+        "uk": "Вивчайте слова за їхніми протилежними значеннями: від поширених пар, як-от stor/lille, до складнішої лексики. Вивчення пари дає два взаємопов’язані способи виразити відмінність.",
+        "pl": "Ucz się słów poprzez poznawanie ich przeciwieństw: od częstych par, takich jak stor/lille, po bardziej zaawansowane słownictwo. Ucząc się pary wyrazów, poznajesz dwa powiązane sposoby wyrażenia różnicy."
+      },
+      "howToPlay": {
+        "da": "Vælg modsætningen i en quiz, match ordpar, skriv et manglende ord, oversæt fra engelsk betydning, prøv tidspres, vælg emne eller sværhedsgrad, eller gentag fejl. Der findes også mere avancerede opgaver.",
+        "en": "Choose the opposite in a quiz, match pairs, write a missing opposite word, reverse-translate from English meanings, play a timed challenge, practise by theme or difficulty, or return to errors. More advanced material is also available.",
+        "uk": "Оберіть протилежне слово в тесті, зіставляйте пари, вписуйте пропущений антонім, перекладайте з англійських значень данською, виконуйте завдання на час, тренуйтеся за темою або складністю чи поверніться до помилок. Доступні також складніші матеріали.",
+        "pl": "Wybieraj przeciwieństwo w quizie, dopasowuj pary, wpisuj brakujący antonim, tłumacz z angielskiego na duński na podstawie podanego znaczenia, podejmij wyzwanie na czas, ćwicz według tematu lub poziomu trudności albo wróć do błędów. Dostępny jest również bardziej zaawansowany materiał."
+      },
+      "teacherIdea": {
+        "da": "Vælg nogle ordpar, og brug dem til at beskrive forskellige genstande, steder eller situationer med dine egne sætninger.",
+        "en": "Opposites make differences in meaning easier to notice and explain. Choose several pairs and ask learners to describe contrasting objects, places or situations in their own Danish sentences.",
+        "uk": "Антоніми допомагають помітити й пояснити відмінності в значеннях. Оберіть кілька пар і запропонуйте учням описати протилежні предмети, місця або ситуації у власних данських реченнях.",
+        "pl": "Przeciwieństwa mogą ułatwić dostrzeganie i wyjaśnianie różnic w znaczeniu. Wybierz kilka par i poproś uczniów o opisanie kontrastujących przedmiotów, miejsc lub sytuacji we własnych duńskich zdaniach."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "ordstillingsdetektiven",
+      "url": "https://sjovtdansk.dk/ordstilling-detektiv/index.html",
+      "title": {
+        "da": "Ordstillingsdetektiven",
+        "en": "Word Order Detective",
+        "uk": "Детектив порядку слів",
+        "pl": "Detektyw szyku wyrazów"
+      },
+      "description": {
+        "da": "Knæk V2-reglen ved at få rodede sætninger på plads.",
+        "en": "Crack the V2 rule by putting mixed-up sentences in order.",
+        "uk": "Розгадайте правило V2, відновлюючи правильний порядок слів у реченнях.",
+        "pl": "Rozgryź regułę V2, porządkując pomieszane zdania."
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "B1",
+        "max": "B2",
+        "label": "B1–B2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Reorder sentences in progression cases",
+        "Weak sentences",
+        "Final mixed challenge"
+      ],
+      "skill": {
+        "da": "Ordstilling i hovedsætninger og andre sætningsstrukturer",
+        "en": "Main-clause word order and more complex sentence structures",
+        "uk": "Порядок слів у головному реченні та складніші конструкції",
+        "pl": "Szyk zdania głównego i bardziej złożone konstrukcje"
+      },
+      "overview": {
+        "da": "Saml sætninger, hvor ordene står i forkert rækkefølge. Efterhånden øver du grundled–udsagnsled–genstandsled, V2-reglen, nægtelser, adverbier, spørgsmål, modalverber, førnutid og ledsætninger.",
+        "en": "Become a detective and rearrange mixed-up Danish sentences. In the game's progressive cases, practise simple subject–verb–object order, the V2 rule, negation, adverbs, questions, modal verbs, perfect constructions and subordinate clauses.",
+        "uk": "Станьте детективом і відновлюйте данські речення з перемішаних слів. У справах із поступовим підвищенням складності тренуйте простий порядок «підмет — дієслово — додаток», правило V2, заперечення, прислівники, запитання, модальні дієслова, перфектні конструкції та підрядні речення.",
+        "pl": "Zostań detektywem i uporządkuj pomieszane duńskie zdania. W kolejnych sprawach o rosnącej trudności ćwicz prosty szyk podmiot–czasownik–dopełnienie, regułę V2, przeczenia, przysłówki, pytania, czasowniki modalne, konstrukcje czasu przeszłego złożonego oraz zdania podrzędne."
+      },
+      "howToPlay": {
+        "da": "Vælg en detektivsag, sæt ordene i en grammatisk og meningsfuld rækkefølge, og kontrollér løsningen. Sagerne går fra enkle til mere komplicerede sætninger. Du kan også øve svære sætninger eller vælge en afsluttende, blandet udfordring.",
+        "en": "Choose a detective case, select the words in a meaningful grammatical order, and check your reconstruction. The earlier cases start with basic sentences and later ones use more complex structures. You can also try weak sentences or a final mixed challenge.",
+        "uk": "Оберіть детективну справу, розташуйте слова в граматично правильному й змістовному порядку та перевірте відновлене речення. Перші справи починаються з простих речень, наступні містять складніші конструкції. Можна також повторити складні речення або виконати фінальне змішане завдання.",
+        "pl": "Wybierz sprawę detektywistyczną, ułóż wyrazy w poprawnej gramatycznie i sensownej kolejności, a następnie sprawdź odtworzone zdanie. Pierwsze sprawy zaczynają się od podstawowych zdań, a kolejne wykorzystują bardziej złożone konstrukcje. Możesz także przećwiczyć zdania sprawiające trudność lub podjąć końcowe wyzwanie mieszane."
+      },
+      "teacherIdea": {
+        "da": "I danske hovedsætninger står det bøjede udsagnsord normalt på andenpladsen, fx I dag læser jeg. Start den samme sætning med forskellige led, og forklar, hvad der ændrer sig.",
+        "en": "In Danish main clauses the finite verb normally comes second, even when a time or place expression comes first: I dag læser jeg. Ask learners to start the same sentence with different elements and explain what changes.",
+        "uk": "У головному данському реченні дієслово-присудок зазвичай займає другу позицію, навіть коли на початку є вираз часу чи місця: I dag læser jeg. Запропонуйте учням починати те саме речення з різних елементів і пояснювати, що змінюється.",
+        "pl": "W duńskich zdaniach głównych czasownik w formie osobowej zajmuje zwykle drugą pozycję, nawet gdy zdanie zaczyna się od określenia czasu lub miejsca: I dag læser jeg. Poproś uczniów o rozpoczęcie tego samego zdania od różnych elementów i wyjaśnienie, co się zmienia."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "adverbier-og-bindeord",
+      "url": "https://sjovtdansk.dk/adverbs.html",
+      "title": {
+        "da": "Adverbier og bindeord",
+        "en": "Adverbs and Linking Words",
+        "uk": "Прислівники й сполучні слова",
+        "pl": "Przysłówki i spójniki"
+      },
+      "description": {
+        "da": "Byg danske sætninger med adverbier og bindeord.",
+        "en": "Build Danish sentences with adverbs and linking words.",
+        "uk": "Будуйте данські речення з прислівниками та словами-зв’язками.",
+        "pl": "Buduj duńskie zdania z przysłówkami i słowami łączącymi."
+      },
+      "category": {
+        "da": "Grammatik",
+        "en": "Grammar",
+        "uk": "Граматика",
+        "pl": "Gramatyka"
+      },
+      "cefr": {
+        "min": "B1",
+        "max": "B2",
+        "label": "B1–B2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Meaning",
+        "Sentence gaps",
+        "Translation",
+        "Word order",
+        "Word classes",
+        "Linking words",
+        "Listening",
+        "Challenge rounds"
+      ],
+      "skill": {
+        "da": "Adverbier, forbindelsesord og sætningsstruktur",
+        "en": "Adverbs, connectors and sentence structure",
+        "uk": "Прислівники, слова-зв’язки та структура речення",
+        "pl": "Przysłówki, wyrazy łączące i budowa zdania"
+      },
+      "overview": {
+        "da": "Øv adverbier og bindeord, der udtrykker tid, hyppighed, holdning, årsag, modsætning og andre sammenhænge. Vælg både det passende ord og dets placering.",
+        "en": "Practise how Danish adverbs and linking words express time, frequency, attitude, cause, contrast and other relationships. The game combines meaning and grammar so that learners can choose both the appropriate word and its position.",
+        "uk": "Тренуйте, як данські прислівники та слова-зв’язки виражають час, частотність, ставлення, причину, протиставлення й інші зв’язки. У грі поєднано значення та граматику, щоб обирати як потрібне слово, так і його позицію.",
+        "pl": "Przećwicz, jak duńskie przysłówki i wyrazy łączące wyrażają czas, częstotliwość, stosunek do wypowiedzi, przyczynę, kontrast i inne relacje. Gra łączy znaczenie z gramatyką, aby można było dobierać zarówno właściwy wyraz, jak i jego pozycję w zdaniu."
+      },
+      "howToPlay": {
+        "da": "Arbejd med forskellige opgavetyper, blandt andet betydning, sætningshuller, oversættelse, ordstilling, ordklasser, bindeord, lytning og udfordringsrunder. Gentag svære opgaver, og læs eksempler på ordstilling grundigt.",
+        "en": "Work through varied question types, including meaning, sentence gaps, translation, word order, word classes, linking words, listening and challenge rounds. Review difficult items and take time with examples where word order matters.",
+        "uk": "Виконуйте різноманітні завдання, зокрема на значення слів, заповнення пропусків, переклад, порядок слів, частини мови, слова-зв’язки, аудіювання та раунди-випробування. Повторюйте складні завдання й приділяйте час прикладам, де важливий порядок слів.",
+        "pl": "Rozwiązuj różnorodne rodzaje zadań, w tym dotyczące znaczeń, luk w zdaniach, tłumaczenia, szyku wyrazów, części mowy, wyrazów łączących, słuchania i rund wyzwań. Powtarzaj trudniejsze zadania i poświęć więcej czasu na przykłady, w których szyk wyrazów ma znaczenie."
+      },
+      "teacherIdea": {
+        "da": "Flyt eller udskift ikke, altid eller desværre i en sætning. Tal om, hvilke versioner der er grammatisk korrekte, og hvordan betydningen ændrer sig.",
+        "en": "Adverbs such as ikke, altid and desværre affect the meaning and flow of a sentence. Ask learners to move or replace a sentence adverb in a Danish sentence and discuss which version is grammatical and how its meaning changes.",
+        "uk": "Прислівники, як-от ikke, altid та desværre, впливають на значення й зв’язність речення. Попросіть учнів перемістити або замінити реченнєвий прислівник у данському реченні та обговорити, який варіант граматично правильний і як змінюється зміст.",
+        "pl": "Przysłówki takie jak ikke, altid i desværre wpływają na znaczenie i przebieg zdania. Poproś uczniów o przesunięcie lub zastąpienie przysłówka zdaniowego w duńskim zdaniu, a następnie omówcie, która wersja jest poprawna gramatycznie i jak zmienia się jej znaczenie."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    },
+    {
+      "id": "laeseforstaaelse",
+      "url": "https://sjovtdansk.dk/laeseforstaaelse/index.html",
+      "title": {
+        "da": "Læseforståelse",
+        "en": "Reading Comprehension",
+        "uk": "Розуміння прочитаного",
+        "pl": "Czytanie ze zrozumieniem"
+      },
+      "description": {
+        "da": "Læs danske tekster om Danmark, og find svarene — i samme format som Prøve i Dansk 3.",
+        "en": "Read Danish texts about Denmark and find the answers in the same format as Prøve i Dansk 3.",
+        "uk": "Читайте тексти данською про Данію та знаходьте відповіді у форматі іспиту Prøve i Dansk 3.",
+        "pl": "Czytaj duńskie teksty o Danii i znajdź odpowiedzi w formacie egzaminu Prøve i Dansk 3."
+      },
+      "category": {
+        "da": "Læsning",
+        "en": "Reading",
+        "uk": "Читання",
+        "pl": "Czytanie"
+      },
+      "cefr": {
+        "min": "B1",
+        "max": "B2",
+        "label": "B1–B2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Find oplysningen",
+        "Læs og vælg",
+        "Sæt afsnittet ind",
+        "Det manglende ord"
+      ],
+      "skill": {
+        "da": "Læseforståelse, søgelæsning og tekststruktur",
+        "en": "Reading comprehension, scanning and text organisation",
+        "uk": "Розуміння прочитаного, пошук інформації та структура тексту",
+        "pl": "Czytanie ze zrozumieniem, wyszukiwanie informacji i organizacja tekstu"
+      },
+      "overview": {
+        "da": "Øv læsestrategier med originale tekster og opgavetyper inspireret af Prøve i Dansk 3. Materialet er supplerende træning, ikke officielle prøveopgaver eller en garanti for et prøveresultat. Fiktive opslag kan have opdigtede datoer, priser og regler.",
+        "en": "Develop practical reading strategies through original Danish practice texts and question types inspired by Prøve i Dansk 3. These are supplementary exercises, not official examination papers or a guarantee of an examination result. Some fictional notices contain invented dates, prices or rules for practice only.",
+        "uk": "Розвивайте практичні стратегії читання за допомогою оригінальних данських навчальних текстів і типів завдань, натхненних Prøve i Dansk 3. Це додаткові вправи, а не офіційні екзаменаційні матеріали чи гарантія результату іспиту. У деяких вигаданих оголошеннях дати, ціни або правила вигадані лише для вправ.",
+        "pl": "Ćwicz praktyczne strategie czytania, korzystając z oryginalnych duńskich tekstów i rodzajów pytań inspirowanych egzaminem Prøve i Dansk 3. Są to ćwiczenia dodatkowe, a nie oficjalne arkusze egzaminacyjne ani gwarancja wyniku egzaminu. Niektóre fikcyjne ogłoszenia zawierają wymyślone daty, ceny lub zasady wyłącznie na potrzeby ćwiczeń."
+      },
+      "howToPlay": {
+        "da": "Vælg Find oplysningen, Læs og vælg, Sæt afsnittet ind eller Det manglende ord. Vælg niveau og tekst, læs aktivt og besvar spørgsmålene. Du kan tilpasse tekststørrelse og læsebaggrund.",
+        "en": "Choose Find oplysningen (scan for a short answer), Læs og vælg (multiple-choice comprehension), Sæt afsnittet ind (restore missing paragraphs), or Det manglende ord (complete gaps). Choose a level and a text, read actively, and answer each question. Text-size and reading-background options can help you find a comfortable reading setup.",
+        "uk": "Оберіть Find oplysningen (знайти коротку відповідь у тексті), Læs og vælg (розуміння тексту з варіантами відповідей), Sæt afsnittet ind (відновити пропущені абзаци) або Det manglende ord (заповнити пропуски). Оберіть рівень і текст, читайте активно та відповідайте на кожне запитання. Налаштування розміру тексту й фону допоможуть обрати комфортний вигляд для читання.",
+        "pl": "Wybierz Find oplysningen (wyszukaj krótką odpowiedź), Læs og vælg (czytanie ze zrozumieniem z wyborem odpowiedzi), Sæt afsnittet ind (uzupełnij brakujące akapity) lub Det manglende ord (uzupełnij luki). Wybierz poziom i tekst, czytaj uważnie z określonym celem i odpowiedz na każde pytanie. Ustawienia rozmiaru tekstu i tła czytania mogą pomóc dobrać wygodny sposób wyświetlania."
+      },
+      "teacherIdea": {
+        "da": "Peg på den del af teksten, der støtter dit svar. Tal om forskellen mellem at finde en bestemt oplysning, forstå hovedideen, genkende tekstens struktur og finde et ord i sammenhæng.",
+        "en": "Different tasks require different reading strategies: finding exact information, identifying the overall meaning, understanding text structure or selecting a word in context. Discuss which part of the text supports an answer rather than checking answers alone.",
+        "uk": "Різні завдання потребують різних стратегій: пошуку точної інформації, визначення загального змісту, розуміння структури тексту або вибору слова в контексті. Обговорюйте, яка частина тексту підтверджує відповідь, а не лише перевіряйте правильність.",
+        "pl": "Różne zadania wymagają różnych strategii czytania: wyszukiwania dokładnej informacji, rozpoznawania ogólnego znaczenia, rozumienia budowy tekstu lub wybierania wyrazu w kontekście. Zamiast tylko sprawdzać odpowiedzi, omówcie, który fragment tekstu je uzasadnia."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": [
+        {
+          "lang": "da",
+          "url": "https://sjovtdansk.dk/da/blog/danish-reading-comprehension/index.html",
+          "title": "Læs dansk smartere: find hovedidéen, detaljerne og meningen | Sjovt Dansk"
+        },
+        {
+          "lang": "en",
+          "url": "https://sjovtdansk.dk/blog/danish-reading-comprehension/index.html",
+          "title": "Read Danish with confidence: main ideas, details and implied meaning | Sjovt Dansk"
+        },
+        {
+          "lang": "uk",
+          "url": "https://sjovtdansk.dk/uk/blog/danish-reading-comprehension/index.html",
+          "title": "Читання данською: головна думка, деталі й підтекст | Sjovt Dansk"
+        },
+        {
+          "lang": "pl",
+          "url": "https://sjovtdansk.dk/pl/blog/danish-reading-comprehension/index.html",
+          "title": "Czytaj po duńsku skuteczniej: znajdź główną myśl, szczegóły i ukryty sens | Sjovt Dansk"
+        }
+      ]
+    },
+    {
+      "id": "idiomjaegeren",
+      "url": "https://sjovtdansk.dk/idiomjaeger.html",
+      "title": {
+        "da": "Idiomjægeren",
+        "en": "Idiom Hunter",
+        "uk": "Мисливець за ідіомами",
+        "pl": "Łowca idiomów"
+      },
+      "description": {
+        "da": "Jagten på danske idiomer – og hvad de egentlig betyder.",
+        "en": "Hunt for Danish idioms and discover what they really mean.",
+        "uk": "Шукайте данські ідіоми та дізнавайтеся, що вони насправді означають.",
+        "pl": "Poluj na duńskie idiomy i odkryj, co naprawdę znaczą."
+      },
+      "category": {
+        "da": "Vendinger",
+        "en": "Expressions",
+        "uk": "Вислови",
+        "pl": "Wyrażenia"
+      },
+      "cefr": {
+        "min": "B2",
+        "max": "B2",
+        "label": "B2"
+      },
+      "exerciseLanguage": "da",
+      "supportLanguages": [
+        "da",
+        "en",
+        "uk",
+        "pl"
+      ],
+      "free": true,
+      "activities": [
+        "Match idioms and meanings",
+        "Recognise expressions in examples",
+        "Fill missing words",
+        "Complete phrases",
+        "Memory and matching",
+        "Themed practice",
+        "Timed or survival challenge",
+        "Choose in context",
+        "Advanced and mixed practice"
+      ],
+      "skill": {
+        "da": "Idiomatiske udtryk og betydning i sammenhæng",
+        "en": "Idioms, figurative meaning and vocabulary in context",
+        "uk": "Ідіоми, переносне значення та лексика в контексті",
+        "pl": "Idiomy, znaczenie przenośne i słownictwo w kontekście"
+      },
+      "overview": {
+        "da": "Lær idiomer og faste vendinger, hvor betydningen ikke altid fremgår af de enkelte ord. Fx betyder der er ugler i mosen, at noget virker mistænkeligt.",
+        "en": "Explore Danish idioms and fixed expressions whose meanings may not follow directly from the individual words. For example, der er ugler i mosen suggests that something suspicious is going on.",
+        "uk": "Досліджуйте данські ідіоми й сталі вирази, значення яких не завжди можна вивести безпосередньо з окремих слів. Наприклад, der er ugler i mosen вказує, що відбувається щось підозріле.",
+        "pl": "Poznaj duńskie idiomy i utarte wyrażenia, których znaczenie nie zawsze wynika bezpośrednio z poszczególnych słów. Na przykład der er ugler i mosen sugeruje, że dzieje się coś podejrzanego."
+      },
+      "howToPlay": {
+        "da": "Match idiomer og deres betydninger i begge retninger, genkend udtryk i eksempler, indsæt manglende ord, fuldfør vendinger, spil huske- og matchspil, vælg emne, prøv tidspres eller overlevelsesudfordring, vælg udtryk efter sammenhængen eller tag avancerede og blandede opgaver. En avanceret opgavetype har materiale på B2–C1.",
+        "en": "Match idioms and meanings in both directions, recognise expressions in examples, fill missing words, complete phrases, play memory and matching games, choose a theme, try timed or survival challenges, choose idioms for a context, or use advanced and mixed practice. An advanced mode includes B2–C1 material.",
+        "uk": "Зіставляйте ідіоми та значення в обох напрямках, розпізнавайте вирази в прикладах, заповнюйте пропущені слова, завершуйте фрази, грайте в ігри на запам’ятовування та зіставлення, обирайте тему, проходьте завдання на час чи випробування на витривалість, добирайте ідіоми до контексту або використовуйте складніші й змішані вправи. Розширений режим містить матеріали B2–C1.",
+        "pl": "Dopasowuj idiomy do znaczeń i znaczenia do idiomów, rozpoznawaj wyrażenia w przykładach, uzupełniaj brakujące słowa i zwroty, graj w memory i dopasowuj pary, wybieraj tematy, podejmuj wyzwania na czas lub w trybie przetrwania, dobieraj idiomy do kontekstu albo korzystaj z ćwiczeń zaawansowanych i mieszanych. Tryb zaawansowany obejmuje materiał B2–C1."
+      },
+      "teacherIdea": {
+        "da": "Brug et kort rollespil eller en tekst til at finde ud af, hvor et idiom passer ind. Tal også om, hvornår en enkel, direkte formulering kan være mere passende.",
+        "en": "Recognising idioms can help learners follow naturally occurring Danish conversations and texts. Use a short role-play or passage to decide where an expression fits, and discuss when a plain literal phrase is clearer or more appropriate.",
+        "uk": "Розпізнавання ідіом може допомогти розуміти природні данські розмови й тексти. Використайте коротку рольову гру або уривок тексту, щоб визначити, коли вираз доречний, і обговоріть, у яких випадках простий буквальний вираз зрозуміліший або більш доречний.",
+        "pl": "Rozpoznawanie idiomów może ułatwiać rozumienie naturalnych duńskich rozmów i tekstów. Wykorzystaj krótką scenkę lub fragment tekstu, aby zdecydować, gdzie dane wyrażenie pasuje, i omów, kiedy proste, dosłowne sformułowanie jest jaśniejsze lub bardziej odpowiednie."
+      },
+      "wikiLinks": {
+        "da": "https://sjovtdansk.dk/wiki/index.html",
+        "en": "https://sjovtdansk.dk/en/wiki/index.html",
+        "uk": "https://sjovtdansk.dk/uk/wiki/index.html",
+        "pl": "https://sjovtdansk.dk/pl/wiki/index.html"
+      },
+      "relatedArticles": []
+    }
+  ]
+}
