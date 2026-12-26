@@ -1244,15 +1244,20 @@
   }
 
   /* ----------------------------------------------------- game chrome bar */
+  function brandChrome(cls) {
+    return '<span class="'+cls+'" lang="da"><picture class="sd-brand-chrome"><source media="(min-width: 761px)" type="image/svg+xml" srcset="'+base+'icons/brand-logo-dark.svg"><source media="(min-width: 761px)" srcset="'+base+'icons/brand-logo-dark.png"><source type="image/svg+xml" srcset="'+base+'icons/brand-mark.svg"><img src="'+base+'icons/brand-mark.png" width="32" height="32" alt="Sjovt Dansk"></picture></span>';
+  }
   function buildBar() {
     if (root.hasAttribute("data-sd-nobar") || doc.body.hasAttribute("data-sd-home")) return;
-    var logo = '<span class="sd-bar-logo">' + '<span class="sd-sprite">' + spriteSVG("polle", 2) + '</span><span class="t">SJOVT <b>DANSK</b></span></span>';
+    var logo = brandChrome("sd-bar-logo");
     var controls = '<button type="button" class="sd-bar-btn" id="sd-theme-btn" aria-label="Skift til mørk tilstand" title="Skift til mørk tilstand">MØRK</button>' +
       '<button type="button" class="sd-bar-btn" id="sd-sound-btn" aria-label="Lydeffekter" title="Slå lydeffekter til eller fra (oplæsning med Lyt er upåvirket)">LYD</button>';
     var bar = doc.querySelector(".sd-bar");
     if (bar && bar.hasAttribute("data-sd-static")) {
-      /* Page ships a plain-HTML bar (crawlable home link); add the sprite logo and the controls. */
-      if (!bar.querySelector(".sd-bar-logo")) bar.insertAdjacentHTML("beforeend", logo);
+      /* Keep crawlable static links; replace any previous text-only branding. */
+      var oldLogo=bar.querySelector(".sd-bar-logo");
+      if(oldLogo)oldLogo.outerHTML=logo;
+      else bar.insertAdjacentHTML("beforeend",logo);
       bar.insertAdjacentHTML("beforeend", controls);
     } else if (bar) {
       return;
@@ -1353,6 +1358,7 @@
       // top-right strip rather than overlapping the hero wordmark on phones.
       var homeControls=doc.createElement("div");homeControls.className="sd-home-controls";
       var homeTheme=doc.getElementById("themeBtn");
+      homeControls.insertAdjacentHTML("beforeend",brandChrome("sd-home-brand"));
       btn.classList.remove("sd-menu-btn--floating");
       if(homeTheme)homeControls.appendChild(homeTheme);
       homeControls.append(buildLocaleFlags(false),btn);

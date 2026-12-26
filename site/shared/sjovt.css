@@ -234,6 +234,11 @@ html.sd-page ::selection { background: var(--sd-ink); color: var(--sd-cream); }
 .sd-bar a:hover { background: var(--sd-orange); color: #101010; }
 .sd-bar .sd-bar-logo { margin-left: auto; font-family: var(--sd-font-logo); font-size: 12px; display: inline-flex; align-items: center; gap: 8px; color: var(--sd-cream); }
 .sd-bar .sd-bar-logo b { font-weight: 400; color: var(--sd-orange); }
+/* Selected Dannebrog wordmark. Keep mobile bars compact and every tap target. */
+.sd-brand-chrome { display: block; flex: none; line-height: 0; }
+.sd-brand-chrome img { display: block; width: 32px; height: 32px; object-fit: contain; }
+.sd-home-brand { margin-right: auto; min-width: 32px; flex: none; }
+@media (min-width: 761px) { .sd-brand-chrome img { width: 145px; height: 40px; } }
 .sd-bar .sd-bar-btn { min-width: 44px; min-height: 44px; padding: 0 10px; border: 2px solid var(--sd-cream); background: transparent; color: var(--sd-cream); font: inherit; font-size: 14px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; cursor: pointer; }
 .sd-bar .sd-bar-btn:hover { background: var(--sd-orange); color: #101010; border-color: var(--sd-orange); }
 .sd-bar .sd-bar-btn[aria-pressed="true"], .sd-bar .sd-bar-btn[data-sd-theme-dark] { background: var(--sd-cream); color: #101010; }
