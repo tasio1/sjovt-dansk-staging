@@ -400,18 +400,20 @@
     <!-- GAME -->
     <section id="game" class="hidden">
       <div class="topbar">
-        <span class="pill" id="scorePill">Point: 0 / 0</span>
+        <div class="score-progress">
+          <span class="pill" id="scorePill">Point: 0 / 0</span>
+          <div id="progress-bar" role="progressbar" aria-label="Fremskridt" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div id="progress"></div></div>
+        </div>
         <span class="pill streak" id="streakPill">Serie: 0</span>
         <span class="pill timer hidden" id="timerPill">Tid: 60</span>
       </div>
-      <div id="progress-bar"><div id="progress"></div></div>
 
       <div class="prompt">
-        <div class="hint" id="hint"></div>
         <div class="word-row">
           <div class="word" id="word" lang="da">&nbsp;</div>
           <span id="wordSpeaker"></span>
         </div>
+        <div class="hint" id="hint"></div>
         <div class="translation" id="trans"></div>
       </div>
 
@@ -421,7 +423,7 @@
       </div>
 
       <div class="answer-row hidden" id="typeRow">
-        <input type="text" id="answerInput" lang="da" aria-label="Skriv her..." autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Skriv her...">
+        <input type="text" id="answerInput" lang="da" aria-label="Skriv her..." aria-describedby="hint" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Svar">
         <button id="submitBtn">Svar</button>
       </div>
 
@@ -1016,7 +1018,7 @@ function setWordSpeaker(text){
   if(text) wordSpeakerEl.appendChild(speakerBtn(text));
 }
 const scorePill=$("scorePill"),streakPill=$("streakPill"),timerPill=$("timerPill");
-const progressEl=$("progress"),nextBtn=$("next");
+const progressEl=$("progress"),progressBar=$("progress-bar"),nextBtn=$("next");
 $("wordCount").textContent=WORDS.length;
 
 const ROUND_LEN=15, SPEED_TIME=60, MATCH_PAIRS=5;
@@ -1044,6 +1046,30 @@ function tr(key,values={}){
   const str=loc==="da"||!pair?key:pair[loc==="en"?0:loc==="uk"?1:2];
   return str.replace(/\{(\w+)\}/g,(m,k)=>Object.prototype.hasOwnProperty.call(values,k)?String(values[k]):m);
 }
+// Standalone Ukrainian form labels use the nominative rather than the old imperative's accusative.
+const compactUkForms={"ubestemt ental":"неозначена форма однини","bestemt ental":"означена форма однини","ubestemt flertal":"неозначена форма множини","bestemt flertal":"означена форма множини"};
+const progressLabels={da:"Fremskridt",en:"Progress",uk:"Прогрес",pl:"Postęp"};
+const answerPlaceholders={da:"Svar",en:"Answer",uk:"Відповідь",pl:"Odpowiedź"};
+function paintFormCue(form,lemma){
+  const label=localeCode()==="uk"?compactUkForms[form]||tr(form):tr(form);
+  hintEl.replaceChildren();
+  const wordRow=wordEl.parentElement;
+  if(lemma){
+    // In a sentence task the Danish lemma is the focal word, followed by its form and context.
+    if(hintEl.nextElementSibling!==wordRow)wordRow.before(hintEl);
+    const word=document.createElement("strong");word.className="cue-lemma";word.lang="da";word.textContent=lemma;
+    const formLabel=document.createElement("span");formLabel.className="cue-form";formLabel.textContent=label;
+    hintEl.append(word," ",formLabel);
+  }else{
+    if(wordRow.nextElementSibling!==hintEl)wordRow.after(hintEl);
+    hintEl.append(label);
+  }
+}
+function setProgress(done,total){
+  progressEl.style.width=(total?done/total*100:0)+"%";
+  progressBar.setAttribute("aria-valuemax",String(total||1));
+  progressBar.setAttribute("aria-valuenow",String(done));
+}
 function noteOf(item){
   const pair=item&&ENET.notes[item.w],loc=localeCode();
   return loc==="da"||!pair?item.note:pair[loc==="en"?0:loc==="uk"?1:2];
@@ -1062,10 +1088,10 @@ function localizePrompt(){
     if(queue[idx]){$("flashFrontT").textContent=glossOf(queue[idx],"a");$("flashBackT").textContent=glossOf(queue[idx],"b");}
   }else if(style==="match") hintEl.textContent=tr(category==="opposites"?"Find ordenes modsætninger":"Find ordenes synonymer");
   else if(mode==="enet"||mode==="speed"||mode==="weak")hintEl.textContent=tr("Hvilken artikel?");
-  else if(mode==="definite")hintEl.innerHTML=tr("Skriv i <b>bestemt form</b> (ental)");
-  else if(mode==="plural")hintEl.innerHTML=tr("Skriv i <b>flertal</b> (ubestemt)");
+  else if(mode==="definite")paintFormCue("bestemt ental");
+  else if(mode==="plural")paintFormCue("ubestemt flertal");
   else if(mode==="sentence"&&current){
-    hintEl.innerHTML=tr('Udfyld: <b>{form}</b> af <em lang="da">{lemma}</em>',{form:tr(current.form),lemma:current.lemma});
+    paintFormCue(current.form,current.lemma);
     const gap=wordEl.querySelector(".sd-gap");if(gap){gap.setAttribute("aria-label",tr("mellemrum"));gap.lang=localeCode();}
   }
 }
@@ -1081,7 +1107,7 @@ function paintLocale(){
   const countStr=tr("{n} navneord · 100 modsætninger · 100 synonymer",{n:'<span id="wordCount">'+WORDS.length+'</span>'});
   document.querySelector(".count-note").innerHTML=countStr;
   const icon=document.querySelector("[data-label]");if(icon){icon.dataset.label=tr("Ikon");icon.setAttribute("aria-label",tr("Ikon"));}
-  answerInput.placeholder=tr("Skriv her...");answerInput.setAttribute("aria-label",tr("Skriv her..."));
+  progressBar.setAttribute("aria-label",progressLabels[loc]||progressLabels.da);answerInput.placeholder=answerPlaceholders[loc]||answerPlaceholders.da;answerInput.setAttribute("aria-label",tr("Skriv her..."));
   flashCard.setAttribute("aria-label",tr("Vend kortet"));document.querySelector(".sd-next").setAttribute("aria-label",tr("Øv videre"));
   // Shared chrome owns its own locale. Game controls and optional glosses carry their correct language.
   document.querySelectorAll(".book .dc-tts-button").forEach(b=>{b.title=tr("Lyt");b.setAttribute("aria-label",tr("Lyt"));b.lang=loc;});
@@ -1169,6 +1195,8 @@ function startMode(m){
 }
 
 function hideAllInputs(){
+  // Other modes show their assessed word first; reset the sentence-specific reading order.
+  wordEl.parentElement.after(hintEl);
   enetButtons.classList.add("hidden");typeRow.classList.add("hidden");
   optionsBox.classList.add("hidden");flashCard.classList.add("hidden");
   flashTip.classList.add("hidden");matchBox.classList.add("hidden");
@@ -1196,9 +1224,9 @@ document.addEventListener("explainer:close",()=>{
 
 function updateStats(localizing=false){
   if(mode==="speed")scorePill.textContent=tr("Rigtige: ") +speedCorrect;
-  else if(style==="match"){scorePill.textContent=tr("Par: ") +matchDone+" / "+matchTotal;progressEl.style.width=(matchTotal?matchDone/matchTotal*100:0)+"%";}
-  else if(style==="flash"){scorePill.textContent=tr("Kort: ") +(idx+1)+" / "+queue.length;progressEl.style.width=((idx+1)/queue.length*100)+"%";}
-  else{scorePill.textContent=tr("Point: ") +correct+" / "+queue.length;progressEl.style.width=(idx/queue.length*100)+"%";}
+  else if(style==="match"){scorePill.textContent=tr("Par: ") +matchDone+" / "+matchTotal;setProgress(matchDone,matchTotal);}
+  else if(style==="flash"){scorePill.textContent=tr("Kort: ") +(idx+1)+" / "+queue.length;setProgress(idx+1,queue.length);}
+  else{scorePill.textContent=tr("Point: ") +correct+" / "+queue.length;setProgress(idx,queue.length);}
   streakPill.textContent=tr("Serie: ") +streak;
   if(window.Sjovt){ const sig=scorePill.textContent; if(!localizing&&updateStats._p!==undefined&&updateStats._p!==sig) Sjovt.fx.bump(scorePill); updateStats._p=sig;
     if(!localizing&&updateStats._s!==undefined&&streak>updateStats._s) Sjovt.fx.bump(streakPill); updateStats._s=streak; }
@@ -1218,17 +1246,17 @@ function showQuestion(){
     btnEn.disabled=false;btnEt.disabled=false;
     setWordSpeaker(null); // article not revealed yet — avoid giving away the answer
   }else if(mode==="definite"){
-    hintEl.innerHTML=tr("Skriv i <b>bestemt form</b> (ental)");
+    paintFormCue("bestemt ental");
     wordEl.innerHTML='<span class="art">'+artLabel(item)+'</span> '+item.w;
     setWordSpeaker(item.a+" "+item.w);
     resetInput();
   }else if(mode==="plural"){
-    hintEl.innerHTML=tr("Skriv i <b>flertal</b> (ubestemt)");
+    paintFormCue("ubestemt flertal");
     wordEl.innerHTML='<span class="art">'+artLabel(item)+'</span> '+item.w;
     setWordSpeaker(item.a+" "+item.w);
     resetInput();
   }else if(mode==="sentence"){
-    hintEl.innerHTML=tr('Udfyld: <b>{form}</b> af <em lang="da">{lemma}</em>',{form:tr(item.form),lemma:item.lemma});
+    paintFormCue(item.form,item.lemma);
     wordEl.innerHTML=item.s.replace("___",'<span class="sd-gap" role="img" lang="'+localeCode()+'" aria-label="'+tr("mellemrum")+'"></span>');
     wordEl.classList.add("is-sentence");
     setWordSpeaker(null); // sentence has a gap — speak the full answer sentence once revealed

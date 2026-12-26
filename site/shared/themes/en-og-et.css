@@ -202,10 +202,41 @@ html.sd-page .end .grade { font-size: 18px; font-weight: 700; color: var(--sd-te
 }
 @media (prefers-reduced-motion: reduce) { html.sd-page .flash-inner, html.sd-page .mode-card { transition: none !important; } }
 
-/* compact header while playing */
-html.sd-page body:has(#game:not(.hidden)) header { padding-top: 10px; padding-bottom: 0; }
+/* Active play: a semantic, visually hidden heading; the task is the focal point. */
+html.sd-page body:has(#game:not(.hidden)) .book > header {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
 html.sd-page body:has(#game:not(.hidden)) header .eyebrow,
 html.sd-page body:has(#game:not(.hidden)) header .quote,
 html.sd-page body:has(#game:not(.hidden)) header .rule,
 html.sd-page body:has(#end:not(.hidden)) header .rule { display: none; }
-html.sd-page body:has(#game:not(.hidden)) header h1 { font-size: 22px; margin-bottom: 4px; }
+html.sd-page #game .topbar { align-items: center; gap: 8px; margin: 4px 4px 14px; }
+html.sd-page #game .score-progress {
+  display: flex; align-items: center; gap: 8px; flex: 1 1 150px; min-width: 0;
+  padding: 4px 8px; background: var(--sd-panel-2); box-shadow: var(--sd-box);
+}
+html.sd-page #game .score-progress .pill { margin: 0; padding: 2px 0; box-shadow: none; white-space: nowrap; }
+html.sd-page #game .topbar > .pill { margin: 0; padding: 6px 8px; white-space: nowrap; }
+html.sd-page #game #progress-bar {
+  flex: 1 1 48px; min-width: 24px; height: 12px; margin: 0;
+  background: var(--sd-bg-2); border: 2px solid var(--sd-line); box-shadow: none;
+}
+/* A timed sprint has a clock and running score rather than a finite question queue. */
+html.sd-page #game:has(#timerPill:not(.hidden)) #progress-bar { display: none; }
+html.sd-page #game:has(#timerPill:not(.hidden)) .score-progress { flex: 0 1 auto; }
+html.sd-page #game .hint { margin: 2px 0 6px; min-height: 0; font-size: 14px; }
+html.sd-page #game .hint strong { font-weight: 700; color: var(--sd-text); }
+html.sd-page #game .hint .cue-lemma {
+  display: block; font-family: var(--sd-font-display); font-size: clamp(28px, 7vw, 34px);
+  line-height: 1.15; margin: 0 0 5px; overflow-wrap: anywhere;
+}
+html.sd-page #game .hint .cue-form { display: block; }
+/* Keep room for a learner's typed answer even with longer translated submit labels. */
+@media(max-width:480px) {
+  html.sd-page #game .answer-row input { padding-inline: 8px; }
+  html.sd-page #game .answer-row button { padding-inline: 12px; font-size: 18px; }
+}
+html.sd-page #game #trans:empty { display: none; }
+html.sd-page #game:has(#flashCard:not(.hidden)) .word-row,
+html.sd-page #game:has(#matchBox:not(.hidden)) .word-row { display: none; }
