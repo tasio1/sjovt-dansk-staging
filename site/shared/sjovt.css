@@ -383,3 +383,35 @@ html[data-sd-motion="off"] :is(.sd-conf, .sd-burst) { display: none !important; 
 .sd-locale-notice{font-size:.85em}
 .sd-locale-select:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .sd-locale :lang(uk),.fm :lang(uk){font-family:"SD Mono","Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace}
+
+/* Visible support language flags: desktop row, compact native disclosure on mobile.
+   The marker lets new JS safely fall back to the existing native selectors if
+   a browser still has the preceding stylesheet cached. */
+:root{--sd-flags-ui:1}
+.sd-flags{position:relative;display:flex;align-items:center;flex:none;color:var(--sd-cream);font-family:var(--sd-font-body);font-size:14px}
+.sd-flags--floating{position:fixed;top:12px;right:60px;z-index:950;background:var(--sd-ink);box-shadow:var(--sd-drop)}
+.sd-flags-wide{display:flex;align-items:center;gap:3px}
+.sd-flags-compact{display:none;position:relative}
+.sd-flag-choice,.sd-flag-trigger{appearance:none;display:inline-flex;position:relative;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;padding:3px;border:2px solid currentColor;background:var(--sd-ink);color:var(--sd-cream);box-sizing:border-box;cursor:pointer;font:inherit;line-height:1.3}
+.sd-flag-choice:hover,.sd-flag-trigger:hover{background:var(--sd-orange);color:var(--sd-ink)}
+.sd-flag-choice[aria-pressed=true]{border:3px solid var(--sd-cream);background:var(--sd-paper);color:var(--sd-ink);box-shadow:inset 0 -3px 0 var(--sd-orange)}
+.sd-flag-choice[aria-pressed=true]::after{content:"✓";position:absolute;right:1px;bottom:0;background:var(--sd-paper);color:var(--sd-ink);font:700 12px/1 var(--sd-font-body)}
+.sd-flag-choice:focus-visible,.sd-flag-trigger:focus-visible{outline:2px solid var(--sd-orange);outline-offset:2px}
+.sd-flag-art{display:inline-flex;align-items:center;justify-content:center;flex:none;width:29px;height:21px}
+.sd-flag-art svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 .5px currentColor)}
+.sd-flag-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.sd-flag-arrow{font-size:12px}
+.sd-flag-trigger{min-width:52px;list-style:none}
+.sd-flag-trigger::-webkit-details-marker{display:none}
+.sd-flags-panel{position:absolute;right:0;top:calc(100% + 4px);display:grid;gap:3px;min-width:168px;background:var(--sd-ink);border:2px solid var(--sd-cream);padding:4px;box-shadow:var(--sd-drop);z-index:2}
+.sd-flags-compact:not([open]) .sd-flags-panel{display:none}
+.sd-flags-panel .sd-flag-choice{justify-content:flex-start;padding:4px 8px;white-space:nowrap}
+.sd-flags-panel .sd-flag-name{font-weight:700;padding-right:12px}
+.sd-locale-inline-notice{margin:.65rem 0}
+@media(max-width:760px){.sd-flags-wide{display:none}.sd-flags-compact{display:block}.sd-bar .sd-flags{margin-left:0}}
+@media(max-width:420px){.sd-bar{flex-wrap:wrap}.sd-bar .sd-menu-btn{margin-left:0}.sd-bar .sd-flags .sd-flag-trigger{padding:3px}}
+
+.sd-home-controls{position:sticky;top:0;z-index:950;display:flex;justify-content:flex-end;align-items:center;gap:4px;padding:4px 12px;min-height:56px;box-sizing:border-box;background:var(--sd-ink);color:var(--sd-cream);border-bottom:4px solid var(--sd-orange)}
+.sd-home-controls .theme-btn{min-width:44px;min-height:44px;padding:0 6px;margin:0;border:2px solid var(--sd-cream);box-shadow:none;background:var(--sd-ink);color:var(--sd-cream);font:700 13px var(--sd-font-body)}
+.sd-home-controls .theme-btn:hover,.sd-home-controls .theme-btn:focus-visible{background:var(--sd-orange);color:var(--sd-ink);outline:2px solid var(--sd-cream)}
+.sd-home-controls .theme-btn[data-sd-theme-dark]{background:var(--sd-cream);color:var(--sd-ink)}

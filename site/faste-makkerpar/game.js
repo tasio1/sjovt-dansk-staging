@@ -37,7 +37,12 @@
   };
   const picker=by('locale-picker');
   // Cached pre-pilot HTML may not yet have the locale picker.
-  if(support&&picker){support.bindSelect(picker,true);}
+  if(support&&picker){
+    // Full site has primary header flags; the standalone/no-bar and stale
+    // CSS/shared-JS versions keep the native support-language selector.
+    if(support.flagsAvailable?.()&&support.bindNotice)support.bindNotice(picker,true);
+    else support.bindSelect(picker,true);
+  }
   setIntro();
   const data = window.MAKKER_DATA?.rounds;
   const nonempty = s => typeof s === 'string' && s.trim() === s && s.length > 0;

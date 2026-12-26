@@ -35,6 +35,11 @@
     en: { language:"Support language", pilot:"Danish exercises · choose support language", fallback:"This page is not yet translated." },
     uk: { language:"Мова пояснень", pilot:"Завдання данською · оберіть мову пояснень", fallback:"Цю сторінку ще не перекладено." }
   };
+  var navText={
+    da:{menu:"Menu",openMenu:"Åbn menu",closeMenu:"Luk menu",games:"Spil",more:"Mere",blog:"Blog",english:"English",home:"MENU",homeNotice:""},
+    en:{menu:"Menu",openMenu:"Open menu",closeMenu:"Close menu",games:"Games",more:"More",blog:"Blog",english:"English guides",home:"MENU",homeNotice:"Homepage translated. Faste makkerpar is the game with translated help; other games remain in Danish.",light:"LIGHT",dark:"DARK",toLight:"Switch to light mode",toDark:"Switch to dark mode",sound:"SOUND",muted:"SOUND ×",soundHelp:"Toggle sound effects (Danish read-aloud is unaffected)"},
+    uk:{menu:"Меню",openMenu:"Відкрити меню",closeMenu:"Закрити меню",games:"Ігри",more:"Більше",blog:"Блог",english:"Посібники англійською",home:"МЕНЮ",homeNotice:"Головну сторінку перекладено. Пояснення в грі Faste makkerpar доступні українською; інші ігри поки що данською.",light:"СВІТЛО",dark:"ТЕМНО",toLight:"Перейти до світлого режиму",toDark:"Перейти до темного режиму",sound:"ЗВУК",muted:"ЗВУК ×",soundHelp:"Увімкнути або вимкнути звукові ефекти (озвучення данською не змінюється)"}
+  };
   function setLocale(code, persist) {
     code = validLocale(code);
     if (persist) lsSet(LOCALE_KEY, code);
@@ -57,14 +62,67 @@
       var text=chromeText[supportLocale]; caption.textContent=text.language;caption.lang=supportLocale;
       select.value=supportLocale;select.lang=supportLocale;
       notice.lang=supportLocale;
-      notice.textContent=pilot?text.pilot:(supportLocale==="da"?"":text.fallback);
+      notice.textContent=pilot==="home"?navText[supportLocale].homeNotice:(pilot?text.pilot:(supportLocale==="da"?"":text.fallback));
       notice.hidden=!notice.textContent;
     }
     select.addEventListener("change",function(){setLocale(select.value,true);});
     win.addEventListener("sd:localechange",paint);paint();
     return select;
   }
-  var locale = { get:function(){return supportLocale;}, set:function(code){return setLocale(code,true);}, bindSelect:bindLocaleSelect };
+  /* One visible flag chooser. Flags are local inline SVG, while names retain
+     their own language. Without the matching CSS, retain the native selector
+     in the drawer (and pilot) rather than expose an unstyled mixed-version bar. */
+  var localeNames={da:"Dansk",uk:"Українська",en:"English"};
+  var flagArt={
+    da:'<svg viewBox="0 0 37 28"><path fill="#c60c30" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg>',
+    uk:'<svg viewBox="0 0 30 20"><path fill="#0057b7" d="M0 0h30v10H0z"/><path fill="#ffd700" d="M0 10h30v10H0z"/></svg>',
+    en:'<svg viewBox="0 0 60 30"><path fill="#012169" d="M0 0h60v30H0z"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path fill="#c8102e" d="M0 0l30 15h-4.5L0 2.25zM60 0L30 15v-2.25L55.5 0zM60 30L30 15h4.5L60 27.75zM0 30l30-15v2.25L4.5 30z"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg>'
+  };
+  function flag(code){
+    var holder=doc.createElement("span");holder.className="sd-flag-art";
+    holder.setAttribute("aria-hidden","true");holder.innerHTML=flagArt[code];
+    var svg=holder.firstElementChild;svg.setAttribute("focusable","false");
+    return holder;
+  }
+  function flagsAvailable(){
+    return !root.hasAttribute("data-sd-nobar") && win.getComputedStyle(root).getPropertyValue("--sd-flags-ui").trim()==="1";
+  }
+  function bindLocaleNotice(container,pilot){
+    var notice=doc.createElement("p");notice.className="sd-locale-notice sd-locale-inline-notice";container.appendChild(notice);
+    function paint(){var t=chromeText[supportLocale];notice.lang=supportLocale;notice.textContent=pilot?t.pilot:(supportLocale==="da"?"":t.fallback);notice.hidden=!notice.textContent;}
+    win.addEventListener("sd:localechange",paint);paint();
+    return notice;
+  }
+  function buildLocaleFlags(home) {
+    var wrap=doc.createElement("div");wrap.className="sd-flags"+(home?" sd-flags--floating":"");
+    var wide=doc.createElement("div");wide.className="sd-flags-wide";wide.setAttribute("role","group");
+    var compact=doc.createElement("details");compact.className="sd-flags-compact";
+    var summary=doc.createElement("summary");summary.className="sd-flag-trigger";
+    var panel=doc.createElement("div");panel.className="sd-flags-panel";panel.setAttribute("role","group");
+    var buttons=[];
+    function option(code,full){
+      var button=doc.createElement("button");button.type="button";button.className="sd-flag-choice";
+      button.dataset.locale=code;button.lang=code;button.setAttribute("aria-label",localeNames[code]);button.title=localeNames[code];
+      button.appendChild(flag(code));
+      var name=doc.createElement("span");name.className=full?"sd-flag-name":"sd-flag-sr";name.textContent=localeNames[code];button.appendChild(name);
+      button.addEventListener("click",function(){setLocale(code,true);if(full){compact.open=false;summary.focus();}});
+      buttons.push(button);return button;
+    }
+    ["da","uk","en"].forEach(function(code){wide.appendChild(option(code,false));panel.appendChild(option(code,true));});
+    compact.append(summary,panel);wrap.append(wide,compact);
+    function paint(){
+      var label=chromeText[supportLocale].language;wide.lang=panel.lang=supportLocale;
+      wide.setAttribute("aria-label",label);panel.setAttribute("aria-label",label);
+      summary.lang=supportLocale;summary.setAttribute("aria-label",label+": "+localeNames[supportLocale]);summary.title=label+": "+localeNames[supportLocale];
+      summary.replaceChildren(flag(supportLocale));
+      var arrow=doc.createElement("span");arrow.className="sd-flag-arrow";arrow.setAttribute("aria-hidden","true");arrow.textContent="▾";summary.appendChild(arrow);
+      buttons.forEach(function(button){button.setAttribute("aria-pressed",String(button.dataset.locale===supportLocale));});
+    }
+    compact.addEventListener("keydown",function(e){if(e.key==="Escape"&&compact.open){e.preventDefault();e.stopPropagation();compact.open=false;summary.focus();}});
+    doc.addEventListener("pointerdown",function(e){if(compact.open&&!compact.contains(e.target))compact.open=false;});
+    win.addEventListener("sd:localechange",paint);paint();return wrap;
+  }
+  var locale = { get:function(){return supportLocale;}, set:function(code){return setLocale(code,true);}, bindSelect:bindLocaleSelect, flagsAvailable:flagsAvailable, bindNotice:bindLocaleNotice };
   win.addEventListener("storage",function(e){if(e.key===LOCALE_KEY||e.key===null)setLocale(lsGet(LOCALE_KEY),false);});
   win.addEventListener("pageshow",function(e){if(e.persisted){var stored=lsGet(LOCALE_KEY);if(stored!==null)setLocale(stored,false);}});
   var osDark = win.matchMedia ? win.matchMedia("(prefers-color-scheme: dark)") : { matches: false };
@@ -94,12 +152,15 @@
         var dark = themeIsDark();
         var label = dark ? "Skift til lys tilstand" : "Skift til mørk tilstand";
         button.textContent = dark ? "LYS" : "MØRK";
+        if(supportLocale!=="da"){var copy=navText[supportLocale];label=dark?copy.toLight:copy.toDark;button.textContent=dark?copy.light:copy.dark;}
+        button.lang=supportLocale;
         button.setAttribute("aria-label", label);
         button.title = label;
         button.toggleAttribute("data-sd-theme-dark", dark);
       }
       button.addEventListener("click", theme.toggle);
       win.addEventListener("sd:themechange", paintThemeButton);
+      win.addEventListener("sd:localechange", paintThemeButton);
       paintThemeButton();
     }
   };
@@ -1204,11 +1265,23 @@
     var tb = bar.querySelector("#sd-theme-btn"), sb = bar.querySelector("#sd-sound-btn");
     function paintSound() {
       var on = soundOn(); sb.setAttribute("aria-pressed", String(on)); sb.textContent = on ? "LYD" : "LYD ✗";
+      sb.lang=supportLocale;
+      if(supportLocale!=="da"){var copy=navText[supportLocale];sb.textContent=on?copy.sound:copy.muted;sb.setAttribute("aria-label",copy.soundHelp);sb.title=copy.soundHelp;}
+      else {sb.setAttribute("aria-label",initialSoundLabel);sb.title=initialSoundTitle;}
+    }
+    var homeLink=bar.querySelector(".sd-bar-home");
+    var homeTextNode=homeLink&&Array.from(homeLink.childNodes).find(function(node){return node.nodeType===3&&node.nodeValue.trim();});
+    var initialHomeText=homeTextNode&&homeTextNode.nodeValue;
+    var initialSoundLabel=sb.getAttribute("aria-label"), initialSoundTitle=sb.title;
+    function paintBarLocale(){
+      if(homeTextNode){homeTextNode.nodeValue=supportLocale==="da"?initialHomeText:(homeLink.firstElementChild?"": "← ")+navText[supportLocale].home;homeLink.lang=supportLocale;}
+      paintSound();
     }
     theme.bindButton(tb);
     sb.addEventListener("click", function () { sound.toggle(); });
     win.addEventListener("sd:soundchange", paintSound);
-    paintSound();
+    win.addEventListener("sd:localechange",paintBarLocale);
+    paintBarLocale();
     // --sd-bar-h = the rendered bar height (it can grow if the bar wraps on narrow screens)
     function measureBar() { var h = Math.round(bar.getBoundingClientRect().height); if (h > 0) root.style.setProperty("--sd-bar-h", h + "px"); }
     measureBar();
@@ -1264,7 +1337,7 @@
       "</div>";
     doc.body.appendChild(drawer);
     var localePanel = drawer.querySelector(".sd-drawer-panel");
-    var localeSelect = bindLocaleSelect(localePanel, root.hasAttribute("data-sd-locale-pilot"));
+    var localeSelect = bindLocaleSelect(localePanel, home&&root.hasAttribute("data-sd-home-localized")?"home":root.hasAttribute("data-sd-locale-pilot"));
     localePanel.insertBefore(localeSelect.closest("label"), localePanel.querySelector(".sd-drawer-section"));
 
     var btn = doc.createElement("button");
@@ -1275,10 +1348,36 @@
     btn.setAttribute("aria-label", "Åbn menu");
     btn.innerHTML = '<span aria-hidden="true">☰</span>';
     var bar = doc.querySelector(".sd-bar");
-    if (bar && !home) bar.appendChild(btn); else doc.body.insertBefore(btn, doc.body.firstChild);
+    if (home && flagsAvailable()) {
+      // The home game's existing theme button moves into the same compact
+      // top-right strip rather than overlapping the hero wordmark on phones.
+      var homeControls=doc.createElement("div");homeControls.className="sd-home-controls";
+      var homeTheme=doc.getElementById("themeBtn");
+      btn.classList.remove("sd-menu-btn--floating");
+      if(homeTheme)homeControls.appendChild(homeTheme);
+      homeControls.append(buildLocaleFlags(false),btn);
+      doc.body.insertBefore(homeControls,doc.body.firstChild);
+    } else if (bar && !home) {
+      if (flagsAvailable()) bar.appendChild(buildLocaleFlags(false));
+      bar.appendChild(btn);
+    } else {
+      doc.body.insertBefore(btn, doc.body.firstChild);
+      if (flagsAvailable()) doc.body.insertBefore(buildLocaleFlags(true), btn);
+    }
 
     var scrim = drawer.querySelector(".sd-drawer-scrim");
     var closeBtn = drawer.querySelector(".sd-drawer-close");
+    function paintDrawerLocale(){
+      var copy=navText[supportLocale], sections=drawer.querySelectorAll(".sd-drawer-section");
+      localePanel.lang=supportLocale;localePanel.setAttribute("aria-label",copy.menu);
+      btn.lang=supportLocale;btn.setAttribute("aria-label",copy.openMenu);
+      closeBtn.lang=supportLocale;closeBtn.setAttribute("aria-label",copy.closeMenu);
+      sections[0].querySelector("h2").textContent=copy.games;
+      sections[1].querySelector("h2").textContent=copy.more;
+      sections[0].querySelectorAll("a").forEach(function(link){link.lang="da";});
+      var extra=sections[1].querySelectorAll("a");extra[0].textContent=copy.blog;extra[1].textContent=copy.english;
+    }
+    win.addEventListener("sd:localechange",paintDrawerLocale);paintDrawerLocale();
     var isOpen = false;
     function onKey(e) { if (e.key === "Escape") { e.preventDefault(); hide(); } }
     function show() {

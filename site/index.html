@@ -25,6 +25,7 @@
 <link rel="alternate" hreflang="x-default" href="https://sjovtdansk.dk/" />
 <link rel="stylesheet" href="shared/sjovt.css" />
 <script src="shared/sjovt.js"></script>
+<script src="shared/home-locale.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -144,6 +145,9 @@
   .card h3 { margin: 0; font-family: var(--sd-font-display); font-weight: 700; font-size: 21px; line-height: 1.15; text-transform: uppercase; letter-spacing: .02em; overflow-wrap: anywhere; hyphens: auto; }
   .card .desc { margin: 0; font-size: 15px; line-height: 1.55; flex: 1; color: var(--sd-text-soft); }
   .card .tags { display: flex; flex-wrap: wrap; }
+  .card .sd-card-support { font-size: 13px; font-weight: 700; color: var(--sd-text-soft); overflow-wrap: anywhere; }
+  .hero-text .sd-home-locale-status { font-size: 14px; line-height: 1.5; margin: -10px 0 16px; }
+  .hero h1 em:lang(uk) { font-family: var(--sd-font-body); font-weight: 700; overflow-wrap: anywhere; max-width: 100%; }
   .card .open { align-self: flex-start; margin: 4px 0 0; }
   .card:hover .open { --_bg: var(--sd-cream); }
   .empty { text-align: center; padding: 48px 16px; margin: 28px 4px; }
@@ -346,25 +350,50 @@ const games = [
 const $ = (s) => document.querySelector(s);
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 let searchTerm = "";
+const homeCatalog=window.SjovtHomeLocale||{};
+const homeCode=()=>Sjovt.locale?.get()||"da";
+const homeTextSelectors={heroTag:"#h1 em",heroText:".hero-text p",gameType:"#spil h2",empty:"#empty p",about:".sd-panel--hl p:first-child",blog:'.sd-panel--hl a[href="blog/index.html"]',guide:'.sd-panel--hl a[href="en/index.html"]',footer:"footer.site .wrap span:last-child",scan:".hero-qr span",start:".gb-start"};
+const homeDanish={choose:$(".hero-text a").firstChild.nodeValue.trim(),search:$("#search").placeholder,games:$("#games").parentElement.getAttribute("aria-label"),play:"Spil",open:"Åbn",notice:"",pilot:"",legacy:""};
+for(const [key,selector] of Object.entries(homeTextSelectors))homeDanish[key]=$(selector).textContent;
+const homeComplete=code=>code==="da"||Boolean(homeCatalog[code]&&games.every(g=>typeof homeCatalog[code].descriptions?.[g.url]==="string"&&typeof homeCatalog[code].types?.[g.type]==="string")&&Object.keys(homeDanish).every(key=>typeof homeCatalog[code][key]==="string"));
+const uiCode=()=>homeComplete(homeCode())?homeCode():"da";
+const homeText=key=>uiCode()==="da"?homeDanish[key]:homeCatalog[uiCode()][key];
+const homeDescription=g=>uiCode()==="da"?g.description:homeCatalog[uiCode()].descriptions[g.url];
+const homeType=g=>uiCode()==="da"?g.type:homeCatalog[uiCode()].types[g.type];
+const homeStatus=document.createElement("p");homeStatus.className="sd-home-locale-status";homeStatus.hidden=true;
+$(".hero-text").insertBefore(homeStatus,$(".hero-text a"));
+function paintHome(){
+  const code=uiCode();
+  document.documentElement.toggleAttribute("data-sd-home-localized",homeComplete("en")&&homeComplete("uk"));
+  for(const [key,selector] of Object.entries(homeTextSelectors)){const node=$(selector);node.textContent=homeText(key);node.lang=code;}
+  if(code==="da"){ $(homeTextSelectors.blog).lang="en";$(homeTextSelectors.guide).lang="en"; }
+  const action=$(".hero-text a");action.firstChild.nodeValue=homeText("choose")+" ";action.lang=code;
+  $("#search").placeholder=homeText("search");$("#search").lang=code;
+  $("#spil").setAttribute("aria-label",homeText("choose"));$("#spil").lang=code;
+  $("#games").parentElement.setAttribute("aria-label",homeText("games"));$("#games").parentElement.lang=code;
+  homeStatus.hidden=code==="da";homeStatus.textContent=homeText("notice");homeStatus.lang=code;
+}
 
 function cardHTML(g) {
+  const code=uiCode();const status=code==="da"?"":(g.url==="./faste-makkerpar/index.html"?homeText("pilot"):homeText("legacy"));
   return `
-    <a class="sd-card card" style="--gc:${g.color};--gc-l:${g.bg};--gc-d:${g.dark}" href="${g.url}" aria-label="Åbn ${esc(g.title)}">
+    <a class="sd-card card" style="--gc:${g.color};--gc-l:${g.bg};--gc-d:${g.dark}" href="${g.url}" aria-label="${esc(homeText("open")+" "+g.title+(status?" — "+status:""))}">
       <div class="stage">
         <span class="sd-badge sd-badge--cream lvl">${esc(g.level)}</span>
         ${Sjovt.spriteSVG(g.sprite, 7).replace("<svg", '<svg class="spr"')}
       </div>
       <div class="body">
-        <h3>${esc(g.title)}</h3>
-        <div class="tags"><span class="sd-badge">${esc(g.type)}</span></div>
-        <p class="desc">${esc(g.description)}</p>
-        <span class="sd-btn sd-btn--sm open">Spil <span class="sd-arr sd-arr--r" aria-hidden="true"></span></span>
+        <h3 lang="da">${esc(g.title)}</h3>
+        <div class="tags"><span class="sd-badge" lang="${code}">${esc(homeType(g))}</span></div>
+        <p class="desc" lang="${code}">${esc(homeDescription(g))}</p>
+        ${status?`<span class="sd-card-support" lang="${code}">${esc(status)}</span>`:""}
+        <span class="sd-btn sd-btn--sm open" lang="${code}">${esc(homeText("play"))} <span class="sd-arr sd-arr--r" aria-hidden="true"></span></span>
       </div>
     </a>`;
 }
 function renderGames() {
   const term = searchTerm.trim().toLowerCase();
-  const list = games.filter(g => !term || (g.title + " " + g.description + " " + g.type).toLowerCase().includes(term));
+  const list = games.filter(g => !term || (g.title + " " + g.description + " " + g.type + " " + homeDescription(g) + " " + homeType(g)).toLowerCase().includes(term));
   $("#games").innerHTML = list.map(cardHTML).join("");
   document.querySelectorAll("#games .stage > svg").forEach(s => { const w = document.createElement("span"); w.className = "sd-sprite"; s.replaceWith(w); w.appendChild(s); });
   $("#empty").hidden = list.length !== 0;
@@ -373,7 +402,8 @@ $("#search").addEventListener("input", (e) => { searchTerm = e.target.value; ren
 
 /* Light / dark: follows the OS until the user chooses; the choice is saved (sd:theme) and shared with every game via Sjovt.theme */
 Sjovt.theme.bindButton($("#themeBtn"));
-renderGames();
+window.addEventListener("sd:localechange",()=>{paintHome();renderGames();});
+paintHome();renderGames();
 </script>
 </body>
 </html>
