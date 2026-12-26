@@ -914,7 +914,7 @@ function screenPath(path){
       ${cefrFilter!=="all"?`<span style="font-size:.82rem;color:var(--muted);font-weight:600">${DM.ui("Viser kun niveau "+cefrFilter)}</span>`:""}
     </div>
     <div class="btn-row" style="margin-bottom:16px">
-      <button class="btn small" onclick="go('modes',{path:'${path}',ci:0})">${DM.ui("Start med kategori 1")}</button>
+      <button type="button" class="btn small" data-hmi-primary style="min-height:44px" onclick="startFirstCategory('${path}',event)">${DM.ui("Start med kategori 1")} · ${DM.ui("Flervalg")}</button>
       <button class="btn secondary small" onclick="go('quiz',{cfg:{mode:'mc',pool:shuffle(filteredItems('${path}')).slice(0,15),title:'${d.label} — blandet',isMixed:true,ret:{name:'path',path:'${path}'}}})">🎲 ${DM.ui("Blandet repetition")}</button>
     </div>
     ${cats}`;
@@ -943,6 +943,18 @@ function screenModes(path,ci){
     <div class="h1">${c.icon} ${DM.ui(c.name)}</div>
     <p class="sub">${DM.ui(c.items.length+" udtryk • fremgang "+catProgress(path,ci)+" % • vælg en spiltype")}</p>
     <div class="mode-grid">${cells}</div>`;
+}
+
+/* One action: open category 1 (remembers it in P.last), then its multiple choice.
+   If the CEFR filter leaves too few items, launchMode's toast stays on the mode chooser. */
+let startTap=null;
+function startFirstCategory(path,e){
+  go('modes',{path,ci:0}); launchMode(path,0,'mc');
+  startTap=e&&e.detail?{x:e.clientX,y:e.clientY,t:e.timeStamp}:null;
+}
+/* The second half of a double click/tap on the start button can land on a new option: not an answer. */
+function isStartEcho(e){
+  return !!startTap && e.detail>0 && e.timeStamp-startTap.t<500 && Math.hypot(e.clientX-startTap.x,e.clientY-startTap.y)<30;
 }
 
 function launchMode(path,ci,mode){
@@ -1029,7 +1041,7 @@ function nextQuestion(){
     const btn=document.createElement("button");
     btn.className="opt";
     btn.textContent=o;btn.lang=ask==='da2en'?'en':'da';
-    btn.addEventListener("click",()=>answerMC(btn,o));
+    btn.addEventListener("click",e=>{ if(!isStartEcho(e)) answerMC(btn,o); });
     optsEl.appendChild(btn);
   });
 

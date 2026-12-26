@@ -89,6 +89,9 @@
   .hero h1 .sd-brand-hero img { display: block; width: 100%; height: auto; }
   .hero h1 em { font-style: normal; display: inline-block; margin-top: .22em; font-size: .3em; line-height: 1.5; background: var(--sd-ink); color: var(--sd-cream); padding: .3em .6em; text-shadow: none; }
   .hero p { margin: 0 0 28px; font-size: 19px; max-width: 46ch; font-weight: 700; }
+  .hero-text .sd-btn { margin: 4px 14px 12px 4px; max-width: calc(100% - 8px); text-align: center; }
+  #heroPlay { --_bg: var(--sd-cream); --_fg: #101010; }
+  #heroPlay:hover { --_bg: var(--sd-white); }
 
   /* hero visual column — Game Boy illustration + QR scan-tag, stacked and centered */
   .hero-visual { display: flex; flex-direction: column; align-items: center; gap: 16px; }
@@ -160,7 +163,12 @@
   footer.site .sd-footer-logo img { display: block; width: 145px; height: 44px; object-fit: contain; }
 
   @media (max-width: 560px) {
-    .hero-in { padding: 24px 18px 32px; }
+    /* tighter spacing pays for the second hero button, so the game cards stay about where they were */
+    .hero { margin-top: 16px; }
+    .hero-in { padding: 20px 18px 24px; row-gap: 16px; }
+    .hero h1 { margin-bottom: 14px; }
+    .hero p { margin-bottom: 16px; }
+    .hero-text .sd-home-locale-status { margin: -6px 0 12px; }
     .gb-wrap { --u: 4px; }
     .hero-qr svg { width: 68px; height: 68px; }
     .hero-qr { padding: 10px; gap: 6px; }
@@ -184,6 +192,7 @@
         <div class="hero-text">
           <h1 id="h1"><span class="sd-brand-name" lang="da">Sjovt Dansk</span><picture class="sd-brand-hero"><source type="image/svg+xml" srcset="shared/icons/brand-logo-light.svg" /><img src="shared/icons/brand-logo-light.png" width="2080" height="456" alt="" decoding="async" /></picture><em>ved at spille</em></h1>
           <p>Ordforråd, grammatik og vendinger i små, hurtige spil. Vælg et spil, tryk på knappen, og kom i gang på et øjeblik.</p>
+          <a class="sd-btn sd-btn--lg" id="heroPlay" href="./danske-phraser/dansk-mester.html" lang="da">Spil: Dansk Mester</a>
           <a class="sd-btn sd-btn--ink sd-btn--lg" href="#spil" data-sd-nofx>Vælg spil <span class="sd-arr sd-arr--d" aria-hidden="true"></span></a>
         </div>
         <div class="hero-visual">
@@ -355,7 +364,7 @@ let searchTerm = "";
 const homeCatalog=window.SjovtHomeLocale||{};
 const homeCode=()=>Sjovt.locale?.get()||"da";
 const homeTextSelectors={heroTag:"#h1 em",heroText:".hero-text p",gameType:"#spil h2",empty:"#empty p",about:".sd-panel--hl p:first-child",blog:'.sd-panel--hl [data-learner-blog]',guide:'.sd-panel--hl a[href="en/index.html"]',footer:"footer.site .wrap span:last-child",scan:".hero-qr span",start:".gb-start"};
-const homeDanish={choose:$(".hero-text a").firstChild.nodeValue.trim(),search:$("#search").placeholder,games:$("#games").parentElement.getAttribute("aria-label"),play:"Spil",open:"Åbn",notice:"",pilot:"",legacy:""};
+const homeDanish={choose:$('.hero-text a[href="#spil"]').firstChild.nodeValue.trim(),search:$("#search").placeholder,games:$("#games").parentElement.getAttribute("aria-label"),play:"Spil",open:"Åbn",notice:"",pilot:"",legacy:""};
 for(const [key,selector] of Object.entries(homeTextSelectors))homeDanish[key]=$(selector).textContent;
 const homeComplete=code=>code==="da"||Boolean(homeCatalog[code]&&typeof Sjovt.locale?.gameTitle==="function"&&games.every(g=>typeof homeCatalog[code].descriptions?.[g.url]==="string"&&typeof homeCatalog[code].types?.[g.type]==="string"&&Sjovt.locale.gameTitle(g.url,g.title,code)?.lang===code)&&Object.keys(homeDanish).every(key=>typeof homeCatalog[code][key]==="string"));
 const uiCode=()=>homeComplete(homeCode())?homeCode():"da";
@@ -364,7 +373,7 @@ const homeTitle=g=>Sjovt.locale?.gameTitle?.(g.url,g.title,uiCode())||{text:g.ti
 const homeDescription=g=>uiCode()==="da"?g.description:homeCatalog[uiCode()].descriptions[g.url];
 const homeType=g=>uiCode()==="da"?g.type:homeCatalog[uiCode()].types[g.type];
 const homeStatus=document.createElement("p");homeStatus.className="sd-home-locale-status";homeStatus.hidden=true;
-$(".hero-text").insertBefore(homeStatus,$(".hero-text a"));
+$(".hero-text").insertBefore(homeStatus,$("#heroPlay"));
 const homeFallback={uk:"Переклад недоступний. Оновіть сторінку.",pl:"Tłumaczenie niedostępne. Odśwież stronę.",en:"Translation unavailable. Reload the page."};
 function paintHome(){
   const code=uiCode();
@@ -375,7 +384,8 @@ function paintHome(){
   const wikiLink=$("[data-learner-wiki]"),wikiPaths={da:"wiki/index.html",en:"en/wiki/index.html",uk:"uk/wiki/index.html",pl:"pl/wiki/index.html"},wikiCopy={da:"Spilguide: Find det rigtige spil →",en:"Game guide: Find the right game →",uk:"Посібник: оберіть відповідну гру →",pl:"Przewodnik: Wybierz odpowiednią grę →"};
   wikiLink.href=wikiPaths[code];wikiLink.textContent=wikiCopy[code];wikiLink.lang=code;wikiLink.hreflang=code;
   if(code==="da") $(homeTextSelectors.guide).lang="en";
-  const action=$(".hero-text a");action.firstChild.nodeValue=homeText("choose")+" ";action.lang=code;
+  const action=$('.hero-text a[href="#spil"]');action.firstChild.nodeValue=homeText("choose")+" ";action.lang=code;
+  const first=homeTitle(games[0]);$("#heroPlay").textContent=homeText("play")+": "+first.text;$("#heroPlay").lang=first.lang;
   $("#search").placeholder=homeText("search");$("#search").lang=code;
   $("#spil").setAttribute("aria-label",homeText("choose"));$("#spil").lang=code;
   $("#games").parentElement.setAttribute("aria-label",homeText("games"));$("#games").parentElement.lang=code;
