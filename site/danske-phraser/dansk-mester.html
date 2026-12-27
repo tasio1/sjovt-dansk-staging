@@ -287,6 +287,9 @@ body{
 .face .lbl{color:var(--muted);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;position:absolute;top:16px;left:0;right:0}
 .face .ftext{font-size:1.9rem;font-weight:900;line-height:1.25}
 .face .hint{position:absolute;bottom:16px;left:0;right:0;color:var(--muted);font-weight:700;font-size:.8rem}
+/* long UK/PL glosses: wider column and smaller type on the card back only (outranks the theme stylesheet) */
+html.sd-page .flash .face.back:has(.ftext:is([lang="uk"],[lang="pl"])){grid-template-columns:minmax(0,1fr);padding:48px 12px}
+html.sd-page .flash .face.back .ftext:is([lang="uk"],[lang="pl"]){min-width:0;max-width:100%;font-size:clamp(20px,5vw,30px)}
 
 /* match pairs */
 .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
@@ -379,6 +382,7 @@ body{
 <link rel="stylesheet" href="../shared/sjovt.css">
 <script src="../shared/sjovt.js"></script>
 <script src="../shared/locales/dansk-mester-support.js"></script>
+<script src="../shared/locales/dansk-mester-glosses.js"></script>
 <link rel="stylesheet" href="../shared/themes/dansk-mester.css">
 <link rel="stylesheet" href="../shared/tts-button.css">
 <link rel="stylesheet" href="../shared/sd-extras.css">
@@ -741,6 +745,150 @@ const app=$("#app");
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function esc(s){return (s+"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
 const DM=window.DanskMesterSupport||{ui:esc,note:(path,it)=>esc(it.note),text:s=>String(s),mark:(n,s)=>{n.textContent=s;n.lang='da';},node:s=>{const n=document.createElement('span');n.textContent=s;n.lang='da';return n;},attr:(k,s)=>k+'="'+esc(s)+'"',markAttr:(n,k,s)=>n.setAttribute(k,s),day:n=>["S","M","T","O","T","F","L"][n],paint:()=>{}};
+
+/* =========================================================
+   SUPPORT-LANGUAGE MEANINGS  (presentation only)
+   Item identity is always "path|da". Keys never enter the DOM.
+========================================================= */
+/* Direct pairs whose meanings can both be defended: never offered as rival choices.
+   Not a transitive closure. Lives here so a missing or cached locale file cannot disable it. */
+const CONFUSABLE=[
+  ["verbs|gå i gang","verbs|begynde på"],
+  ["verbs|blive ved","verbs|fortsætte med"],
+  ["verbs|tale om","verbs|snakke om"],
+  ["verbs|komme med","verbs|gå med"],
+  ["verbs|deltage i","verbs|være med"],
+  ["verbs|deltage i","verbs|gå med"],
+  ["verbs|være med","verbs|gå med"],
+  ["verbs|passe på","verbs|tage sig af"],
+  ["verbs|tro på","verbs|stole på"],
+  ["verbs|lede efter","verbs|søge efter"],
+  ["verbs|kigge på","verbs|se på"],
+  ["phrases|Det går nok","phrases|Det skal nok gå"],
+  ["phrases|Det er i orden","phrases|Det er helt fint"],
+  ["phrases|Det er i orden","phrases|Det er fair nok"],
+  ["phrases|Det er helt fint","phrases|Det er fair nok"],
+  ["phrases|Det er i orden","phrases|Nå okay"],
+  ["phrases|Pyt","phrases|Det er lige meget"],
+  ["phrases|Det er klart","phrases|Helt sikkert"],
+  ["phrases|Det kan godt være","phrases|Det kan du have ret i"],
+  ["phrases|Du har ret","phrases|Det har du ret i"],
+  ["phrases|Det er jeg enig i","phrases|Det synes jeg også"],
+  ["phrases|Det er jeg ikke enig i","phrases|Det synes jeg ikke"],
+  ["phrases|Det tror jeg ikke","phrases|Det synes jeg ikke"],
+  ["phrases|At have is i maven","phrases|Holde hovedet koldt"],
+  ["phrases|Hvordan går det","phrases|Hvad så"],
+  ["phrases|Velbekomme","phrases|Det var så lidt"],
+  ["phrases|Hvad tænker du","phrases|Hvad mener du"],
+  ["phrases|Nå okay","phrases|Det er fair nok"],
+  ["phrases|Nå okay","phrases|Det er helt fint"],
+  ["verbs|tænke på","verbs|tænke over"],
+  ["phrases|Tage hånd om noget","phrases|Tage ansvar"],
+  ["verbs|sørge for","verbs|tage sig af"],
+];
+const CONFUSABLE_SET=new Set(CONFUSABLE.flatMap(([a,b])=>[a+"\n"+b,b+"\n"+a]));
+const confusable=(a,b)=>CONFUSABLE_SET.has(a+"\n"+b);
+const keyOf=x=>itemKey(x.path,x.it.da);
+
+/* All-or-nothing: an incomplete or other-version gloss file means labelled English everywhere. */
+function glossaryComplete(g){
+  if(!g||g.version!==1||!g.glosses||!g.ui||!g.exception) return false;
+  const text=v=>typeof v==="string"&&v.trim().length>0;
+  const paths=Object.keys(DATA);
+  const ids=paths.flatMap(path=>DATA[path].categories.flatMap(c=>c.items.map(it=>path+"|"+it.da)));
+  if(Object.keys(g.glosses).length!==ids.length) return false;
+  if(!ids.every(id=>Object.prototype.hasOwnProperty.call(g.glosses,id)&&text(g.glosses[id].uk)&&text(g.glosses[id].pl))) return false;
+  if(!["uk","pl"].every(c=>g.ui[c]&&["forward","reverse","language","matchDesc","matchPrompt"].every(k=>text(g.ui[c][k])))) return false;
+  if(!["da","en","uk","pl"].every(c=>g.exception[c]&&text(g.exception[c].status)&&text(g.exception[c].changeLevel))) return false;
+  return ["uk","pl"].every(c=>paths.every(path=>{
+    const values=ids.filter(id=>id.startsWith(path+"|")).map(id=>g.glosses[id][c]);
+    return new Set(values).size===values.length;
+  }));
+}
+const GLOSS=glossaryComplete(window.DanskMesterGlosses)?window.DanskMesterGlosses:null;
+const uiLocale=()=>window.Sjovt?.locale?.get?.()||"da";
+/* Language of the meanings on screen: "uk"/"pl" only when everything for it is ready, else "en". */
+function supportCode(){
+  const c=uiLocale();
+  if((c!=="uk"&&c!=="pl")||!GLOSS) return "en";
+  if(!(c==="uk"?DM.ready:DM.plReady)||!window.Sjovt.locale.isReady(c)) return "en";
+  return c;
+}
+
+const supportPainters=new WeakMap();
+function bindSupport(node,painter){ supportPainters.set(node,painter); node.setAttribute("data-dms",""); painter(node); }
+function setSupport(node,text,lang){ node.lang=lang; if(node.textContent!==text) node.textContent=text; }
+function paintSupport(){ document.querySelectorAll("[data-dms]").forEach(n=>{const p=supportPainters.get(n); if(p) p(n);}); }
+window.addEventListener("sd:localechange",paintSupport);
+window.addEventListener("sd:localeready",paintSupport);
+function fromCatalog(node,da){ const s=DM.node(da); setSupport(node,s.textContent,s.lang); }
+const paintMeaning=(path,it)=>node=>{
+  const c=supportCode();
+  setSupport(node,c==="en"?it.en:GLOSS.glosses[itemKey(path,it.da)][c],c);
+};
+const paintDirection=ask=>node=>{
+  const c=supportCode(), forward=ask==="da2en";
+  if(c==="en") fromCatalog(node,forward?"Dansk → engelsk":"Engelsk → dansk");
+  else setSupport(node,GLOSS.ui[c][forward?"forward":"reverse"],c);
+};
+function paintMeaningLanguage(node){
+  const c=supportCode();
+  if(c==="en") fromCatalog(node,"Engelsk"); else setSupport(node,GLOSS.ui[c].language,c);
+}
+function paintMatchDesc(node){
+  const c=supportCode();
+  if(c==="en") fromCatalog(node,"Forbind dansk ↔ engelsk"); else setSupport(node,GLOSS.ui[c].matchDesc,c);
+}
+function paintMatchPrompt(node){
+  const c=supportCode();
+  if(c==="en") fromCatalog(node,"tryk på et dansk udtryk og derefter på den engelske betydning.");
+  else setSupport(node,GLOSS.ui[c].matchPrompt,c);
+}
+/* The one two-item pool that cannot be matched fairly. DA/EN copy also covers a missing gloss file. */
+const MATCH_BLOCKED={
+  da:{status:"Find par kan ikke spilles her på niveau A1: »kigge på« og »se på« kan betyde det samme. Skift niveau, eller vælg en anden spiltype.",changeLevel:"Skift niveau"},
+  en:{status:"Matching is unavailable in this category at A1: “kigge på” and “se på” can mean the same thing. Change the level or choose another game mode.",changeLevel:"Change level"},
+};
+const paintMatchBlocked=field=>node=>{
+  let c=uiLocale();
+  if(c!=="da"&&c!=="en") c=supportCode();
+  setSupport(node,((GLOSS&&GLOSS.exception[c])||MATCH_BLOCKED[c]||MATCH_BLOCKED.en)[field],c);
+};
+
+/* First three candidates (already shuffled) compatible with the target and with each other. */
+function pickDistractors(target,candidates){
+  const taken=[keyOf(target)], picks=[];
+  for(const x of candidates){
+    const k=keyOf(x);
+    if(taken.some(t=>confusable(t,k))) continue;
+    taken.push(k); picks.push(x);
+    if(picks.length===3) return picks;
+  }
+  return null;
+}
+
+const fairBatch=batch=>batch.every((a,i)=>batch.slice(i+1).every(b=>!confusable(keyOf(a),keyOf(b))));
+/* Match rounds for an already shuffled pool, without RNG: the usual slices of six when fair,
+   otherwise the best fair split into two batches of 2–6. null when no fair split exists. */
+function matchRounds(pool){
+  const usual=[]; for(let i=0;i<pool.length;i+=6) usual.push(pool.slice(i,i+6));
+  if(usual.every(fairBatch)) return usual;
+  const n=pool.length; if(n>12) return null;
+  const profile=usual.map(s=>s.length).join();
+  let best=null;
+  for(let mask=0;mask<(1<<n);mask++){
+    const rounds=[[],[]]; let order="";
+    pool.forEach((x,i)=>{const side=(mask>>i)&1; rounds[side].push(x); order+=side;});
+    if(!rounds.every(r=>r.length>=2&&r.length<=6&&fairBatch(r))) continue;
+    const rank=[rounds.map(r=>r.length).join()===profile?0:1, Math.abs(rounds[0].length-rounds[1].length)];
+    const better=!best||rank[0]<best.rank[0]||(rank[0]===best.rank[0]&&(rank[1]<best.rank[1]||(rank[1]===best.rank[1]&&order<best.order)));
+    if(better) best={rank,order,rounds};
+  }
+  return best?best.rounds:null;
+}
+/* Answer identity for option buttons and match cells. */
+const optionKey=new WeakMap();
+
 function toast(msg){const t=$("#toast");DM.mark(t,msg);t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2200);}
 function burst(x,y,color){
   const colors=color?[color]:["#33d17a","#ffcf4a","#4aa3ff","#9b7dff"];
@@ -835,6 +983,8 @@ function render(){
   else if(route.name==="quiz")   html=`<div id="gamewrap"></div>`;
   app.innerHTML = topbar()+`<div class="screen">${html}</div>`+ (["home","stats","badges"].includes(route.name)?bottomnav(route.name):"");
   if(route.name==="quiz") startGame(route.cfg);
+  if(route.name==="modes") bindSupport(app.querySelector("[data-match-desc]"),paintMatchDesc);
+  if(route.name==="stats") app.querySelectorAll("[data-stat-meaning]").forEach((n,i)=>bindSupport(n,paintMeaning(statRows[i].path,statRows[i].it)));
   checkAchievements();
 }
 
@@ -936,7 +1086,7 @@ function screenModes(path,ci){
     {id:"weak", ico:"🩹", name:"Svage ord", desc:"Ret op på de svage punkter"},
   ];
   const cells=modes.map(m=>`<div class="mode" onclick="launchMode('${path}',${ci},'${m.id}')">
-      <div class="mico" data-sd-sprite="${MODE_SPR[m.id]||'stjerne'}" data-scale="4" aria-hidden="true"></div><div class="mname">${DM.ui(m.name)}</div><div class="mdesc">${DM.ui(m.desc)}</div>
+      <div class="mico" data-sd-sprite="${MODE_SPR[m.id]||'stjerne'}" data-scale="4" aria-hidden="true"></div><div class="mname">${DM.ui(m.name)}</div><div class="mdesc"${m.id==='match'?' data-match-desc':''}>${m.id==='match'?'':DM.ui(m.desc)}</div>
     </div>`).join("");
   return `<div class="back" onclick="go('path',{path:'${path}'})">${DM.ui("← Tilbage")}</div>
     <div class="h1">${c.icon} ${DM.ui(c.name)}</div>
@@ -969,6 +1119,7 @@ function launchMode(path,ci,mode){
   }else if(mode==='flash'){
     go('quiz',{cfg:{mode:'flash',pool:shuffle(catPool),title:c.name,path,ci,ret}});
   }else if(mode==='match'){
+    if(!matchRounds(catPool)){ showMatchBlocked(path); return; }
     go('quiz',{cfg:{mode:'match',pool:shuffle(catPool),title:c.name,path,ci,ret}});
   }else if(mode==='mixed'){
     const pool=filteredItems(path);
@@ -986,6 +1137,20 @@ function launchMode(path,ci,mode){
   }
 }
 
+/* Stays on the mode chooser: nothing is started, recorded or filtered away. */
+function showMatchBlocked(path){
+  if($("#matchBlocked")) return;
+  const box=document.createElement("div");
+  box.id="matchBlocked"; box.className="card"; box.style.marginBottom="14px";
+  const msg=document.createElement("p"); msg.setAttribute("role","status"); msg.style.marginTop="0";
+  const btn=document.createElement("button"); btn.type="button"; btn.className="btn small"; btn.style.minHeight="44px";
+  btn.addEventListener("click",()=>{ go('path',{path}); $(".sd-select")?.focus(); });
+  box.append(msg,btn);
+  const grid=$(".mode-grid"); grid.parentNode.insertBefore(box,grid);
+  bindSupport(msg,paintMatchBlocked("status"));
+  bindSupport(btn,paintMatchBlocked("changeLevel"));
+}
+
 /* =========================================================
    GAME ENGINE
 ========================================================= */
@@ -993,7 +1158,7 @@ let G=null;
 function startGame(cfg){
   clearGameTimers();
   G={cfg,idx:0,correct:0,total:0,results:[]};
-  if(cfg.mode==='match'){renderMatch();return;}
+  if(cfg.mode==='match'){G.rounds=matchRounds(cfg.pool);G.round=0;renderMatch();return;}
   if(cfg.mode==='flash'){renderFlash();return;}
   nextQuestion();
 }
@@ -1019,28 +1184,33 @@ function nextQuestion(){
   const answer     = ask==='da2en'? q.it.en : q.it.da;
   // distractors from same path
   const others=allItems(q.path).filter(x=>x.it.da!==q.it.da && x.it.en!==q.it.en);
-  const picks=shuffle(others).slice(0,3).map(x=> ask==='da2en'? x.it.en : x.it.da);
-  const opts=shuffle([answer,...picks]);
-  G._answer=answer; G._q=q; G._answered=false; G._ask=ask;
+  const picks=pickDistractors(q,shuffle(others));
+  if(!picks){ showNoChoices(); return; }
+  const opts=shuffle([q,...picks]);
+  G._answer=answer; G._key=keyOf(q); G._q=q; G._answered=false; G._ask=ask;
 
   let timerHtml = cfg.mode==='timed'? `<div class="timer-pill" id="tpill">⏱️ ${G._time||10}</div>`:'';
   const wrap=$("#gamewrap");
   wrap.innerHTML = gameHead(`<span class="muted" style="font-weight:800">${G.idx+1}/${cfg.pool.length}</span>${timerHtml}`)+
     `<div class="prompt">
       <div class="lbl">${DM.ui(cfg.title)}</div>
-      <div class="word" id="promptWord" lang="${ask==='da2en'?'da':'en'}">${esc(promptText)}</div>
-      <div class="dir-tag">${DM.ui(ask==='da2en'?'Dansk → engelsk':'Engelsk → dansk')}</div>
+      <div class="word" id="promptWord"${ask==='da2en'?' lang="da">'+esc(promptText):'>'}</div>
+      <div class="dir-tag"></div>
     </div>
     <div class="options" id="opts"></div>
     <div class="feedback" id="fb"></div>`;
+  if(ask==='en2da') bindSupport($("#promptWord"),paintMeaning(q.path,q.it));
+  bindSupport(wrap.querySelector(".dir-tag"),paintDirection(ask));
 
   // Build option buttons with proper event listeners (avoids inline onclick with escaped strings)
   const optsEl=document.getElementById("opts");
   opts.forEach(o=>{
     const btn=document.createElement("button");
     btn.className="opt";
-    btn.textContent=o;btn.lang=ask==='da2en'?'en':'da';
-    btn.addEventListener("click",e=>{ if(!isStartEcho(e)) answerMC(btn,o); });
+    optionKey.set(btn,keyOf(o));
+    if(ask==='da2en') bindSupport(btn,paintMeaning(o.path,o.it));
+    else { btn.textContent=o.it.da; btn.lang='da'; }
+    btn.addEventListener("click",e=>{ if(!isStartEcho(e)) answerMC(btn); });
     optsEl.appendChild(btn);
   });
 
@@ -1058,19 +1228,29 @@ function nextQuestion(){
   }
 }
 function updateTimer(){const p=$("#tpill"); if(p){p.textContent="⏱️ "+G._time; p.classList.toggle("low",G._time<=3);}}
+/* Defensive only: every target has far more than three fair distractors. Nothing is graded. */
+function showNoChoices(){
+  G._answered=true;
+  const wrap=$("#gamewrap");
+  wrap.innerHTML=gameHead()+`<p class="card" role="status"></p>`;
+  bindSupport(wrap.querySelector('[role="status"]'),node=>{
+    const da=uiLocale()==="da";
+    setSupport(node,da?"Spørgsmålet kunne ikke dannes. Afslut, og vælg en anden spiltype.":"This question could not be built. Exit and choose another game mode.",da?"da":"en");
+  });
+}
 function timeoutMC(){
   G._answered=true;
-  document.querySelectorAll("#opts .opt").forEach(b=>{b.disabled=true; if(b.textContent===G._answer)b.classList.add("correct");});
+  document.querySelectorAll("#opts .opt").forEach(b=>{b.disabled=true; if(optionKey.get(b)===G._key)b.classList.add("correct");});
   finishAnswer(false,"Tiden er gået!");
 }
-function answerMC(btn,chosen){
+function answerMC(btn){
   if(G._answered) return;
   G._answered=true;
   if(G.cfg.mode==='timed'&&G.timer)clearInterval(G.timer);
-  const correct = chosen===G._answer;
+  const correct = optionKey.get(btn)===G._key;
   document.querySelectorAll("#opts .opt").forEach(b=>{
     b.disabled=true;
-    if(b.textContent===G._answer)b.classList.add("correct");
+    if(optionKey.get(b)===G._key)b.classList.add("correct");
     else if(b===btn)b.classList.add("wrong");
   });
   if(correct){const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);}
@@ -1090,7 +1270,8 @@ function finishAnswer(correct,msg){
     fb.replaceChildren(DM.node(PRAISE[Math.floor(Math.random()*PRAISE.length)]));
   } else {
     const noteText=G._q&&G._q.it&&G._q.it.note ? G._q.it.note : "";
-    fb.innerHTML=`<div>${DM.ui(RETRY[Math.floor(Math.random()*RETRY.length)])} → <strong lang="${G._ask==='da2en'?'en':'da'}">${esc(G._answer)}</strong></div>${noteText?`<div style="font-size:.82rem;font-weight:600;color:var(--muted);margin-top:6px;line-height:1.4">${DM.note(G._q.path,G._q.it)}</div>`:""}`;
+    fb.innerHTML=`<div>${DM.ui(RETRY[Math.floor(Math.random()*RETRY.length)])} → <strong${G._ask==='da2en'?'>':' lang="da">'+esc(G._answer)}</strong></div>${noteText?`<div style="font-size:.82rem;font-weight:600;color:var(--muted);margin-top:6px;line-height:1.4">${DM.note(G._q.path,G._q.it)}</div>`:""}`;
+    if(G._ask==='da2en') bindSupport(fb.querySelector("strong"),paintMeaning(G._q.path,G._q.it));
   }
   if(G._ask==='en2da') fb.appendChild(speakerBtn(G._answer));
   G.idx++;
@@ -1121,12 +1302,14 @@ function renderFlash(){
     `<div class="prompt" style="padding:14px"><div class="lbl">${DM.ui(cfg.title)} • ${DM.ui("tryk på kortet for at vende det")}</div></div>
      <div class="flash-wrap"><div class="flash" id="flash" onclick="flipCard()">
         <div class="face front"><div class="lbl">${DM.ui("Dansk")}</div><div class="ftext" lang="da">${esc(q.it.da)}</div><div class="hint">${DM.ui("tryk for at se svaret")}</div></div>
-        <div class="face back"><div class="lbl">${DM.ui("Engelsk")}</div><div class="ftext" lang="en">${esc(q.it.en)}</div><div class="hint">${DM.ui("vidste du det?")}</div></div>
+        <div class="face back"><div class="lbl"></div><div class="ftext"></div><div class="hint">${DM.ui("vidste du det?")}</div></div>
      </div></div>
      <div class="btn-row" style="justify-content:center" id="flashbtns" style="opacity:.4">
        <button class="btn secondary" onclick="gradeFlash(false)">${DM.ui("Jeg øver stadig")}</button>
        <button class="btn" onclick="gradeFlash(true)">${DM.ui("Det vidste jeg")}</button>
      </div>`;
+  bindSupport($("#flash .face.back .lbl"),paintMeaningLanguage);
+  bindSupport($("#flash .face.back .ftext"),paintMeaning(q.path,q.it));
   const frontFace=$("#flash .face.front");
   if(frontFace){
     const sb=speakerBtn(q.it.da);
@@ -1149,28 +1332,36 @@ function gradeFlash(known){
 function renderMatch(){
   const cfg=G.cfg;
   if(G.idx>=cfg.pool.length) return finishMatch();
-  const round=cfg.pool.slice(G.idx, G.idx+6);
+  if(!G.rounds){ quitGame(); return; } // launchMode never starts an unfair pool
+  const round=G.rounds[G.round];
   G._matchTotal=round.length; G._matched=0; G._sel=null;
-  const left=shuffle(round.map(x=>({txt:x.it.da,key:x.it.da,x})));
-  const right=shuffle(round.map(x=>({txt:x.it.en,key:x.it.da,x})));
-  const cell=(item,side)=>`<button class="match-cell" data-key="${esc(item.key)}" data-side="${side}" lang="${side}" onclick="pickMatch(this)">${esc(item.txt)}</button>`;
+  const left=shuffle(round);
+  const right=shuffle(round);
+  const cell=side=>`<button class="match-cell" data-side="${side}" onclick="pickMatch(this)"></button>`;
   const wrap=$("#gamewrap");
   wrap.innerHTML=`<div class="back" onclick="quitGame()">${DM.ui("✕ Afslut")}</div>
     <div class="h1" style="font-size:1.3rem">🧲 ${DM.ui("Find par")}</div>
-    <p class="sub">${DM.ui(cfg.title)} – ${DM.ui("tryk på et dansk udtryk og derefter på den engelske betydning.")}</p>
+    <p class="sub">${DM.ui(cfg.title)} – <span data-match-prompt></span></p>
     <div class="match-grid">
-      <div id="matchLeft">${left.map(i=>cell(i,'da')).join("")}</div>
-      <div>${right.map(i=>cell(i,'en')).join("")}</div>
+      <div id="matchLeft">${left.map(()=>cell('da')).join("")}</div>
+      <div>${right.map(()=>cell('en')).join("")}</div>
     </div>
     <div class="feedback" id="fb"></div>`;
+  bindSupport(wrap.querySelector("[data-match-prompt]"),paintMatchPrompt);
+  wrap.querySelectorAll('.match-cell[data-side="en"]').forEach((btn,i)=>{
+    optionKey.set(btn,keyOf(right[i]));
+    bindSupport(btn,paintMeaning(right[i].path,right[i].it));
+  });
   // attach speaker buttons to the Danish-side cells (left column) only
   const leftCells=Array.from(document.querySelectorAll("#matchLeft .match-cell"));
   leftCells.forEach((btn,i)=>{
+    optionKey.set(btn,keyOf(left[i]));
+    btn.textContent=left[i].it.da; btn.lang='da';
     const holder=document.createElement("div");
     holder.style.position="relative";
     btn.parentNode.insertBefore(holder,btn);
     holder.appendChild(btn);
-    const sb=speakerBtn(left[i].txt);
+    const sb=speakerBtn(left[i].it.da);
     sb.style.position="absolute";
     sb.style.top="4px";
     sb.style.right="4px";
@@ -1185,8 +1376,9 @@ function pickMatch(btn){
   if(a.dataset.side===b.dataset.side){ // same column, switch selection
     a.classList.remove("sel"); G._sel=b; b.classList.add("sel"); return;
   }
-  const match = a.dataset.key===b.dataset.key;
-  const item = G.cfg.pool.find(x=>x.it.da===a.dataset.key);
+  const match = optionKey.get(a)===optionKey.get(b);
+  const itemFor=el=>G.cfg.pool.find(x=>keyOf(x)===optionKey.get(el));
+  const item = itemFor(a);
   if(match){
     [a,b].forEach(el=>{el.classList.remove("sel");el.classList.add("gone");});
     const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
@@ -1197,7 +1389,7 @@ function pickMatch(btn){
       const fb=$("#fb");fb.className="feedback good";fb.replaceChildren(DM.node("Fremragende! Alle par er fundet!"));
       G._adv=setTimeout(()=>{ // advance to next round or finish
         G._adv=null; if(!G||!$("#gamewrap"))return;
-        G.idx+=6;
+        G.idx+=G._matchTotal; G.round++;
         if(G.idx<G.cfg.pool.length) renderMatch();
         else { finishMatch(); }
       },1100);
@@ -1206,11 +1398,12 @@ function pickMatch(btn){
     a.classList.add("miss");b.classList.add("miss");
     recordAnswer(item.path,item.it,false,0);
     const daCell=a.dataset.side==="da"?a:b;
-    const daItem=G.cfg.pool.find(x=>x.it.da===daCell.dataset.key);
+    const daItem=itemFor(daCell);
     const fbm=$("#fb");
     if(fbm&&daItem){
       fbm.className="feedback bad";
-      fbm.innerHTML=`<div>${DM.ui("Rigtigt par:")} <strong lang="da">${esc(daItem.it.da)}</strong> = <strong lang="en">${esc(daItem.it.en)}</strong></div>`;
+      fbm.innerHTML=`<div>${DM.ui("Rigtigt par:")} <strong lang="da">${esc(daItem.it.da)}</strong> = <strong></strong></div>`;
+      bindSupport(fbm.querySelectorAll("strong")[1],paintMeaning(daItem.path,daItem.it));
       fbm.appendChild(speakerBtn(daItem.it.da));
     }
     if(G._miss)clearTimeout(G._miss);
@@ -1291,6 +1484,7 @@ function retryGame(){ const cfg=G.cfg; cfg.pool=shuffle(cfg.pool); go('quiz',{cf
 /* =========================================================
    STATS
 ========================================================= */
+let statRows=[]; // same order as the [data-stat-meaning] nodes; painted by render()
 function screenStats(){
   const acc=overallAccuracy();
   const learned=pathLearned('verbs')+pathLearned('phrases');
@@ -1304,6 +1498,7 @@ function screenStats(){
     .filter(x=>x.r.seen>0);
   const weakest=seen.slice().sort((a,b)=>a.acc-b.acc).slice(0,5);
   const strongest=seen.slice().sort((a,b)=>b.acc-a.acc||b.r.seen-a.r.seen).slice(0,5);
+  statRows=weakest.concat(strongest);
 
   // daily spark (last 7 days)
   const days=[];for(let i=6;i>=0;i--){const d=new Date(Date.now()-i*86400000);days.push(d);}
@@ -1316,7 +1511,7 @@ function screenStats(){
 
   const li=(x)=>{
     const a=Math.round(x.acc*100);
-    return `<div class="list-item"><div><div class="da" lang="da">${esc(x.it.da)}</div><div class="en" lang="en">${esc(x.it.en)}</div></div>
+    return `<div class="list-item"><div><div class="da" lang="da">${esc(x.it.da)}</div><div class="en" data-stat-meaning></div></div>
       <span class="acc-tag ${a>=70?'acc-good':'acc-bad'}">${a}%</span></div>`;
   };
   return `<div class="h1">📊 ${DM.ui("Din statistik")}</div>
@@ -1393,7 +1588,7 @@ if(DM.ready&&Object.entries(DATA).flatMap(([path,d])=>d.categories.flatMap(c=>c.
     });
     var scr=app.querySelector('.screen'); if(scr&&scr!==lastScreen){ lastScreen=scr; SD.fx.enter(scr); }
     var w=document.getElementById('promptWord'), pr=app.querySelector('.prompt'), ft=app.querySelector('#flash .face.front .ftext');
-    var key=(w?w.textContent:(ft?ft.textContent:''))+'|'+(G&&G.idx);
+    var key=(G&&G._q?G._q.path+'|'+G._q.it.da:'')+'|'+(G&&G.idx);   // identity, not displayed (translatable) text
     if((w||ft)&&key!==lastQ){ lastQ=key; SD.fx.enter(w?pr:document.querySelector('.flash-wrap')); }
   }
   new MutationObserver(function(){ polish(); }).observe(app,{childList:true,subtree:true});
